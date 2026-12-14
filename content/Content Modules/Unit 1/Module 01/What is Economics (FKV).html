@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Careers in Economics: Your Future in the Dismal Science (That Isn't)</title>
+  <style>
+    :root {
+      --dark-green: #1d4d2f;
+      --accent-green: #2e7d32;
+      --sidebar-width: 320px;
+      --border: #e0e0e0;
+      --light-green: #e8f5e9;
+      --light-bg: #f4f7f9;
+      --red: #c62828;
+      --light-red: #ffcdd2;
+      --navy: #1d4d2f;
+      --gold: #b8860b;
+      --purple: #4a235a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+    #landing-page { background: white; display: flex; flex-direction: column; }
+    #landing-page.hidden { display: none !important; }
+
+    .hero-section { display: flex; min-height: 380px; }
+    .hero-left {
+      background: var(--navy); color: white; width: 50%;
+      padding: 60px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-right {
+      width: 50%;
+      background: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop') center/cover;
+      min-height: 200px;
+    }
+    .hero-left h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px 0; }
+    .hero-left p  { font-size: 13px; color: #b8d0e8; margin: 0 0 28px 0; }
+
+    .landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+    .landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #666; margin-top: -20px; margin-bottom: 30px; }
+
+    .author-block { text-align: center; margin-bottom: 24px; }
+    .author-block p { font-size: 15px; line-height: 1.5; color: #333; margin: 2px 0; }
+    .author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #333; }
+
+    .toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .toc-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--border); font-size: 14px; color: #555; background: white; cursor: default; user-select: none; }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-item.unlocked { cursor: pointer; color: #222; }
+    .toc-item.unlocked:hover { background: var(--light-green); }
+    .toc-item-left { display: flex; align-items: center; gap: 12px; }
+    .toc-icon { font-size: 16px; width: 20px; text-align: center; }
+    .toc-radio { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .toc-radio.done { background: var(--accent-green); border-color: var(--accent-green); }
+    .toc-radio.done::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; }
+    .toc-radio.current { border-color: var(--accent-green); }
+    .locked-tooltip { position: relative; display: inline-block; }
+    .locked-badge { background: #333; color: white; font-size: 11px; padding: 4px 10px; border-radius: 4px; white-space: nowrap; display: none; position: absolute; right: 30px; top: -30px; z-index: 10; }
+    .locked-badge::after { content: ''; position: absolute; bottom: -5px; right: 10px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #333; }
+    .toc-item:not(.unlocked):hover .locked-badge { display: block; }
+
+    .start-btn { background: white; color: var(--navy); border: none; padding: 11px 28px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; text-transform: uppercase; width: fit-content; }
+    .start-btn:hover { background: #dce8f5; }
+
+    .dashboard { display: flex; width: 100%; }
+    aside { width: var(--sidebar-width); background: #f9f9f9; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.3s ease, min-width 0.3s ease; overflow: hidden; }
+    aside.collapsed { width: 0; min-width: 0; }
+    main { flex-grow: 1; background: white; min-width: 0; }
+
+    .editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #ccc; }
+    .editable-block::before { content: attr(data-page-label); display: block; background: var(--navy); color: white; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content; }
+
+    body.student-mode, body.student-mode html { overflow: hidden; height: 100%; }
+    body.student-mode #landing-page { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+    body.student-mode .dashboard { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+    body.student-mode aside { overflow: hidden; height: 100vh; }
+    body.student-mode aside.collapsed { overflow: hidden; }
+    body.student-mode .nav-list { overflow-y: auto; flex: 1; }
+    body.student-mode main { overflow-y: auto; height: 100vh; }
+    body.student-mode .editable-block { display: none; border-bottom: none; }
+    body.student-mode .editable-block.active { display: block; }
+    body.student-mode .editable-block::before { display: none; }
+
+    .nav-header { background: var(--navy); color: white; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; }
+    .nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; }
+    .progress-area { background: var(--navy); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.15); flex-shrink: 0; white-space: nowrap; }
+    .pb-track { height: 4px; background: rgba(255,255,255,0.2); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+    .pb-fill { height: 100%; background: white; width: 0%; transition: width 0.3s ease; border-radius: 2px; }
+    .pb-text { color: white; font-size: 11px; font-weight: bold; }
+    .nav-list { list-style: none; padding: 0; margin: 0; }
+    .nav-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #eee; cursor: pointer; color: #333; font-size: 13px; white-space: nowrap; }
+    .nav-item.active { background: white; font-weight: bold; border-left: 5px solid var(--navy); }
+    .nav-item.locked-nav { color: #aaa; cursor: not-allowed; }
+    .circle { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .circle.done { background: var(--accent-green); border-color: var(--accent-green); color: white; font-size: 10px; }
+    .circle.done::after { content: '✓'; }
+    .circle.current { border-color: var(--navy); border-right-color: transparent; }
+
+    .top-nav-bar { padding: 10px 16px; margin-top: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #fff; position: sticky; top: 0; z-index: 100; }
+    .sidebar-toggle-btn { background: none; border: 1px solid #ccc; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: #444; flex-shrink: 0; transition: background 0.15s, border-color 0.15s; }
+    .sidebar-toggle-btn:hover { background: #e8edf5; border-color: var(--navy); color: var(--navy); }
+    .sidebar-toggle-btn:focus { outline: 3px solid #1a3a5c; outline-offset: 2px; }
+
+    .nav-btn { background: none; border: 1px solid #ccc; border-radius: 6px; height: 36px; padding: 0 14px; cursor: pointer; font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 6px; color: #444; flex-shrink: 0; transition: background 0.15s, border-color 0.15s, color 0.15s; white-space: nowrap; }
+    .nav-btn:hover:not(:disabled) { background: #e8edf5; border-color: var(--navy); color: var(--navy); }
+    .nav-btn:focus { outline: 3px solid #1a3a5c; outline-offset: 2px; }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .nav-btn .arrow { font-size: 16px; line-height: 1; }
+
+    .top-nav-center { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+    .top-nav-label { font-size: 11px; color: #888; letter-spacing: 0.5px; text-transform: uppercase; }
+    .top-nav-page-title { font-size: 14px; font-weight: bold; color: #222; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+
+    .navy-divider { height: 4px; width: 70px; background: var(--navy); margin: 20px 0 28px 0; border-radius: 2px; }
+
+    .bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px; }
+    .btn-back { background: white; color: var(--navy); border: 2px solid var(--navy); padding: 12px 32px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: background 0.15s; }
+    .btn-back:hover:not(:disabled) { background: #e8edf5; }
+    .btn-back:focus { outline: 3px solid #1a3a5c; outline-offset: 2px; }
+    .btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-continue { background: var(--navy); color: white; border: none; padding: 12px 45px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .btn-continue:focus { outline: 3px solid #1a3a5c; outline-offset: 2px; }
+    .btn-continue:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .split-view { display: flex; gap: 40px; align-items: flex-start; }
+    .text-side { flex: 1; min-width: 0; }
+    .img-side { flex: 1; min-width: 0; }
+    .img-side img { width: 100%; height: 380px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; }
+    .page-banner { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+
+    .info-box { background: #e8edf5; border-left: 4px solid var(--navy); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .info-box h3 { margin: 0 0 8px 0; color: var(--navy); font-size: 15px; }
+    .info-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #333; }
+
+    .green-box { background: var(--light-green); border-left: 4px solid var(--accent-green); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .green-box h3 { margin: 0 0 8px 0; color: var(--dark-green); font-size: 15px; }
+    .green-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #333; }
+
+    .quote-block { border-left: 4px solid var(--navy); padding: 14px 22px; margin: 22px 0; background: #fafafa; font-style: italic; color: #333; font-size: 15px; }
+    .quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #555; font-weight: bold; }
+
+    .sector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+    .sector-card { border-radius: 12px; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); color: white; }
+    .sector-card.private  { background: #1a3a5c; }
+    .sector-card.govt     { background: #1d4d2f; }
+    .sector-card.intl     { background: #784212; }
+    .sector-card.academic { background: #4a235a; }
+    .sector-card.nonprofit{ background: #922b21; }
+    .sector-card.tech     { background: #0d4f3c; }
+    .sector-card.full     { grid-column: span 2; }
+    .sector-card h3 { margin: 0; font-size: 16px; color: white; }
+    .sector-card p  { margin: 0; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.9); }
+    .sector-icon { font-size: 26px; }
+    .sector-tag { display: inline-block; background: rgba(255,255,255,0.2); color: white; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 2px 9px; border-radius: 20px; width: fit-content; }
+
+    .profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+    .profile-card { border: 1px solid var(--border); border-radius: 12px; padding: 22px; background: #fafafa; }
+    .profile-header { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .profile-avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--navy); color: white; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; flex-shrink: 0; }
+    .profile-name { font-size: 15px; font-weight: bold; color: #222; margin: 0; }
+    .profile-role { font-size: 12px; color: #666; margin: 2px 0 0 0; }
+    .profile-quote { font-size: 13px; color: #333; line-height: 1.65; font-style: italic; }
+
+    .tips-list { list-style: none; padding: 0; margin: 20px 0; }
+    .tips-list li { display: flex; align-items: flex-start; gap: 16px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: #fafafa; }
+    .tip-num { background: var(--navy); color: white; font-size: 12px; font-weight: bold; min-width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; text-align: center; line-height: 1.2; padding: 4px; }
+    .tip-text strong { display: block; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; }
+    .tip-text span { font-size: 13px; color: #444; line-height: 1.6; }
+
+    .styled-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+    .styled-table th { background: var(--navy); color: white; padding: 11px 14px; text-align: left; }
+    .styled-table td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #333; vertical-align: top; line-height: 1.55; }
+    .styled-table tr:nth-child(even) td { background: #f9f9f9; }
+
+    .flashcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .flashcard { width: 100%; min-width: 0; height: 160px; perspective: 1000px; cursor: pointer; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 10px; box-sizing: border-box; flex-direction: column; pointer-events: none; }
+    .card-front { background: var(--navy); color: white; font-size: 16px; font-weight: bold; }
+    .card-back  { background: #e8edf5; color: var(--navy); transform: rotateY(180deg); border: 2px solid var(--navy); font-size: 12px; line-height: 1.55; }
+    .card-hint  { font-size: 10px; color: #a8c0d8; margin-top: 6px; }
+
+    .quiz-container { background: #fdfdfd; border: 1px solid #eee; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #222; }
+    .quiz-option { display: block; width: 100%; padding: 13px 16px; border: 1px solid #ddd; margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background 0.2s; font-size: 14px; text-align: left; background: white; color: #222; }
+    .quiz-option:hover { background: #f0f0f0; }
+    .quiz-option:focus { outline: 3px solid #1a3a5c; outline-offset: 1px; }
+    .quiz-option.correct { background: #c8e6c9 !important; border-color: #2e7d32; color: #1b5e20; }
+    .quiz-option.wrong   { background: #ffcdd2 !important; border-color: #c62828; color: #7f0000; }
+    .quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct-fb { background: #c8e6c9; color: #1b5e20; border-left: 4px solid #2e7d32; }
+    .quiz-feedback.wrong-fb   { background: #ffcdd2; color: #7f0000; border-left: 4px solid #c62828; }
+
+    .dragdrop-activity { background: #fafafa; border: 1px solid #ddd; border-radius: 10px; padding: 28px; margin: 24px 0; }
+    .dragdrop-activity > h3 { margin: 0 0 6px 0; color: var(--navy); font-size: 16px; }
+    .dragdrop-activity p.instructions { font-size: 13px; color: #555; margin: 0 0 20px 0; }
+    .dd-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .dd-terms-pool { flex: 0 0 200px; }
+    .dd-terms-pool h4 { font-size: 12px; text-transform: uppercase; color: #666; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-term { background: var(--navy); color: white; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none; transition: opacity 0.2s; }
+    .dd-term:active { cursor: grabbing; }
+    .dd-term.dragging { opacity: 0.4; }
+    .dd-term.used { opacity: 0.25; cursor: default; pointer-events: none; }
+    .dd-definitions { flex: 1; min-width: 280px; }
+    .dd-definitions h4 { font-size: 12px; text-transform: uppercase; color: #666; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .dd-drop { min-height: 38px; min-width: 140px; border: 2px dashed #ccc; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; color: #555; background: white; display: flex; align-items: center; transition: border-color 0.2s, background 0.2s; }
+    .dd-drop.over { border-color: var(--navy); background: #e8edf5; }
+    .dd-drop.correct { border-color: #2e7d32; background: #c8e6c9; color: #1b5e20; }
+    .dd-drop.wrong { border-color: #c62828; background: #ffcdd2; color: #7f0000; }
+    .dd-def-text { font-size: 13px; color: #333; flex: 1; line-height: 1.45; }
+    .dd-check-btn { background: var(--navy); color: white; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; }
+    .dd-reset-btn { background: white; color: var(--navy); border: 2px solid var(--navy); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; }
+    .dd-feedback { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+
+    .scenario-box { background: var(--light-bg); padding: 25px; border-radius: 8px; margin: 24px 0; border: 1px solid var(--border); }
+
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .summary-card h3 { margin: 0 0 8px 0; color: var(--navy); font-size: 14px; }
+    .summary-card p  { margin: 0; font-size: 13px; color: #444; line-height: 1.55; }
+
+    .video-embed-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .video-embed-header { background: var(--navy); color: white; padding: 14px 18px; display: flex; align-items: center; gap: 10px; }
+    .vid-num { background: rgba(255,255,255,0.2); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; flex-shrink: 0; }
+    .video-embed-header h3 { margin: 0; font-size: 14px; font-weight: normal; }
+    .video-embed-header .video-desc { font-size: 12px; color: #b8d0e8; margin: 4px 0 0 0; }
+    .video-embed-body iframe { display: block; width: 100%; height: 340px; border: none; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0; }
+    .col-box { border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .col-box h3 { margin: 0 0 10px 0; color: var(--navy); font-size: 15px; }
+    .col-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: #333; line-height: 1.8; }
+
+    .salary-chart { margin: 24px 0; }
+    .salary-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+    .salary-label { font-size: 13px; color: #333; width: 200px; flex-shrink: 0; text-align: right; }
+    .salary-bar-wrap { flex: 1; background: #e8edf5; border-radius: 4px; height: 32px; position: relative; }
+    .salary-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 10px; }
+    .salary-bar span { color: white; font-size: 12px; font-weight: bold; white-space: nowrap; }
+
+    .takeaways-section { background: #f8faf8; border: 1px solid #c3dcc3; border-radius: 12px; padding: 28px 32px; margin: 24px 0; }
+    .takeaways-section h2 { color: var(--navy); font-size: 17px; margin: 0 0 20px 0; display: flex; align-items: center; gap: 8px; }
+    .takeaway-item { margin-bottom: 20px; }
+    .takeaway-item h3 { font-size: 14px; color: var(--navy); margin: 0 0 6px 0; display: flex; align-items: flex-start; gap: 8px; }
+    .takeaway-item h3 .tk-num { background: var(--navy); color: white; border-radius: 50%; width: 22px; height: 22px; min-width: 22px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; margin-top: 1px; }
+    .takeaway-item p { font-size: 13px; color: #333; line-height: 1.7; margin: 0 0 4px 0; padding-left: 30px; }
+    .takeaway-item ul { font-size: 13px; color: #333; line-height: 1.8; margin: 4px 0 0 0; padding-left: 48px; }
+    .bottom-line-box { background: var(--navy); color: white; border-radius: 8px; padding: 18px 22px; margin-top: 24px; }
+    .bottom-line-box h3 { margin: 0 0 8px 0; font-size: 15px; color: white; }
+    .bottom-line-box p { margin: 0; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.9); }
+
+    .citations-list { list-style: none; padding: 0; margin: 0; }
+    .citations-list li { padding: 14px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.6; color: #333; }
+    .citations-list li:last-child { border-bottom: none; }
+    .citations-list a { color: var(--navy); text-decoration: none; word-break: break-all; }
+    .citations-list a:hover { text-decoration: underline; }
+    .cite-label { display: inline-block; background: var(--navy); color: white; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.5px; }
+
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--navy); color: white; padding: 8px 16px; z-index: 99999; font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+
+    /* ── EDUCATION PATHWAYS PAGE ── */
+    .edu-hero {
+      background: linear-gradient(135deg, #1d4d2f 0%, #0d3320 60%, #1a3a5c 100%);
+      border-radius: 12px;
+      padding: 36px 40px;
+      margin-bottom: 36px;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+    .edu-hero::before {
+      content: '🎓';
+      position: absolute;
+      right: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 90px;
+      opacity: 0.12;
+    }
+    .edu-hero h2 { margin: 0 0 10px 0; font-size: 22px; color: white; }
+    .edu-hero p { margin: 0; font-size: 14px; line-height: 1.75; color: rgba(255,255,255,0.88); max-width: 620px; }
+
+    .pathway-timeline { position: relative; margin: 36px 0 28px 0; padding-left: 0; }
+    .pathway-step { display: flex; gap: 0; margin-bottom: 0; position: relative; }
+    .pathway-step:not(:last-child) .pt-line-wrap::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 64px;
+      transform: translateX(-50%);
+      width: 3px;
+      height: calc(100% + 0px);
+      background: linear-gradient(to bottom, var(--step-color, #1d4d2f), transparent);
+      z-index: 0;
+    }
+    .pt-line-wrap { position: relative; display: flex; flex-direction: column; align-items: center; width: 64px; flex-shrink: 0; }
+    .pt-badge { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 22px; z-index: 1; position: relative; flex-shrink: 0; box-shadow: 0 3px 10px rgba(0,0,0,0.2); }
+    .pt-connector { width: 3px; flex: 1; min-height: 32px; }
+    .pt-body { flex: 1; padding: 0 0 36px 16px; }
+    .pt-label { display: inline-block; font-size: 10px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; margin-bottom: 8px; }
+    .pt-body h2 { margin: 0 0 8px 0; font-size: 18px; color: #1a1a1a; }
+    .pt-body p { margin: 0 0 10px 0; font-size: 13.5px; line-height: 1.75; color: #444; }
+    .pt-roles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pt-role-tag { font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px; white-space: nowrap; }
+
+    .step-bachelor .pt-badge  { background: #1a3a5c; }
+    .step-bachelor .pt-connector { background: linear-gradient(to bottom, #1a3a5c, #1d4d2f); }
+    .step-bachelor .pt-label  { background: #dce8f5; color: #1a3a5c; }
+    .step-bachelor .pt-role-tag { background: #dce8f5; color: #1a3a5c; }
+
+    .step-masters .pt-badge   { background: #1d4d2f; }
+    .step-masters .pt-connector { background: linear-gradient(to bottom, #1d4d2f, #4a235a); }
+    .step-masters .pt-label   { background: var(--light-green); color: #1d4d2f; }
+    .step-masters .pt-role-tag { background: var(--light-green); color: #1d4d2f; }
+
+    .step-phd .pt-badge       { background: #4a235a; }
+    .step-phd .pt-connector   { display: none; }
+    .step-phd .pt-label       { background: #f3e8f8; color: #4a235a; }
+    .step-phd .pt-role-tag    { background: #f3e8f8; color: #4a235a; }
+
+    .coursework-section { margin: 36px 0 0 0; }
+    .coursework-section > h2 { color: var(--navy); font-size: 17px; margin: 0 0 6px 0; }
+    .coursework-section > p { font-size: 13px; color: #666; margin: 0 0 18px 0; }
+
+    .course-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .course-col { background: #fafafa; border: 1px solid #e0e0e0; border-top: 4px solid var(--col-accent, #1d4d2f); border-radius: 8px; padding: 18px 16px; }
+    .course-col h3 { margin: 0 0 12px 0; font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--col-accent, #1d4d2f); }
+    .course-col ul { margin: 0; padding-left: 16px; font-size: 13px; color: #333; line-height: 2; }
+    .course-col:nth-child(1) { --col-accent: #1a3a5c; }
+    .course-col:nth-child(2) { --col-accent: #1d4d2f; }
+    .course-col:nth-child(3) { --col-accent: #4a235a; }
+
+    .tip-highlight {
+      background: linear-gradient(135deg, #fff8e1, #fffde7);
+      border: 1px solid #f0cc60;
+      border-left: 5px solid #b8860b;
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-top: 20px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .tip-highlight .tip-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+    .tip-highlight h3 { margin: 0 0 6px 0; font-size: 14px; color: #7a5800; }
+    .tip-highlight p { margin: 0; font-size: 13px; line-height: 1.7; color: #5a4000; }
+  </style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<!-- ══════════ LANDING PAGE ══════════ -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>What Is Economics?</h1>
+<p></p>
+<button class="start-btn" aria-label="Start the course" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Economists analyzing data"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Federal Reserve Education resources,</p>
+<p>the American Economic Association, the Bureau of Labor Statistics,</p>
+<p>and economists from across the Federal Reserve System by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p class="module-desc">The module takes approximately 40 minutes to complete.</p>
+<p class="module-desc">In this module, you will explore what economists actually do, who they are, and where they work. You'll hear directly from economists at the Federal Reserve, discover the many career sectors open to economics graduates, understand the skills the field requires, and learn the education pathways that lead to a career in economics.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="dashboard" role="application" aria-label="Course dashboard">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>Careers in Economics: Your Future in the Field That Changes Everything</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar" aria-label="Module navigation bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" title="Show/hide lesson navigation" onclick="toggleSidebar()">☰</button> <button class="nav-btn" id="top-back-btn" aria-label="Go to previous lesson" disabled="disabled" onclick="goBack()"><span class="arrow">←</span> Back</button>
+<div class="top-nav-center"><span class="top-nav-page-title" id="top-nav-title">Introduction</span></div>
+<button class="nav-btn" id="top-forward-btn" aria-label="Go to next lesson" disabled="disabled" onclick="goForward()">Next <span class="arrow">→</span></button></div>
+<!-- ══ PAGE 0: INTRODUCTION ══ -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>What Is Economics?</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<div class="quote-block">"I want to be someone who tells you we need you more than ever. It isn't just about your own profession and vocation in life, it's about building a nation that's better for all of us."&nbsp;<cite>— Dr. Mary Daly, President, Federal Reserve Bank of San Francisco, <a href="https://www.federalreserve.gov/mediacenter/files/exploring-careers-in-economics-transcript-20210407.pdf" target="_blank" rel="noopener">Exploring Careers in Economics Spring 2021</a></cite></div>
+<div class="split-view">
+<div class="text-side">
+<p>When most people hear "economics," they picture Wall Street traders, stock tickers, and complex graphs. That image is both incomplete and misleading. Economics is the study of how people, businesses, and governments make decisions about limited resources — and the consequences of those decisions for society.</p>
+<p>The American Economic Association defines economics with three dimensions: the study of scarcity, the study of how people use resources, and the study of decision-making. That scope is enormous. It means economists work everywhere: in hospitals studying healthcare access, in courtrooms analyzing legal damages, in tech companies modeling user behavior, in governments designing policy, and in classrooms teaching the next generation.</p>
+<div class="info-box">
+<h2>Economics Is a Toolkit</h2>
+<p>As one Federal Reserve research assistant put it: "Economics is kind of a toolkit and structure and methods that you can apply to whatever is interesting to you." That's what makes it powerful — you can study economics and direct it toward the questions you care about most, whether that's climate change, housing, healthcare, inequality, or global markets.</p>
+</div>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&amp;w=1200" alt="Economist working at a desk with data" loading="lazy"></div>
+</div>
+<h2 style="color: var(--navy); margin-top: 36px;">📹 Watch: What Is Economics?</h2>
+<p style="color: #555; font-size: 14px; margin-bottom: 16px;">Get a concise introduction to what economics is and why it matters — before diving into the rest of the module.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<div>
+<h2>What Is Economics?</h2>
+<p class="video-desc">Federal Reserve Education | Introduction to the field of economics</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/Xo5XHmcCjoY?rel=0" title="What Is Economics?" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">Learning Objectives</h2>
+<p><span style="font-size: 14px;">After completing this module, you will be able to</span></p>
+<ul style="line-height: 2; color: #333; font-size: 14px;">
+<li>explain what economists do and dispel common misconceptions about the field;</li>
+<li>identify the major sectors where economists work — public, private, academic, and nonprofit;</li>
+<li>describe what it means to "think like an economist" and the skills the field requires;</li>
+<li>compare different educational pathways into economics careers;</li>
+<li>recognize the value of diversity and varied perspectives in the economics profession; and</li>
+<li>apply career exploration concepts through interactive activities and real economist profiles.</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" disabled="disabled" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(0)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 1: WHAT ECONOMISTS DO ══ -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — WHAT ECONOMISTS DO" role="region" aria-label="What Economists Do">
+<div class="tips-list">
+<div class="tip-text">
+<h1>📹 What Do Economists Do?</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="color: #555555; font-size: 14px; margin-bottom: 20px;">Go deeper into the day-to-day work of economists. This video features economists describing their actual work — the research, the data, the policy questions, and the real-world impact.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<div>
+<h2>What Do Economists Do?</h2>
+<p class="video-desc">Federal Reserve Education | Day-in-the-life of an economist</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/MOgT-opomTo?rel=0" title="What Do Economists Do?" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="takeaways-section">
+<h2>🔑 Main Takeaways</h2>
+<div class="takeaway-item">
+<h3><span class="tk-num">1</span> Economists analyze data to understand how systems work</h3>
+<p>Economists collect and interpret data to explain trends in markets, jobs, inflation, and growth. Their work is centered on answering "why" things happen in the economy and predicting outcomes.</p>
+</div>
+<div class="takeaway-item">
+<h3><span class="tk-num">2</span> They work in many different sectors</h3>
+<p>Economists are not limited to academia — they work in:</p>
+<ul>
+<li>Government agencies (e.g., policy analysis, public programs)</li>
+<li>Central banks and financial institutions</li>
+<li>Private companies (business strategy, forecasting)</li>
+<li>Nonprofits and research organizations</li>
+</ul>
+<p style="padding-left: 30px; margin-top: 6px;">👉 This shows economics is highly applied and versatile.</p>
+</div>
+<div class="takeaway-item">
+<h3><span class="tk-num">3</span> Their work influences real-world decisions</h3>
+<ul>
+<li>Economists help shape public policy (taxes, labor laws, environmental regulation).</li>
+<li>Businesses use their insights for pricing, expansion, and risk management.</li>
+<li>Their analysis can affect millions of people's lives.</li>
+</ul>
+</div>
+<div class="takeaway-item">
+<h3><span class="tk-num">4</span> Key skills economists use</h3>
+<p>The video highlights that economists rely on:</p>
+<ul>
+<li>Data analysis &amp; statistics</li>
+<li>Critical thinking and problem-solving</li>
+<li>Mathematical modeling</li>
+<li>Communication skills (explaining complex ideas clearly)</li>
+</ul>
+</div>
+<div class="takeaway-item">
+<h3><span class="tk-num">5</span> They build models to forecast the future</h3>
+<ul>
+<li>Economists develop models to predict trends (like inflation or unemployment).</li>
+<li>These forecasts are uncertain but useful for planning and decision-making.</li>
+</ul>
+</div>
+<div class="takeaway-item">
+<h3><span class="tk-num">6</span> Economics is about behavior, not just money</h3>
+<ul>
+<li>A central idea: economics studies how people make choices under constraints.</li>
+<li>This applies beyond finance — into areas like healthcare, education, and public policy.</li>
+</ul>
+</div>
+<div class="bottom-line-box">
+<h3>🧠 Bottom Line</h3>
+<p>Economists are decision-support experts: they use data, theory, and models to help governments, businesses, and organizations make smarter choices in a complex world.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="info-box">
+<h2>📊 Quick Facts: Economists (Bureau of Labor Statistics, 2024)</h2>
+<p><strong>Median Annual Wage:</strong> $115,440<br><strong>Number of Jobs:</strong> ~17,600 in the U.S.<br><strong>Typical Entry-Level Education:</strong> Master's degree (bachelor's sufficient for some government roles)<br><strong>Job Outlook (2024–2034):</strong> ~900 openings per year, driven by demand for economic analysis in complex global markets and big data applications</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(1)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 2: CAREER PATHS ══ -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — VIDEO: CAREER PATHS IN ECONOMICS" role="region" aria-label="Video: Career Paths in Economics">
+<h1>📹 What Career Paths Are Possible in Economics?</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">This Federal Reserve Education video introduces the wide range of careers available to economics graduates — from banking and public service to nonprofits and journalism. Listen for the breadth of possibilities.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<div>
+<h2>What Career Paths Are Possible in Economics?</h2>
+<p class="video-desc">Federal Reserve Education | Career exploration overview</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/uOrwKqEtRQ0?rel=0" title="What Career Paths Are Possible in Economics?" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="info-box">
+<h3>Key Ideas from This Video</h3>
+<p>The video highlights that a career in economics offers many pathways to a balanced and rewarding future. While economists often go on to complete master's or Ph.D. degrees, a bachelor's degree in economics can open a world of opportunity. Employers are looking for economic thinkers in fields as varied as:<br><br>• Banking, finance, and real estate<br>• Public service and government agencies<br>• Market research — helping companies understand what products people want<br>• Business journalism<br>• Nonprofits studying education and health in underserved communities<br>• Research analysis using advanced mathematical and analytical methods<br><br>Quality of life matters too — economics careers often offer meaningful work with flexibility for personal priorities.</p>
+</div>
+<h2 style="color: var(--navy); margin-top: 32px;">Salary Ranges by Sector</h2>
+<p style="font-size: 14px; color: #555; margin-bottom: 10px;">Economist salaries vary by sector, level of education, and specialization. Here's a general overview (approximate median ranges, U.S.):</p>
+<div class="salary-chart" role="img" aria-label="Economist salary ranges by sector">
+<div class="salary-row">
+<div class="salary-label">Technology Companies</div>
+<div class="salary-bar-wrap">
+<div class="salary-bar" style="width: 95%; background: #0d4f3c;"><span>$130,000 – $200,000+</span></div>
+</div>
+</div>
+<div class="salary-row">
+<div class="salary-label">Financial Services</div>
+<div class="salary-bar-wrap">
+<div class="salary-bar" style="width: 85%; background: #1a3a5c;"><span>$110,000 – $160,000</span></div>
+</div>
+</div>
+<div class="salary-row">
+<div class="salary-label">Federal Reserve / Central Banks</div>
+<div class="salary-bar-wrap">
+<div class="salary-bar" style="width: 80%; background: #1d4d2f;"><span>$100,000 – $150,000</span></div>
+</div>
+</div>
+<div class="salary-row">
+<div class="salary-label">Federal Government</div>
+<div class="salary-bar-wrap">
+<div class="salary-bar" style="width: 72%; background: #784212;"><span>$90,000 – $130,000</span></div>
+</div>
+</div>
+<div class="salary-row">
+<div class="salary-label">Consulting Firms</div>
+<div class="salary-bar-wrap">
+<div class="salary-bar" style="width: 75%; background: #4a235a;"><span>$85,000 – $140,000</span></div>
+</div>
+</div>
+<div class="salary-row">
+<div class="salary-label">Nonprofits &amp; Think Tanks</div>
+<div class="salary-bar-wrap">
+<div class="salary-bar" style="width: 55%; background: #922b21;"><span>$65,000 – $100,000</span></div>
+</div>
+</div>
+<div class="salary-row">
+<div class="salary-label">Academia (Assistant Professor)</div>
+<div class="salary-bar-wrap">
+<div class="salary-bar" style="width: 65%; background: #555;"><span>$80,000 – $120,000</span></div>
+</div>
+</div>
+</div>
+<p style="font-size: 12px; color: #888; font-style: italic; margin-top: 4px;">*Approximate figures. Salary varies significantly by location, specialization, and experience level.</p>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(2)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 3: WHERE ECONOMISTS WORK ══ -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — WHERE ECONOMISTS WORK" role="region" aria-label="Where Economists Work">
+<h1>Where Do Economists Work? Six Major Sectors</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Economists are employed across an extraordinarily wide range of organizations. The sector you choose will shape the questions you study, the tools you use, and the impact you have. Here are the six major employment sectors for economists:</p>
+<div class="sector-grid" role="list">
+<div class="sector-card private" role="listitem">
+<div class="sector-icon">🏦</div>
+<div class="sector-tag">PRIVATE SECTOR</div>
+<h2>Business &amp; Finance</h2>
+<p>Banks, investment firms, insurance companies, consulting firms, and large corporations hire economists to analyze markets, forecast demand, set pricing strategies, manage risk, and guide business strategy.</p>
+</div>
+<div class="sector-card govt" role="listitem">
+<div class="sector-icon">🏛️</div>
+<div class="sector-tag">GOVERNMENT</div>
+<h2>Federal, State &amp; Local Government</h2>
+<p>Government economists collect and analyze data to inform policymakers. They work at agencies like the Bureau of Labor Statistics, Congressional Budget Office, Treasury Department, and the Federal Reserve.</p>
+</div>
+<div class="sector-card intl" role="listitem">
+<div class="sector-icon">🌐</div>
+<div class="sector-tag">INTERNATIONAL</div>
+<h2>International Organizations</h2>
+<p>Organizations like the World Bank, International Monetary Fund (IMF), and United Nations employ economists to evaluate global economic issues, support developing nations, and design international aid and trade frameworks.</p>
+</div>
+<div class="sector-card academic" role="listitem">
+<div class="sector-icon">🎓</div>
+<div class="sector-tag">ACADEMIA</div>
+<h2>Universities &amp; Research Institutions</h2>
+<p>Academic economists conduct original research, publish in peer-reviewed journals, and teach the next generation of economic thinkers. They often specialize deeply in one subfield.</p>
+</div>
+<div class="sector-card nonprofit" role="listitem">
+<div class="sector-icon">🤝</div>
+<div class="sector-tag">NONPROFITS &amp; THINK TANKS</div>
+<h2>Nonprofits, NGOs &amp; Think Tanks</h2>
+<p>Mission-driven organizations like the Brookings Institution, RAND Corporation, and Urban Institute hire economists to study education, health, poverty, housing, and social policy.</p>
+</div>
+<div class="sector-card tech" role="listitem">
+<div class="sector-icon">💻</div>
+<div class="sector-tag">TECH &amp; DATA</div>
+<h2>Technology &amp; Data Science</h2>
+<p>The fastest-growing area for economists. Tech companies like Amazon, Google, Microsoft, and Uber hire economists to design online marketplaces, analyze auction mechanisms, and optimize pricing algorithms.</p>
+</div>
+</div>
+<div class="info-box">
+<h3>💡 Economists in Medicine, Law, and Journalism Too</h3>
+<p>Economics majors are increasingly successful in law school. Healthcare economists study insurance markets, drug pricing, and public health policy. Business journalists with economics backgrounds explain markets and policy to the public.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(3)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 4: WHO ARE ECONOMISTS ══ -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — VIDEO: WHO ARE ECONOMISTS?" role="region" aria-label="Video: Who Are Economists?">
+<h1>📹 Who Are Economists?</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">Meet real economists and hear about what drew them to the field. This video challenges misconceptions and showcases the human side of economic research.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<div>
+<h2>Who Are Economists?</h2>
+<p class="video-desc">Federal Reserve Education | Meet real economists</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/HvHS0nrfGkM?rel=0" title="Who Are Economists?" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">Voices from the Federal Reserve</h2>
+<p style="font-size: 14px; color: #555;"><a href="https://www.federalreserve.gov/mediacenter/files/exploring-careers-in-economics-transcript-20210407.pdf" target="_blank" rel="noopener">Federal Reserve research assistants</a> described what drew them to economics — here are some of their key reflections:</p>
+<div class="profile-grid">
+<div class="profile-card">
+<div class="profile-header">
+<div class="profile-avatar">E</div>
+<div>
+<p class="profile-name">Ellie Dries</p>
+<p class="profile-role">Research Assistant, Federal Reserve Board</p>
+</div>
+</div>
+<p class="profile-quote">"I had my first job in high school and got really fascinated about the minimum wage. I had a lot of questions and thoughts about immigration policy and also health policy. And so, I had all these thoughts, and I didn't think that there was a field I could go into that could capture all of them. But I started taking my econ classes and really liked them, and then later realized that economics was kind of the perfect field to investigate some of these questions that I had."</p>
+</div>
+<div class="profile-card">
+<div class="profile-header">
+<div class="profile-avatar">N</div>
+<div>
+<p class="profile-name">Nishan Jones</p>
+<p class="profile-role">Research Assistant, Federal Reserve Bank of Boston</p>
+</div>
+</div>
+<p class="profile-quote">"Growing up, I really wanted to understand the inequities that were happening in my community and that I was facing, and just wanting to know how to make change, like on a much bigger scale. When I took my first econ class, I really saw the intersectionality of the field and how you can really use it to answer almost any question that you want in any field."</p>
+</div>
+<div class="profile-card">
+<div class="profile-header">
+<div class="profile-avatar">C</div>
+<div>
+<p class="profile-name">Caitlin Dutta</p>
+<p class="profile-role">Senior Research Assistant, Federal Reserve Board</p>
+</div>
+</div>
+<p class="profile-quote">"I decided to study econ because I realized you can study just about anything. And that, to me, economics is kind of a toolkit, and structures, and methods that you can apply to whatever is interesting to you. And, yeah, I took my first econ class in college, and I was hooked. I was going to study business, and then I realized it was a lot more interesting to study whatever was interesting to me."</p>
+</div>
+<div class="profile-card">
+<div class="profile-header">
+<div class="profile-avatar">D</div>
+<div>
+<p class="profile-name">Daniel Garcia Molina</p>
+<p class="profile-role">Economist, Federal Reserve Board — Research &amp; Statistics</p>
+</div>
+</div>
+<p class="profile-quote">"I'm an Economist in the Research and Statistics Division in the household and business spending section. I did my undergrad in a liberal arts college in Iowa called Grinnell College. And then I did my Economics PhD at Johns Hopkins University, where I did research in housing in the U.S. And at the Fed, I still do research in housing and also some research on the opiate crisis."</p>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(4)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 5: THINKING LIKE AN ECONOMIST ══ -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — THINKING LIKE AN ECONOMIST" role="region" aria-label="Thinking Like an Economist">
+<h1>Thinking Like an Economist: The Skills That Matter</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Economics isn't only about knowing theory — it's about developing a distinctive way of thinking. Employers in every sector value the analytical rigor and logical clarity that economics training provides.</p>
+<div class="two-col">
+<div class="col-box" style="border-color: var(--navy);">
+<h2>🧮 Quantitative &amp; Analytical Skills</h2>
+<ul>
+<li>Building mathematical and statistical models</li>
+<li>Working with large datasets (econometrics)</li>
+<li>Interpreting regression analyses and economic data</li>
+<li>Using tools like Stata, R, Python, and Excel</li>
+<li>Translating numbers into meaningful insights</li>
+</ul>
+</div>
+<div class="col-box" style="border-color: var(--dark-green);">
+<h2>🧠 Critical Thinking &amp; Problem-Solving</h2>
+<ul>
+<li>Identifying trade-offs and opportunity costs</li>
+<li>Evaluating evidence and questioning assumptions</li>
+<li>Applying marginal analysis to decisions</li>
+<li>Understanding incentives and predicting behavior</li>
+<li>Building logical, evidence-based arguments</li>
+</ul>
+</div>
+<div class="col-box" style="border-color: var(--purple);">
+<h2>✍️ Communication Skills</h2>
+<ul>
+<li>Writing clear, concise research reports and memos</li>
+<li>Presenting findings to non-technical audiences</li>
+<li>Translating complex data into understandable language</li>
+<li>Visualizing data effectively through charts and graphs</li>
+<li>Crafting policy briefs and public-facing content</li>
+</ul>
+</div>
+<div class="col-box" style="border-color: #922b21;">
+<h2>🔎 Research Skills</h2>
+<ul>
+<li>Formulating testable economic hypotheses</li>
+<li>Designing studies and surveys</li>
+<li>Conducting literature reviews of prior research</li>
+<li>Identifying and accessing reliable data sources</li>
+<li>Applying causal inference methods</li>
+</ul>
+</div>
+</div>
+<div class="info-box">
+<h3>The Diversity Advantage in Economics</h3>
+<p>As Dr. Mary Daly of the San Francisco Fed emphasized, bringing diverse perspectives to economics is not just good for inclusion — it produces <em>better economics</em>. "We can't make the best policy without the best minds — people that represent every community we serve in our nation."</p>
+</div>
+<p><strong>Click each card to test your understanding of key economic thinking concepts:</strong></p>
+<div class="flashcard-grid" role="list" aria-label="Economic thinking key terms" id="flashcard-grid">
+<div class="flashcard" role="button" aria-label="Flip card: Opportunity Cost" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Opportunity Cost<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">The value of the next best alternative forgone when a choice is made. Every economic decision involves giving something up. Economists always ask: "Compared to what?"</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flip card: Marginal Analysis" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Marginal Analysis<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">Decision-making by comparing the additional (marginal) benefit of an action against its additional cost. "Should I take one more unit of action X?" is the marginal question.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flip card: Incentives" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Incentives<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">Factors that motivate people to behave in certain ways. Economists analyze how changing incentives — through prices, taxes, or policy — changes behavior at the individual and societal level.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flip card: Econometrics" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Econometrics<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">The application of statistical methods to economic data to test theories and measure relationships. Essential for identifying cause and effect in complex real-world situations.</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(5)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 6: QUESTIONS ECONOMICS ANSWERS ══ -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — VIDEO: QUESTIONS ECONOMICS ANSWERS" role="region" aria-label="Video: What Questions Can Economics Answer?">
+<h1>📹 What Questions Can Economics Answer?</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">Economics isn't just about money. This video explores the range of real-world questions that economists tackle — from why people make the decisions they do, to how policy shapes society.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<div>
+<h2>What Questions Can Economics Answer?</h2>
+<p class="video-desc">Federal Reserve Education | The scope of economic inquiry</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/kxO1BY3wNOk?rel=0" title="What Questions Can Economics Answer?" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">The Questions Economists Study</h2>
+<p style="font-size: 14px; color: #555; margin-bottom: 16px;">Economics applies its tools to an astonishing variety of real-world questions. Consider how these topics connect to economic analysis:</p>
+<div class="sector-grid">
+<div class="sector-card private">
+<div class="sector-icon">🏠</div>
+<h3>Housing &amp; Inequality</h3>
+<p>Why do some cities have housing crises? What policies effectively reduce homelessness? How does housing access affect intergenerational wealth?</p>
+</div>
+<div class="sector-card govt">
+<div class="sector-icon">💊</div>
+<h3>Healthcare &amp; Public Health</h3>
+<p>What drives prescription drug prices? How does insurance design affect patient behavior? What's the economic cost of the opioid crisis?</p>
+</div>
+<div class="sector-card intl">
+<div class="sector-icon">🎓</div>
+<h3>Education &amp; Human Capital</h3>
+<p>Does education level predict lifetime earnings? What school funding policies close achievement gaps? How do student loan burdens affect career choices?</p>
+</div>
+<div class="sector-card academic">
+<div class="sector-icon">🌍</div>
+<h3>Climate &amp; Environmental Policy</h3>
+<p>What is the economic cost of climate change? How do carbon taxes affect behavior? What trade-offs exist between environmental protection and economic growth?</p>
+</div>
+<div class="sector-card nonprofit">
+<div class="sector-icon">⚖️</div>
+<h3>Crime, Justice &amp; Inequality</h3>
+<p>What economic conditions predict higher crime rates? What's the cost-benefit of incarceration versus prevention? How does inequality affect social mobility?</p>
+</div>
+<div class="sector-card tech">
+<div class="sector-icon">📱</div>
+<h3>Technology &amp; Labor Markets</h3>
+<p>How does automation affect employment? What drives the gender wage gap? How do gig economy platforms change worker welfare and bargaining power?</p>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(6)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 7: EDUCATION PATHWAYS ══ -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — EDUCATION PATHWAYS" role="region" aria-label="Education Pathways">
+<h1>Education Pathways into Economics</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<div class="edu-hero" role="img" aria-label="Education pathways overview banner">
+<h2>Choose Your Path — Every Route Leads Somewhere Meaningful</h2>
+<p>There is no single road into economics. Whether you stop at a bachelor's degree, pursue a master's, or go all the way to a Ph.D., each credential opens a distinct set of doors. What matters most is matching your educational investment to the career you want to build.</p>
+</div>
+<div class="pathway-timeline" role="list" aria-label="Education pathway steps">
+<div class="pathway-step step-bachelor" role="listitem">
+<div class="pt-line-wrap">
+<div class="pt-badge" aria-hidden="true">🎓</div>
+<div class="pt-connector"></div>
+</div>
+<div class="pt-body"><span class="pt-label">STEP 1 — UNDERGRADUATE</span>
+<h2>Bachelor's Degree in Economics</h2>
+<p>A bachelor's degree opens entry-level doors in banking, market research, government agencies, and economic consulting. It also serves as the launchpad for graduate school or professional programs.</p>
+<p>At the federal level, a bachelor's can qualify you for roles at the Bureau of Labor Statistics (BLS), Congressional Budget Office (CBO), and various federal departments.</p>
+<div class="pt-roles" aria-label="Common roles with a bachelor's degree"><span class="pt-role-tag">Market Research Analyst</span> <span class="pt-role-tag">Research Assistant (Fed)</span> <span class="pt-role-tag">Financial Analyst</span> <span class="pt-role-tag">Policy Analyst</span> <span class="pt-role-tag">Data Analyst</span> <span class="pt-role-tag">Economic Consultant (entry)</span></div>
+</div>
+</div>
+<div class="pathway-step step-masters" role="listitem">
+<div class="pt-line-wrap">
+<div class="pt-badge" aria-hidden="true">📚</div>
+<div class="pt-connector"></div>
+</div>
+<div class="pt-body"><span class="pt-label">STEP 2 — GRADUATE</span>
+<h2>Master's Degree in Economics</h2>
+<p>The typical credential for professional economist roles in business, government, and international organizations. A master's sharpens your quantitative skills and often includes a thesis or applied research capstone.</p>
+<p>Common programs include an MA or MS in Economics, Applied Economics, or Public Policy. Many students use a master's as a bridge before Ph.D. programs, or as a terminal degree for applied careers.</p>
+<div class="pt-roles" aria-label="Common roles with a master's degree"><span class="pt-role-tag">Economist (Government)</span> <span class="pt-role-tag">Applied Researcher</span> <span class="pt-role-tag">International Org. Analyst</span> <span class="pt-role-tag">Forecasting Economist</span> <span class="pt-role-tag">Think Tank Researcher</span> <span class="pt-role-tag">Business Economist</span></div>
+</div>
+</div>
+<div class="pathway-step step-phd" role="listitem">
+<div class="pt-line-wrap">
+<div class="pt-badge" aria-hidden="true">🔬</div>
+</div>
+<div class="pt-body"><span class="pt-label">STEP 3 — DOCTORAL</span>
+<h2>Ph.D. in Economics</h2>
+<p>Required for research economist positions at the Federal Reserve, academic professorships, and senior policy roles. A doctorate takes 4–6 years and culminates in original research that advances the field.</p>
+<p>Many aspiring Ph.D. students start as research assistants at the Fed or a university after their bachelor's degree — gaining technical skills, mentorship, and publications needed for top doctoral programs.</p>
+<div class="pt-roles" aria-label="Common roles with a Ph.D."><span class="pt-role-tag">Research Economist (Fed)</span> <span class="pt-role-tag">Assistant/Associate Professor</span> <span class="pt-role-tag">Senior Policy Economist</span> <span class="pt-role-tag">Chief Economist</span> <span class="pt-role-tag">Tech Economist (Amazon, Google)</span> <span class="pt-role-tag">World Bank / IMF Economist</span></div>
+</div>
+</div>
+</div>
+<div class="coursework-section">
+<h2>Recommended Coursework for Economics Majors</h2>
+<p>Build a strong foundation by combining core economics courses with complementary fields and hands-on technical skills.</p>
+<div class="course-grid" role="list">
+<div class="course-col" role="listitem">
+<h3>Core Economics Courses</h3>
+<ul>
+<li>Principles of Micro- &amp; Macroeconomics</li>
+<li>Intermediate Micro- &amp; Macroeconomics</li>
+<li>Econometrics</li>
+<li>Public Finance or Policy Economics</li>
+<li>Labor Economics or Industrial Organization</li>
+</ul>
+</div>
+<div class="course-col" role="listitem">
+<h3>Complementary Courses</h3>
+<ul>
+<li>Statistics and Probability</li>
+<li>Calculus and Linear Algebra</li>
+<li>Computer Science / Data Science</li>
+<li>Sociology, Political Science, or History</li>
+<li>Accounting or Business Finance</li>
+</ul>
+</div>
+<div class="course-col" role="listitem">
+<h3>Technical Skills to Build</h3>
+<ul>
+<li>Stata or R (econometrics software)</li>
+<li>Python or MATLAB (for modeling)</li>
+<li>Excel and data visualization tools</li>
+<li>Academic writing and research methods</li>
+<li>Survey design and data collection</li>
+</ul>
+</div>
+</div>
+<div class="tip-highlight" role="note" aria-label="Pro tip for students">
+<div class="tip-icon">💡</div>
+<div>
+<h3>Get Research Experience Early</h3>
+<p>Federal Reserve research assistants strongly recommend seeking research experience before graduation. Reach out to professors about working on their projects, apply for summer internships at the Fed or government agencies, join the AEA Summer Program, and participate in undergraduate research conferences.</p>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(7)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 8: PRACTICE ACTIVITY ══ -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — PRACTICE ACTIVITIES" role="region" aria-label="Practice Activities">
+<h1>Practice: Matching Economists to Their Work</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<div class="dragdrop-activity" id="dd1" role="region" aria-label="Practice: Match economist type to description">
+<h2>🖱️ Activity 1: Match the Economist Type to Their Work</h2>
+<p class="instructions">Drag each type of economist to the description of their primary focus area.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd1-pool">
+<h3>Economist Types</h3>
+</div>
+<div class="dd-definitions">
+<h3>Primary Focus</h3>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Labor Economist">Drop here</div>
+<div class="dd-def-text">Studies salary trends, employment patterns, the value of work, and the impacts of policies like minimum wage or automation on workers.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Public Finance Economist">Drop here</div>
+<div class="dd-def-text">Analyzes the government's role in the economy — examining taxation, welfare policy, deficits, and budget surplus decisions.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Microeconomist">Drop here</div>
+<div class="dd-def-text">Studies the behavior of individual people and firms — investigating supply, demand, and how to maximize production with limited resources.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="International Economist">Drop here</div>
+<div class="dd-def-text">Studies international markets, currency exchange rates, trade laws, and the global economic impacts of policy decisions.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd1')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd1')">Reset</button>
+<div class="dd-feedback" id="dd1-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="dragdrop-activity" id="dd2" role="region" aria-label="Practice: Match sector to economist role">
+<h2>🖱️ Activity 2: Match the Career Goal to the Best Sector</h2>
+<p class="instructions">Drag each career goal to the sector where it is most likely to be pursued.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd2-pool">
+<h3>Career Goals</h3>
+</div>
+<div class="dd-definitions">
+<h3>Best Sector</h3>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Publish research">Drop here</div>
+<div class="dd-def-text"><strong>Academia:</strong> Universities and research institutions are the primary venue for publishing peer-reviewed economic research.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Advise policymakers">Drop here</div>
+<div class="dd-def-text"><strong>Government:</strong> Federal agencies like the Federal Reserve, Treasury, and CBO exist to inform policymaking with economic evidence.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Maximize company profits">Drop here</div>
+<div class="dd-def-text"><strong>Private Sector:</strong> Business economists help companies analyze markets, set pricing, and guide strategy to maximize profitability.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Study global poverty">Drop here</div>
+<div class="dd-def-text"><strong>International Organizations / Nonprofits:</strong> The World Bank, IMF, and NGOs focus on global development and reducing poverty.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd2')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd2')">Reset</button>
+<div class="dd-feedback" id="dd2-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(8)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 9: KNOWLEDGE CHECK ══ -->
+<div id="p9" class="editable-block" data-page-label="PAGE 10 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="font-style: italic; color: #555; margin-bottom: 20px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. How does the American Economic Association define economics?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The study of money, banking, and stock markets</button> <button class="quiz-option" onclick="markOption(this,true)">The study of scarcity, how people use resources, and how decisions are made</button> <button class="quiz-option" onclick="markOption(this,false)">The study of government spending and taxation</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> While those are topics economists study, they don't define the field. The AEA's definition is broader: scarcity, resource use, and decision-making — which is why economics applies to nearly every area of human life.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The AEA defines economics with three dimensions: the study of scarcity, the study of how people use resources, and the study of decision-making. That broad scope is what makes economics applicable across every sector of society.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. What is the primary advantage of a "toolkit" view of economics?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">It means you only need to study economics, not other subjects</button> <button class="quiz-option" onclick="markOption(this,true)">Economics methods can be applied to almost any topic or field you care about</button> <button class="quiz-option" onclick="markOption(this,false)">It makes economics easier to learn than other social sciences</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The toolkit view actually argues for breadth — combining economics with other fields. It means the analytical methods of economics can be directed at whatever topic interests you most.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Viewing economics as a toolkit means you can apply its methods — data analysis, modeling, marginal thinking — to any question you find meaningful, whether that's housing, health, climate, crime, or technology.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>3. Which educational credential is typically required for research economist positions at the Federal Reserve?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Bachelor's degree in Economics</button> <button class="quiz-option" onclick="markOption(this,false)">Master's degree in Economics</button> <button class="quiz-option" onclick="markOption(this,true)">Ph.D. in Economics</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Bachelor's and master's degrees open many doors, but research economist positions at institutions like the Federal Reserve typically require a doctoral degree.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Research economist positions at the Federal Reserve and similar institutions typically require a Ph.D. Many economists begin by working as research assistants after their bachelor's degree.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q4-label">
+<p id="q4-label"><strong>4. Which sector has seen the fastest growth in economist hiring in recent years?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Federal government agencies</button> <button class="quiz-option" onclick="markOption(this,false)">University economics departments</button> <button class="quiz-option" onclick="markOption(this,true)">Technology companies</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> While government and academia remain important employers, the fastest growth area for economists is the technology sector.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Technology companies like Amazon, Google, and Uber have dramatically increased their hiring of economists. "Tech economists" design online marketplaces, analyze pricing mechanisms, and model the behavior of millions of users.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>5. Why do Federal Reserve economists say that diversity of perspectives improves economic research?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Diversity is required by law in government hiring</button> <button class="quiz-option" onclick="markOption(this,true)">Economists from varied backgrounds identify research questions and data patterns that others may miss</button> <button class="quiz-option" onclick="markOption(this,false)">Diverse teams work faster than homogeneous ones</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The argument for diversity in economics is intellectual, not procedural. Economists with different lived experiences see different research questions and notice patterns in data that others overlook.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> As Dr. Mary Daly said: "We can't make the best policy without people that represent every community we serve." Diverse perspectives produce better economics.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q6-label">
+<p id="q6-label"><strong>6. What is econometrics?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">A branch of economics focused solely on international trade</button> <button class="quiz-option" onclick="markOption(this,false)">The study of how central banks manage interest rates</button> <button class="quiz-option" onclick="markOption(this,true)">The application of statistical methods to economic data to test theories and identify causal relationships</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Econometrics is not limited to a specific subfield. It is a core methodological tool used across all areas of economics to test hypotheses with real-world data.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Econometrics combines economics, statistics, and data analysis. It's how economists separate correlation from causation in messy real-world data.</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to conclusion" onclick="advancePage(9)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 10: CONCLUSION ══ -->
+<div id="p10" class="editable-block" data-page-label="PAGE 11 — CONCLUSION &amp; CREDITS" role="region" aria-label="Conclusion and Credits">
+<h1>Conclusion: Your Invitation to Economics</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Economics is not the "dismal science" of popular myth. It is one of the most versatile, impactful, and intellectually rich fields of study available. Every major challenge facing our society — inequality, climate change, healthcare access, technological disruption — is partly an economic problem requiring economic solutions.</p>
+<div class="quote-block">"I know that every day our work serves every American. I welcome you to join us. You are a bridge to the future." <cite>— Dr. Mary Daly, President, Federal Reserve Bank of San Francisco</cite></div>
+<div class="summary-grid" role="list">
+<div class="summary-card" role="listitem">
+<p>🔭 <strong>Economics Is Broader Than You Think</strong></p>
+<p>From housing to healthcare, crime to climate, technology to trade — economists apply rigorous analysis to every major question society faces.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>🌐 <strong>Six Sectors, Endless Paths</strong></p>
+<p>Government, private business, international organizations, academia, nonprofits, and technology all hire economists.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>🧠 <strong>It's a Toolkit, Not a Cage</strong></p>
+<p>Economics methods — data analysis, modeling, marginal thinking — can be applied to whatever questions you care about.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>📚 <strong>Start Now, Build Broadly</strong></p>
+<p>Take economics courses. Build quantitative skills. Seek research experience. Follow your curiosity across disciplines.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>🤝 <strong>Diversity Makes Economics Better</strong></p>
+<p>The economics profession needs voices from every community, background, and life experience. Your perspective is essential.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>🚀 <strong>The Research Assistant Path</strong></p>
+<p>Working as a research assistant at the Federal Reserve or a university after your bachelor's is one of the best ways to prepare for graduate school in economics.</p>
+</div>
+</div>
+<div class="info-box">
+<h2>🔗 Resources to Explore Next</h2>
+<p><strong>American Economic Association:</strong> <a href="https://www.aeaweb.org/resources/students" target="_blank" rel="noopener" style="color: var(--navy);">aeaweb.org/resources/students</a><br><br><strong>Federal Reserve Careers:</strong> <a href="https://www.fedeconjobs.org" target="_blank" rel="noopener" style="color: var(--navy);">fedeconjobs.org</a><br><br><strong>BLS Occupational Outlook — Economists:</strong> <a href="https://www.bls.gov/ooh/life-physical-and-social-science/economists.htm" target="_blank" rel="noopener" style="color: var(--navy);">bls.gov/ooh/…/economists.htm</a><br><br><strong>Fed Economist Spotlight Series:</strong> <a href="https://www.newyorkfed.org/outreach-and-education/economic-education/economist-spotlight" target="_blank" rel="noopener" style="color: var(--navy);">newyorkfed.org</a></p>
+</div>
+<h2 style="margin: 40px 0 12px 0; color: var(--navy); font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Credits</h2>
+<ul class="citations-list">
+<li><span class="cite-label">VIDEO</span> <a href="https://youtu.be/Xo5XHmcCjoY" target="_blank" rel="noopener">What Is Economics? — Federal Reserve Education</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=uOrwKqEtRQ0" target="_blank" rel="noopener">What Career Paths Are Possible in Economics? — Federal Reserve Education</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=kxO1BY3wNOk" target="_blank" rel="noopener">What Questions Can Economics Answer? — Federal Reserve Education</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=HvHS0nrfGkM" target="_blank" rel="noopener">Who Are Economists? — Federal Reserve Education</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=MOgT-opomTo" target="_blank" rel="noopener">What Do Economists Do? — Federal Reserve Education</a></li>
+<li><a href="https://www.federalreserve.gov/mediacenter/files/exploring-careers-in-economics-transcript-20210407.pdf" target="_blank" rel="noopener"><em>Exploring Careers in Economics — Spring 2021 Transcript</em> — Federal Reserve Board of Governors</a></li>
+<li><a href="https://www.bls.gov/ooh/life-physical-and-social-science/economists.htm" target="_blank" rel="noopener"><em>Economists: Occupational Outlook Handbook</em> — U.S. Bureau of Labor Statistics, 2024</a></li>
+<li><a href="https://www.aeaweb.org/resources/students/careers" target="_blank" rel="noopener"><em>Careers in Economics</em> — American Economic Association</a></li>
+<li><a href="https://www.newyorkfed.org/outreach-and-education/economic-education/economist-spotlight" target="_blank" rel="noopener"><em>Economist Spotlight Series</em> — Federal Reserve Bank of New York</a></li>
+<li><span class="cite-label">IMAGES</span> All photographs — Unsplash.com (free license)</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" disabled="disabled" aria-label="This is the last page" style="opacity: 0.3; cursor: default;">END OF MODULE</button></div>
+</div>
+</main></div>
+<p><script>
+  const PAGES = [
+    { label: 'Introduction' },
+    { label: 'What Economists Do' },
+    { label: '📹 Career Paths in Economics' },
+    { label: 'Where Economists Work' },
+    { label: '📹 Who Are Economists' },
+    { label: 'Thinking Like an Economist' },
+    { label: '📹 Questions Economics Answers' },
+    { label: 'Education Pathways' },
+    { label: 'Practice Activities' },
+    { label: 'Knowledge Check' },
+    { label: 'Conclusion & Credits' },
+  ];
+
+  let highestUnlocked = 0, currentPage = 0, sidebarOpen = false;
+
+  function isEmbedded() { try { return window.self !== window.top; } catch(e) { return true; } }
+
+  function toggleSidebar() {
+    sidebarOpen = !sidebarOpen;
+    const sidebar = document.getElementById('course-sidebar');
+    const btn = document.getElementById('sidebar-toggle');
+    if (sidebarOpen) {
+      sidebar.classList.remove('collapsed');
+      btn.setAttribute('aria-expanded','true');
+      btn.title = 'Hide lesson navigation';
+    } else {
+      sidebar.classList.add('collapsed');
+      btn.setAttribute('aria-expanded','false');
+      btn.title = 'Show lesson navigation';
+    }
+  }
+
+  function updateTopNavButtons() {
+    document.getElementById('top-back-btn').disabled = currentPage === 0;
+    document.getElementById('top-forward-btn').disabled = currentPage >= highestUnlocked;
+  }
+
+  function goBack() { if (currentPage > 0) showPage(currentPage - 1); }
+  function goForward() { if (currentPage < highestUnlocked) showPage(currentPage + 1); }
+
+  function buildTOC() {
+    const toc = document.getElementById('toc-list');
+    toc.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+      li.setAttribute('role','listitem');
+      const left = document.createElement('div'); left.className = 'toc-item-left';
+      const ico = document.createElement('span'); ico.className = 'toc-icon'; ico.setAttribute('aria-hidden','true'); ico.textContent = '≡';
+      const name = document.createElement('span'); name.textContent = p.label;
+      left.appendChild(ico); left.appendChild(name);
+      const right = document.createElement('div'); right.className = 'locked-tooltip';
+      const radio = document.createElement('div'); radio.className = 'toc-radio';
+      if (i < highestUnlocked) radio.classList.add('done');
+      else if (i === highestUnlocked) radio.classList.add('current');
+      right.appendChild(radio);
+      if (i > highestUnlocked) {
+        const badge = document.createElement('div');
+        badge.className = 'locked-badge';
+        badge.textContent = 'Lessons must be completed in order';
+        right.appendChild(badge);
+      }
+      li.appendChild(left); li.appendChild(right);
+      if (i <= highestUnlocked) {
+        li.onclick = () => { document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+        li.setAttribute('tabindex','0');
+        li.setAttribute('aria-label','Go to lesson: ' + p.label);
+        li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') li.click(); };
+      } else {
+        li.setAttribute('aria-disabled','true');
+        li.setAttribute('aria-label', p.label + ' — locked');
+      }
+      toc.appendChild(li);
+    });
+  }
+
+  function buildSidebar(activeIdx) {
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item' + (i === activeIdx ? ' active' : '') + (i > highestUnlocked ? ' locked-nav' : '');
+      li.setAttribute('role','listitem');
+      const span = document.createElement('span'); span.textContent = '≡ ' + p.label;
+      const circle = document.createElement('div');
+      circle.className = 'circle' + (i < activeIdx ? ' done' : i === activeIdx ? ' current' : '');
+      li.appendChild(span); li.appendChild(circle);
+      if (i <= highestUnlocked) {
+        li.style.cursor = 'pointer';
+        li.onclick = () => showPage(i);
+        li.setAttribute('tabindex','0');
+        li.setAttribute('aria-label','Go to: ' + p.label);
+        li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') showPage(i); };
+      } else {
+        li.style.cursor = 'not-allowed';
+        li.setAttribute('aria-disabled','true');
+        li.setAttribute('aria-label', p.label + ' (locked)');
+      }
+      nav.appendChild(li);
+    });
+  }
+
+  function showPage(idx) {
+    currentPage = idx;
+    document.querySelectorAll('.editable-block').forEach(b => b.classList.remove('active'));
+    const target = document.getElementById('p' + idx);
+    if (target) target.classList.add('active');
+    const progress = Math.round(((idx + 1) / PAGES.length) * 100);
+    document.getElementById('master-progress').style.width = progress + '%';
+    document.getElementById('progress-label').textContent = progress + '% COMPLETE';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow', progress);
+    const titleEl = document.getElementById('top-nav-title');
+    if (titleEl) titleEl.textContent = PAGES[idx].label;
+    buildSidebar(idx);
+    updateTopNavButtons();
+    document.getElementById('main-content').scrollTop = 0;
+    document.getElementById('main-content').focus();
+  }
+
+  function advancePage(currentIdx) {
+    const nextIdx = currentIdx + 1;
+    if (nextIdx >= PAGES.length) return;
+    if (nextIdx > highestUnlocked) highestUnlocked = nextIdx;
+    buildTOC();
+    showPage(nextIdx);
+  }
+
+  function startCourse() {
+    document.getElementById('landing-page').classList.add('hidden');
+    showPage(0);
+  }
+
+  // ── QUIZ ──
+  function markOption(el, isCorrect) {
+    const c = el.closest('.quiz-container');
+    if (c.querySelector('.correct')) return;
+    c.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('wrong'));
+    c.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+    const fb = c.querySelector('.quiz-feedback[data-type="' + (isCorrect ? 'correct' : 'wrong') + '"]');
+    if (fb) fb.classList.add('show');
+  }
+
+  // ── FLASHCARDS ──
+  // Attach click and keyboard handlers via JS (fixes the broken data-global-handler-onkeydown approach)
+  document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('.flashcard').forEach(function(card) {
+      card.addEventListener('click', function() {
+        card.classList.toggle('flipped');
+      });
+      card.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          card.classList.toggle('flipped');
+        }
+      });
+    });
+  });
+
+  // ── DRAG AND DROP ──
+  let dragging = null;
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function buildTermPool(poolId, terms) {
+    const pool = document.getElementById(poolId);
+    // Save and restore the heading
+    const heading = pool.querySelector('h3');
+    const headingText = heading ? heading.textContent : '';
+    pool.innerHTML = '';
+    const h = document.createElement('h3');
+    h.textContent = headingText;
+    pool.appendChild(h);
+
+    shuffle(terms).forEach(t => {
+      const div = document.createElement('div');
+      div.className = 'dd-term';
+      div.draggable = true;
+      div.dataset.term = t.value;
+      div.textContent = t.label;
+
+      div.addEventListener('dragstart', function(e) {
+        if (div.classList.contains('used')) { e.preventDefault(); return; }
+        dragging = div;
+        setTimeout(() => div.classList.add('dragging'), 0);
+      });
+      div.addEventListener('dragend', function() {
+        div.classList.remove('dragging');
+      });
+
+      pool.appendChild(div);
+    });
+  }
+
+  // Attach drop zone handlers via JS (fixes the broken data-global-handler-ondrop approach)
+  function initDropZones() {
+    document.querySelectorAll('.dd-drop').forEach(function(dropEl) {
+      dropEl.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        dropEl.classList.add('over');
+      });
+      dropEl.addEventListener('dragleave', function(e) {
+        dropEl.classList.remove('over');
+      });
+      dropEl.addEventListener('drop', function(e) {
+        e.preventDefault();
+        dropEl.classList.remove('over');
+        if (!dragging) return;
+
+        // Return previously placed term to pool
+        const prev = dropEl.dataset.placed;
+        if (prev) {
+          document.querySelectorAll('.dd-term').forEach(function(t) {
+            if (t.dataset.term === prev) t.classList.remove('used');
+          });
+        }
+
+        dropEl.textContent = dragging.dataset.term;
+        dropEl.dataset.placed = dragging.dataset.term;
+        dropEl.classList.remove('correct', 'wrong');
+        dragging.classList.add('used');
+        dragging = null;
+      });
+    });
+  }
+
+  function ddCheck(id) {
+    const activity = document.getElementById(id);
+    const drops = activity.querySelectorAll('.dd-drop');
+    let correct = 0, total = drops.length;
+    drops.forEach(function(d) {
+      d.classList.remove('correct', 'wrong');
+      if (d.dataset.placed) {
+        if (d.dataset.placed === d.dataset.answer) { d.classList.add('correct'); correct++; }
+        else d.classList.add('wrong');
+      }
+    });
+    const fb = document.getElementById(id + '-feedback');
+    if (correct === total) {
+      fb.style.color = '#2e7d32';
+      fb.textContent = '✓ Perfect! All ' + total + ' correct.';
+    } else {
+      fb.style.color = '#c62828';
+      fb.textContent = correct + ' of ' + total + ' correct. Red boxes need fixing.';
+    }
+  }
+
+  function ddReset(id) {
+    const activity = document.getElementById(id);
+    activity.querySelectorAll('.dd-drop').forEach(function(d) {
+      d.classList.remove('correct', 'wrong');
+      d.textContent = 'Drop here';
+      delete d.dataset.placed;
+    });
+    activity.querySelectorAll('.dd-term').forEach(function(t) {
+      t.classList.remove('used');
+    });
+    document.getElementById(id + '-feedback').textContent = '';
+  }
+
+  // ── INIT ──
+  document.body.classList.add('student-mode');
+
+  buildTermPool('dd1-pool', [
+    { value: 'Labor Economist',          label: 'Labor Economist' },
+    { value: 'Public Finance Economist', label: 'Public Finance' },
+    { value: 'Microeconomist',           label: 'Microeconomist' },
+    { value: 'International Economist',  label: 'International Economist' },
+  ]);
+
+  buildTermPool('dd2-pool', [
+    { value: 'Publish research',         label: 'Publish Research' },
+    { value: 'Advise policymakers',      label: 'Advise Policymakers' },
+    { value: 'Maximize company profits', label: 'Maximize Profits' },
+    { value: 'Study global poverty',     label: 'Study Global Poverty' },
+  ]);
+
+  // Initialize drop zones after pools are built
+  initDropZones();
+
+  buildTOC();
+  buildSidebar(0);
+  updateTopNavButtons();
+
+  if (!isEmbedded()) {
+    sidebarOpen = true;
+    document.getElementById('course-sidebar').classList.remove('collapsed');
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded','true');
+  } else {
+    document.getElementById('course-sidebar').classList.add('collapsed');
+  }
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

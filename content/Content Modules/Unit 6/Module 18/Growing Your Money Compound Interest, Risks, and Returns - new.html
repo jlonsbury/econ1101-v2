@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en"><head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>Risks and Returns (FKV)</title> 
+  <style>
+    :root {
+      --dark-green: #1d4d2f;
+      --accent-green: #2e7d32;
+      --sidebar-width: 320px;
+      --border: #e0e0e0;
+      --light-green: #e8f5e9;
+      --light-bg: #f4f7f9;
+      --red: #c62828;
+      --light-red: #ffcdd2;
+      --gold: #b8860b;
+      --light-gold: #fff8e1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    #landing-page { background: white; display: flex; flex-direction: column; }
+    #landing-page.hidden { display: none !important; }
+    .hero-section { display: flex; min-height: 380px; }
+    .hero-left { background: var(--dark-green); color: white; width: 50%; padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-right { width: 50%; background: url('https://images.unsplash.com/photo-1768207450151-30c0bf8e8091?q=80&w=2070&auto=format&fit=crop') center/cover; min-height: 200px; }
+    .hero-left h1 { font-size: 36px; line-height: 1.15; margin: 0 0 10px 0; }
+    .hero-left p  { font-size: 13px; color: #d4e8da; margin: 0 0 28px 0; }
+    .landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+    .landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #666; margin-top: -20px; margin-bottom: 30px; }
+    .author-block { text-align: center; margin-bottom: 24px; }
+    .author-block p { font-size: 15px; line-height: 1.5; color: #333; margin: 2px 0; }
+    .author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #333; }
+    .toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .toc-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--border); font-size: 14px; color: #555; background: white; cursor: default; user-select: none; }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-item.unlocked { cursor: pointer; color: #222; }
+    .toc-item.unlocked:hover { background: var(--light-green); }
+    .toc-item-left { display: flex; align-items: center; gap: 12px; }
+    .toc-icon { font-size: 16px; width: 20px; text-align: center; }
+    .toc-radio { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .toc-radio.done { background: var(--accent-green); border-color: var(--accent-green); }
+    .toc-radio.done::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; }
+    .toc-radio.current { border-color: var(--accent-green); }
+    .locked-tooltip { position: relative; display: inline-block; }
+    .locked-badge { background: #333; color: white; font-size: 11px; padding: 4px 10px; border-radius: 4px; white-space: nowrap; display: none; position: absolute; right: 30px; top: -30px; z-index: 10; }
+    .locked-badge::after { content: ''; position: absolute; bottom: -5px; right: 10px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #333; }
+    .toc-item:not(.unlocked):hover .locked-badge { display: block; }
+    .start-btn { background: white; color: var(--dark-green); border: none; padding: 11px 28px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; text-transform: uppercase; width: fit-content; }
+    .start-btn:hover { background: #e8f5e9; }
+    .dashboard { display: flex; width: 100%; }
+    aside { width: var(--sidebar-width); background: #f9f9f9; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.3s ease; overflow: hidden; }
+    aside.collapsed { width: 0; min-width: 0; }
+    main { flex-grow: 1; background: white; min-width: 0; }
+    .editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #ccc; }
+    .editable-block::before { content: attr(data-page-label); display: block; background: var(--dark-green); color: white; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content; }
+    body.student-mode #landing-page { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+    body.student-mode .dashboard { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+    body.student-mode aside { overflow: hidden; height: 100vh; }
+    body.student-mode .nav-list { overflow-y: auto; flex: 1; }
+    body.student-mode main { overflow-y: auto; height: 100vh; }
+    body.student-mode .editable-block { display: none; border-bottom: none; }
+    body.student-mode .editable-block.active { display: block; }
+    body.student-mode .editable-block::before { display: none; }
+    .nav-header { background: var(--dark-green); color: white; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; }
+    .nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; }
+    .progress-area { background: var(--dark-green); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.15); flex-shrink: 0; white-space: nowrap; }
+    .pb-track { height: 4px; background: rgba(255,255,255,0.2); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+    .pb-fill { height: 100%; background: white; width: 0%; transition: width 0.3s ease; border-radius: 2px; }
+    .pb-text { color: white; font-size: 11px; font-weight: bold; }
+    .nav-list { list-style: none; padding: 0; margin: 0; }
+    .nav-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #eee; cursor: pointer; color: #333; font-size: 13px; white-space: nowrap; }
+    .nav-item.active { background: white; font-weight: bold; border-left: 5px solid var(--dark-green); }
+    .nav-item.locked-nav { color: #aaa; cursor: not-allowed; }
+    .circle { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .circle.done { background: var(--accent-green); border-color: var(--accent-green); color: white; font-size: 10px; }
+    .circle.done::after { content: '✓'; }
+    .circle.current { border-color: var(--accent-green); }
+    .top-nav-bar { padding: 10px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #fff; position: sticky; top: 0; z-index: 100; }
+    .sidebar-toggle-btn { background: none; border: 1px solid #ccc; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: #444; flex-shrink: 0; transition: background 0.15s; }
+    .sidebar-toggle-btn:hover { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); }
+    .nav-btn { background: none; border: 1px solid #ccc; border-radius: 6px; height: 36px; padding: 0 14px; cursor: pointer; font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 6px; color: #444; flex-shrink: 0; transition: background 0.15s; white-space: nowrap; }
+    .nav-btn:hover:not(:disabled) { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .top-nav-center { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+    .top-nav-label { font-size: 11px; color: #888; letter-spacing: 0.5px; text-transform: uppercase; }
+    .top-nav-page-title { font-size: 14px; font-weight: bold; color: #222; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+    .green-divider { height: 4px; width: 70px; background: var(--dark-green); margin: 20px 0 28px 0; border-radius: 2px; }
+    .bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px; }
+    .btn-back { background: white; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 12px 32px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: background 0.15s; }
+    .btn-back:hover:not(:disabled) { background: var(--light-green); }
+    .btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-continue { background: var(--dark-green); color: white; border: none; padding: 12px 45px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .btn-continue:hover { background: var(--accent-green); }
+    .btn-continue:disabled { opacity: 0.3; cursor: not-allowed; }
+    h1 { font-size: 28px; color: #1a1a1a; margin: 0 0 4px 0; line-height: 1.2; }
+    h2 { color: var(--dark-green); font-size: 18px; margin: 28px 0 12px 0; }
+    p, li { font-size: 15px; line-height: 1.8; color: #333; }
+    .info-box { background: var(--light-green); border-left: 4px solid var(--dark-green); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .info-box h3 { margin: 0 0 8px 0; color: var(--dark-green); font-size: 15px; }
+    .info-box p { margin: 0; font-size: 13px; line-height: 1.7; color: #333; }
+    .gold-box { background: var(--light-gold); border-left: 4px solid var(--gold); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .gold-box h3 { margin: 0 0 8px 0; color: var(--gold); font-size: 15px; }
+    .gold-box p { margin: 0; font-size: 13px; line-height: 1.7; color: #555; }
+    .quote-block { border-left: 4px solid var(--dark-green); padding: 14px 22px; margin: 22px 0; background: #fafafa; font-style: italic; color: #333; font-size: 15px; }
+    .quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #555; }
+    .split-view { display: flex; gap: 40px; align-items: flex-start; }
+    .text-side { flex: 1; min-width: 0; }
+    .img-side { flex: 1; min-width: 0; }
+    .img-side img { width: 100%; height: 420px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; }
+    .page-banner { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+    .styled-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+    .styled-table th { background: var(--dark-green); color: white; padding: 11px 14px; text-align: left; }
+    .styled-table td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #333; vertical-align: top; line-height: 1.6; }
+    .styled-table tr:nth-child(even) td { background: #f9f9f9; }
+    .quiz-container { background: #fdfdfd; border: 1px solid #eee; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #222; }
+    .quiz-option { display: block; width: 100%; padding: 13px 16px; border: 1px solid #ddd; margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background 0.2s; font-size: 14px; text-align: left; background: white; color: #222; font-family: inherit; }
+    .quiz-option:hover { background: #f0f0f0; }
+    .quiz-option.correct { background: #c8e6c9 !important; border-color: #2e7d32; color: #1b5e20; }
+    .quiz-option.wrong   { background: var(--light-red) !important; border-color: var(--red); color: #7f0000; }
+    .quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct-fb { background: #c8e6c9; color: #1b5e20; border-left: 4px solid #2e7d32; }
+    .quiz-feedback.wrong-fb   { background: var(--light-red); color: #7f0000; border-left: 4px solid var(--red); }
+    .tips-list { list-style: none; padding: 0; margin: 20px 0; }
+    .tips-list li { display: flex; align-items: flex-start; gap: 16px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: #fafafa; }
+    .tip-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+    .tip-text strong { display: block; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; }
+    .tip-text span { font-size: 13px; color: #555; line-height: 1.6; }
+    .tip-example { display: block; font-size: 12px; color: #444; background: #f0f0f0; border-left: 3px solid #aaa; padding: 8px 12px; margin-top: 8px; border-radius: 3px; line-height: 1.6; font-style: italic; }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .summary-card h3 { margin: 0 0 8px 0; color: var(--dark-green); font-size: 14px; }
+    .summary-card p  { margin: 0; font-size: 13px; color: #444; line-height: 1.55; }
+    .citations-list { list-style: none; padding: 0; margin: 0; }
+    .citations-list li { padding: 14px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.6; color: #333; }
+    .citations-list li:last-child { border-bottom: none; }
+    .citations-list a { color: var(--accent-green); text-decoration: none; word-break: break-all; }
+    .citations-list a:hover { text-decoration: underline; }
+    .cite-label { display: inline-block; background: var(--dark-green); color: white; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.5px; }
+    .pyramid-wrapper { margin: 22px 0; }
+    .pyramid-level { display: flex; align-items: center; margin-bottom: 6px; }
+    .pyramid-bar { height: 44px; border-radius: 4px; display: flex; align-items: center; padding: 0 16px; color: white; font-size: 13px; font-weight: bold; transition: filter 0.2s; }
+    .pyramid-bar:hover { filter: brightness(1.1); }
+    .pyramid-bar.l5 { background: #922b21; width: 100%; }
+    .pyramid-bar.l4 { background: #784212; width: 80%; }
+    .pyramid-bar.l3 { background: #1d4d2f; width: 60%; }
+    .pyramid-bar.l2 { background: #1a5276; width: 40%; }
+    .pyramid-bar.l1 { background: #4a235a; width: 25%; }
+    .pyramid-label { margin-left: 14px; font-size: 12px; color: #555; line-height: 1.4; }
+
+    /* ── Drag & Drop ── */
+    .dragdrop-activity { background: #fafafa; border: 1px solid #ddd; border-radius: 10px; padding: 28px; margin: 24px 0; }
+    .dragdrop-activity > h3 { margin: 0 0 6px 0; color: var(--dark-green); font-size: 16px; }
+    .dragdrop-activity p.instructions { font-size: 13px; color: #555; margin: 0 0 20px 0; }
+    .dd-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .dd-terms-pool { flex: 0 0 185px; }
+    .dd-terms-pool h4 { font-size: 11px; text-transform: uppercase; color: #777; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-term {
+      background: var(--dark-green); color: white; padding: 9px 14px; border-radius: 6px;
+      margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none;
+      transition: opacity 0.2s, transform 0.15s, box-shadow 0.15s;
+      touch-action: none;
+    }
+    .dd-term:hover { filter: brightness(1.12); }
+    .dd-term.dragging { opacity: 0.4; transform: scale(0.97); }
+    .dd-term.used { opacity: 0.25; cursor: not-allowed; pointer-events: none; }
+    .dd-definitions { flex: 1; min-width: 280px; }
+    .dd-definitions h4 { font-size: 11px; text-transform: uppercase; color: #777; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .dd-drop {
+      min-height: 38px; min-width: 140px; border: 2px dashed #ccc; border-radius: 6px;
+      padding: 6px 10px; font-size: 13px; font-weight: bold; color: #888; background: white;
+      display: flex; align-items: center; transition: border-color 0.2s, background 0.2s;
+      cursor: default;
+    }
+    .dd-drop.has-item { color: var(--dark-green); }
+    .dd-drop.over    { border-color: var(--dark-green); background: var(--light-green); border-style: solid; }
+    .dd-drop.correct { border-color: #2e7d32; background: #c8e6c9; color: #1b5e20; border-style: solid; }
+    .dd-drop.wrong   { border-color: var(--red); background: var(--light-red); color: #7f0000; border-style: solid; }
+    .dd-def-text { font-size: 13px; color: #333; flex: 1; line-height: 1.45; }
+    .dd-check-btn { background: var(--dark-green); color: white; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; font-family: inherit; }
+    .dd-check-btn:hover { background: var(--accent-green); }
+    .dd-reset-btn { background: white; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; font-family: inherit; }
+    .dd-reset-btn:hover { background: var(--light-green); }
+    .dd-feedback { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+
+    /* touch drag ghost */
+    #dd-touch-ghost {
+      position: fixed; pointer-events: none; z-index: 99999;
+      background: var(--dark-green); color: white; padding: 9px 14px;
+      border-radius: 6px; font-size: 13px; font-weight: bold;
+      opacity: 0.85; display: none; white-space: nowrap;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+      transform: translate(-50%, -50%);
+    }
+
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--dark-green); color: white; padding: 8px 16px; z-index: 99999; font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+  </style> 
+ </head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<div id="dd-touch-ghost"></div>
+<!-- ══════════ LANDING PAGE ══════════ -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1 style="color: #ffffff;">Risks and Returns</h1>
+<p></p>
+<button class="start-btn" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Financial planning concept"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Federal Reserve Education resources by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,&nbsp;</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p class="module-desc">The module takes approximately 20 minutes to complete.</p>
+<p class="module-desc">In this course, you will understand the risk-return relationship that governs every investment, and discover how to use the investment pyramid to build wealth from a secure foundation upward.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="dashboard" role="application" aria-label="Course dashboard">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2><span style="color: #ffffff;">Compound Interest, Risks, and Returns&nbsp;</span></h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar" aria-label="Module navigation bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" onclick="toggleSidebar()">☰</button> <button class="nav-btn" id="top-back-btn" disabled="disabled" onclick="goBack()">← Back</button>
+<div class="top-nav-center"><span class="top-nav-label" id="top-nav-counter"><span style="color: #222; font-size: 14px; font-weight: bold; text-align: center; white-space: nowrap;">Introduction</span></span></div>
+<button class="nav-btn" id="top-forward-btn" disabled="disabled" onclick="goForward()">Next →</button></div>
+<!-- ══ P0: INTRODUCTION ══ -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>Introduction</h1>
+<div class="green-divider"></div>
+<div class="quote-block">"Take the power of compound interest seriously — and then save." <cite>— Dwight R. Lee and Richard B. McKenzie, <em>Getting Rich in America</em></cite></div>
+<p>You have budgeted and identified an amount to save each month. Now the question is: where are you going to put your savings? Investing is putting the money you save to work — increasing your wealth over time. An investment is anything you acquire for future income or benefit.</p>
+<p>Investments increase your wealth in two ways: by generating income (interest or dividends) or by growing in value (appreciation). In this course, we'll build the foundational knowledge you need to make smart saving and investing decisions.</p>
+<h2 style="color: var(--dark-green); margin-top: 28px;">Learning Objectives</h2>
+<ul style="line-height: 2.1; color: #333; font-size: 14px;">
+<li>Describe the risk-return relationship and the three key factors in investment decisions.</li>
+<li>Use the investment pyramid to categorize investment options by risk level.</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" disabled="disabled" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(0)">CONTINUE →</button></div>
+</div>
+<!-- ══ P1: RISK & RETURN ══ -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — THE RISK-RETURN RELATIONSHIP" role="region" aria-label="Risk and Return">
+<div class="split-view">
+<div class="text-side">
+<h1>Understanding the Risk-Return Relationship</h1>
+<div class="green-divider"></div>
+<p>When you are saving and investing, the amount of expected return is based on the amount of risk you take. Generally, the higher the expected return, the higher the risk of losing money. For less risk, an investor will expect a smaller return.</p>
+<p>A savings account is insured by the FDIC up to $250,000 — the interest will be less than riskier investments. An investment in stock carries no insurance; you could lose everything if the company fails.</p>
+<div class="info-box">
+<h2>Three Key Factors in Every Investment Decision</h2>
+<p><strong>Financial Goals:</strong> How much do you want to accumulate, and by when?<br><br><strong>Time Horizon:</strong> Can you leave the money invested for 20 years — or do you need it in one year? Longer time = can tolerate more risk.<br><br><strong>Risk Tolerance:</strong> Are you financially able to withstand losses? Never invest money you cannot afford to lose.</p>
+</div>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1579532537598-459ecdaf39cc?q=80&amp;w=1200" alt="Investment risk and return concept" loading="lazy"></div>
+</div>
+<h2>Types of Investment Risk</h2>
+<ul class="tips-list">
+<li><span class="tip-icon">📉</span>
+<div class="tip-text"><strong>Inflation Risk</strong> <span>The risk that inflation rises above the interest rate on your savings, eroding your purchasing power. Earning 2% while inflation runs at 4% means you're losing real wealth each year.</span> <span class="tip-example">📌 <strong>Example:</strong> You keep $10,000 in a savings account earning 2% interest ($200/year). If inflation is 4%, prices rise by $400 on the same goods. Even though your balance grew, your money buys less than it did a year ago.</span></div>
+</li>
+<li><span class="tip-icon">💸</span>
+<div class="tip-text"><strong>Capital-Loss Risk</strong> <span>The risk that the market price of your investment falls and you lose part — or all — of what you put in. Stocks carry this risk; FDIC-insured savings accounts do not.</span> <span class="tip-example">📌 <strong>Example:</strong> Suppose you invest $1,000 in a stock. If the stock's value falls and your investment is now worth $700, you have experienced a capital loss of $300. If the company goes bankrupt, your shares could become worthless — a total loss of $1,000.</span></div>
+</li>
+<li><span class="tip-icon">🏦</span>
+<div class="tip-text"><strong>Default Risk</strong> <span>The danger that a borrower (such as a corporation or government) fails to make timely interest or principal payments on a bond. Higher-rated issuers have lower default risk — but pay less interest.</span> <span class="tip-example">📌 <strong>Example:</strong> You buy a $1,000 corporate bond from a small company paying 8% interest annually. If the company goes bankrupt, it may stop paying interest and never repay your $1,000 principal. A U.S. Treasury bond pays less interest but carries essentially no default risk because it is backed by the federal government.</span></div>
+</li>
+<li><span class="tip-icon">🔒</span>
+<div class="tip-text"><strong>Liquidity Risk</strong> <span>The risk of not being able to convert an investment to cash quickly without a significant loss. Real estate is far less liquid than a savings account — you can't sell half a house overnight.</span> <span class="tip-example">📌 <strong>Example:</strong> You invest $50,000 in a rental property. An unexpected emergency requires cash within a week. Unlike a savings account — where you can withdraw instantly — selling the property could take months, and rushing the sale may force you to accept a lower price, resulting in a financial loss.</span></div>
+</li>
+</ul>
+<div class="quiz-container" role="group">
+<p><strong>Your savings account earns 2% but inflation is 4% this year. What type of risk are you facing?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Capital-Loss Risk</button> <button class="quiz-option" onclick="markOption(this,false)">Default Risk</button> <button class="quiz-option" onclick="markOption(this,true)">Inflation Risk</button> <button class="quiz-option" onclick="markOption(this,false)">Liquidity Risk</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Your principal is safe, the bank isn't defaulting, and you can access your money. The problem is 4% inflation outpaces your 2% earnings — eroding purchasing power.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> When inflation outpaces your return, your real purchasing power shrinks even as your nominal balance grows. This is <strong>inflation risk</strong>.</div>
+</div>
+<div class="quiz-container" role="group">
+<p><strong>Maya buys stock in a startup. Six months later, the company goes bankrupt and her shares are worthless. What risk did this represent?</strong></p>
+<button class="quiz-option" onclick="markOption(this,true)">Capital-Loss Risk</button> <button class="quiz-option" onclick="markOption(this,false)">Inflation Risk</button> <button class="quiz-option" onclick="markOption(this,false)">Liquidity Risk</button> <button class="quiz-option" onclick="markOption(this,false)">Default Risk</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Default risk involves bond issuers not repaying debt. Maya was a stockholder, not a lender. Her entire investment was lost when the stock's market value fell to zero.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Maya's investment lost all its value when the company failed — this is <strong>capital-loss risk</strong>, the core risk of owning equity in a company.</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(1)">CONTINUE →</button></div>
+</div>
+<!-- ══ P2: INVESTMENT PYRAMID ══ -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — THE INVESTMENT PYRAMID" role="region" aria-label="The Investment Pyramid">
+<h1>The Investment Pyramid: How Much Risk Do You Want to Take?</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&amp;w=1200" alt="Financial growth concept" class="page-banner" loading="lazy">
+<p>After deciding how much risk you can take, use the investment pyramid to help balance your savings and investments. You should move up the pyramid only after you have built a strong foundation. Don't skip tiers — each level builds on the security below it.</p>
+<div class="pyramid-wrapper" aria-label="Investment pyramid levels from highest to lowest risk">
+<div class="pyramid-level">
+<div class="pyramid-bar l5">Tier 5: Highest Risk</div>
+<div class="pyramid-label">Speculative investments (commodities, startup equity, derivatives, options, crypto assets). Potential for very high gain — or total loss.</div>
+</div>
+<div class="pyramid-level">
+<div class="pyramid-bar l4">Tier 4: High Risk</div>
+<div class="pyramid-label">Individual stocks and growth-oriented mutual funds. Value depends on company performance; no guarantees.</div>
+</div>
+<div class="pyramid-level">
+<div class="pyramid-bar l3">Tier 3: Moderate Risk</div>
+<div class="pyramid-label">Diversified mutual funds, corporate bonds, real estate. Spreads risk across many companies or asset types.</div>
+</div>
+<div class="pyramid-level">
+<div class="pyramid-bar l2">Tier 2: Low Risk</div>
+<div class="pyramid-label">U.S. Treasury bonds, savings bonds, CDs. Backed by the U.S. government; modest but reliable returns.</div>
+</div>
+<div class="pyramid-level">
+<div class="pyramid-bar l1">Foundation: Lowest Risk</div>
+<div class="pyramid-label">FDIC-insured savings accounts and money market accounts. Always start here.</div>
+</div>
+</div>
+<div class="info-box">
+<h2>Build From the Bottom Up</h2>
+<p>Financial professionals recommend building an <strong>emergency fund</strong> (3–6 months of expenses) in an insured savings account before investing anywhere else. Once that foundation is secure, gradually move up the pyramid based on your goals, time horizon, and risk tolerance.</p>
+</div>
+<!-- ══ DRAG & DROP ══ -->
+<div class="dragdrop-activity" id="dd1" role="region" aria-label="Match investment to pyramid tier">
+<h3>🖱️ Practice: Match Each Investment to Its Pyramid Tier</h3>
+<p class="instructions">Drag each investment type to the correct risk tier on the right. Click "Check Answers" when done. (Touch/mobile: tap and drag works too.)</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd1-pool" style="color: #000000;">
+<h4 style="color: #000000;">Investments</h4>
+</div>
+<div class="dd-definitions" id="dd1-defs">
+<h4 style="color: #000000;">Risk Tiers</h4>
+<div class="dd-row">
+<div class="dd-drop" id="drop-0" data-answer="Savings Account" style="color: #000000;">Drop here</div>
+<div class="dd-def-text"><strong>Foundation (Tier 1)</strong> — FDIC-insured; earns modest interest; lowest risk possible.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" id="drop-1" data-answer="U.S. Treasury Bond" style="color: #000000;">Drop here</div>
+<div class="dd-def-text"><strong>Low Risk (Tier 2)</strong> — Backed by the U.S. government; pays fixed interest at maturity.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" id="drop-2" data-answer="Mutual Fund" style="color: #000000;">Drop here</div>
+<div class="dd-def-text"><strong>Moderate Risk (Tier 3)</strong> — Pools money across many companies; diversification reduces risk.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" id="drop-3" data-answer="Individual Stock" style="color: #000000;">Drop here</div>
+<div class="dd-def-text"><strong>High Risk (Tier 4)</strong> — Company ownership; value can rise or fall sharply; no guarantees.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" id="drop-4" data-answer="Stock Options" style="color: #000000;">Drop here</div>
+<div class="dd-def-text"><strong>Highest Risk (Tier 5)</strong> — Speculative; complex; potential for very high gains or total loss.</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;"><button class="dd-check-btn" onclick="ddCheck('dd1')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd1')">Reset</button></div>
+<div class="dd-feedback" id="dd1-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(2)">CONTINUE →</button></div>
+</div>
+<!-- ══ P3: RISK ACROSS LIFE STAGES ══ -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — RISK ACROSS YOUR LIFETIME" role="region" aria-label="Risk Across Life Stages">
+<h1>Risk Across Your Lifetime: When to Go Bold — and When to Play It Safe</h1>
+<div class="green-divider"></div>
+<p>Not all investors are the same — even if they have the same amount of money. <strong>When</strong> you will need the money is just as important as <em>how much</em> you have. The core principle: the more time you have before you need funds, the more risk you can afford to take. The closer you get to needing the money, the more you should protect what you've built.</p>
+<div class="info-box">
+<h2>The Golden Rule of Investment Time Horizon</h2>
+<p><strong>Long time horizon → Higher risk is acceptable.</strong> Markets go up and down, but over decades they have historically trended upward. A temporary loss has time to recover.<br><br><strong>Short time horizon → Lower risk is essential.</strong> If you need the money soon, a market drop could be catastrophic — you may have to sell at a loss before prices recover.<br><br>This principle applies whether you're saving for college, a home, or retirement.</p>
+</div>
+<h2>📈 The Glide Path: How Risk Should Change Over Time</h2>
+<p>A <strong>glide path</strong> is a strategy that automatically shifts your portfolio from higher-risk (higher-reward) investments toward lower-risk (lower-reward) ones as your target date approaches. Think of it like an airplane descending gradually toward the runway — not a sudden drop.</p>
+<div id="glide-chart-wrap" style="background: #f5fdf6; border: 2px solid var(--dark-green); border-radius: 12px; padding: 24px 28px; margin: 20px 0;">
+<h3 style="color: var(--dark-green); margin: 0 0 6px 0; font-size: 15px;">Interactive Glide Path: Stocks vs. Bonds/Cash Over Time</h3>
+<p style="font-size: 12px; color: #666; margin: 0 0 16px 0;">Hover over any bar to see the allocation. This mirrors how age-based 529 plans and target-date retirement funds work.</p>
+<div id="glide-chart" style="display: flex; align-items: flex-end; gap: 6px; height: 200px; position: relative; padding-bottom: 30px;"></div>
+<div style="display: flex; gap: 22px; margin-top: 12px; flex-wrap: wrap;"><span style="font-size: 12px; display: flex; align-items: center; gap: 6px;"><span style="width: 16px; height: 16px; background: #1d4d2f; border-radius: 3px; display: inline-block;"></span>Stocks (Growth)</span> <span style="font-size: 12px; display: flex; align-items: center; gap: 6px;"><span style="width: 16px; height: 16px; background: #1a5276; border-radius: 3px; display: inline-block;"></span>Bonds</span> <span style="font-size: 12px; display: flex; align-items: center; gap: 6px;"><span style="width: 16px; height: 16px; background: #aaa; border-radius: 3px; display: inline-block;"></span>Cash/Stable</span></div>
+<div id="glide-tooltip" style="margin-top: 14px; font-size: 13px; color: #333; min-height: 40px; background: var(--light-green); border-left: 4px solid var(--dark-green); padding: 10px 14px; border-radius: 4px; display: none;"></div>
+</div>
+<h2>🔄 Risk Strategy at Each Life Stage</h2>
+<div style="display: flex; flex-direction: column; gap: 16px; margin: 20px 0;"><!-- Stage 1 -->
+<div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
+<div style="background: #1d4d2f; color: white; padding: 14px 20px; display: flex; align-items: center; gap: 12px;"><span style="font-size: 22px;">🌱</span>
+<div><strong style="font-size: 15px;">Stage 1: Early Savers (Ages 20s–30s)</strong><span style="display: block; font-size: 12px; color: #a8d5b0;">Long time horizon — 30+ years to grow</span></div>
+<span style="margin-left: auto; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">HIGH RISK ✓</span></div>
+<div style="padding: 16px 20px; background: #fafafa;">
+<p style="margin: 0 0 10px 0; font-size: 13px; line-height: 1.7; color: #333;">With decades before retirement, young investors can — and should — accept more volatility. A market crash in your 20s is not a disaster; it's a buying opportunity. Historical data shows the U.S. stock market has recovered from every major downturn over a long enough period.</p>
+<div style="background: var(--light-green); border-left: 3px solid var(--dark-green); padding: 10px 14px; border-radius: 3px; font-size: 12px; color: #333; line-height: 1.7;">📌 <strong>Recommended allocation:</strong> 80–100% stocks (index funds, diversified equity). 0–20% bonds. <br>📌 <strong>Example:</strong> A 25-year-old investing $200/month in a 90% stock / 10% bond portfolio at a historical average ~7% return would accumulate roughly <strong>$525,000</strong> by age 65 — far more than a conservative portfolio would produce.</div>
+</div>
+</div>
+<!-- Stage 2 -->
+<div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
+<div style="background: #1a5276; color: white; padding: 14px 20px; display: flex; align-items: center; gap: 12px;"><span style="font-size: 22px;">🎓</span>
+<div><strong style="font-size: 15px;">Stage 2: College Savings — Georgia Path2College 529 Plan (Birth → Age 18)</strong><span style="display: block; font-size: 12px; color: #aed6f1;">Risk decreases automatically as college approaches</span></div>
+<span style="margin-left: auto; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">GLIDE PATH</span></div>
+<div style="padding: 16px 20px; background: #fafafa;">
+<p style="margin: 0 0 10px 0; font-size: 13px; line-height: 1.7; color: #333;">Georgia's <strong>Path2College 529 Plan</strong> (managed by TIAA) is a powerful example of the glide path in action. When a child is a newborn, the account can hold around 80% equities — there are 17+ years to recover from any downturn. As college approaches, the plan automatically shifts toward bonds and capital preservation to protect what has been saved.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 12px 0;">
+<div style="background: #e8f5e9; border-radius: 8px; padding: 14px; text-align: center; border: 1px solid #a5d6a7;">
+<div style="font-size: 11px; font-weight: bold; color: #1d4d2f; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Ages 0–3</div>
+<div style="font-size: 22px; font-weight: 900; color: #1d4d2f;">~80%</div>
+<div style="font-size: 11px; color: #555;">Equity</div>
+<div style="font-size: 11px; color: #888; margin-top: 4px;">High growth focus</div>
+</div>
+<div style="background: #fff8e1; border-radius: 8px; padding: 14px; text-align: center; border: 1px solid #ffe082;">
+<div style="font-size: 11px; font-weight: bold; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Ages 10–13</div>
+<div style="font-size: 22px; font-weight: 900; color: var(--gold);">~49%</div>
+<div style="font-size: 11px; color: #555;">Equity / 51% Bonds</div>
+<div style="font-size: 11px; color: #888; margin-top: 4px;">Balanced transition</div>
+</div>
+<div style="background: var(--light-red); border-radius: 8px; padding: 14px; text-align: center; border: 1px solid #ef9a9a;">
+<div style="font-size: 11px; font-weight: bold; color: var(--red); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px;">Ages 16–17</div>
+<div style="font-size: 22px; font-weight: 900; color: var(--red);">~19%</div>
+<div style="font-size: 11px; color: #555;">Equity / 81% Bonds+Stable</div>
+<div style="font-size: 11px; color: #888; margin-top: 4px;">Capital preservation</div>
+</div>
+</div>
+<p style="font-size: 12px; color: #666; font-style: italic; margin: 0;">Source: Georgia Path2College 529 Plan (TIAA-managed). Allocations from <a href="https://www.path2college529.com/investment/enrollment-year/" target="_blank" rel="noopener" style="color: var(--accent-green);">path2college529.com</a>, effective 2025–2026.</p>
+</div>
+</div>
+<!-- Stage 3 -->
+<div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
+<div style="background: #784212; color: white; padding: 14px 20px; display: flex; align-items: center; gap: 12px;"><span style="font-size: 22px;">🏗️</span>
+<div><strong style="font-size: 15px;">Stage 3: Mid-Career Wealth Building (Ages 40s–50s)</strong><span style="display: block; font-size: 12px; color: #f0d9b5;">Peak earning years — balance growth with protection</span></div>
+<span style="margin-left: auto; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">MODERATE RISK</span></div>
+<div style="padding: 16px 20px; background: #fafafa;">
+<p style="margin: 0 0 10px 0; font-size: 13px; line-height: 1.7; color: #333;">In your 40s and 50s, retirement is still 10–25 years away. You still have meaningful time to recover from downturns, but the stakes are higher — you've accumulated more. A common rule of thumb: subtract your age from 110 to get your recommended stock percentage. At age 45, that's 65% stocks, 35% bonds.</p>
+<div style="background: #fff3e0; border-left: 3px solid #784212; padding: 10px 14px; border-radius: 3px; font-size: 12px; color: #333; line-height: 1.7;">📌 <strong>Rule of 110:</strong> 110 − your age = % in stocks. A 50-year-old → 60% stocks, 40% bonds/stable. <br>📌 <strong>Why not 100% stocks?</strong> A market crash at age 52 may not fully recover before you need to withdraw.</div>
+</div>
+</div>
+<!-- Stage 4 -->
+<div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
+<div style="background: #922b21; color: white; padding: 14px 20px; display: flex; align-items: center; gap: 12px;"><span style="font-size: 22px;">⚠️</span>
+<div><strong style="font-size: 15px;">Stage 4: The Retirement Risk Zone (Ages 55–65)</strong><span style="display: block; font-size: 12px; color: #f1948a;">The 10 years before and after retirement are the most vulnerable</span></div>
+<span style="margin-left: auto; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">LOW-MODERATE</span></div>
+<div style="padding: 16px 20px; background: #fafafa;">
+<p style="margin: 0 0 10px 0; font-size: 13px; line-height: 1.7; color: #333;">Research shows the first 10 years of retirement account for about 77% of your final outcome. A major market crash right when you start withdrawing — known as <strong>sequence-of-returns risk</strong> — can permanently damage your portfolio.</p>
+<div style="background: var(--light-red); border-left: 3px solid var(--red); padding: 10px 14px; border-radius: 3px; font-size: 12px; color: #333; line-height: 1.7; margin-bottom: 10px;">📌 <strong>Sequence-of-returns risk:</strong> Two retirees with identical average returns can end up with drastically different balances — simply because one faced early losses while the other saw early gains.</div>
+<div style="background: var(--light-gold); border-left: 3px solid var(--gold); padding: 10px 14px; border-radius: 3px; font-size: 12px; color: #333; line-height: 1.7;">✅ <strong>Recommended strategy:</strong> Begin shifting toward 40–50% stocks, 50–60% bonds/cash in the 5 years before retirement. Keep 1 year of expenses in cash and 2–4 more years in short-term bonds as a buffer.</div>
+</div>
+</div>
+<!-- Stage 5 -->
+<div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden;">
+<div style="background: #4a235a; color: white; padding: 14px 20px; display: flex; align-items: center; gap: 12px;"><span style="font-size: 22px;">🌅</span>
+<div><strong style="font-size: 15px;">Stage 5: In Retirement (Ages 65+)</strong><span style="display: block; font-size: 12px; color: #d7bde2;">Balance income, stability, and inflation protection</span></div>
+<span style="margin-left: auto; background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: bold;">LOW RISK — BUT NOT ZERO</span></div>
+<div style="padding: 16px 20px; background: #fafafa;">
+<p style="margin: 0 0 10px 0; font-size: 13px; line-height: 1.7; color: #333;">A common mistake: thinking retirement means zero stocks. With retirements lasting 25–30 years, a fully conservative portfolio risks being eaten alive by inflation. If your savings earn 2% but inflation runs at 3%, your purchasing power shrinks every year you live.</p>
+<div style="background: var(--light-green); border-left: 3px solid var(--dark-green); padding: 10px 14px; border-radius: 3px; font-size: 12px; color: #333; line-height: 1.7;">📌 <strong>Modern rule:</strong> Many financial planners recommend keeping 30–50% in stocks even in retirement. <br>📌 <strong>The 110 Rule in retirement:</strong> A 70-year-old → 110 − 70 = 40% stocks, 60% bonds/stable.</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(3)">CONTINUE →</button></div>
+</div>
+<!-- ══ P4: 529 DEEP DIVE ══ -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — GEORGIA PATH2COLLEGE 529: A REAL-WORLD GLIDE PATH" role="region" aria-label="529 Deep Dive">
+<h1>The Georgia Path2College 529 Plan: A Real-World Glide Path in Action</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&amp;w=1200" alt="Student studying" class="page-banner" loading="lazy">
+<p>Georgia's <strong>Path2College 529 Plan</strong>, managed by TIAA-CREF Tuition Financing, Inc., is a tax-advantaged account designed specifically to save for education expenses. It is one of the clearest examples of how time horizon drives risk decisions — the plan literally manages risk for you, automatically, based on the year your child will start college.</p>
+<div class="info-box">
+<h2>What Makes the Path2College 529 Plan Special</h2>
+<p>Money grows <strong>tax-free</strong> and is withdrawn tax-free for qualified education expenses. Georgia residents can also deduct up to $5,000 per beneficiary (single filers) or $10,000 (joint filers) from state income taxes annually (effective 2026). The plan offers <strong>Enrollment Year Portfolios</strong> that automatically shift from equity-heavy allocations when the child is young toward bonds and capital preservation as college approaches.</p>
+</div>
+<h2>📊 Real Data: Georgia Path2College Enrollment Year Portfolios (2025–2026)</h2>
+<table class="styled-table">
+<thead>
+<tr>
+<th style="color: #ffffff;"><span style="color: #ffffff;">Target Enrollment Year</span></th>
+<th>Child's Approx. Age Now (2026)</th>
+<th>Equity (Stocks)</th>
+<th>Fixed Income (Bonds)</th>
+<th>Capital Preservation</th>
+<th>Risk Level</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2042–2043</strong></td>
+<td>~Newborn–1</td>
+<td style="color: #1d4d2f; font-weight: bold;">80%</td>
+<td>20%</td>
+<td>0%</td>
+<td>🔴 Highest</td>
+</tr>
+<tr>
+<td><strong>2040–2041</strong></td>
+<td>~2–3</td>
+<td style="color: #1d4d2f; font-weight: bold;">78%</td>
+<td>22%</td>
+<td>0%</td>
+<td>🔴 Very High</td>
+</tr>
+<tr>
+<td><strong>2038–2039</strong></td>
+<td>~4–5</td>
+<td style="color: #2e7d32; font-weight: bold;">74%</td>
+<td>26%</td>
+<td>0%</td>
+<td>🟠 High</td>
+</tr>
+<tr>
+<td><strong>2036–2037</strong></td>
+<td>~6–7</td>
+<td style="color: #2e7d32; font-weight: bold;">70.5%</td>
+<td>29.5%</td>
+<td>0%</td>
+<td>🟠 High</td>
+</tr>
+<tr>
+<td><strong>2034–2035</strong></td>
+<td>~8–9</td>
+<td style="color: #8a6508; font-weight: bold;"><span style="color: #202122;">64%</span></td>
+<td>36%</td>
+<td>0%</td>
+<td>🟡 Moderate-High</td>
+</tr>
+<tr>
+<td><strong>2032–2033</strong></td>
+<td>~10–11</td>
+<td style="color: #000000; font-weight: bold;">55.5%</td>
+<td>44.5%</td>
+<td>0%</td>
+<td>🟡 Moderate</td>
+</tr>
+<tr>
+<td><strong>2030–2031</strong></td>
+<td>~12–13</td>
+<td style="color: #b8860b; font-weight: bold;">42.2%</td>
+<td>54.1%</td>
+<td>3.75%</td>
+<td>🟡 Low-Moderate</td>
+</tr>
+<tr>
+<td><strong>2028–2029</strong></td>
+<td>~14–15</td>
+<td style="color: #1a5276; font-weight: bold;">27.5%</td>
+<td>50.1%</td>
+<td>22.5%</td>
+<td>🔵 Low-Moderate</td>
+</tr>
+<tr>
+<td><strong>2026–2027</strong></td>
+<td>~16–17 (College near!)</td>
+<td style="color: #c62828; font-weight: bold;">19.3%</td>
+<td>40.1%</td>
+<td>40.6%</td>
+<td>🟢 Very Low</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size: 12px; color: #888; font-style: italic; margin-top: 4px;">Source: Georgia Path2College 529 Plan (TIAA-managed). Allocations from <a href="https://www.path2college529.com/investment/enrollment-year/" target="_blank" rel="noopener">path2college529.com</a>, effective 2025–2026.</p>
+<h2>📈 Interactive: Watch the Glide Path Move</h2>
+<p style="font-size: 13px; color: #555;">Click any bar to see the full allocation detail.</p>
+<div style="background: #f5fdf6; border: 2px solid var(--dark-green); border-radius: 12px; padding: 24px 28px; margin: 20px 0;">
+<div id="p4-chart" style="display: flex; align-items: flex-end; gap: 5px; height: 180px; margin-bottom: 8px;"></div>
+<div style="display: flex; gap: 20px; margin-top: 8px; flex-wrap: wrap;"><span style="font-size: 12px; display: flex; align-items: center; gap: 5px;"><span style="width: 14px; height: 14px; background: #1d4d2f; border-radius: 2px; display: inline-block;"></span>Equity (Stocks)</span> <span style="font-size: 12px; display: flex; align-items: center; gap: 5px;"><span style="width: 14px; height: 14px; background: #1a5276; border-radius: 2px; display: inline-block;"></span>Fixed Income (Bonds)</span> <span style="font-size: 12px; display: flex; align-items: center; gap: 5px;"><span style="width: 14px; height: 14px; background: #aaa; border-radius: 2px; display: inline-block;"></span>Capital Preservation</span></div>
+<div id="p4-tooltip" style="margin-top: 14px; font-size: 13px; color: #333; min-height: 44px; background: var(--light-green); border-left: 4px solid var(--dark-green); padding: 10px 14px; border-radius: 4px; display: none; line-height: 1.6;"></div>
+</div>
+<h2>🔍 Why Does the Allocation Change So Dramatically?</h2>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0;">
+<div style="background: var(--light-green); border-radius: 8px; padding: 18px; border: 1px solid #a5d6a7;">
+<h3 style="color: var(--dark-green); margin: 0 0 10px 0; font-size: 14px;">🌱 Early Years: Time = Your Superpower</h3>
+<p style="font-size: 13px; color: #333; line-height: 1.7; margin: 0;">With 17+ years to go, the portfolio can be ~80% equity. Even if the market drops 40% in Year 1, there are 16 more years to recover. Staying conservative here is actually the riskier choice — you risk not having enough for tuition.</p>
+</div>
+<div style="background: var(--light-red); border-radius: 8px; padding: 18px; border: 1px solid #ef9a9a;">
+<h3 style="color: #390b0b; margin: 0 0 10px 0; font-size: 14px;">⚠️ Final Years: Protection = Your Priority</h3>
+<p style="font-size: 13px; color: #333; line-height: 1.7; margin: 0;">When college is 1–2 years away, a 40% market crash would be catastrophic — tuition is due in August regardless of what the market does. Capital preservation and bonds won't double your money, but they also won't evaporate.</p>
+</div>
+</div>
+<div class="gold-box">
+<h3>💡 The Key Insight: "Risk" Means Different Things at Different Times</h3>
+<p>For a newborn's Path2College 529: the risky choice is being <strong>too conservative</strong> — you may not accumulate enough for tuition.<br>For a 17-year-old's 529: the risky choice is being <strong>too aggressive</strong> — a market drop right before college bills arrive could mean taking out loans instead.<br><br><strong>Same goal. Same plan. Opposite risk strategy.</strong> That's the power of a glide path managing risk by time horizon.</p>
+</div>
+<h2>💰 Real Dollar Impact: Starting Early vs. Being Too Conservative</h2>
+<div style="background: #fafafa; border: 1px solid var(--border); border-radius: 10px; padding: 22px; margin: 18px 0;">
+<p style="font-size: 13px; color: #333; line-height: 1.7; margin: 0 0 14px 0;">Suppose parents invest <strong>$200/month</strong> into a 529 from birth through age 18 (total contributions: $43,200).</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;">
+<div style="background: var(--dark-green); color: white; border-radius: 8px; padding: 16px; text-align: center;">
+<div style="font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #a8d5b0; margin-bottom: 6px;">Aggressive Equity Track</div>
+<div style="font-size: 24px; font-weight: 900;">~$86,400</div>
+<div style="font-size: 11px; color: #c8e6c9; margin-top: 4px;">~7% avg return (equity-heavy early)</div>
+</div>
+<div style="background: #1a5276; color: white; border-radius: 8px; padding: 16px; text-align: center;">
+<div style="font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #aed6f1; margin-bottom: 6px;">Blended / Moderate Track</div>
+<div style="font-size: 24px; font-weight: 900;">~$72,100</div>
+<div style="font-size: 11px; color: #d6eaf8; margin-top: 4px;">~5.5% avg return (blended)</div>
+</div>
+<div style="background: #784212; color: white; border-radius: 8px; padding: 16px; text-align: center;">
+<div style="font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #f0d9b5; margin-bottom: 6px;">100% Bonds from Birth</div>
+<div style="font-size: 24px; font-weight: 900;">~$57,400</div>
+<div style="font-size: 11px; color: #fdebd0; margin-top: 4px;">~3% avg return (too conservative)</div>
+</div>
+</div>
+<p style="font-size: 12px; color: #888; font-style: italic; margin: 12px 0 0 0;">Estimates based on compound growth assumptions. Actual returns vary. For illustration only.</p>
+</div>
+<h2>✏️ Quick Check</h2>
+<div class="quiz-container" role="group">
+<p><strong>A parent opens a Georgia Path2College 529 when their child is a newborn (enrollment target 2042–2043). What is the approximate equity allocation according to the plan?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">About 50% — always start balanced</button> <button class="quiz-option" onclick="markOption(this,true)">About 80% equity — maximum growth with 17+ years to recover from any downturn</button> <button class="quiz-option" onclick="markOption(this,false)">About 20% equity — safety first for a child's money</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Georgia's Path2College 2042–2043 Enrollment Portfolio holds 80% equity. With 17+ years, the portfolio can absorb market swings and still grow substantially.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The Path2College 2042–43 portfolio is 80% equity and 20% fixed income. Maximum growth is appropriate when you have 17+ years for the market to work in your favor.</div>
+</div>
+<div class="quiz-container" role="group">
+<p><strong>The same child is now 16 and college is in 1–2 years (enrollment target 2026–2027). What does the Path2College glide path look like now?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Still 80% equity — stay aggressive for maximum return</button> <button class="quiz-option" onclick="markOption(this,false)">50% equity, 50% bonds — always stay balanced</button> <button class="quiz-option" onclick="markOption(this,true)">About 19% equity, 40% bonds, 41% capital preservation — protecting what's been built</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> At 16, the portfolio has shifted dramatically. Georgia's Path2College 2026–2027 portfolio is only ~19% equity, with ~40% bonds and ~41% in stable capital preservation.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The 2026–2027 portfolio has ~19% equity, ~40% bonds, ~41% capital preservation. The priority has shifted from growth to capital preservation — tuition is due soon.</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(4)">CONTINUE →</button></div>
+</div>
+<!-- ══ P5: PRACTICE SCENARIOS ══ -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — PRACTICE SCENARIOS" role="region" aria-label="Practice Scenarios">
+<h1>Practice Scenarios: What Would You Do?</h1>
+<div class="green-divider"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 24px;">Apply what you've learned about time horizons, life stages, and the glide path. Read each scenario and choose the best investment strategy.</p>
+<div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px;">
+<div style="display: flex; flex-wrap: wrap;">
+<div style="flex: 1; min-width: 200px; max-width: 280px;"><img src="https://images.unsplash.com/photo-1596510914965-9ae08acae566?q=80&amp;w=600" alt="Happy new parents with newborn baby" style="width: 100%; height: 100%; min-height: 180px; object-fit: cover; display: block;"></div>
+<div style="flex: 2; min-width: 280px; padding: 0;">
+<div class="quiz-container" style="border: none; border-radius: 0; margin: 0; background: white;">
+<p style="margin: 0 0 6px 0; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: var(--dark-green);">Scenario 1 — The New Parent</p>
+<p><strong>Peter and Denise just had their first child. They open a Georgia Path2College 529 and plan to use it for college in 17+ years. Which portfolio makes the most sense right now?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">100% money market — they can't afford to lose any of it</button> <button class="quiz-option" onclick="markOption(this,true)">~80% equity — the 17+ year time horizon allows full recovery from market dips</button> <button class="quiz-option" onclick="markOption(this,false)">50% equity, 50% bonds — always split evenly to be safe</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> With 17+ years to grow, cash barely keeps pace with inflation. Georgia's Path2College data shows ~80% equity is standard for newborn accounts.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Georgia's Path2College 2042–43 Enrollment Portfolio holds 80% equity for newborns. 17+ years gives ample time to recover from any downturn.</div>
+</div>
+</div>
+</div>
+</div>
+<div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px;">
+<div style="display: flex; flex-wrap: wrap;">
+<div style="flex: 1; min-width: 200px; max-width: 280px;"><img src="https://images.unsplash.com/photo-1759852692971-a2abc6799cbd?q=80&amp;w=600" alt="College campus" style="width: 100%; height: 100%; min-height: 180px; object-fit: cover; display: block;"></div>
+<div style="flex: 2; min-width: 280px; padding: 0;">
+<div class="quiz-container" style="border: none; border-radius: 0; margin: 0; background: white;">
+<p style="margin: 0 0 6px 0; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #1a5276;">Scenario 2 — College is Next Year</p>
+<p><strong>Same family — the child is now 17. Tuition is due in 12 months. What should the Path2College 529 portfolio look like now?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Still 80% equity — markets usually go up</button> <button class="quiz-option" onclick="markOption(this,false)">50% equity, 50% bonds</button> <button class="quiz-option" onclick="markOption(this,true)">~19% equity, ~40% bonds, ~41% capital preservation — protecting accumulated savings</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> With tuition due in 12 months, there's no time to recover from a market crash. Georgia's Path2College 2026–27 enrollment portfolio is only ~19% equity.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> With college one year away, protecting accumulated savings takes priority. ~19% equity, ~40% bonds, ~41% capital preservation.</div>
+</div>
+</div>
+</div>
+</div>
+<div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px;">
+<div style="display: flex; flex-wrap: wrap;">
+<div style="flex: 1; min-width: 200px; max-width: 280px;"><img src="https://images.unsplash.com/photo-1634522612758-9b7573b8de55?" alt="Professional woman in her 60s" style="width: 100%; height: 100%; min-height: 180px; object-fit: cover; display: block;"></div>
+<div style="flex: 2; min-width: 280px; padding: 0;">
+<div class="quiz-container" style="border: none; border-radius: 0; margin: 0; background: white;">
+<p style="margin: 0 0 6px 0; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #922b21;">Scenario 3 — The Pre-Retiree</p>
+<p><strong>Kayla is 63 and plans to retire at 65. She currently has 80% of her retirement savings in stocks. What should she do?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Keep 80% stocks — she needs the returns for a 25-year retirement</button> <button class="quiz-option" onclick="markOption(this,true)">Gradually shift toward 40–50% stocks over the next 2–5 years to reduce sequence-of-returns risk</button> <button class="quiz-option" onclick="markOption(this,false)">Move everything to cash — she can't afford any losses</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Staying at 80% stocks exposes her to the "retirement risk zone." 100% cash loses to inflation over 25 years.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Kayla is in the critical 5-year pre-retirement window. Gradually reducing to 40–50% stocks protects against sequence-of-returns risk while still fighting inflation.</div>
+</div>
+</div>
+</div>
+</div>
+<div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px;">
+<div style="display: flex; flex-wrap: wrap;">
+<div style="flex: 1; min-width: 200px; max-width: 280px;"><img src="https://plus.unsplash.com/premium_photo-1664476330653-3860e7244f0c?q=80&amp;w=600" alt="Retired older man" style="width: 100%; height: 100%; min-height: 180px; object-fit: cover; display: block;"></div>
+<div style="flex: 2; min-width: 280px; padding: 0;">
+<div class="quiz-container" style="border: none; border-radius: 0; margin: 0; background: white;">
+<p style="margin: 0 0 6px 0; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #4a235a;">Scenario 4 — The 72-Year-Old</p>
+<p><strong>Walter is 72, retired, and living off his portfolio. A friend tips him on a "hot" individual stock. Should he invest a large chunk?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Yes — high risk means high return, and he needs growth to beat inflation</button> <button class="quiz-option" onclick="markOption(this,false)">Yes — move to Tier 5 of the pyramid for maximum gains</button> <button class="quiz-option" onclick="markOption(this,true)">No — at 72 with no replacement income, a major loss would be unrecoverable</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Walter can't go back to work for 10 years to rebuild a bad bet. Speculative individual stocks are inappropriate at this stage.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Walter should maintain diversified equities (30–40%) to fight inflation, but individual speculative bets are inappropriate with no earned income to replenish losses.</div>
+</div>
+</div>
+</div>
+</div>
+<div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px;">
+<div style="display: flex; flex-wrap: wrap;">
+<div style="flex: 1; min-width: 200px; max-width: 280px;"><img src="https://images.unsplash.com/photo-1668732038385-1717f3c72b6d?q=80&amp;w=600" alt="Woman in her 40s" style="width: 100%; height: 100%; min-height: 180px; object-fit: cover; display: block;"></div>
+<div style="flex: 2; min-width: 280px; padding: 0;">
+<div class="quiz-container" style="border: none; border-radius: 0; margin: 0; background: white;">
+<p style="margin: 0 0 6px 0; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #784212;">Scenario 5 — The Late Starter</p>
+<p><strong>Diane is 45 and just started saving for retirement. She wants to put everything in high-risk stocks to "catch up fast." Is this wise?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Yes — she needs the highest possible return to make up for lost time</button> <button class="quiz-option" onclick="markOption(this,true)">Partially — Tier 3–4 diversified index funds are appropriate, but Tier 5 speculative assets are not</button> <button class="quiz-option" onclick="markOption(this,false)">No — at 45 it's too late; she should only use savings accounts</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Speculative assets are how late starters lose everything. She still has ~20 years — enough for Tier 3–4 diversified index funds to grow substantially.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Diane has ~20 years. Diversified stock index funds (Tier 3–4) are appropriate. Tier 5 speculation risks losing it all.</div>
+</div>
+</div>
+</div>
+</div>
+<div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px;">
+<div style="display: flex; flex-wrap: wrap;">
+<div style="flex: 1; min-width: 200px; max-width: 280px;"><img src="https://images.unsplash.com/photo-1607530998858-f511baedb96c?q=80&amp;w=600" alt="Young professional" style="width: 100%; height: 100%; min-height: 180px; object-fit: cover; display: block;"></div>
+<div style="flex: 2; min-width: 280px; padding: 0;">
+<div class="quiz-container" style="border: none; border-radius: 0; margin: 0; background: white;">
+<p style="margin: 0 0 6px 0; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #1f618d;">Scenario 6 — The New Graduate</p>
+<p><strong>Jordan is 25 and just started her first full-time job. Retirement is about 40 years away. Which investment approach is most appropriate?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Keep all savings in a checking account to avoid risk</button> <button class="quiz-option" onclick="markOption(this,true)">Invest primarily in diversified stock index funds (Tier 3–4) for long-term growth</button> <button class="quiz-option" onclick="markOption(this,false)">Put everything into speculative cryptocurrencies and meme stocks</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Jordan's long time horizon allows riding out market ups and downs. Keeping everything in cash limits growth.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> With roughly 40 years until retirement, Jordan can take full advantage of long-term market growth through diversified stock index funds.</div>
+</div>
+</div>
+</div>
+</div>
+<div style="border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 28px;">
+<div style="display: flex; flex-wrap: wrap;">
+<div style="flex: 1; min-width: 200px; max-width: 280px;"><img src="https://plus.unsplash.com/premium_photo-1708275672423-837db6d3d700?q=80&amp;w=600" alt="Middle-aged professional" style="width: 100%; height: 100%; min-height: 180px; object-fit: cover; display: block;"></div>
+<div style="flex: 2; min-width: 280px; padding: 0;">
+<div class="quiz-container" style="border: none; border-radius: 0; margin: 0; background: white;">
+<p style="margin: 0 0 6px 0; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; color: #196f3d;">Scenario 7 — Mid-Career Planning</p>
+<p><strong>Marcus is 40 years old and plans to retire at age 65. He has some retirement savings already. Which strategy best fits his situation?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Move all investments into savings accounts because retirement is getting closer</button> <button class="quiz-option" onclick="markOption(this,true)">Maintain a diversified portfolio, balancing growth and risk as retirement approaches</button> <button class="quiz-option" onclick="markOption(this,false)">Put everything into speculative investments to maximize gains before retirement</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Marcus still has about 25 years until retirement. Going entirely to cash sacrifices growth, while speculation could jeopardize savings.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> With about 25 years remaining, Marcus needs growth but should manage risk carefully. A diversified portfolio provides balance.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(5)">CONTINUE →</button></div>
+</div>
+<!-- ══ P6: KNOWLEDGE CHECK ══ -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="green-divider"></div>
+<p style="font-style: italic; color: #555; margin-bottom: 24px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group">
+<p><strong>1. In general, what is the relationship between risk and expected return?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Higher risk always guarantees higher returns</button> <button class="quiz-option" onclick="markOption(this,true)">Higher expected returns are generally associated with higher risk of loss</button> <button class="quiz-option" onclick="markOption(this,false)">Lower risk investments always earn the most over time</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Higher risk means a greater <em>chance</em> of higher returns — not a guarantee.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The risk-return trade-off is fundamental: investors accept higher risk in exchange for the <em>potential</em> of higher returns.</div>
+</div>
+<div class="quiz-container" role="group">
+<p><strong>2. According to the investment pyramid, what should you do BEFORE investing in stocks or mutual funds?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Find a high-performing stock and invest everything in it</button> <button class="quiz-option" onclick="markOption(this,true)">Build a foundation of FDIC-insured savings first</button> <button class="quiz-option" onclick="markOption(this,false)">Skip the lower tiers to maximize returns</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The investment pyramid is built from the bottom up.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The pyramid's foundation — FDIC-insured savings accounts — should be established first.</div>
+</div>
+<div class="quiz-container" role="group">
+<p><strong>3. A CD at the bank earns 1.5% interest, but this year inflation is running at 3%. What is the investor's primary concern?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Capital-Loss Risk — they will lose their principal</button> <button class="quiz-option" onclick="markOption(this,false)">Default Risk — the bank may not pay back the money</button> <button class="quiz-option" onclick="markOption(this,true)">Inflation Risk — their purchasing power is shrinking despite earning interest</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> CDs are FDIC-insured so there's no capital-loss or default risk. 3% inflation outpaces the 1.5% return.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> When inflation outpaces your investment return, your real purchasing power erodes. This is <strong>inflation risk</strong>.</div>
+</div>
+<div class="quiz-container" role="group">
+<p><strong>4. You invest $50,000 in a rental property. A financial emergency forces you to sell within a week. What risk does this illustrate?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Inflation Risk</button> <button class="quiz-option" onclick="markOption(this,false)">Capital-Loss Risk</button> <button class="quiz-option" onclick="markOption(this,false)">Default Risk</button> <button class="quiz-option" onclick="markOption(this,true)">Liquidity Risk</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The core issue is the inability to convert the asset to cash quickly.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Real estate can't be sold instantly. Rushing a sale may mean accepting a lower price — classic <strong>liquidity risk</strong>.</div>
+</div>
+<div class="quiz-container" role="group">
+<p><strong>5. Which of these investment options sits at the FOUNDATION (lowest risk) of the investment pyramid?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Individual stocks</button> <button class="quiz-option" onclick="markOption(this,false)">Corporate bonds</button> <button class="quiz-option" onclick="markOption(this,true)">FDIC-insured savings account</button> <button class="quiz-option" onclick="markOption(this,false)">Diversified mutual funds</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Stocks, bonds, and mutual funds all carry more risk than an FDIC-insured account.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> FDIC-insured savings accounts are the pyramid's foundation — principal protected up to $250,000.</div>
+</div>
+<div class="quiz-container" role="group">
+<p><strong>6. Georgia's Path2College 529 Enrollment Portfolio for a child entering college in 2042–2043 holds 80% equity. Why is such a high allocation appropriate here?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Because stocks never lose value over any time period</button> <button class="quiz-option" onclick="markOption(this,true)">Because the 17+ year time horizon provides enough time to recover from market downturns and still generate strong growth</button> <button class="quiz-option" onclick="markOption(this,false)">Because bonds and capital preservation are banned in 529 plans</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Stocks absolutely can lose value in the short term — but with 17+ years, the portfolio has time to recover.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The long time horizon is the key. This is the exact logic behind the glide path — high risk early, low risk near the goal.</div>
+</div>
+<div class="quiz-container" role="group">
+<p><strong>7. Why should a retiree at age 70 still keep some stocks (30–40%) in their portfolio, rather than switching entirely to bonds and cash?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">To try to get rich quickly and leave a larger inheritance</button> <button class="quiz-option" onclick="markOption(this,true)">To protect against inflation eroding purchasing power over a 20–30 year retirement</button> <button class="quiz-option" onclick="markOption(this,false)">Because bonds are riskier than stocks for retirees</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> A 70-year-old may live another 20–30 years. 100% bonds/cash earning 2–3% loses to 3–4% inflation over time.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Retirements can last 25–30 years. A modest 30–40% stock allocation provides enough growth to combat inflation without undue risk.</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(6)">CONTINUE →</button></div>
+</div>
+<!-- ══ P7: CREDITS ══ -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — CREDITS" role="region" aria-label="Credits">
+<h1>Credits</h1>
+<div class="green-divider"></div>
+<p style="font-size: 14px; color: #333; line-height: 1.7;">This module is curated from Federal Reserve Education resources by Shelby Frost, Ph.D, Clinical Professor, Georgia State University; Sam Kim, Ph.D, Clinical Assistant Professor, Georgia State University; and Ngoc Vo, Ph.D, Georgia State University.</p>
+<ul class="citations-list">
+<li><a href="https://www.dallasfed.org/-/media/microsites/cd/wealth/online/ch3.html" target="_blank" rel="noopener"><em>Building Wealth: A Beginner's Guide — Chapter 3: Save and Invest</em> — Federal Reserve Bank of Dallas</a></li>
+<li><a href="https://www.treasurydirect.gov" target="_blank" rel="noopener">TreasuryDirect.gov — U.S. Department of the Treasury</a></li>
+<li><a href="https://www.path2college529.com/investment/enrollment-year/" target="_blank" rel="noopener">Georgia Path2College 529 Plan — Enrollment Year Investment Portfolios (TIAA-managed). Effective 2025–2026.</a></li>
+<li><a href="https://ost.georgia.gov/georgias-529-college-savings" target="_blank" rel="noopener">Georgia Path2College 529 Plan — Georgia Office of the State Treasurer</a></li>
+<li><a href="https://www.schwab.com/learn/story/timing-matters-understanding-sequence-returns-risk" target="_blank" rel="noopener">Sequence-of-Returns Risk — Charles Schwab, 2026</a></li>
+<li><a href="https://www.savingforcollege.com/article/investment-time-horizon" target="_blank" rel="noopener">Investment Time Horizon and 529 Age-Based Glide Paths — SavingForCollege.com</a></li>
+</ul>
+<h2 style="margin: 32px 0 12px 0; color: var(--dark-green); font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Multimedia Credits</h2>
+<ul class="citations-list">
+<li><span class="cite-label">IMAGES</span>All photographs — Unsplash.com (free license)</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" disabled="disabled" style="opacity: 0.3; cursor: default;">END OF COURSE</button></div>
+</div>
+</main></div>
+<p><script>
+// ══════════════════════════════════════════════
+//  COURSE NAVIGATION
+// ══════════════════════════════════════════════
+const PAGES = [
+  { label: 'Introduction' },
+  { label: 'Risk and Return' },
+  { label: 'The Investment Pyramid' },
+  { label: 'Risk Across Your Lifetime' },
+  { label: '529: A Real-World Glide Path' },
+  { label: 'Practice Scenarios' },
+  { label: 'Knowledge Check' },
+  { label: 'Credits' },
+];
+
+let highestUnlocked = 0, currentPage = 0, sidebarOpen = false;
+
+function isEmbedded() { try { return window.self !== window.top; } catch(e) { return true; } }
+
+function toggleSidebar() {
+  sidebarOpen = !sidebarOpen;
+  document.getElementById('course-sidebar').classList.toggle('collapsed', !sidebarOpen);
+  document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebarOpen);
+}
+
+function updateTopNavButtons() {
+  document.getElementById('top-back-btn').disabled = currentPage === 0;
+  document.getElementById('top-forward-btn').disabled = currentPage >= highestUnlocked;
+  document.getElementById('top-nav-counter').textContent = 'Page ' + (currentPage + 1) + ' of ' + PAGES.length;
+}
+
+function goBack()    { if (currentPage > 0) showPage(currentPage - 1); }
+function goForward() { if (currentPage < highestUnlocked) showPage(currentPage + 1); }
+
+function buildTOC() {
+  const toc = document.getElementById('toc-list');
+  toc.innerHTML = '';
+  PAGES.forEach((p, i) => {
+    const li = document.createElement('li');
+    li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+    li.setAttribute('role', 'listitem');
+    const left = document.createElement('div'); left.className = 'toc-item-left';
+    const ico = document.createElement('span'); ico.className = 'toc-icon'; ico.textContent = '≡';
+    const name = document.createElement('span'); name.textContent = p.label;
+    left.appendChild(ico); left.appendChild(name);
+    const right = document.createElement('div'); right.className = 'locked-tooltip';
+    const radio = document.createElement('div'); radio.className = 'toc-radio';
+    if (i < highestUnlocked) radio.classList.add('done');
+    else if (i === highestUnlocked) radio.classList.add('current');
+    right.appendChild(radio);
+    if (i > highestUnlocked) {
+      const badge = document.createElement('div'); badge.className = 'locked-badge';
+      badge.textContent = 'Lessons must be completed in order'; right.appendChild(badge);
+    }
+    li.appendChild(left); li.appendChild(right);
+    if (i <= highestUnlocked) {
+      li.onclick = () => { document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+      li.setAttribute('tabindex', '0');
+      li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') li.click(); };
+    } else { li.setAttribute('aria-disabled', 'true'); }
+    toc.appendChild(li);
+  });
+}
+
+function buildSidebar(idx) {
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = '';
+  PAGES.forEach((p, i) => {
+    const li = document.createElement('li');
+    li.className = 'nav-item' + (i === idx ? ' active' : '') + (i > highestUnlocked ? ' locked-nav' : '');
+    const span = document.createElement('span'); span.textContent = '≡ ' + p.label;
+    const circle = document.createElement('div');
+    circle.className = 'circle' + (i < idx ? ' done' : i === idx ? ' current' : '');
+    li.appendChild(span); li.appendChild(circle);
+    if (i <= highestUnlocked) { li.style.cursor = 'pointer'; li.onclick = () => showPage(i); }
+    nav.appendChild(li);
+  });
+}
+
+function showPage(idx) {
+  currentPage = idx;
+  document.querySelectorAll('.editable-block').forEach(b => b.classList.remove('active'));
+  document.getElementById('p' + idx).classList.add('active');
+  const pct = Math.round(((idx + 1) / PAGES.length) * 100);
+  document.getElementById('master-progress').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = pct + '% COMPLETE';
+  document.getElementById('progress-bar').setAttribute('aria-valuenow', pct);
+  buildSidebar(idx);
+  updateTopNavButtons();
+  document.getElementById('main-content').scrollTop = 0;
+  document.getElementById('main-content').focus();
+}
+
+function advancePage(idx) {
+  const next = idx + 1;
+  if (next >= PAGES.length) return;
+  if (next > highestUnlocked) highestUnlocked = next;
+  buildTOC();
+  showPage(next);
+}
+
+function startCourse() {
+  document.getElementById('landing-page').classList.add('hidden');
+  showPage(0);
+}
+
+// ══════════════════════════════════════════════
+//  QUIZ
+// ══════════════════════════════════════════════
+function markOption(el, isCorrect) {
+  const c = el.closest('.quiz-container');
+  if (c.querySelector('.correct')) return;
+  c.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('wrong'));
+  c.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+  el.classList.add(isCorrect ? 'correct' : 'wrong');
+  const fb = c.querySelector('.quiz-feedback[data-type="' + (isCorrect ? 'correct' : 'wrong') + '"]');
+  if (fb) fb.classList.add('show');
+}
+
+// ══════════════════════════════════════════════
+//  DRAG & DROP — fully rewritten
+// ══════════════════════════════════════════════
+const DD_TERMS = ['Savings Account', 'U.S. Treasury Bond', 'Mutual Fund', 'Individual Stock', 'Stock Options'];
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// --- State ---
+let activeDragTerm = null;   // the term string currently being dragged
+let activeTermEl   = null;   // the .dd-term DOM element
+
+// --- Build pool ---
+function buildDDTerms(poolId) {
+  const pool = document.getElementById(poolId);
+  if (!pool) return;
+  pool.querySelectorAll('.dd-term').forEach(el => el.remove());
+  shuffle(DD_TERMS).forEach(term => {
+    const el = document.createElement('div');
+    el.className = 'dd-term';
+    el.draggable = true;
+    el.dataset.term = term;
+    el.textContent = term;
+    pool.appendChild(el);
+  });
+}
+
+// --- Mouse/pointer drag (HTML5 DnD) ---
+document.addEventListener('dragstart', e => {
+  const t = e.target.closest('.dd-term');
+  if (!t || t.classList.contains('used')) { e.preventDefault(); return; }
+  activeDragTerm = t.dataset.term;
+  activeTermEl   = t;
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', t.dataset.term);
+  setTimeout(() => t.classList.add('dragging'), 0);
+});
+
+document.addEventListener('dragend', () => {
+  if (activeTermEl) activeTermEl.classList.remove('dragging');
+});
+
+// Attach dragover / drop to each drop zone after DOM is ready
+function initDropZones() {
+  document.querySelectorAll('.dd-drop').forEach(drop => {
+    drop.addEventListener('dragover', e => {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      drop.classList.add('over');
+    });
+    drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+    drop.addEventListener('drop', e => {
+      e.preventDefault();
+      drop.classList.remove('over');
+      const term = e.dataTransfer.getData('text/plain') || activeDragTerm;
+      if (!term) return;
+      placeTerm(drop, term, activeTermEl);
+      activeDragTerm = null;
+      activeTermEl   = null;
+    });
+  });
+}
+
+function placeTerm(dropEl, term, sourceEl) {
+  // If this drop zone already has a term, return it to the pool
+  const prev = dropEl.dataset.placed;
+  if (prev) {
+    const prevEl = document.querySelector('#dd1-pool .dd-term[data-term="' + CSS.escape(prev) + '"]');
+    if (prevEl) prevEl.classList.remove('used');
+  }
+  // Mark source as used
+  if (sourceEl) {
+    sourceEl.classList.add('used');
+  } else {
+    // find by term name in case sourceEl isn't available (touch)
+    const el = document.querySelector('#dd1-pool .dd-term[data-term="' + CSS.escape(term) + '"]');
+    if (el) el.classList.add('used');
+  }
+  dropEl.textContent = term;
+  dropEl.dataset.placed = term;
+  dropEl.classList.add('has-item');
+  dropEl.classList.remove('correct', 'wrong');
+}
+
+// --- Touch drag (pointer events) ---
+const ghost = document.getElementById('dd-touch-ghost');
+let touchDragging = null;
+let touchTerm     = null;
+
+document.addEventListener('touchstart', e => {
+  const t = e.target.closest('.dd-term');
+  if (!t || t.classList.contains('used')) return;
+  touchDragging = t;
+  touchTerm     = t.dataset.term;
+  t.classList.add('dragging');
+  ghost.textContent = touchTerm;
+  ghost.style.display = 'block';
+  const touch = e.touches[0];
+  ghost.style.left = touch.clientX + 'px';
+  ghost.style.top  = touch.clientY + 'px';
+}, { passive: true });
+
+document.addEventListener('touchmove', e => {
+  if (!touchDragging) return;
+  e.preventDefault();
+  const touch = e.touches[0];
+  ghost.style.left = touch.clientX + 'px';
+  ghost.style.top  = touch.clientY + 'px';
+  // highlight drop zone under finger
+  ghost.style.display = 'none';
+  const el = document.elementFromPoint(touch.clientX, touch.clientY);
+  ghost.style.display = 'block';
+  document.querySelectorAll('.dd-drop').forEach(d => d.classList.remove('over'));
+  const dropTarget = el && el.closest('.dd-drop');
+  if (dropTarget) dropTarget.classList.add('over');
+}, { passive: false });
+
+document.addEventListener('touchend', e => {
+  if (!touchDragging) return;
+  ghost.style.display = 'none';
+  touchDragging.classList.remove('dragging');
+  document.querySelectorAll('.dd-drop').forEach(d => d.classList.remove('over'));
+
+  const touch = e.changedTouches[0];
+  ghost.style.display = 'none';
+  const el = document.elementFromPoint(touch.clientX, touch.clientY);
+  const dropTarget = el && el.closest('.dd-drop');
+  if (dropTarget && touchTerm) {
+    placeTerm(dropTarget, touchTerm, touchDragging);
+  }
+  touchDragging = null;
+  touchTerm     = null;
+}, { passive: true });
+
+// --- Check & Reset ---
+function ddCheck(id) {
+  const drops = document.getElementById(id).querySelectorAll('.dd-drop');
+  let correct = 0;
+  drops.forEach(d => {
+    d.classList.remove('correct', 'wrong');
+    if (d.dataset.placed) {
+      const isCorrect = d.dataset.placed === d.dataset.answer;
+      d.classList.add(isCorrect ? 'correct' : 'wrong');
+      if (isCorrect) correct++;
+    }
+  });
+  const fb = document.getElementById(id + '-feedback');
+  if (correct === drops.length) {
+    fb.style.color = '#2e7d32';
+    fb.textContent = '✓ Perfect! All ' + drops.length + ' correct.';
+  } else {
+    fb.style.color = '#c62828';
+    fb.textContent = correct + ' of ' + drops.length + ' correct. Fix the red boxes and try again.';
+  }
+}
+
+function ddReset(id) {
+  document.getElementById(id).querySelectorAll('.dd-drop').forEach(d => {
+    d.classList.remove('correct', 'wrong', 'has-item');
+    d.textContent = 'Drop here';
+    delete d.dataset.placed;
+  });
+  buildDDTerms(id + '-pool');
+  document.getElementById(id + '-feedback').textContent = '';
+}
+
+// ══════════════════════════════════════════════
+//  GLIDE PATH CHART (P3)
+// ══════════════════════════════════════════════
+function buildGlideChart() {
+  const data = [
+    { label: 'Ages 0–3\n(529)', stocks: 80, bonds: 20, cash: 0, note: 'Path2College 529: ~80% equity for maximum long-term growth. 17+ years to recover from any downturn.' },
+    { label: 'Ages 8–9\n(529)', stocks: 64, bonds: 36, cash: 0, note: 'Path2College 529: ~64% equity, 36% bonds. Growth still dominant but glide path has begun.' },
+    { label: 'Ages 14–15\n(529)', stocks: 27, bonds: 50, cash: 22, note: 'Path2College 529: ~27% equity, 50% bonds, 22% capital preservation. Protecting saved funds.' },
+    { label: 'Ages 16–17\n(529)', stocks: 19, bonds: 40, cash: 41, note: 'Path2College 529: ~19% equity, 40% bonds, 41% capital preservation. Protecting against last-minute crashes.' },
+    { label: 'Ages 20s–30s\n(Retirement)', stocks: 90, bonds: 10, cash: 0, note: 'Early career retirement saving. 30+ years to grow. 80–90% stocks appropriate.' },
+    { label: 'Ages 40s\n(Retirement)', stocks: 70, bonds: 25, cash: 5, note: 'Mid-career. Rule of 110: 65% stocks at age 45. Gradually introducing more bonds.' },
+    { label: 'Age 55–60\n(Pre-Retire)', stocks: 50, bonds: 38, cash: 12, note: 'Approaching the "Retirement Risk Zone." Reduce stock exposure to ~50%.' },
+    { label: 'Age 65\n(Retire)', stocks: 40, bonds: 45, cash: 15, note: 'At retirement. ~40% stocks to fight inflation over a 25-year retirement.' },
+    { label: 'Age 75+\n(Late Retire)', stocks: 30, bonds: 50, cash: 20, note: 'Late retirement. 30–35% stocks still needed to prevent inflation eroding purchasing power.' },
+  ];
+  const wrap = document.getElementById('glide-chart');
+  const tooltip = document.getElementById('glide-tooltip');
+  if (!wrap || !tooltip) return;
+  data.forEach(d => {
+    const col = document.createElement('div');
+    col.style.cssText = 'flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;';
+    const barWrap = document.createElement('div');
+    barWrap.style.cssText = 'width:100%;display:flex;flex-direction:column;gap:1px;height:160px;justify-content:flex-end;';
+    [
+      { val: d.stocks, color: '#1d4d2f' },
+      { val: d.bonds,  color: '#1a5276' },
+      { val: d.cash,   color: '#aaa' },
+    ].forEach(s => {
+      if (!s.val) return;
+      const seg = document.createElement('div');
+      const h = Math.round((s.val / 100) * 160);
+      seg.style.cssText = 'height:' + h + 'px;background:' + s.color + ';border-radius:2px;';
+      barWrap.appendChild(seg);
+    });
+    const lbl = document.createElement('div');
+    lbl.style.cssText = 'font-size:10px;color:#555;text-align:center;white-space:pre;line-height:1.3;margin-top:6px;';
+    lbl.textContent = d.label;
+    col.appendChild(barWrap);
+    col.appendChild(lbl);
+    col.addEventListener('mouseenter', () => {
+      tooltip.style.display = 'block';
+      tooltip.innerHTML = '<strong>' + d.label.replace('\n', ' ') + '</strong>: ' + d.stocks + '% Stocks &nbsp;|&nbsp; ' + d.bonds + '% Bonds &nbsp;|&nbsp; ' + d.cash + '% Cash<br><span style="font-size:12px;color:#444;">' + d.note + '</span>';
+    });
+    col.addEventListener('mouseleave', () => { tooltip.style.display = 'none'; });
+    wrap.appendChild(col);
+  });
+}
+
+// ══════════════════════════════════════════════
+//  P4 CHART
+// ══════════════════════════════════════════════
+function buildP4Chart() {
+  const p4data = [
+    { label: '2042–43\n(Age 0–1)', equity: 80,   bonds: 20,   cash: 0 },
+    { label: '2040–41\n(Age 2–3)', equity: 78,   bonds: 22,   cash: 0 },
+    { label: '2038–39\n(Age 4–5)', equity: 74,   bonds: 26,   cash: 0 },
+    { label: '2036–37\n(Age 6–7)', equity: 70.5, bonds: 29.5, cash: 0 },
+    { label: '2034–35\n(Age 8–9)', equity: 64,   bonds: 36,   cash: 0 },
+    { label: '2032–33\n(Age 10–11)', equity: 55.5, bonds: 44.5, cash: 0 },
+    { label: '2030–31\n(Age 12–13)', equity: 42.2, bonds: 54.1, cash: 3.75 },
+    { label: '2028–29\n(Age 14–15)', equity: 27.5, bonds: 50.1, cash: 22.5 },
+    { label: '2026–27\n(Age 16–17)', equity: 19.3, bonds: 40.1, cash: 40.6 },
+  ];
+  const chart = document.getElementById('p4-chart');
+  const tip   = document.getElementById('p4-tooltip');
+  if (!chart || !tip) return;
+  p4data.forEach(d => {
+    const col = document.createElement('div');
+    col.style.cssText = 'flex:1;display:flex;flex-direction:column;align-items:center;cursor:pointer;';
+    const bw = document.createElement('div');
+    bw.style.cssText = 'width:100%;display:flex;flex-direction:column;gap:1px;height:160px;justify-content:flex-end;';
+    [
+      { val: d.equity, color: '#1d4d2f' },
+      { val: d.bonds,  color: '#1a5276' },
+      { val: d.cash,   color: '#aaa' },
+    ].forEach(s => {
+      if (!s.val) return;
+      const seg = document.createElement('div');
+      seg.style.cssText = 'height:' + Math.round((s.val / 100) * 160) + 'px;background:' + s.color + ';border-radius:2px;';
+      bw.appendChild(seg);
+    });
+    const lbl = document.createElement('div');
+    lbl.style.cssText = 'font-size:9px;color:#555;text-align:center;white-space:pre;line-height:1.3;margin-top:5px;';
+    lbl.textContent = d.label;
+    col.appendChild(bw);
+    col.appendChild(lbl);
+    col.addEventListener('click', () => {
+      tip.style.display = 'block';
+      tip.innerHTML = '<strong>' + d.label.replace('\n', ' ') + '</strong><br>Equity: <strong>' + d.equity + '%</strong> &nbsp;|&nbsp; Bonds: <strong>' + d.bonds + '%</strong> &nbsp;|&nbsp; Capital Preservation: <strong>' + d.cash + '%</strong>';
+    });
+    chart.appendChild(col);
+  });
+}
+
+// ══════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════
+document.body.classList.add('student-mode');
+buildTOC();
+buildSidebar(0);
+updateTopNavButtons();
+buildDDTerms('dd1-pool');
+initDropZones();
+buildGlideChart();
+buildP4Chart();
+
+if (!isEmbedded()) {
+  sidebarOpen = true;
+  document.getElementById('course-sidebar').classList.remove('collapsed');
+  document.getElementById('sidebar-toggle').setAttribute('aria-expanded', 'true');
+} else {
+  document.getElementById('course-sidebar').classList.add('collapsed');
+}
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

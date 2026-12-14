@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>On the Move: Renting Basics</title>
+  <style>
+    :root {
+      --green-dark:#1d4d2f;--green-accent:#2e7d32;--green-light:#e8f5e9;
+      --blue-dark:#1a5276;--amber-dark:#7d6608;--purple-dark:#6c3483;
+      --red:#c62828;--red-light:#ffcdd2;--sidebar-w:320px;--border:#e0e0e0;
+    }
+    *,*::before,*::after{box-sizing:border-box;}
+    body,html{margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;}
+    p,span,li{font-size:18px!important;line-height:1.7;}
+    .skip-link{position:absolute;top:-40px;left:0;background:var(--green-dark);color:white;padding:8px 16px;z-index:99999;font-size:14px;border-radius:0 0 4px 0;text-decoration:none;}
+    .skip-link:focus{top:0;}
+    #landing-page{background:white;display:flex;flex-direction:column;}
+    #landing-page.hidden{display:none!important;}
+    .hero-section{display:flex;min-height:380px;}
+    .hero-left{background:var(--green-dark);color:white;width:50%;padding:60px;display:flex;flex-direction:column;justify-content:center;}
+    .hero-left h1{font-size:36px;line-height:1.15;margin:0 0 10px 0;}
+    .hero-left p{font-size:13px;color:#d4e8da;margin:0 0 28px 0;}
+    .hero-right{width:50%;min-height:200px;background:url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1200') center/cover;}
+    .landing-toc-area{padding:50px 60px;max-width:780px;margin:0 auto;width:100%;}
+    .landing-toc-area>em{display:block;text-align:center;font-size:13px;color:#666;margin-top:-20px;margin-bottom:30px;}
+    .author-block{text-align:center;margin-bottom:24px;}
+    .author-block p{font-size:15px;line-height:1.5;color:#333;margin:2px 0;}
+    .author-block .module-desc{margin-top:12px;font-size:15px;line-height:1.7;color:#333;}
+    .toc-list{list-style:none;padding:0;margin:0;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+    .toc-item{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--border);font-size:14px;color:#555;background:white;cursor:default;user-select:none;}
+    .toc-item:last-child{border-bottom:none;}
+    .toc-item.unlocked{cursor:pointer;color:#222;}
+    .toc-item.unlocked:hover{background:var(--green-light);}
+    .toc-item-left{display:flex;align-items:center;gap:12px;}
+    .toc-icon{font-size:16px;width:20px;text-align:center;}
+    .toc-radio{width:18px;height:18px;border:2px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .toc-radio.done{background:var(--green-accent);border-color:var(--green-accent);}
+    .toc-radio.done::after{content:'✓';color:white;font-size:10px;font-weight:bold;}
+    .toc-radio.current{border-color:var(--green-accent);}
+    .locked-tooltip{position:relative;display:inline-block;}
+    .locked-badge{background:#333;color:white;font-size:11px;padding:4px 10px;border-radius:4px;white-space:nowrap;display:none;position:absolute;right:30px;top:-30px;z-index:10;}
+    .locked-badge::after{content:'';position:absolute;bottom:-5px;right:10px;border:5px solid transparent;border-top-color:#333;}
+    .toc-item:not(.unlocked):hover .locked-badge{display:block;}
+    .start-btn{background:white;color:var(--green-dark);border:none;padding:11px 28px;border-radius:25px;font-weight:bold;cursor:pointer;font-size:14px;text-transform:uppercase;width:fit-content;}
+    .start-btn:hover{background:#e8f5e9;}
+    .dashboard{display:flex;width:100%;}
+    aside{width:var(--sidebar-w);min-width:var(--sidebar-w);background:#f9f9f9;border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;transition:width .3s ease,min-width .3s ease;overflow:hidden;}
+    aside.collapsed{width:0!important;min-width:0!important;}
+    .nav-header{background:var(--green-dark);color:white;padding:28px 20px;flex-shrink:0;white-space:nowrap;}
+    .nav-header h2{font-size:15px;margin:0;font-weight:normal;line-height:1.4;}
+    .progress-area{background:var(--green-dark);padding:14px 20px;border-top:1px solid rgba(255,255,255,.15);flex-shrink:0;white-space:nowrap;}
+    .pb-track{height:4px;background:rgba(255,255,255,.2);width:100%;margin-bottom:8px;border-radius:2px;}
+    .pb-fill{height:100%;background:white;width:0%;transition:width .3s ease;border-radius:2px;}
+    .pb-text{color:white;font-size:11px;font-weight:bold;}
+    .nav-list{list-style:none;padding:0;margin:0;overflow-y:auto;flex:1;}
+    .nav-item{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #eee;cursor:pointer;color:#333;font-size:13px;white-space:nowrap;}
+    .nav-item.active{background:white;font-weight:bold;border-left:5px solid var(--green-dark);}
+    .nav-item.locked-nav{color:#aaa;cursor:not-allowed;}
+    .circle{width:18px;height:18px;border:2px solid #ccc;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .circle.done{background:var(--green-accent);border-color:var(--green-accent);color:white;font-size:10px;}
+    .circle.done::after{content:'✓';}
+    .circle.current{border-color:var(--green-accent);border-right-color:transparent;}
+    main{flex-grow:1;background:white;}
+    .top-nav-bar{padding:10px 16px;margin-top:48px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:#fff;position:sticky;top:0;z-index:100;}
+    .sidebar-toggle-btn{background:none;border:1px solid #ccc;border-radius:6px;width:36px;height:36px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:#444;flex-shrink:0;}
+    .sidebar-toggle-btn:hover{background:var(--green-light);border-color:var(--green-accent);color:var(--green-dark);}
+    .top-nav-page-title{font-size:14px;font-weight:bold;color:#222;}
+    .editable-block{display:block;max-width:1000px;margin:0 auto;padding:60px 40px;border-bottom:3px dashed #ccc;}
+    .editable-block::before{content:attr(data-page-label);display:block;background:var(--green-dark);color:white;font-size:11px;font-weight:bold;letter-spacing:1px;padding:4px 12px;border-radius:3px;margin-bottom:18px;width:fit-content;}
+    body.student-mode,body.student-mode html{overflow:hidden;height:100%;}
+    body.student-mode #landing-page{position:fixed;inset:0;z-index:9999;overflow-y:auto;}
+    body.student-mode .dashboard{position:fixed;inset:0;height:100vh;width:100vw;}
+    body.student-mode aside{overflow:hidden;height:100vh;}
+    body.student-mode main{overflow-y:auto;height:100vh;}
+    body.student-mode .editable-block{display:none;border-bottom:none;}
+    body.student-mode .editable-block.active{display:block;}
+    body.student-mode .editable-block::before{display:none;}
+    .green-divider{height:4px;width:70px;background:var(--green-dark);margin:20px 0 28px 0;border-radius:2px;}
+    .split-view{display:flex;gap:40px;align-items:flex-start;}
+    .text-side{flex:1;min-width:0;}
+    .img-side{flex:1;min-width:0;position:sticky;top:24px;align-self:flex-start;}
+    .img-side img{width:100%;height:420px;object-fit:cover;border-radius:8px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:block;}
+    .page-banner{width:100%;height:240px;object-fit:cover;border-radius:8px;margin-bottom:28px;display:block;box-shadow:0 4px 14px rgba(0,0,0,.1);}
+    .info-box{background:var(--green-light);border-left:4px solid var(--green-dark);padding:18px 22px;border-radius:4px;margin:18px 0;}
+    .info-box h3{margin:0 0 8px 0;color:var(--green-dark);font-size:15px;}
+    .info-box p{margin:0;font-size:13px;line-height:1.7;color:#333;}
+    .quote-block{border-left:4px solid var(--green-dark);padding:14px 22px;margin:22px 0;background:#fafafa;font-style:italic;color:#333;font-size:15px;}
+    .quote-block cite{display:block;margin-top:8px;font-style:normal;font-size:12px;color:#555;}
+    .quote-block.formula{font-style:normal;font-size:14px;}
+    .nav-btn-row{display:flex;justify-content:space-between;align-items:center;margin-top:20px;clear:both;}
+    .btn-back{background:white;color:var(--green-dark);border:2px solid var(--green-dark);padding:11px 36px;font-weight:bold;cursor:pointer;border-radius:4px;font-size:14px;}
+    .btn-back:hover{background:var(--green-light);}
+    .btn-back:focus{outline:3px solid #4caf50;outline-offset:2px;}
+    .btn-back.hidden{visibility:hidden;pointer-events:none;}
+    .btn-continue{background:var(--green-dark);color:white;border:none;padding:12px 45px;font-weight:bold;cursor:pointer;border-radius:4px;font-size:14px;}
+    .btn-continue:focus{outline:3px solid #4caf50;outline-offset:2px;}
+    .btn-continue.hidden{visibility:hidden;pointer-events:none;}
+    .styled-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+    .styled-table th{background:var(--green-dark);color:white;padding:11px 14px;text-align:left;}
+    .styled-table td{padding:10px 14px;border-bottom:1px solid #eee;color:#333;vertical-align:top;}
+    .styled-table tr:nth-child(even) td{background:#f9f9f9;}
+    .flashcard-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;}
+    .flashcard{width:100%;height:150px;perspective:1000px;cursor:pointer;}
+    .flashcard-inner{position:relative;width:100%;height:100%;text-align:center;transition:transform .6s;transform-style:preserve-3d;}
+    .flashcard.flipped .flashcard-inner{transform:rotateY(180deg);}
+    .card-front,.card-back{position:absolute;width:100%;height:100%;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:16px;border-radius:10px;box-sizing:border-box;flex-direction:column;}
+    .card-front{background:var(--green-dark);color:white;font-size:17px;font-weight:bold;}
+    .card-back{background:var(--green-light);color:var(--green-dark);transform:rotateY(180deg);border:2px solid var(--green-dark);font-size:12px;}
+    .card-hint{font-size:10px;color:#a8d5b0;margin-top:6px;}
+    .quiz-container{background:#fdfdfd;border:1px solid #eee;padding:24px 28px;border-radius:8px;margin:16px 0;}
+    .quiz-container>p{margin:0 0 14px 0;font-size:15px;font-weight:bold;color:#222;}
+    .quiz-option{display:block;width:100%;padding:13px 16px;border:1px solid #ddd;margin-bottom:9px;border-radius:5px;cursor:pointer;transition:background .2s;font-size:14px;text-align:left;background:white;color:#222;}
+    .quiz-option:hover{background:#f0f0f0;}
+    .quiz-option:focus{outline:3px solid #4caf50;outline-offset:1px;}
+    .quiz-option.correct{background:#c8e6c9!important;border-color:#2e7d32;color:#1b5e20;}
+    .quiz-option.wrong{background:var(--red-light)!important;border-color:var(--red);color:#7f0000;}
+    .quiz-feedback{margin-top:10px;font-size:13px;line-height:1.55;padding:10px 14px;border-radius:5px;display:none;}
+    .quiz-feedback.show{display:block;}
+    .quiz-feedback.correct-fb{background:#c8e6c9;color:#1b5e20;border-left:4px solid #2e7d32;}
+    .quiz-feedback.wrong-fb{background:var(--red-light);color:#7f0000;border-left:4px solid var(--red);}
+    .dragdrop-activity{background:#fafafa;border:1px solid #ddd;border-radius:10px;padding:28px;margin:24px 0;}
+    .dragdrop-activity>h3{margin:0 0 6px 0;color:var(--green-dark);font-size:16px;}
+    .dragdrop-activity p.instructions{font-size:13px;color:#555;margin:0 0 20px 0;}
+    .dd-layout{display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;}
+    .dd-terms-pool{flex:0 0 200px;}
+    .dd-terms-pool h4,.dd-definitions h4{font-size:12px;text-transform:uppercase;color:#666;margin:0 0 10px 0;letter-spacing:1px;}
+    .dd-definitions{flex:1;min-width:280px;}
+    .dd-term{background:var(--green-dark);color:white;padding:9px 14px;border-radius:6px;margin-bottom:8px;cursor:grab;font-size:13px;font-weight:bold;user-select:none;transition:opacity .2s;}
+    .dd-term.dragging{opacity:.4;}
+    .dd-term.used{opacity:.25;cursor:default;}
+    .dd-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+    .dd-drop{min-height:38px;min-width:140px;border:2px dashed #ccc;border-radius:6px;padding:6px 10px;font-size:13px;font-weight:bold;color:#555;background:white;display:flex;align-items:center;transition:border-color .2s,background .2s;}
+    .dd-drop.over{border-color:var(--green-dark);background:var(--green-light);}
+    .dd-drop.correct{border-color:#2e7d32;background:#c8e6c9;color:#1b5e20;}
+    .dd-drop.wrong{border-color:var(--red);background:var(--red-light);color:#7f0000;}
+    .dd-def-text{font-size:13px;color:#333;flex:1;line-height:1.45;}
+    .dd-check-btn{background:var(--green-dark);color:white;border:none;padding:9px 24px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:bold;margin-top:12px;}
+    .dd-check-btn:focus{outline:3px solid #4caf50;outline-offset:2px;}
+    .dd-reset-btn{background:white;color:var(--green-dark);border:2px solid var(--green-dark);padding:9px 20px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:bold;margin-top:12px;margin-left:10px;}
+    .dd-feedback{margin-top:12px;font-size:13px;font-weight:bold;min-height:20px;}
+    .types-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0;}
+    .type-card{border-radius:14px;padding:24px 20px;color:white;display:flex;flex-direction:column;gap:8px;box-shadow:0 3px 12px rgba(0,0,0,.1);}
+    .type-card.cat1{background:#1d4d2f;}
+    .type-card.cat2{background:#1a5276;}
+    .type-card.cat3{background:#7d6608;}
+    .type-card.cat4{background:#6c3483;}
+    .type-card.cat5{background:#2e5f3a;grid-column:span 2;}
+    .type-card.cat6{background:#b71c1c;}
+    .type-card h3{margin:0;font-size:18px;color:#fff;}
+    .type-card p{margin:0;font-size:13px;line-height:1.5;color:#fff;}
+    .type-icon{font-size:30px;}
+    .risk-badge{display:inline-block;background:rgba(255,255,255,.1);color:#fff;font-size:10px;font-weight:bold;letter-spacing:1px;padding:2px 9px;border-radius:20px;width:fit-content;}
+    .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0;}
+    .stat-card{background:var(--green-dark);color:white;border-radius:12px;padding:22px 18px;text-align:center;}
+    .stat-card.alt{background:var(--blue-dark);}
+    .stat-card.warn{background:var(--amber-dark);}
+    .stat-card .stat-num{font-size:32px;font-weight:bold;line-height:1.1;margin-bottom:6px;}
+    .stat-card .stat-label{font-size:12px;opacity:.85;line-height:1.4;}
+    .compare-box{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:20px 0;}
+    .compare-side{padding:22px;}
+    .compare-side.left{background:#e8f5e9;border-right:2px solid #a5d6a7;}
+    .compare-side.right{background:#ffebee;}
+    .compare-side h4{margin:0 0 12px 0;font-size:15px;}
+    .compare-side ul{margin:0;padding-left:18px;font-size:13px;line-height:1.8;color:#444;}
+    .compare-side.left h4{color:#2e7d32;}
+    .compare-side.right h4{color:var(--red);}
+    .summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0;}
+    .summary-card{border:1px solid var(--border);border-radius:8px;padding:18px;}
+    .summary-card h3{margin:0 0 8px 0;color:var(--green-dark);font-size:14px;}
+    .summary-card p{margin:0;font-size:13px;color:#444;line-height:1.55;}
+    .citations-list{list-style:none;padding:0;margin:0;}
+    .citations-list li{padding:14px 0;border-bottom:1px solid #eee;font-size:14px;line-height:1.6;color:#333;}
+    .citations-list li:last-child{border-bottom:none;}
+    .citations-list a{color:var(--green-accent);text-decoration:none;word-break:break-all;}
+    .citations-list a:hover{text-decoration:underline;}
+    .cite-label{display:inline-block;background:var(--green-dark);color:white;font-size:10px;font-weight:bold;padding:2px 8px;border-radius:3px;margin-right:8px;vertical-align:middle;letter-spacing:.5px;}
+    .video-wrap{position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:10px;margin:24px 0;box-shadow:0 4px 14px rgba(0,0,0,.12);}
+    .video-wrap iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0;border-radius:10px;}
+    .paced-table{width:100%;border-collapse:collapse;margin:18px 0;font-size:13px;}
+    .paced-table th{background:var(--green-dark);color:white;padding:9px 12px;text-align:center;font-size:12px;}
+    .paced-table td{padding:8px 12px;border:1px solid var(--border);text-align:center;color:#333;}
+    .paced-table td.row-label{background:#f0f7f1;font-weight:bold;text-align:left;color:var(--green-dark);font-size:13px;}
+    .paced-table td.plus{color:#2e7d32;font-weight:bold;font-size:16px;}
+    .paced-table td.minus{color:var(--red);font-weight:bold;font-size:16px;}
+  </style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<!-- LANDING PAGE -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>On the Move: Renting Basics</h1>
+<p>A practical guide to finding, evaluating, and signing your first rental</p>
+<button class="start-btn" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Modern apartment building exterior"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Federal Reserve Education resources by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,&nbsp;</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p></p>
+<p>The module takes approximately 30 minutes to complete.</p>
+<p class="module-desc">Dreaming of renting your own place — a personal sanctuary where you can be you? Sounds great. Renting a place is a big step. It means you're growing and learning to do things on your own. But before you start packing, here are some tips to help you choose a place that fits your needs and prepare for the responsibilities that come with it.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- DASHBOARD -->
+<div class="dashboard" role="application" aria-label="Course dashboard">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>On the Move: Renting Basics</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button> <span class="top-nav-page-title" id="top-nav-title">Introduction</span></div>
+<!-- PAGE 0: Introduction -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>Introduction</h1>
+<div class="green-divider"></div>
+<div class="quote-block">"I remember the first pangs of stress arriving at the end of school. Once I graduated I had to get a full-time job, worry about health insurance, saving money, paying rent — things I'd never thought about before." <cite>— Ezra Koenig, American singer, songwriter, and lead vocalist of Vampire Weekend</cite></div>
+<p>Graduation — from high school, vocational or technical school, or college — is an important milestone. Just as Ezra Koenig once expressed, it marks a life transition. You have to take care of things you likely never thought about before. Obviously, having an income is a priority for most people, followed closely by a home of their own. Some people consider getting their "own place" a rite of passage into adulthood.</p>
+<p>Moving into adulthood and living on your own can be both a little scary and exciting. Freedom comes with personal and financial responsibility, and finding a new place to live is a huge step for most young people.</p>
+<div class="video-wrap"><iframe src="https://www.youtube.com/embed/8eM6W4o7b08?si=zeT3IFJCnm2fXgWo" title="Renting Basics Overview Video" allowfullscreen="allowfullscreen" loading="lazy"></iframe></div>
+<div class="stat-row" role="list">
+<div class="stat-card" role="listitem">
+<div class="stat-num">36.6%</div>
+<div class="stat-label">of U.S. households were renting in 2016 — near the 50-year record high</div>
+</div>
+<div class="stat-card alt" role="listitem">
+<div class="stat-num">1/3</div>
+<div class="stat-label">Rule of thumb: spend no more than one-third of take-home income on housing</div>
+</div>
+<div class="stat-card warn" role="listitem">
+<div class="stat-num">40×</div>
+<div class="stat-label">Landlords often require annual income of 40× the monthly rent</div>
+</div>
+</div>
+<p>This module explores how to budget for rent, how to find and evaluate rental options, what a lease means, how landlords evaluate applicants, and what legal protections you have as a renter.</p>
+<div class="info-box">
+<p><strong>Learning Objectives</strong></p>
+<p>After completing this module, you will be able to</p>
+<ul style="margin: 8px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.9; color: #333;">
+<li>budget for independent living by accounting for total rental costs, including deposits and utilities;</li>
+<li>use the PACED decision-making model to compare rental alternatives based on personal criteria and constraints;</li>
+<li>identify key components of a lease and explain their legal and financial implications;</li>
+<li>describe how landlords use credit reports, income requirements, and background checks to assess rental applicants;</li>
+<li>recognize how supply and demand influence rent prices and availability in the rental market; and</li>
+<li>identify renter rights and protections under federal fair housing laws.</li>
+</ul>
+</div>
+<div class="nav-btn-row"><button class="btn-back hidden" onclick="goBack(0)">← BACK</button> <button class="btn-continue" onclick="advancePage(0)">CONTINUE</button></div>
+</div>
+<!-- PAGE 1: Financial Planning -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — FINANCIAL PLANNING" role="region" aria-label="Financial Planning">
+<div class="split-view">
+<div class="text-side">
+<h1>Financial Planning Before You Move</h1>
+<div class="green-divider"></div>
+<p>Before you even begin looking for a place to rent, it is important to have your monthly budget in order. You'll need to know how much you can realistically spend on housing. A good rule is to spend about one third of your take-home income on housing — your income after taxes, not your gross salary.</p>
+<p>Remember, you will have other expenses besides rent. Some of these include food and household items, transportation, and perhaps utilities (electricity, water, etc.). You will also need to be able to pay the start-up costs of renting.</p>
+<div class="info-box">
+<h2>Start-Up Costs of Renting</h2>
+<p>It is common for renters to have to pay the first and last month's rent up front and also provide a security deposit. Don't forget, you will also likely want to purchase some furniture and other items for your new home. These one-time costs can add up to two or three months of rent before you even move in.</p>
+</div>
+<p>Landlords often use a formula to determine whether a potential renter has sufficient income to pay the rent. One particular formula evaluates whether the potential renter's annual income is 40 times the monthly rent. For example, to afford a $500 monthly rent payment, a landlord might expect the renter to have at least a $20,000 annual income.</p>
+<div class="info-box">
+<h2>Consider a Roommate</h2>
+<p>An option to consider to help make rent more affordable is to find a roommate to share the costs. But remember — a roommate will also share your space. Weigh the financial benefits against the personal trade-offs before deciding.</p>
+</div>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&amp;w=600" alt="Budgeting and financial planning" loading="lazy"></div>
+</div>
+<h2 style="color: var(--green-dark); margin-top: 32px;">What to Budget For</h2>
+<table class="styled-table">
+<thead>
+<tr>
+<th>Budget Category</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Monthly rent</strong></td>
+<td>Aim for ≤ 1/3 of take-home income</td>
+</tr>
+<tr>
+<td><strong>Utilities</strong></td>
+<td>Electricity, water, gas — may or may not be included in rent</td>
+</tr>
+<tr>
+<td><strong>Internet &amp; phone</strong></td>
+<td>Often a separate monthly fixed bill</td>
+</tr>
+<tr>
+<td><strong>Renter's insurance</strong></td>
+<td>Protects your belongings; some leases require it</td>
+</tr>
+<tr>
+<td><strong>Transportation</strong></td>
+<td>Gas, bus pass — location affects this significantly</td>
+</tr>
+<tr>
+<td><strong>Food &amp; household items</strong></td>
+<td>Groceries, cleaning supplies, paper goods</td>
+</tr>
+<tr>
+<td><strong>First + last month + deposit</strong></td>
+<td>Start-up costs paid upfront before moving in</td>
+</tr>
+<tr>
+<td><strong>Furniture &amp; household items</strong></td>
+<td>One-time purchases; buy secondhand or borrow to save money</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Click each card to reveal its definition:</strong></p>
+<div class="flashcard-grid" role="list">
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Budget<span class="card-hint">Click to flip</span></div>
+<div class="card-back">An itemized summary of probable income and expenses for a given period. A plan for managing income, spending, and saving.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Security Deposit<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Money paid by a tenant to a landlord, held during occupancy. May be used to pay for damage or unpaid rent. State laws dictate how soon it must be returned after the lease ends.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">The 40× Rule<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Landlords often require annual income = 40× monthly rent. Example: $800/month rent → $32,000/year income needed.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Take-Home Income<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The amount you actually receive after taxes and deductions. This is what you budget with — not your gross salary.</div>
+</div>
+</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" onclick="goBack(1)">← BACK</button> <button class="btn-continue" onclick="advancePage(1)">CONTINUE</button></div>
+</div>
+<!-- PAGE 2: Finding a Place -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — FINDING A PLACE" role="region" aria-label="Finding a Place">
+<h1>Finding the Right Place</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&amp;w=1200" alt="Apartment buildings" class="page-banner" loading="lazy">
+<p>Once you have figured out what you can afford, it's time to start looking at rental options. Things you'll want to consider are the location, amenities or services offered, and other aspects you find important. For example, apartment complexes often have pools, workout facilities, family gathering spaces, and other features. Some places include cable television and internet access or paid utilities.</p>
+<p>Sometimes paying slightly more for a place that's close to work, school, or shopping can actually save you money on bus fare or gas. Weigh your options carefully — and talk to people already living there. Is it quiet or noisy? Does the landlord fix things quickly? Is it safe?</p>
+<div class="info-box">
+<h2>Where to Search for Rentals</h2>
+<p>An online search of "apartments for rent" for a specific area will direct you to websites with listings. Other good places to look are newspapers (in print or online) and local real estate guides — free copies are often found in grocery store lobbies and outside retail locations. "For Rent" signs are often posted on or in front of available apartments, so driving around the areas you might like to live in can help you find options and get a feel for the neighborhood.</p>
+</div>
+<h2 style="color: var(--green-dark); margin-top: 32px;">The PACED Decision-Making Model</h2>
+<p>Because there are many options to consider when choosing a place to live, it is helpful to use a <strong>PACED decision-making grid</strong> to narrow down your choices.</p>
+<div class="types-grid" role="list">
+<div class="type-card cat1" role="listitem">
+<div class="type-icon">🔍</div>
+<div class="risk-badge">STEP 1</div>
+<h3>P — Problem</h3>
+<p>Define what you're deciding. For example: finding an apartment in a specific city within your budget.</p>
+</div>
+<div class="type-card cat2" role="listitem">
+<div class="type-icon">🏢</div>
+<div class="risk-badge">STEP 2</div>
+<h3>A — Alternatives</h3>
+<p>The choices you have — the potential places you could live, such as different neighborhoods or specific apartment units.</p>
+</div>
+<div class="type-card cat3" role="listitem">
+<div class="type-icon">📋</div>
+<div class="risk-badge">STEP 3</div>
+<h3>C — Criteria</h3>
+<p>The features that are important to you and that will help you evaluate your options: proximity to work, pet policy, safety, price, etc.</p>
+</div>
+<div class="type-card cat4" role="listitem">
+<div class="type-icon">⚖️</div>
+<div class="risk-badge">STEP 4</div>
+<h3>E — Evaluate</h3>
+<p>Rate each alternative against your criteria using a "+" when it meets the criterion and a "−" when it does not.</p>
+</div>
+<div class="type-card cat5" role="listitem">
+<div class="type-icon">✅</div>
+<div class="risk-badge">STEP 5</div>
+<h3>D — Decide</h3>
+<p>Choose the alternative with the most pluses on the criteria most important to you. The best choice balances your needs and your budget.</p>
+</div>
+</div>
+<h2 style="color: var(--green-dark); margin-top: 32px;">Sample PACED Grid: Comparing Neighborhoods</h2>
+<p>Place a "+" when the alternative meets the criterion and a "−" when it does not. Not every criterion matters equally — decide ahead of time which ones matter most to you, since that will shape which option is really "best."</p>
+<div style="overflow-x: auto;">
+<table class="paced-table">
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Close to Work</th>
+<th>People My Age</th>
+<th>Nightlife</th>
+<th>Near Highways</th>
+<th>Public Transit</th>
+<th>Affordable Rent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="row-label">Downtown loft</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+<td class="minus">−</td>
+</tr>
+<tr>
+<td class="row-label">Central West End apt.</td>
+<td class="minus">−</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+<td class="minus">−</td>
+</tr>
+<tr>
+<td class="row-label">South County apt.</td>
+<td class="minus">−</td>
+<td class="minus">−</td>
+<td class="minus">−</td>
+<td class="plus">+</td>
+<td class="minus">−</td>
+<td class="plus">+</td>
+</tr>
+<tr>
+<td class="row-label">West County apt.</td>
+<td class="minus">−</td>
+<td class="minus">−</td>
+<td class="minus">−</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+<td class="minus">−</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="info-box">
+<h3>How to Read This Grid</h3>
+<p>If every criterion were weighted equally, the downtown loft comes out ahead — it has the most pluses overall. But it is also the only option that misses on affordable rent, which for most renters on a budget is a deal-breaker rather than just one factor among six. This is why PACED works best when you rank your criteria first: if affordability matters more to you than nightlife or being near people your age, you would weight that column more heavily — which could easily make South County (the only alternative with affordable rent as a plus) the better real-world choice, even though it has fewer pluses overall. The "right" answer depends on your priorities, not just the raw plus/minus count.</p>
+</div>
+<h2 style="color: var(--green-dark); margin-top: 32px;">Sample PACED Grid: Comparing Specific Apartments</h2>
+<p>Once you've decided on an area and found several affordable options, use PACED to compare specific units:</p>
+<div style="overflow-x: auto;">
+<table class="paced-table">
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Updated Kitchen</th>
+<th>Pool</th>
+<th>Workout Room</th>
+<th>Utilities Paid</th>
+<th>Accepts Pets</th>
+<th>Secure Parking</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="row-label">1208 Park Ave., Apt. 504</td>
+<td class="plus">+</td>
+<td class="minus">−</td>
+<td class="plus">+</td>
+<td class="minus">−</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+</tr>
+<tr>
+<td class="row-label">500 S. Main, Suite 6</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+<td class="minus">−</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+<td class="plus">+</td>
+</tr>
+<tr>
+<td class="row-label">256 Market, Apt. 5</td>
+<td class="plus">+</td>
+<td class="minus">−</td>
+<td class="minus">−</td>
+<td class="plus">+</td>
+<td class="minus">−</td>
+<td class="plus">+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>In this example, since all six criteria were treated as equally important, <strong>500 S. Main, Suite 6</strong> comes out ahead — it has the most pluses overall. But remember, that conclusion only holds if you value each criterion the same. If one feature — say, having pets allowed or an updated kitchen — matters far more to you than the others, you should weight it more heavily, and a different apartment could end up being your best choice.</p>
+<div class="dragdrop-activity" id="dd1">
+<h3>🖱️ Practice Activity: PACED Steps</h3>
+<p class="instructions">Drag each action to the correct step of the PACED model it represents.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool">
+<h4>Actions</h4>
+<div class="dd-term" draggable="true" data-term="List three apartments you can afford">List options</div>
+<div class="dd-term" draggable="true" data-term="Choose the apartment with the most plus signs">Make the choice</div>
+<div class="dd-term" draggable="true" data-term="Rank each apartment against your must-haves">Score each option</div>
+<div class="dd-term" draggable="true" data-term="Decide what features matter most to you">Pick your criteria</div>
+</div>
+<div class="dd-definitions">
+<h4>PACED Steps</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="List three apartments you can afford" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Alternatives (A):</strong> Identify the realistic choices you're considering.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Decide what features matter most to you" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Criteria (C):</strong> Determine the features that are important to you.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Rank each apartment against your must-haves" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Evaluate (E):</strong> Rate each alternative with + or − against every criterion.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Choose the apartment with the most plus signs" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Decide (D):</strong> Select the best alternative based on your evaluation.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd1')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd1')">Reset</button>
+<div class="dd-feedback" id="dd1-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" onclick="goBack(2)">← BACK</button> <button class="btn-continue" onclick="advancePage(2)">CONTINUE</button></div>
+</div>
+<!-- PAGE 3: Lease Basics -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — UNDERSTANDING YOUR LEASE" role="region" aria-label="Understanding Your Lease">
+<h1>Understanding Your Lease</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&amp;w=1200" alt="Signing a lease document" class="page-banner" loading="lazy">
+<p>When you rent an apartment, you will be required to sign a document called a lease, which is a legal contract. A lease states the terms and conditions the landlord and the tenant agree to regarding the rental property. When you sign a lease, you are making a legally binding agreement. Read it very carefully before you sign and make sure you clearly understand every section.</p>
+<div class="types-grid" role="list">
+<div class="type-card cat1" role="listitem">
+<div class="type-icon">💰</div>
+<div class="risk-badge">LEASE TERM</div>
+<h2>Payment &amp; Deposits</h2>
+<p>Almost all landlords require a security deposit and first-and-last month's rent upfront. Amounts are specified in the lease, as well as how the security deposit may be used — for example, to cover damage you cause to the property.</p>
+</div>
+<div class="type-card cat2" role="listitem">
+<div class="type-icon">📅</div>
+<div class="risk-badge">LEASE TERM</div>
+<h2>Rental Period</h2>
+<p>Most rentals are for at least a year. If you decide not to stay for the agreed period and "break the lease," your landlord could legally make you pay the remaining rent. Exactly what you would have to pay is spelled out in the lease.</p>
+</div>
+<div class="type-card cat3" role="listitem">
+<div class="type-icon">🐾</div>
+<div class="risk-badge">LEASE TERM</div>
+<h2>Pets &amp; House Rules</h2>
+<p>How many pets and what kinds may be kept on the property. Some places allow pets for an additional fee or higher monthly rent. Other rules about noise, guests, and parking are also typically included.</p>
+</div>
+<div class="type-card cat4" role="listitem">
+<div class="type-icon">🔧</div>
+<div class="risk-badge">LEASE TERM</div>
+<h2>Maintenance Responsibilities</h2>
+<p>How you are required to take care of the property and when to notify the manager or landlord of any maintenance issues. Damage you cause — like painting walls without permission — can result in your deposit being withheld.</p>
+</div>
+<div class="type-card cat6" role="listitem">
+<div class="type-icon">⚠️</div>
+<div class="risk-badge">LEASE TERM</div>
+<h2>Eviction Clauses</h2>
+<p>A lease may specify that if ordinances and laws are broken on the premises, you could face eviction. Personal property insurance requirements may also be specified.</p>
+</div>
+<div class="type-card cat5" role="listitem" style="grid-column: span 1;">
+<div class="type-icon">📄</div>
+<div class="risk-badge">LEASE TERM</div>
+<h3>Disclosures &amp; Addendums</h3>
+<p>A <strong>disclosure</strong> is information about the property that might affect you — for example, a landlord must disclose a history of lead-based paint. An <strong>addendum</strong> is an addition to the lease specifying extra rules, such as a pet addendum.</p>
+</div>
+</div>
+<div class="info-box">
+<h3>A Note on Borrowing to Furnish Your New Place</h3>
+<p>While it might be tempting to borrow money to furnish your new place, be careful — credit cards and store loans charge interest and fees. Review the terms of any loan carefully and only borrow what you can afford to repay. With creativity and maybe a little help from your friends, your first rental will soon become your happy home.</p>
+</div>
+<p><strong>Click each card to reveal its definition:</strong></p>
+<div class="flashcard-grid" role="list">
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Lease<span class="card-hint">Click to flip</span></div>
+<div class="card-back">A contract stating the terms and conditions a landlord and tenant agree to regarding rental property. Legally binding — both parties are protected.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Disclosure<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Information about the property that might affect the tenant. For example, a landlord must disclose if lead-based paint was ever used in the unit.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Addendum<span class="card-hint">Click to flip</span></div>
+<div class="card-back">An addition to the lease that specifies additional rules or agreements — for example, a pet addendum outlining rules for keeping animals on the property.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Breaking the Lease<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Leaving before the agreed rental period ends. Your landlord could legally require you to pay rent for the remaining months of the lease term.</div>
+</div>
+</div>
+</div>
+<div class="dragdrop-activity" id="dd2">
+<h3>🖱️ Practice Activity: Disclosure or Addendum?</h3>
+<p class="instructions">Drag each scenario to the correct lease term it describes.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool">
+<h4>Scenarios</h4>
+<div class="dd-term" draggable="true" data-term="Landlord informs you about past lead paint">Lead paint info</div>
+<div class="dd-term" draggable="true" data-term="Document listing pet rules and fees">Pet rules doc</div>
+<div class="dd-term" draggable="true" data-term="Landlord must tell you about a flood history">Flood history</div>
+<div class="dd-term" draggable="true" data-term="Extra parking agreement attached to lease">Parking agreement</div>
+</div>
+<div class="dd-definitions">
+<h4>Lease Term</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Landlord informs you about past lead paint" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Disclosure:</strong> Information about the property that might affect the tenant — landlord is legally required to share it.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Landlord must tell you about a flood history" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Disclosure:</strong> Another example of required property information the landlord must communicate to prospective tenants.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Document listing pet rules and fees" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Addendum:</strong> An addition to the lease with specific extra rules — here, for tenants with pets.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Extra parking agreement attached to lease" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Addendum:</strong> Another addition to the lease covering a specific topic beyond the main agreement.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd2')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd2')">Reset</button>
+<div class="dd-feedback" id="dd2-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" onclick="goBack(3)">← BACK</button> <button class="btn-continue" onclick="advancePage(3)">CONTINUE</button></div>
+</div>
+<!-- PAGE 4: Will the Landlord Choose You? -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — WILL THE LANDLORD CHOOSE YOU?" role="region" aria-label="Landlord Application Process">
+<h1>Will the Landlord Choose You?</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&amp;w=1200" alt="Rental application process" class="page-banner" loading="lazy">
+<p>Finding the right apartment is only half the equation — the landlord also has to choose you. There are two primary ways landlords evaluate applicants: credit checks and criminal background checks.</p>
+<div class="compare-box">
+<div class="compare-side left">
+<h2>📊 Credit Background Check</h2>
+<ul>
+<li>Landlord reviews your credit report</li>
+<li>Checks if you pay your bills on time</li>
+<li>Reviews how much debt you currently have</li>
+<li>Looks for defaults, foreclosures, or bankruptcies</li>
+<li>Negative items don't automatically disqualify you — you will need to explain what happened</li>
+<li>A poor credit score can be improved over time by paying bills on time</li>
+</ul>
+</div>
+<div class="compare-side right">
+<h2>🔍 Criminal Background Check</h2>
+<ul>
+<li>Landlord reviews your criminal history</li>
+<li>Certain crimes can prevent you from renting</li>
+<li>Some criminal records have a lasting negative effect on your ability to rent or even live in certain properties</li>
+<li>The Public Housing Agency (PHA) also runs background checks</li>
+<li>The PHA has the legal right to deny assistance for certain criminal offenses</li>
+</ul>
+</div>
+</div>
+<div class="info-box">
+<h3>What Information Will You Need to Provide?</h3>
+<p>To apply for a lease, you will have to give the landlord your permission to check your background and provide your Social Security number, perhaps your driver's license number, and other information such as your previous addresses and names you might be known as.</p>
+</div>
+<div class="info-box">
+<h3>What Is a Credit Report?</h3>
+<p>A credit report is a loan and bill payment history kept by a credit bureau and used by financial institutions and potential creditors to determine the likelihood that a future debt will be repaid. It is one of the most important financial documents in your life. Maintaining a good credit record — by paying bills on time and keeping debt manageable — helps you not just with renting but with loans, jobs, and more.</p>
+</div>
+<p><strong>Click each card to reveal its definition:</strong></p>
+<div class="flashcard-grid" role="list">
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Credit Report<span class="card-hint">Click to flip</span></div>
+<div class="card-back">A loan and bill payment history kept by a credit bureau. Used to determine the likelihood that a future debt will be repaid. Landlords review this when evaluating applicants.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Default<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Failing to repay a debt as agreed. A default appears on your credit report and can make it harder to rent housing or obtain future loans.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Section 8 Housing<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Housing administered by a local Public Housing Agency (PHA) under HUD for income-eligible individuals. Commonly called "Section 8" after the federal statute. Background checks are required.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">HUD<span class="card-hint">Click to flip</span></div>
+<div class="card-back">U.S. Department of Housing and Urban Development. Provides financial assistance and rental properties to income-eligible individuals through local Public Housing Agencies.</div>
+</div>
+</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" onclick="goBack(4)">← BACK</button> <button class="btn-continue" onclick="advancePage(4)">CONTINUE</button></div>
+</div>
+<!-- PAGE 5: The Rental Market & Legal Protections -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — RENTAL MARKET &amp; LEGAL PROTECTIONS" role="region" aria-label="Rental Market and Legal Protections">
+<h1>The Rental Market &amp; Your Legal Protections</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&amp;w=1200" alt="City apartment buildings" class="page-banner" loading="lazy">
+<h2 style="color: var(--green-dark);">The Rental Market</h2>
+<p>The share of U.S. households renting rose sharply after the 2007–09 housing crash, climbing from 31.2% in 2006 to 36.6% in 2016 — the highest level in about 50 years, just shy of the all-time record of 37.0% set in 1965. Since then, as more households returned to homeownership following the disruption of the COVID-19 pandemic, the renter share has eased somewhat, settling at roughly 35% in 2025–2026. Even so, today's rental market remains larger than it was two decades ago, and in many areas rents have kept climbing as demand for housing continues to outpace supply.</p>
+<div class="stat-row" role="list">
+<div class="stat-card" role="listitem">
+<div class="stat-num">31.2%</div>
+<div class="stat-label">U.S. households renting in 2006</div>
+</div>
+<div class="stat-card warn" role="listitem">
+<div class="stat-num">36.6%</div>
+<div class="stat-label">U.S. households renting in 2016 — highest share in roughly 50 years</div>
+</div>
+<div class="stat-card alt" role="listitem">
+<div class="stat-num">~35%</div>
+<div class="stat-label">U.S. households renting in 2025–2026, per Census Bureau data — down from the 2016 peak, but still historically elevated</div>
+</div>
+</div>
+<div class="info-box">
+<h2>Supply and Demand in the Rental Market</h2>
+<p>As more people seek rentals, it increases the demand for rental units. This can play a role in higher rent prices and more household income spent on rental housing. When there is a shortage of rental housing, the market is likely to respond by building additional units — which is why new construction of multi-unit housing increased following the 2007–09 recession, and shifted again after the disruptions of the COVID-19 pandemic in 2020, which upended construction timelines, remote-work patterns, and where people wanted to live. People's choices and incomes affect market outcomes.</p>
+</div>
+<h2 style="color: var(--green-dark); margin-top: 32px;">Help for Those Who Need It</h2>
+<p>The U.S. Department of Housing and Urban Development (HUD) provides financial assistance and sometimes rental properties for people who meet certain income-eligibility requirements. These programs are administered by local Public Housing Agency (PHA) offices. Housing administered by the PHA is commonly called "Section 8 Housing", named after the federal statute language.</p>
+<p>Just as private landlords may run background checks on their potential tenants, the PHA runs similar checks and requires those who receive public assistance to meet certain requirements. The PHA has the legal right to deny assistance to those convicted of certain types of criminal offenses.</p>
+<h2 style="color: var(--green-dark); margin-top: 32px;">Your Legal Protections as a Renter</h2>
+<p>Although people can be denied the right to rent for legitimate reasons — such as poor credit, inadequate income, or certain criminal offenses — there are federal laws to protect against discrimination.</p>
+<div class="compare-box">
+<div class="compare-side left">
+<h4>✅ Legitimate Reasons to Deny a Rental Application</h4>
+<ul>
+<li>Poor credit history</li>
+<li>Inadequate income (doesn't meet the 40× rule)</li>
+<li>Certain criminal offenses on record</li>
+<li>Previous evictions or lease violations</li>
+<li>Inability to pay the required deposit</li>
+</ul>
+</div>
+<div class="compare-side right">
+<h4>❌ Illegal Reasons to Deny a Rental Application</h4>
+<ul>
+<li>Race or color</li>
+<li>Religion</li>
+<li>Sex</li>
+<li>Handicap or disability</li>
+<li>Familial status (having children)</li>
+<li>National origin</li>
+</ul>
+</div>
+</div>
+<div class="info-box">
+<h3>What to Do If You Suspect Discrimination</h3>
+<p>According to federal law, it is illegal for a landlord to tell someone that a property is not for rent when it actually is, or refuse to rent to someone based on any of the protected characteristics above. If you are turned down for rental housing, be sure to ask why. If you feel you have been discriminated against, you can file a complaint through HUD. If there is a valid explanation, you may be able to take action to repair your situation — for example, you could improve a low credit score by making payments on time or making arrangements to pay past-due accounts.</p>
+</div>
+<div class="dragdrop-activity" id="dd3">
+<h3>🖱️ Practice Activity: Legal or Illegal?</h3>
+<p class="instructions">Drag each landlord action to whether it is a legal or illegal reason to deny a rental application.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool">
+<h4>Landlord Actions</h4>
+<div class="dd-term" draggable="true" data-term="Denied because applicant has no credit history">No credit history</div>
+<div class="dd-term" draggable="true" data-term="Denied because of applicant's national origin">National origin</div>
+<div class="dd-term" draggable="true" data-term="Denied because income is too low">Income too low</div>
+<div class="dd-term" draggable="true" data-term="Denied because applicant has children">Has children</div>
+</div>
+<div class="dd-definitions">
+<h4>Classification</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Denied because applicant has no credit history" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Legal Denial:</strong> Landlords can legitimately require a credit history and adequate income to qualify for a lease.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Denied because income is too low" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Legal Denial:</strong> Landlords may require annual income of at least 40× monthly rent as a financial qualification.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Denied because of applicant's national origin" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Illegal Denial:</strong> Federal law prohibits discrimination based on national origin, race, religion, sex, disability, or familial status.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Denied because applicant has children" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Illegal Denial:</strong> "Familial status" — having children — is a federally protected characteristic. Denying a rental on this basis violates federal housing law.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd3')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd3')">Reset</button>
+<div class="dd-feedback" id="dd3-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" onclick="goBack(5)">← BACK</button> <button class="btn-continue" onclick="advancePage(5)">CONTINUE</button></div>
+</div>
+<!-- PAGE 6: Knowledge Check -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="green-divider"></div>
+<p style="font-style: italic; color: #555; margin-bottom: 24px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. According to the 40× rule, what annual income would a landlord expect from someone applying to rent a $700/month apartment?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">$7,000</button> <button class="quiz-option" onclick="markOption(this,true)">$28,000</button> <button class="quiz-option" onclick="markOption(this,false)">$70,000</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Multiply the monthly rent by 40 to get the minimum annual income a landlord typically expects. $700 × 40 = $28,000.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> $700 × 40 = $28,000. This is the formula many landlords use: annual income should be at least 40 times the monthly rent.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. What does the "E" stand for in the PACED decision-making model?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Expenses</button> <button class="quiz-option" onclick="markOption(this,true)">Evaluate</button> <button class="quiz-option" onclick="markOption(this,false)">Estimate</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> In PACED, each letter stands for a step: Problem, Alternatives, Criteria, Evaluate, Decide. "E" is Evaluate — rating each alternative against your criteria.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The "E" in PACED stands for Evaluate — where you rate each of your alternatives against your chosen criteria using + and − signs.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>3. What is a security deposit?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">A monthly fee paid to a security company to protect the building</button> <button class="quiz-option" onclick="markOption(this,true)">Money paid upfront by the tenant that the landlord holds and may use for damages or unpaid rent</button> <button class="quiz-option" onclick="markOption(this,false)">The first month's rent paid before signing the lease</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> A security deposit is money held by the landlord during your occupancy — it is not a payment to a security company. It can be used for damages or unpaid rent, and state laws govern how soon it must be returned after the lease ends.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> A security deposit is held by the landlord during your tenancy. If you leave the property in good condition, it must be returned to you. State laws dictate the timeline for return after the lease ends.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q4-label">
+<p id="q4-label"><strong>4. Which of the following is a legally protected characteristic under federal fair housing law?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Low credit score</button> <button class="quiz-option" onclick="markOption(this,false)">Prior eviction history</button> <button class="quiz-option" onclick="markOption(this,true)">Familial status (having children)</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Low credit scores and prior evictions are legitimate reasons a landlord may deny a rental application. However, federal law prohibits discrimination based on race, color, religion, sex, handicap, familial status, or national origin.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Familial status — including having children — is a federally protected characteristic under fair housing law. It is illegal for a landlord to deny a rental based on this or other protected characteristics.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>5. What is an addendum to a lease?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Required information about the property that might affect the tenant</button> <button class="quiz-option" onclick="markOption(this,true)">An addition to the lease that specifies extra rules or agreements</button> <button class="quiz-option" onclick="markOption(this,false)">The section of the lease that describes early termination penalties</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Required property information (like lead paint history) is called a <em>disclosure</em>. An addendum is an additional document attached to the lease with specific extra rules — like a pet addendum.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> An addendum is an addition to the lease specifying extra rules or agreements. For example, if a landlord lets you have a dog or cat, the rules for that are typically detailed in a pet addendum.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q6-label">
+<p id="q6-label"><strong>6. What happened to the percentage of U.S. households renting between 2006 and 2016?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">It decreased significantly as more people bought homes</button> <button class="quiz-option" onclick="markOption(this,true)">It increased from 31.2% to 36.6%, nearing the 1965 record</button> <button class="quiz-option" onclick="markOption(this,false)">It stayed roughly the same at around 30%</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The percentage of renter households actually increased substantially during this period — from 31.2% to 36.6% — approaching the historic record of 37% set in 1965.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The share of U.S. households renting grew from 31.2% in 2006 to 36.6% in 2016 — near the all-time record of 37% from 1965. More renters means more demand, which can push up rental prices.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q7-label">
+<p id="q7-label"><strong>7. What should you do if you believe a landlord has illegally discriminated against you?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Nothing — landlords are allowed to choose whoever they want</button> <button class="quiz-option" onclick="markOption(this,true)">File a complaint through the U.S. Department of Housing and Urban Development (HUD)</button> <button class="quiz-option" onclick="markOption(this,false)">Immediately take the landlord to criminal court</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Landlords cannot legally deny housing based on protected characteristics. The appropriate first step is to file a complaint through HUD, which handles fair housing enforcement.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> If you feel you have been discriminated against in violation of federal fair housing law, you can file a complaint through HUD. HUD oversees enforcement of protections based on race, color, religion, sex, handicap, familial status, and national origin.</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" onclick="goBack(6)">← BACK</button> <button class="btn-continue" onclick="advancePage(6)">CONTINUE</button></div>
+</div>
+<!-- PAGE 7: Conclusion -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — CONCLUSION" role="region" aria-label="Conclusion">
+<h1>Conclusion</h1>
+<div class="green-divider"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Getting your own place is a major step toward independence and adulthood. It is often considered a rite of passage, and living successfully on your own helps build confidence. Here is what this module covered:</p>
+<div class="summary-grid" role="list">
+<div class="summary-card" role="listitem">
+<h3>Budget Before You Look</h3>
+<p>Know your take-home income. Aim to spend no more than one-third on rent. Budget for utilities, insurance, transportation, and start-up costs like first/last month and security deposit.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Use PACED to Decide</h3>
+<p>Compare your alternatives against the criteria most important to you. Rate each option with + and − signs to make the best decision for your needs and budget.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Read Your Lease Carefully</h3>
+<p>A lease is a legally binding contract. Understand payment terms, your rental period, pet rules, maintenance responsibilities, and any disclosures or addendums before you sign.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Landlords Will Evaluate You</h3>
+<p>Credit and criminal background checks are standard. Maintaining a good credit record and making good personal choices will make the application process go more smoothly.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>The Rental Market Is Growing</h3>
+<p>More people are renting than ever, which can affect prices. HUD and local Public Housing Agencies offer assistance for those who qualify based on income.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>You Have Legal Protections</h3>
+<p>Federal law prohibits housing discrimination based on race, color, religion, sex, handicap, familial status, or national origin. If you're discriminated against, file a complaint with HUD.</p>
+</div>
+</div>
+<div class="info-box">
+<h3>The Bottom Line</h3>
+<p>You can get started on a successful path through careful preparation and effective planning. Create a realistic budget. Weigh your options with important criteria. Make sure you understand your lease before signing. And if you maintain a good credit record and make good personal choices, the transition into adulthood will go far more smoothly. With creativity — and maybe a little help from your friends — your first rental will soon become your happy home.</p>
+</div>
+<p style="font-size: 15px; color: #222;">Congratulations on completing this module on Renting Basics!</p>
+<div class="nav-btn-row"><button class="btn-back" onclick="goBack(7)">← BACK</button> <button class="btn-continue" onclick="advancePage(7)">CONTINUE</button></div>
+</div>
+<!-- PAGE 8: Glossary -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — GLOSSARY" role="region" aria-label="Glossary">
+<h1>Glossary</h1>
+<div class="green-divider"></div>
+<table class="styled-table">
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Budget</strong></td>
+<td>An itemized summary of probable income and expenses for a given period. A plan for managing income, spending, and saving during a given period of time.</td>
+</tr>
+<tr>
+<td><strong>Contract</strong></td>
+<td>An exchange, promise, or agreement between two parties that is enforceable by law. For example, a car buyer agrees to pay the amount financed at an agreed-upon interest rate for the length of the contract.</td>
+</tr>
+<tr>
+<td><strong>Credit report</strong></td>
+<td>A loan and bill payment history kept by a credit bureau and used by financial institutions and other potential creditors to determine the likelihood that a future debt will be repaid.</td>
+</tr>
+<tr>
+<td><strong>Lease</strong></td>
+<td>A contract that states the terms and conditions a landlord and a tenant agree to regarding rental property, including payment terms, the responsibilities of both parties, and consequences if terms and conditions are not met, to ensure that both parties of the lease are protected.</td>
+</tr>
+<tr>
+<td><strong>Recession</strong></td>
+<td>A period of declining real income and rising unemployment; significant decline in general economic activity extending over a period of time.</td>
+</tr>
+<tr>
+<td><strong>Security deposit</strong></td>
+<td>Money paid by a tenant to a landlord that the landlord holds during the occupancy and may use to pay for any damage or unpaid rent when the lease ends or must otherwise return to the tenant. State laws dictate how soon it must be repaid after the lease ends.</td>
+</tr>
+<tr>
+<td><strong>Disclosure</strong></td>
+<td>Information about the property that might affect the tenant — for example, a history of lead-based paint. Landlords are legally required to disclose certain information.</td>
+</tr>
+<tr>
+<td><strong>Addendum</strong></td>
+<td>An addition to a lease that specifies additional rules or agreements, such as a pet addendum outlining rules and fees for keeping animals on the property.</td>
+</tr>
+<tr>
+<td><strong>HUD</strong></td>
+<td>U.S. Department of Housing and Urban Development. Provides financial assistance and rental housing for income-eligible individuals, and enforces federal fair housing laws.</td>
+</tr>
+<tr>
+<td><strong>Section 8 Housing</strong></td>
+<td>Housing administered by a local Public Housing Agency (PHA) under HUD, named after the relevant federal statute. Financial assistance for qualifying low-income renters.</td>
+</tr>
+<tr>
+<td><strong>PACED Model</strong></td>
+<td>A decision-making framework: Problem, Alternatives, Criteria, Evaluate, Decide. Useful for comparing options like apartments by rating them against important criteria.</td>
+</tr>
+</tbody>
+</table>
+<div class="nav-btn-row"><button class="btn-back" onclick="goBack(8)">← BACK</button> <button class="btn-continue" onclick="advancePage(8)">CONTINUE</button></div>
+</div>
+<!-- PAGE 9: Credits -->
+<div id="p9" class="editable-block" data-page-label="PAGE 10 — CREDITS" role="region" aria-label="Credits">
+<h1>Credits</h1>
+<div class="green-divider"></div>
+<p style="font-size: 14px; color: #333; line-height: 1.7;">This module is curated from Federal Reserve Education resources by Shelby Frost, Ph.D, Clinical Professor, Georgia State University; Sam Kim, Ph.D, Clinical Assistant Professor, Georgia State University; and Ngoc Vo, Ph.D, Georgia State University.</p>
+<ul class="citations-list">
+<li>Bertelsen, Kris. <em>On the Move: Renting Basics.</em> Federal Reserve Bank of St. Louis, <em>Page One Economics</em>, Feb. 1, 2018. <a href="https://www.stlouisfed.org/publications/page-one-economics/2018/02/01/on-the-move-renting-basics" target="_blank" rel="noopener">stlouisfed.org/publications/page-one-economics/2018/02/01/on-the-move-renting-basics</a></li>
+<li>Cilluffo, Anthony; Geiger, Abigail; and Fry, Richard. "More U.S. Households Are Renting Than at Any Point in 50 Years." <em>Pew Research Center</em>, July 19, 2017. <a href="https://www.pewresearch.org/short-reads/2017/07/19/more-u-s-households-are-renting-than-at-any-point-in-50-years/" target="_blank" rel="noopener">pewresearch.org/short-reads/2017/07/19/more-u-s-households-are-renting-than-at-any-point-in-50-years</a></li>
+<li>National Archives and Records Administration. <em>Code of Federal Regulations, Title 24. Housing and Urban Development, Parts 700 to 1699.</em> April 1, 2017. <a href="https://www.govinfo.gov/app/collection/cfr/2017/title24" target="_blank" rel="noopener">govinfo.gov/app/collection/cfr/2017/title24</a></li>
+<li>U.S. Department of Justice. <em>Housing Act.</em> Accessed November 30, 2017. <a href="https://www.justice.gov/crt/fair-housing-act-1" target="_blank" rel="noopener">justice.gov/crt/fair-housing-act-1</a></li>
+</ul>
+<h2 style="margin: 32px 0 12px; color: var(--green-dark); font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Data Sources</h2>
+<ul class="citations-list">
+<li><span class="cite-label">DATA</span> Real Personal Consumption Expenditures: Services: Housing: Rental of tenant-occupied nonfarm housing, 1999–2016. FRED®, Federal Reserve Bank of St. Louis. <a href="https://fred.stlouisfed.org/series/RHORUSQ156N" target="_blank" rel="noopener">fred.stlouisfed.org</a></li>
+<li><span class="cite-label">DATA</span> New Privately-Owned Housing Units Started: Total Units, 1999–2016. FRED®, Federal Reserve Bank of St. Louis. <a href="https://fred.stlouisfed.org/series/RSAHORUSQ156S" target="_blank" rel="noopener">fred.stlouisfed.org</a></li>
+<li><span class="cite-label">DATA</span> Housing Vacancies and Homeownership, First Quarter 2026. U.S. Census Bureau. <a href="https://www.census.gov/housing/hvs/current/index.html" target="_blank" rel="noopener">census.gov/housing/hvs/current</a></li>
+<li><span class="cite-label">IMAGES</span> Section photographs — <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash.com</a> (free license)</li>
+<li><span class="cite-label">VIDEO</span> <a href="https://youtu.be/8eM6W4o7b08?si=zeT3IFJCnm2fXgWo" target="_blank" rel="noopener">Renting Basics Overview — YouTube</a></li>
+</ul>
+<div class="nav-btn-row"><button class="btn-back" onclick="goBack(9)">← BACK</button> <button class="btn-continue hidden">CONTINUE</button></div>
+</div>
+</main></div>
+<p><script>
+  const PAGES=[
+    {label:'Introduction'},
+    {label:'Financial Planning'},
+    {label:'Finding a Place'},
+    {label:'Understanding Your Lease'},
+    {label:'Will the Landlord Choose You?'},
+    {label:'Rental Market & Legal Protections'},
+    {label:'Knowledge Check'},
+    {label:'Conclusion'},
+    {label:'Glossary'},
+    {label:'Credits'},
+  ];
+  let highestUnlocked=0,sidebarOpen=false;
+  function isEmbedded(){try{return window.self!==window.top;}catch(e){return true;}}
+  function toggleSidebar(){sidebarOpen=!sidebarOpen;document.getElementById('course-sidebar').classList.toggle('collapsed',!sidebarOpen);document.getElementById('sidebar-toggle').setAttribute('aria-expanded',String(sidebarOpen));}
+  function buildTOC(){
+    const toc=document.getElementById('toc-list');toc.innerHTML='';
+    PAGES.forEach((p,i)=>{
+      const li=document.createElement('li');li.className='toc-item'+(i<=highestUnlocked?' unlocked':'');li.setAttribute('role','listitem');
+      const left=document.createElement('div');left.className='toc-item-left';
+      const ico=document.createElement('span');ico.className='toc-icon';ico.setAttribute('aria-hidden','true');ico.textContent='≡';
+      const name=document.createElement('span');name.textContent=p.label;left.append(ico,name);
+      const right=document.createElement('div');right.className='locked-tooltip';
+      const radio=document.createElement('div');radio.className='toc-radio'+(i<highestUnlocked?' done':i===highestUnlocked?' current':'');right.appendChild(radio);
+      if(i>highestUnlocked){const badge=document.createElement('div');badge.className='locked-badge';badge.textContent='Complete previous lessons first';right.appendChild(badge);}
+      li.append(left,right);
+      if(i<=highestUnlocked){li.onclick=()=>{document.getElementById('landing-page').classList.add('hidden');showPage(i);};li.setAttribute('tabindex','0');li.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')li.click();};}
+      else{li.setAttribute('aria-disabled','true');}
+      toc.appendChild(li);
+    });
+  }
+  function buildSidebar(activeIdx){
+    const nav=document.getElementById('sidebar-nav');nav.innerHTML='';
+    PAGES.forEach((p,i)=>{
+      const li=document.createElement('li');li.className='nav-item'+(i===activeIdx?' active':'')+(i>highestUnlocked?' locked-nav':'');li.setAttribute('role','listitem');
+      const label=document.createElement('span');label.textContent='≡ '+p.label;
+      const circle=document.createElement('div');circle.className='circle'+(i<activeIdx?' done':i===activeIdx?' current':'');
+      li.append(label,circle);
+      if(i<=highestUnlocked){li.style.cursor='pointer';li.onclick=()=>showPage(i);li.setAttribute('tabindex','0');li.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')showPage(i);};}
+      else{li.style.cursor='not-allowed';li.setAttribute('aria-disabled','true');}
+      nav.appendChild(li);
+    });
+  }
+  function showPage(idx){
+    document.querySelectorAll('.editable-block').forEach(b=>b.classList.remove('active'));
+    document.getElementById('p'+idx).classList.add('active');
+    const progress=Math.round(((idx+1)/PAGES.length)*100);
+    document.getElementById('master-progress').style.width=progress+'%';
+    document.getElementById('progress-label').textContent=progress+'% COMPLETE';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow',progress);
+    const title=document.getElementById('top-nav-title');if(title)title.textContent=PAGES[idx].label;
+    buildSidebar(idx);
+    document.getElementById('main-content').scrollTop=0;
+    document.getElementById('main-content').focus();
+  }
+  function advancePage(currentIdx){
+    const nextIdx=currentIdx+1;if(nextIdx>=PAGES.length)return;
+    if(nextIdx>highestUnlocked)highestUnlocked=nextIdx;
+    buildTOC();showPage(nextIdx);
+  }
+  function goBack(currentIdx){const prevIdx=currentIdx-1;if(prevIdx<0)return;showPage(prevIdx);}
+  function startCourse(){document.getElementById('landing-page').classList.add('hidden');showPage(0);}
+  function markOption(el,isCorrect){
+    const container=el.closest('.quiz-container');
+    if(container.querySelector('.correct'))return;
+    container.querySelectorAll('.quiz-option').forEach(o=>o.classList.remove('wrong'));
+    container.querySelectorAll('.quiz-feedback').forEach(f=>f.classList.remove('show'));
+    el.classList.add(isCorrect?'correct':'wrong');
+    const fb=container.querySelector('.quiz-feedback[data-type="'+(isCorrect?'correct':'wrong')+'"]');
+    if(fb)fb.classList.add('show');
+  }
+  function shuffleQuizOptions(){
+    document.querySelectorAll('.quiz-container').forEach(container=>{
+      const options=Array.from(container.querySelectorAll('.quiz-option'));
+      const anchor=container.querySelector('.quiz-feedback');
+      for(let i=options.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [options[i],options[j]]=[options[j],options[i]];
+      }
+      options.forEach(opt=>container.insertBefore(opt,anchor));
+    });
+  }
+  let dragging=null;
+  document.addEventListener('dragstart',e=>{const term=e.target.closest('.dd-term');if(!term||term.classList.contains('used')){e.preventDefault();return;}dragging=term;setTimeout(()=>term.classList.add('dragging'),0);});
+  document.addEventListener('dragend',()=>{if(dragging)dragging.classList.remove('dragging');});
+  function ddOver(e){e.preventDefault();e.currentTarget.classList.add('over');}
+  function ddDrop(e,dropEl){
+    e.preventDefault();dropEl.classList.remove('over');if(!dragging)return;
+    const prev=dropEl.dataset.placed;
+    if(prev){const prevTerm=document.querySelector('.dd-term[data-term="'+prev+'"]');if(prevTerm)prevTerm.classList.remove('used');}
+    dropEl.textContent=dragging.dataset.term;dropEl.dataset.placed=dragging.dataset.term;
+    dropEl.classList.remove('correct','wrong');dragging.classList.add('used');dragging=null;
+  }
+  function ddCheck(id){
+    const activity=document.getElementById(id);const drops=activity.querySelectorAll('.dd-drop');let correct=0;
+    drops.forEach(d=>{d.classList.remove('correct','wrong');if(d.dataset.placed){const ok=d.dataset.placed===d.dataset.answer;d.classList.add(ok?'correct':'wrong');if(ok)correct++;}});
+    const fb=document.getElementById(id+'-feedback');
+    if(correct===drops.length){fb.style.color='#2e7d32';fb.textContent='✓ Perfect! All '+drops.length+' correct.';}
+    else{fb.style.color='#c62828';fb.textContent=correct+' of '+drops.length+' correct. Red boxes need fixing.';}
+  }
+  function ddReset(id){
+    const activity=document.getElementById(id);
+    activity.querySelectorAll('.dd-drop').forEach(d=>{d.classList.remove('correct','wrong');d.textContent='Drop here';delete d.dataset.placed;});
+    activity.querySelectorAll('.dd-term').forEach(t=>t.classList.remove('used'));
+    document.getElementById(id+'-feedback').textContent='';
+  }
+  document.body.classList.add('student-mode');
+  buildTOC();buildSidebar(0);
+  shuffleQuizOptions();
+  if(isEmbedded()){document.getElementById('course-sidebar').classList.add('collapsed');}
+  else{sidebarOpen=true;document.getElementById('sidebar-toggle').setAttribute('aria-expanded','true');}
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

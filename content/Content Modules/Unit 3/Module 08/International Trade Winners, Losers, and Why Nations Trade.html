@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>International Trade: Winners, Losers, and Why Nations Trade</title>
+  <style>
+    :root {
+      --dark-green: #1d4d2f;
+      --accent-green: #2e7d32;
+      --teal: #00838f;
+      --purple: #6a1b9a;
+      --orange: #e65100;
+      --sidebar-width: 320px;
+      --border: #e0e0e0;
+      --light-green: #e8f5e9;
+      --light-bg: #f4f7f9;
+      --red: #c62828;
+      --light-red: #ffcdd2;
+    }
+
+    aside.collapsed { width: 0 !important; min-width: 0 !important; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+    #landing-page { background: white; display: flex; flex-direction: column; }
+    #landing-page.hidden { display: none !important; }
+
+    .hero-section { display: flex; min-height: 380px; }
+    .hero-left { background: var(--dark-green); color: white; width: 50%; padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-right { width: 50%; background: url('https://images.unsplash.com/photo-1494412651409-8963ce7935a7?q=80&w=1000') center/cover; min-height: 200px; }
+    .hero-left h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px 0; }
+    .hero-left p  { font-size: 13px; color: #d4e8da; margin: 0 0 28px 0; }
+
+    .landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+    .landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #666; margin-top: -20px; margin-bottom: 30px; }
+
+    .author-block { text-align: center; margin-bottom: 24px; }
+    .author-block p { font-size: 15px; line-height: 1.5; color: #333; margin: 2px 0; }
+    .author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #333; }
+
+    .toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .toc-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--border); font-size: 14px; color: #555; background: white; cursor: default; user-select: none; }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-item.unlocked { cursor: pointer; color: #222; }
+    .toc-item.unlocked:hover { background: var(--light-green); }
+    .toc-item-left { display: flex; align-items: center; gap: 12px; }
+    .toc-icon { font-size: 16px; width: 20px; text-align: center; }
+    .toc-radio { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .toc-radio.done { background: var(--accent-green); border-color: var(--accent-green); }
+    .toc-radio.done::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; }
+    .toc-radio.current { border-color: var(--accent-green); }
+    .locked-tooltip { position: relative; display: inline-block; }
+    .locked-badge { background: #333; color: white; font-size: 11px; padding: 4px 10px; border-radius: 4px; white-space: nowrap; display: none; position: absolute; right: 30px; top: -30px; z-index: 10; }
+    .locked-badge::after { content: ''; position: absolute; bottom: -5px; right: 10px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #333; }
+    .toc-item:not(.unlocked):hover .locked-badge { display: block; }
+
+    .start-btn { background: white; color: var(--dark-green); border: none; padding: 11px 28px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; text-transform: uppercase; width: fit-content; }
+    .start-btn:hover { background: #e8f5e9; }
+
+    .dashboard { display: flex; width: 100%; }
+    aside { width: var(--sidebar-width); background: #f9f9f9; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.3s ease; overflow: hidden; }
+    main { flex-grow: 1; background: white; }
+
+    .editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #ccc; }
+    .editable-block::before { content: attr(data-page-label); display: block; background: var(--dark-green); color: white; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content; }
+
+    body.student-mode, body.student-mode html { overflow: hidden; height: 100%; }
+    body.student-mode #landing-page { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+    body.student-mode .dashboard { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+    body.student-mode aside { overflow: hidden; height: 100vh; }
+    body.student-mode .nav-list { overflow-y: auto; flex: 1; }
+    body.student-mode main { overflow-y: auto; height: 100vh; }
+    body.student-mode .editable-block { display: none; border-bottom: none; }
+    body.student-mode .editable-block.active { display: block; }
+    body.student-mode .editable-block::before { display: none; }
+
+    .nav-header { background: var(--dark-green); color: white; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; }
+    .nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; }
+    .progress-area { background: var(--dark-green); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.15); flex-shrink: 0; white-space: nowrap; }
+    .pb-track { height: 4px; background: rgba(255,255,255,0.2); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+    .pb-fill { height: 100%; background: white; width: 0%; transition: width 0.3s ease; border-radius: 2px; }
+    .pb-text { color: white; font-size: 11px; font-weight: bold; }
+    .nav-list { list-style: none; padding: 0; margin: 0; }
+    .nav-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #eee; cursor: pointer; color: #333; font-size: 13px; white-space: nowrap; }
+    .nav-item.active { background: white; font-weight: bold; border-left: 5px solid var(--dark-green); }
+    .nav-item.locked-nav { color: #aaa; cursor: not-allowed; }
+    .circle { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .circle.done { background: var(--accent-green); border-color: var(--accent-green); color: white; font-size: 10px; }
+    .circle.done::after { content: '✓'; }
+    .circle.current { border-color: var(--accent-green); border-right-color: transparent; }
+
+    .green-divider { height: 4px; width: 70px; background: var(--dark-green); margin: 20px 0 28px 0; border-radius: 2px; }
+
+    .nav-buttons { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px; }
+    .btn-back { background: white; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 12px 32px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .btn-back:hover { background: var(--light-green); }
+    .btn-back:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-back.hidden { visibility: hidden; pointer-events: none; }
+    .btn-continue { background: var(--dark-green); color: white; border: none; padding: 12px 45px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; }
+    .btn-continue:hover { background: #15391f; }
+    .btn-continue:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-continue.hidden { visibility: hidden; pointer-events: none; }
+
+    .split-view { display: flex; gap: 40px; align-items: flex-start; }
+    .text-side { flex: 1; min-width: 0; }
+    .img-side { flex: 1; min-width: 0; }
+    .img-side img { width: 100%; height: 420px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; }
+    .page-banner { width: 100%; height: 240px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+
+    .info-box { background: var(--light-green); border-left: 4px solid var(--dark-green); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .info-box h3 { margin: 0 0 8px 0; color: var(--dark-green); font-size: 15px; }
+    .info-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #333; }
+    .info-box.purple { background: #f3e5f5; border-left-color: var(--purple); }
+    .info-box.purple h3 { color: var(--purple); }
+    .info-box.teal { background: #e0f7fa; border-left-color: var(--teal); }
+    .info-box.teal h3 { color: var(--teal); }
+    .info-box.orange { background: #fff3e0; border-left-color: var(--orange); }
+    .info-box.orange h3 { color: var(--orange); }
+
+    .quote-block { border-left: 4px solid var(--dark-green); padding: 14px 22px; margin: 22px 0; background: #fafafa; font-style: italic; color: #333; font-size: 15px; }
+    .quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #555; }
+
+    .types-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+    .type-card { border-radius: 14px; padding: 24px 20px; color: white; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.1); }
+    .type-card.green   { background: #1d4d2f; }
+    .type-card.teal    { background: #00838f; }
+    .type-card.purple  { background: #6a1b9a; }
+    .type-card.orange  { background: #e65100; }
+    .type-card.blue    { background: #1a5276; }
+    .type-card.red     { background: #c0392b; }
+    .type-card.gold    { background: #7d6608; }
+    .type-card.navy    { background: #1d4d2f; }
+    .type-card.full    { grid-column: span 2; background: #4a235a; }
+    .type-card h3 { margin: 0; font-size: 18px; color: #ffffff; }
+    .type-card p  { margin: 0; font-size: 13px; line-height: 1.5; color: #ffffff; }
+    .type-icon { font-size: 30px; }
+    .risk-badge { display: inline-block; background: rgba(255,255,255,0.2); color: #ffffff; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 2px 9px; border-radius: 20px; width: fit-content; }
+
+    .flashcard-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .flashcard { width: 100%; height: 150px; perspective: 1000px; cursor: pointer; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .card-front, .card-back {
+      position: absolute; width: 100%; height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; border-radius: 10px; box-sizing: border-box; flex-direction: column;
+    }
+    .card-front { background: var(--dark-green); color: white; font-size: 17px; font-weight: bold; }
+    .card-back  { background: var(--light-green); color: var(--dark-green); transform: rotateY(180deg); border: 2px solid var(--dark-green); font-size: 12px; }
+    .card-hint  { font-size: 10px; color: #a8d5b0; margin-top: 6px; }
+
+    .quiz-container { background: #fdfdfd; border: 1px solid #eee; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #222; }
+    .quiz-option { display: block; width: 100%; padding: 13px 16px; border: 1px solid #ddd; margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background 0.2s; font-size: 14px; text-align: left; background: white; color: #222; }
+    .quiz-option:hover { background: #f0f0f0; }
+    .quiz-option.correct { background: #c8e6c9 !important; border-color: #2e7d32; color: #1b5e20; }
+    .quiz-option.wrong   { background: var(--light-red) !important; border-color: var(--red); color: #7f0000; }
+    .quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct-fb { background: #c8e6c9; color: #1b5e20; border-left: 4px solid #2e7d32; }
+    .quiz-feedback.wrong-fb   { background: var(--light-red); color: #7f0000; border-left: 4px solid var(--red); }
+
+    .dragdrop-activity { background: #fafafa; border: 1px solid #ddd; border-radius: 10px; padding: 28px; margin: 24px 0; }
+    .dragdrop-activity > h3 { margin: 0 0 6px 0; color: var(--dark-green); font-size: 16px; }
+    .dragdrop-activity p.instructions { font-size: 13px; color: #555; margin: 0 0 20px 0; }
+    .dd-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .dd-terms-pool { flex: 0 0 200px; }
+    .dd-terms-pool h4 { font-size: 12px; text-transform: uppercase; color: #666; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-term { background: var(--dark-green); color: white; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none; transition: opacity 0.2s, box-shadow 0.2s; }
+    .dd-term:hover { background: #15391f; }
+    .dd-term.dragging { opacity: 0.4; }
+    .dd-term.used     { opacity: 0.25; cursor: default; pointer-events: none; }
+    .dd-term.selected { box-shadow: 0 0 0 3px #4caf50; background: #15391f; }
+    .dd-definitions { flex: 1; min-width: 280px; }
+    .dd-definitions h4 { font-size: 12px; text-transform: uppercase; color: #666; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .dd-drop { min-height: 38px; min-width: 140px; border: 2px dashed #ccc; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; color: #555; background: white; display: flex; align-items: center; transition: border-color 0.2s, background 0.2s; cursor: pointer; }
+    .dd-drop.over    { border-color: var(--dark-green); background: var(--light-green); }
+    .dd-drop.correct { border-color: #2e7d32; background: #c8e6c9; color: #1b5e20; }
+    .dd-drop.wrong   { border-color: var(--red); background: var(--light-red); color: #7f0000; }
+    .dd-def-text { font-size: 13px; color: #333; flex: 1; line-height: 1.45; }
+    .dd-check-btn { background: var(--dark-green); color: white; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; }
+    .dd-reset-btn { background: white; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; }
+    .dd-feedback { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+
+    .video-embed-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .video-embed-header { background: var(--dark-green); color: white; padding: 12px 18px; display: flex; align-items: center; gap: 10px; }
+    .vid-num { background: rgba(255,255,255,0.2); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; flex-shrink: 0; }
+    .video-embed-header h3 { margin: 0; font-size: 14px; font-weight: normal; }
+    .video-embed-body iframe { display: block; width: 100%; height: 380px; border: none; }
+
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .summary-card h3 { margin: 0 0 8px 0; color: var(--dark-green); font-size: 14px; }
+    .summary-card p  { margin: 0; font-size: 13px; color: #444; line-height: 1.55; }
+
+    .citations-list { list-style: none; padding: 0; margin: 0; }
+    .citations-list li { padding: 14px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.6; color: #333; }
+    .citations-list li:last-child { border-bottom: none; }
+    .citations-list a { color: var(--accent-green); text-decoration: none; word-break: break-all; }
+    .citations-list a:hover { text-decoration: underline; }
+    .cite-label { display: inline-block; background: var(--dark-green); color: white; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.5px; }
+
+    .top-nav-bar { padding: 10px 16px; margin-top: 0; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #fff; position: sticky; top: 0; z-index: 100; }
+    .sidebar-toggle-btn { background: none; border: 1px solid #ccc; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: #444; flex-shrink: 0; }
+    .sidebar-toggle-btn:hover { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); }
+    .top-nav-page-title { font-size: 14px; font-weight: bold; color: #222; flex: 1; }
+    .top-nav-page-counter { font-size: 12px; color: #777; white-space: nowrap; }
+    .top-nav-mini-btn { background: none; border: 1px solid #ddd; border-radius: 5px; width: 30px; height: 30px; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; color: #555; flex-shrink: 0; }
+    .top-nav-mini-btn:hover { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); }
+    .top-nav-mini-btn:disabled { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
+
+    .styled-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+    .styled-table th { background: var(--dark-green); color: white; padding: 11px 14px; text-align: left; }
+    .styled-table td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #333; vertical-align: top; }
+    .styled-table tr:nth-child(even) td { background: #f9f9f9; }
+
+    .compare-box { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 20px 0; }
+    .compare-side { padding: 22px; }
+    .compare-side.left  { background: #e8f5e9; border-right: 2px solid #a5d6a7; }
+    .compare-side.right { background: #ffebee; }
+    .compare-side h4 { margin: 0 0 12px 0; font-size: 15px; }
+    .compare-side ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; color: #444; }
+    .compare-side.left  h4 { color: #2e7d32; }
+    .compare-side.right h4 { color: #c62828; }
+
+    .reflection-box { background: linear-gradient(135deg, #1d4d2f 0%, #00838f 100%); color: white; border-radius: 12px; padding: 28px 32px; margin: 24px 0; }
+    .reflection-box h3 { margin: 0 0 16px 0; font-size: 18px; }
+    .reflection-box ul { margin: 0; padding-left: 20px; }
+    .reflection-box li { margin-bottom: 8px; font-size: 14px; line-height: 1.6; }
+
+    .going-deeper { background: #1a3a28; color: white; border-radius: 12px; padding: 28px 32px; margin: 32px 0 8px 0; }
+    .going-deeper h3 { margin: 0 0 6px 0; font-size: 17px; color: #a8d5b0; letter-spacing: 0.5px; }
+    .going-deeper .gd-subtitle { font-size: 13px; color: #8fc7a0; margin: 0 0 18px 0; }
+    .going-deeper ul { margin: 0; padding-left: 20px; }
+    .going-deeper li { margin-bottom: 10px; font-size: 14px; line-height: 1.65; color: #d4e8da; }
+    .going-deeper li strong { color: #ffffff; }
+
+    .surplus-explainer { background: #fafafa; border: 1px solid #ddd; border-radius: 10px; padding: 22px 26px; margin: 20px 0; }
+    .surplus-explainer h3 { margin: 0 0 10px 0; color: var(--dark-green); font-size: 15px; }
+    .surplus-explainer .surplus-row { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
+    .surplus-tag { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 28px; border-radius: 5px; font-size: 12px; font-weight: bold; color: white; padding: 0 8px; }
+    .surplus-tag.cs2 { background: #2e7d32; }
+    .surplus-tag.cs3 { background: #43a047; }
+    .surplus-tag.ps1 { background: #c62828; }
+    .surplus-explainer p { margin: 0; font-size: 13px; line-height: 1.7; color: #333; }
+
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--dark-green); color: white; padding: 8px 16px; z-index: 99999; font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+    p, span, li { font-size: 18px !important; line-height: 1.7; }
+  </style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<!-- LANDING PAGE -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>International Trade: Winners, Losers, and Why Nations Trade</h1>
+<p>Explore who benefits and who loses from global trade — and what policy can do about it.</p>
+<button class="start-btn" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Container ships representing global trade"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Federal Reserve Education resources by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,&nbsp;</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p class="module-desc">The module takes approximately 35 minutes to complete.</p>
+<p class="module-desc">In this module, you will explore why nations trade, who wins and who loses from international trade, and how government policies like tariffs and quotas affect the economy. You will examine comparative advantage, consumer and producer surplus, net benefits of trade, and trade barriers — and form your own views on one of the most debated topics in economics today.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- DASHBOARD -->
+<div class="dashboard" role="application">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>International Trade: Winners, Losers, and Why Nations Trade</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button> <button class="top-nav-mini-btn" id="top-back-btn" aria-label="Previous page" disabled="disabled" onclick="goBack()">←</button> <span class="top-nav-page-title" id="top-nav-title">Introduction</span> <span class="top-nav-page-counter" id="top-nav-counter"><br></span> <button class="top-nav-mini-btn" id="top-next-btn" aria-label="Next page" onclick="goForward()">→</button></div>
+<!-- PAGE 0: INTRODUCTION -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>Introduction</h1>
+<div class="green-divider"></div>
+<div class="quote-block">"If a foreign country can supply us with a commodity cheaper than we ourselves can make it, better buy it of them with some part of the produce of our own industry." <cite>— Adam Smith, <em>The Wealth of Nations</em></cite></div>
+<p>Is trade good for Americans? People seem largely divided on the issue. A 2017 poll found that only 52 percent of Americans feel that trade agreements between the United States and other countries are good for the United States. Unlike the general public, however, economists are overwhelmingly supportive of trade. A 2014 poll found that 93 percent of economists agree that past major trade deals have benefited most Americans. Given that consensus, why is international trade so controversial?</p>
+<p>Part of the answer lies in how the gains and losses from trade are distributed. When a country opens up to international trade, the benefits are often spread widely and quietly — millions of households pay a little less for clothing, electronics, and food. But the losses are often concentrated and visible: a manufacturing plant closes, workers in a particular town lose their jobs, and an entire community feels the impact. It is much easier to point to the factory that shut down than to track the savings in your shopping cart.</p>
+<div class="info-box">
+<h2>Zero-Sum or Positive-Sum?</h2>
+<p>Many people suspect that international trade is a zero-sum game — like a competition where one side wins and the other loses. But economists argue the opposite: trade is a positive-sum game, because when trade occurs voluntarily, <em>both</em> sides benefit. The challenge is that while the gains are spread broadly and are hard to see, the losses are often concentrated and very visible.</p>
+</div>
+<p>This module explores the economic logic of trade: why nations trade, who gains, who loses, and what policy options exist to address those losses — while preserving the benefits trade brings to the broader economy.</p>
+<div class="info-box">
+<h3>Learning Objectives</h3>
+<p>After completing this module, you will be able to</p>
+<ul style="margin: 8px 0 0; padding-left: 20px; font-size: 13px; line-height: 1.9; color: #333;">
+<li>explain why nations trade;</li>
+<li>define comparative advantage and specialization;</li>
+<li>explain how both countries can benefit from bilateral trade;</li>
+<li>recognize the winners and losers from international trade;</li>
+<li>distinguish between the world price and domestic prices;</li>
+<li>identify the net benefits of trade by understanding how international trade affects consumer surplus and producer surplus;</li>
+<li>identify various barriers to international trade (tariffs, import quotas, export subsidies, voluntary export restrictions); and</li>
+<li>identify arguments for and against open trade.</li>
+</ul>
+</div>
+<div class="nav-buttons"><button class="btn-continue" onclick="advancePage(0)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 1: WHY DO NATIONS TRADE? -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — WHY DO NATIONS TRADE?" role="region" aria-label="Why Do Nations Trade">
+<h1>Why Do Nations Trade?</h1>
+<p><strong>Click the chart to interact with it on FRED:</strong></p>
+<p><a href="https://fred.stlouisfed.org/graph/graph-landing.php?g=1rsDQ&amp;width=670&amp;height=475" target="_blank" rel="noopener"><img src="../../../Question%20Images/Import%20Export.png" alt="Import Export" title="Import Export" width="577" height="441" style="max-width: 100%; display: block; margin-left: auto; margin-right: auto;"></a></p>
+<p style="text-align: center;"><a href="https://www.federalreserveeducation.org/teaching-resources/economics/international-trade/does-international-trade-create-winners-and-losers?f=Subject:Economics%7CTopic:International-Trade&amp;s=relevance" target="_blank" rel="noopener">Source: FRED, Federal Reserve Bank of St. Louis — click chart to open interactive version</a></p>
+<p>In spite of people's apprehension about trade, both imports and exports are at all-time highs (see the figure below). As such, it's important to understand why economists believe trade is good.</p>
+<p>Think back to trading in the elementary school cafeteria. A friend offers to trade her bag of grapes for your stack of crackers.&nbsp;You considered the costs and benefits of the transaction: The cost of the trade was the stack of crackers you would give up, and the benefit of the trade was the bag of grapes you would gain.&nbsp;Of course, you traded only if the perceived benefits (grapes gained) outweighed the perceived costs (crackers lost). And your friend agreed only if the perceived benefits (crackers gained) outweighed the perceived costs (grapes lost).</p>
+<p>For trade to occur, it must make both parties better off. This is a positive-sum game, not a zero-sum game, because both sides gain.&nbsp;This is the foundation of all trade — including international trade.</p>
+<p>Nations trade because they can each produce certain goods more efficiently than others — a concept known as comparative advantage. When countries specialize in what they produce best and trade for the rest, overall productivity rises, leading to wider variety, lower prices, and higher living standards.</p>
+<p>Comparative advantage does not mean being the absolute best producer of something. It means being able to produce a good at a <em>lower opportunity cost</em> than another country — that is, giving up less of something else to make it. Even a country that is less efficient at producing everything can still benefit from trade by focusing on what it does <em>relatively</em> better.</p>
+<div class="info-box" style="margin-top: 28px;">
+<h3>A Classic Example: The United States and China</h3>
+<p>Suppose the United States is more efficient than China at producing both aircraft and T-shirts. Even so, it makes economic sense for the U.S. to specialize in aircraft — where it has a greater relative advantage — and import T-shirts from China, where the opportunity cost is lower. Both countries end up with more of both goods than if they each tried to produce everything themselves. This is the power of comparative advantage.</p>
+</div>
+<p style="margin-top: 28px;"><strong>Click each card to explore key trade concepts:</strong></p>
+<div class="flashcard-grid-2x2" role="list">
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Comparative Advantage<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The ability to produce a good at a lower <em>opportunity cost</em> than others — the basis for specialization and trade, even when one country is more efficient at producing everything.</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Specialization<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Focusing production on fewer types of goods and services, which leads to greater efficiency and productivity. Nations specializing in their comparative advantage maximize total output.</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Mercantilism<span class="card-hint">Click to flip</span></div>
+<div class="card-back">A 16th–18th century belief that trade is zero-sum: exports are a "win" and imports are a "loss." Adam Smith challenged this in <em>The Wealth of Nations</em> (1776).</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Positive-Sum Game<span class="card-hint">Click to flip</span></div>
+<div class="card-back">A transaction where both parties benefit simultaneously — the economic logic behind voluntary trade between nations. Unlike zero-sum games, both sides can win.</div>
+</div>
+</div>
+</div>
+<div class="nav-buttons"><button class="btn-back" onclick="goBack()">← BACK</button> <button class="btn-continue" onclick="advancePage(1)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 2: THE WINNERS -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — THE WINNERS FROM TRADE" role="region" aria-label="The Winners from Trade">
+<h1>The Winners from Trade</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1523049673857-eb18f1d7b578?q=80&amp;w=1200" alt="Consumers and goods" class="page-banner">
+<p>The fact that international trade is a positive-sum game rather than a zero-sum game does not mean that everyone benefits equally. The gains and costs of trade extend beyond the immediate buyer and seller involved in a transaction. When the effects on third parties are considered, it becomes clear that international trade creates both winners and losers.&nbsp;Let's look at each.</p>
+<h2 style="color: var(--dark-green);">Consumers</h2>
+<p style="font-size: 14px; line-height: 1.8; color: #333;">Consumers benefit from trade in two key ways —<strong> </strong>variety and price. International trade ensures access to a larger variety of goods and services. When producers in foreign countries can produce goods at a lower cost, those savings often translate into lower prices for consumers — stretching their purchasing power further. Competition from imports also gives domestic producers a strong incentive to keep improving quality and holding down costs.</p>
+<p style="font-size: 14px; line-height: 1.8; color: #333;">Consider everyday goods: bananas from Ecuador, coffee from Colombia, electronics assembled in Southeast Asia, and clothing sewn in Bangladesh. Without international trade, American consumers would either pay far higher prices for these goods or go without them altogether. For lower-income households in particular, the ability to buy affordable goods matters enormously — trade effectively gives everyone more purchasing power.</p>
+<h2 style="color: var(--dark-green);">Exporting Companies</h2>
+<p style="font-size: 14px; line-height: 1.8; color: #333;">Domestic companies that export have the whole world as their marketplace. Producing for this larger market allows them to grow and achieve <strong>economies of scale</strong> — producing goods at a lower average cost per unit as output increases. This makes them more competitive globally and often results in lower prices for consumers worldwide. American exporters in industries like aerospace, agriculture, and technology employ millions of workers directly, and the supply chains that support them create millions more jobs.</p>
+<h2 style="color: var(--dark-green);">Developing Economies</h2>
+<p>Benefits of trade extend beyond the immediate buyers and sellers. Countries that engage in international trade benefit from economic growth and a rising&nbsp;standard of living. This occurs in two ways. First, trade gives countries access to physical capital (technology, tools, and equipment) that they might not produce domestically. This physical capital often results in increased&nbsp;productivity, which is a key driver of economic growth and a rising standard of living within a country.</p>
+<p>Second, access to global markets also increases export opportunities for developing economies. For example, China has become a manufacturing powerhouse and India has become a leader in exporting services. Both countries have experienced growth and development that might not have happened without access to global markets. Economists suggest that trade provides an avenue for the poorest nations to escape poverty. Between 1990 and 2015, the share of the world's population living in extreme poverty fell from 36% to under 10%, a reduction widely attributed in part to expanding international trade. Recent research suggests that the removal of trade barriers could close the income gap between rich and poor countries by 50 percent.</p>
+<p style="margin-top: 28px;"><strong>Click each card to explore key concepts:</strong></p>
+<div class="flashcard-grid-2x2" role="list">
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Economies of Scale<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Cost advantages gained by producing at a larger scale — average costs fall as output increases. Export markets make this possible for many companies, benefiting both producers and consumers.</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Physical Capital<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Technology, tools, and equipment that increase a country's productive capacity — often accessed through international trade, enabling developing nations to boost productivity.</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Purchasing Power<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The quantity of goods and services that can be bought with a given amount of money. Lower prices from trade increase the real purchasing power of all consumers.</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Trade &amp; Development<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Access to global markets allows developing nations to industrialize, acquire technology, and grow rapidly — contributing to dramatic reductions in global poverty since the 1990s.</div>
+</div>
+</div>
+</div>
+<div class="nav-buttons"><button class="btn-back" onclick="goBack()">← BACK</button> <button class="btn-continue" onclick="advancePage(2)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 3: THE LOSERS -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — THE LOSERS FROM TRADE" role="region" aria-label="The Losers from Trade">
+<h1>The Losers from Trade</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?q=80&amp;w=1200" alt="Closed factory" class="page-banner">
+<p style="font-size: 15px; line-height: 1.8; color: #333;">At its core, international trade is similar to the cafeteria exchange—both buyers and sellers trade because both benefit from the transactions. Third parties, however, need to be taken into account because some are worse off from international trade.&nbsp;</p>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">The most visible losers from trade are<strong> </strong>domestic firms that compete with lower-cost foreign producers, and the workers those firms employ. When cheap imports flood the market, domestic companies that cannot match those prices may be forced to cut production, lay off workers, or shut down entirely. Communities that depend heavily on a single industry — think of the steel towns of the Midwest or the textile communities of the Southeast — can experience prolonged economic hardship when that industry contracts due to import competition.</p>
+<div class="compare-box">
+<div class="compare-side left">
+<h4>✅ The Winners</h4>
+<ul>
+<li>Consumers pay lower prices</li>
+<li>More variety of goods available</li>
+<li>Exporting firms grow and create jobs</li>
+<li>Developing nations gain market access</li>
+<li>Overall economic surplus increases</li>
+</ul>
+</div>
+<div class="compare-side right">
+<h4>❌ The Losers</h4>
+<ul>
+<li>Domestic firms that can't compete may close</li>
+<li>Workers in those industries lose jobs</li>
+<li>Communities dependent on one industry suffer</li>
+<li>Workers must retrain for new job skills</li>
+<li>Adjustment takes time and creates hardship</li>
+</ul>
+</div>
+</div>
+<div class="info-box">
+<h3>Why the Costs Feel Bigger Than the Benefits</h3>
+<p>The costs of trade are often more visible than the benefits. It's easy to identify a factory that closed because of imports, or a worker who lost a job. It's much harder to notice how much cheaper your car, clothing, and food are because of trade — or to track the jobs created in other industries because consumers have more to spend. This "visibility gap" helps explain why trade is politically controversial even when economists broadly agree it creates net gains.</p>
+</div>
+<div class="info-box">
+<h3>The Long-Run vs. Short-Run Problem</h3>
+<p>Economists point out that trade's benefits accrue over the long run as resources shift to more productive uses — but the costs hit in the short run, when displaced workers face immediate unemployment and communities see industries contract. Retraining takes time. New industries take time to grow. This mismatch between when the pain arrives and when the gains materialize is one reason trade policy is so politically charged.</p>
+</div>
+<p style="margin-top: 28px;"><strong>Click each card to explore key concepts:</strong></p>
+<div class="flashcard-grid-2x2" role="list">
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Import Competition<span class="card-hint">Click to flip</span></div>
+<div class="card-back">When cheaper foreign goods take market share from domestic producers, forcing them to cut costs, downsize, or shut down — directly affecting workers in those industries.</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Third Parties<span class="card-hint">Click to flip</span></div>
+<div class="card-back">People beyond the immediate buyer and seller who are affected by a transaction — including workers in industries that lose business to foreign competition.</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Visibility Gap<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The phenomenon where the costs of trade (job losses) are highly visible while the benefits (lower prices) are diffuse and harder to notice — fueling political controversy.</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Adjustment Costs<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The short-term costs workers and communities face when industries contract due to import competition — including unemployment, retraining time, and economic hardship during the transition.</div>
+</div>
+</div>
+</div>
+<div class="dragdrop-activity" id="dd1">
+<h3>🖱️ Practice Activity: Winner or Loser?</h3>
+<p class="instructions">Click a group below, then click the outcome box where it belongs (or drag and drop).</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd1-pool">
+<h4>Groups</h4>
+<div class="dd-term" draggable="true" data-term="Domestic consumers">Domestic consumers</div>
+<div class="dd-term" draggable="true" data-term="Exporting companies">Exporting companies</div>
+<div class="dd-term" draggable="true" data-term="Domestic firms facing foreign competition">Firms facing competition</div>
+<div class="dd-term" draggable="true" data-term="Workers in import-competing industries">Workers in import industries</div>
+</div>
+<div class="dd-definitions">
+<h4>Outcomes</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Domestic consumers" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text"><strong>✅ Winner:</strong> Access to lower prices and greater variety of goods and services from global markets.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Exporting companies" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text"><strong>✅ Winner:</strong> Access to global markets allows larger-scale production and economies of scale.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Domestic firms facing foreign competition" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text"><strong>❌ Loser:</strong> May be unable to compete with cheaper imports and risk going out of business.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Workers in import-competing industries" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text"><strong>❌ Loser:</strong> May lose jobs when businesses shut down and need to retrain for new employment.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd1')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd1')">Reset</button>
+<div class="dd-feedback" id="dd1-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="nav-buttons"><button class="btn-back" onclick="goBack()">← BACK</button> <button class="btn-continue" onclick="advancePage(3)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 4: VIDEO -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — VIDEO: INTERNATIONAL TRADE 101" role="region" aria-label="Video: International Trade 101">
+<h1>📹 International Trade 101</h1>
+<div class="green-divider"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">Watch this video from the Federal Reserve Bank of St. Louis to see how international trade works through the example of the coffee market. The video introduces two essential economic concepts — consumer surplus and producer surplus — and uses them to show exactly how buyers and sellers are affected differently when a country opens to global trade.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">▶</div>
+<h3>International Trade 101 | Economic Lowdown Video Series — Federal Reserve Bank of St. Louis</h3>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/YiZn5fpPHgY?si=6ra3940NRatmxqIB" title="International Trade 101" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="info-box">
+<h3>As You Watch, Consider These Questions</h3>
+<p>1. In the coffee market example, when the world price is below the domestic price, who gains and who loses?<br><br>2. What happens to consumer surplus when trade is introduced? What happens to producer surplus?<br><br>3. Why do domestic coffee sellers lose from trade in this example — even though total economic surplus increases?<br><br>4. What is a tariff, and what are the trade-offs of using one to protect domestic industries?<br><br>5. Why do economists generally support open international trade even though some individuals are hurt by it?</p>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 32px;">Key Concepts from the Video</h2>
+<p>The video introduces two foundational concepts for understanding who gains and who loses from trade. Study these flashcards carefully before moving on — they will be essential to understanding the <em>Net Benefits of Trade</em> in the next section.</p>
+<div class="flashcard-grid-2x2" role="list">
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Consumer Surplus<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The difference between the maximum price a buyer is <em>willing</em> to pay and the actual market price. Example: Willing to pay $7 for coffee, but price is $4 → consumer surplus = $3. Trade increases this by lowering prices.</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Producer Surplus<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The difference between the market price a seller receives and the lowest price they'd be <em>willing</em> to accept. Trade can reduce this for domestic sellers who face cheaper foreign competition.</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Total Economic Surplus<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Consumer surplus + producer surplus = total economic surplus. The video shows that even when producer surplus falls, the gain in consumer surplus is larger — so total surplus <em>increases</em> with trade.</div>
+</div>
+</div>
+<div class="flashcard" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">World Price vs. Domestic Price<span class="card-hint">Click to flip</span></div>
+<div class="card-back">When the world price is <em>below</em>&nbsp;the domestic price, consumers gain (lower prices) and domestic producers lose (can't compete). When above, the reverse occurs. The gap drives the direction of trade.</div>
+</div>
+</div>
+</div>
+<div class="nav-buttons"><button class="btn-back" onclick="goBack()">← BACK</button> <button class="btn-continue" onclick="advancePage(4)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 5: NET BENEFITS OF TRADE -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — NET BENEFITS OF TRADE" role="region" aria-label="Net Benefits of Trade">
+<h1>Net Benefits of Trade</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&amp;w=1200" alt="Economic growth and trade" class="page-banner">
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Now that you understand consumer surplus and producer surplus from the video, we can examine the most important concept in the economics of trade: even though trade creates losers, the gains to consumers are<strong> </strong>larger than the losses to domestic producers. This means trade generates net benefits for the economy as a whole.</p>
+<h2 style="color: var(--dark-green);">What "Net Benefits" Means</h2>
+<p style="font-size: 14px; line-height: 1.8; color: #333;">In the video's coffee example, when the world price ($3) is below the domestic price ($4), two things happen simultaneously:</p>
+<div class="surplus-explainer">
+<h3>What do CS2, CS3, and PS1 mean?</h3>
+<div class="surplus-row"><span class="surplus-tag cs2">CS2</span>
+<p><strong>CS2 — extra surplus on existing purchases:</strong> Buyers who were <em>already</em> purchasing coffee at the higher domestic price ($4) now pay only the world price ($3). The $1 they save on every unit they were already buying is additional consumer surplus.</p>
+</div>
+<div class="surplus-row"><span class="surplus-tag cs3">CS3</span>
+<p><strong>CS3 — surplus from new purchases:</strong> At the lower world price, some buyers who were priced out at $4 are now willing to buy. These <em>new</em> transactions create brand-new consumer surplus that didn't exist before trade.</p>
+</div>
+<div class="surplus-row"><span class="surplus-tag ps1">PS1</span>
+<p><strong>PS1 — lost surplus for domestic sellers:</strong> Domestic producers now receive only the world price ($3) instead of $4, and some lower-efficiency sellers exit the market entirely. This is the producer surplus that disappears.</p>
+</div>
+<p style="margin-top: 10px;"><strong>Putting it together:</strong> CS2 is a transfer — money domestic producers used to receive now stays with consumers. CS3 is a brand-new gain from trade. PS1 is what producers lose. Because (CS2 + CS3) is larger than PS1, society as a whole is better off — that's the "net benefit" of trade.</p>
+</div>
+<div class="compare-box">
+<div class="compare-side left">
+<h4>✅ Consumer Surplus Increases</h4>
+<ul>
+<li>Existing buyers pay less ($3 instead of $4)</li>
+<li>New buyers enter the market at the lower price</li>
+<li>Consumer surplus grows by CS2 + CS3</li>
+<li>Buyers gain more purchasing power</li>
+</ul>
+</div>
+<div class="compare-side right">
+<h4>⬇ Producer Surplus Decreases</h4>
+<ul>
+<li>Domestic sellers receive a lower price</li>
+<li>Domestic production falls (from 2M to 1.5M lbs)</li>
+<li>Some sellers exit the market</li>
+<li>Producer surplus shrinks by PS1</li>
+</ul>
+</div>
+</div>
+<div class="info-box">
+<h3>The Key Insight: The Gain Exceeds the Loss</h3>
+<p>The increase in consumer surplus (CS2 + CS3) is greater than the decrease in producer surplus (PS1). The difference between these two — the newly created triangle of surplus (CS3) — represents the net gain from trade. This is why economists say trade increases total economic surplus even though it hurts domestic producers. The gains are larger than the losses — they are simply not evenly distributed.</p>
+</div>
+<div class="types-grid" role="list">
+<div class="type-card green" role="listitem">
+<div class="type-icon">📈</div>
+<div class="risk-badge">NET BENEFIT</div>
+<h3>New Transactions Occur</h3>
+<p>At the lower world price, buyers who were previously priced out of the market can now purchase — creating new surplus (CS3) that didn't exist before trade. This is genuine economic gain, not just redistribution.</p>
+</div>
+<div class="type-card teal" role="listitem">
+<div class="type-icon">🔄</div>
+<div class="risk-badge">REDISTRIBUTION</div>
+<h3>Some Surplus Is Transferred</h3>
+<p>Part of what consumers gain (CS2) is simply transferred from domestic producers — existing buyers now pay less. This is redistribution, not a net gain, but it does improve consumer welfare at the expense of producer welfare.</p>
+</div>
+<div class="type-card blue" role="listitem">
+<div class="type-icon">🌍</div>
+<div class="risk-badge">GLOBAL GAIN</div>
+<h3>Foreign Sellers Gain Too</h3>
+<p>Foreign producers fill the gap between domestic demand and domestic supply. They sell more goods at the world price, gaining producer surplus of their own. Trade creates gains on both sides of the border.</p>
+</div>
+<div class="type-card gold" role="listitem">
+<div class="type-icon">⚖️</div>
+<div class="risk-badge">THE CHALLENGE</div>
+<h3>Gains ≠ Equal Distribution</h3>
+<p>Even though total surplus increases, the gains go to consumers and foreign producers while domestic producers lose. The net benefit is real — but so is the need for policies to help those who bear the costs.</p>
+</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="qnb1-label">
+<p id="qnb1-label"><strong>Check Your Understanding: When trade lowers prices below the domestic level, which statement is most accurate?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Consumer surplus increases and producer surplus increases — both groups gain</button> <button class="quiz-option" onclick="markOption(this,true)">Consumer surplus increases by more than producer surplus falls, creating a net gain in total surplus</button> <button class="quiz-option" onclick="markOption(this,false)">Producer surplus falls, and consumer surplus falls by the same amount — no net change</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> When prices fall due to trade, domestic producers do lose producer surplus — but consumers gain more than producers lose. The difference is the newly created "gains from trade" triangle representing new transactions that wouldn't have occurred at the higher domestic price.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> This is the essential insight behind the net benefits of trade. Consumer surplus rises by more than producer surplus falls, generating a net increase in total economic surplus. This is why economists support open trade even though domestic producers are hurt.</div>
+</div>
+<div class="nav-buttons"><button class="btn-back" onclick="goBack()">← BACK</button> <button class="btn-continue" onclick="advancePage(5)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 6: TRADE BARRIERS -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — TRADE BARRIERS" role="region" aria-label="Trade Barriers">
+<h1>Trade Barriers</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1580795478762-1f6b61f2fae7?q=80&amp;w=1200" alt="Customs and trade barriers" class="page-banner">
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Because trade creates both winners and losers, governments sometimes enact protectionist policies — measures designed to shield domestic workers and industries from foreign competition. These are known as trade barriers. While they can provide short-term relief to specific industries, economists generally find that trade barriers come at a significant cost to the broader economy.</p>
+<p style="font-size: 14px; line-height: 1.8; color: #333;">Trade barriers work by artificially raising the price of imported goods or limiting their quantity. This gives domestic producers a competitive advantage — but at the expense of consumers, who pay more, and of the economy as a whole, which loses some of the net benefits of open trade. Understanding the different types of trade barriers, and their effects, is essential to evaluating trade policy.</p>
+<div class="types-grid" role="list">
+<div class="type-card green" role="listitem">
+<div class="type-icon">💰</div>
+<div class="risk-badge">TRADE BARRIER</div>
+<h3>Tariff</h3>
+<p>A tax imposed by a nation on an imported good. This increases the price of the imported good and gives competing domestic goods a relative price advantage. The government collects revenue, but consumers pay higher prices and total economic surplus falls.</p>
+</div>
+<div class="type-card gold" role="listitem">
+<div class="type-icon">📦</div>
+<div class="risk-badge">TRADE BARRIER</div>
+<h3>Import Quota</h3>
+<p>A limit on the quantity (or total value) of a good that may be imported during a given time period. Reduces the volume of imports to protect threatened domestic industries. Unlike a tariff, the government does not collect revenue — the benefit goes to whoever receives the right to import.</p>
+</div>
+<div class="type-card blue" role="listitem">
+<div class="type-icon">🏭</div>
+<div class="risk-badge">TRADE BARRIER</div>
+<h3>Export Subsidy</h3>
+<p>A government payment to a domestic producer that reduces production costs, enabling domestic producers to charge a lower price and sell more exports in world markets. Helps exporters compete abroad but requires government spending and can trigger retaliation from trading partners.</p>
+</div>
+<div class="type-card purple" role="listitem">
+<div class="type-icon">🤝</div>
+<div class="risk-badge">TRADE BARRIER</div>
+<h3>Voluntary Export Restriction (VER)</h3>
+<p>Self-imposed limits on the number of products a country ships to a trading partner — typically negotiated to avoid the partner country imposing more damaging retaliatory tariffs or quotas. A well-known example: Japan's VERs on automobile exports to the U.S. in the 1980s.</p>
+</div>
+</div>
+<table class="styled-table">
+<thead>
+<tr>
+<th>Barrier</th>
+<th>How It Works</th>
+<th>Effect on Consumers</th>
+<th>Effect on Domestic Producers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tariff</strong></td>
+<td>Tax on imported goods</td>
+<td>Higher prices, less variety</td>
+<td>Protected from competition, short-term gain</td>
+</tr>
+<tr>
+<td><strong>Import Quota</strong></td>
+<td>Cap on import volume</td>
+<td>Higher prices, limited supply</td>
+<td>Less competition, higher domestic prices</td>
+</tr>
+<tr>
+<td><strong>Export Subsidy</strong></td>
+<td>Government payment to exporter</td>
+<td>Lower export prices abroad</td>
+<td>Can sell more at lower prices in world markets</td>
+</tr>
+<tr>
+<td><strong>VER</strong></td>
+<td>Self-imposed export limits</td>
+<td>Fewer imports available</td>
+<td>Avoids retaliatory barriers from trading partners</td>
+</tr>
+</tbody>
+</table>
+<div class="dragdrop-activity" id="dd2">
+<h3>🖱️ Practice Activity: Match the Trade Barrier</h3>
+<p class="instructions">Click a barrier below, then click the description box where it belongs (or drag and drop).</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd2-pool">
+<h4>Barriers</h4>
+<div class="dd-term" draggable="true" data-term="Tariff">Tariff</div>
+<div class="dd-term" draggable="true" data-term="Import Quota">Import Quota</div>
+<div class="dd-term" draggable="true" data-term="Export Subsidy">Export Subsidy</div>
+<div class="dd-term" draggable="true" data-term="Voluntary Export Restriction">VER</div>
+</div>
+<div class="dd-definitions">
+<h4>Descriptions</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Tariff" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text">A tax on imported goods that raises their price, giving domestic goods a competitive advantage and generating government revenue.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Import Quota" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text">A government-set limit on the quantity or value of a good that can be imported in a given period.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Export Subsidy" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text">A payment from the government to a domestic producer to lower their costs and help them compete in world markets.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Voluntary Export Restriction" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text">When a country voluntarily limits how much it ships to a trading partner to avoid retaliatory measures.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd2')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd2')">Reset</button>
+<div class="dd-feedback" id="dd2-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="nav-buttons"><button class="btn-back" onclick="goBack()">← BACK</button> <button class="btn-continue" onclick="advancePage(6)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 7: POLICY SOLUTIONS -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — POLICY SOLUTIONS" role="region" aria-label="Policy Solutions">
+<h1>Policy Solutions</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&amp;w=1200" alt="Policy and government" class="page-banner">
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Those who believe trade is hurting the economy sometimes propose protectionist measures. While these measures might save some jobs in the short term, reducing trade volume also reduces the broad benefits of trade — and typically raises prices for all consumers, including working families who spend a higher share of their income on traded goods.</p>
+<p style="font-size: 14px; line-height: 1.8; color: #333;">The core challenge for policy is this: how do we preserve the net benefits of open trade while ensuring that those who bear the costs are not simply left behind? Most economists argue the answer is not to block trade, but to design policies that compensate and support the losers — making the net benefit of trade more broadly shared.</p>
+<div class="info-box">
+<h3>What Do Most Economists Recommend?</h3>
+<p>Most economists suggest policies that preserve the benefits of trade while addressing the costs — specifically by compensating those who lose from trade. Rather than blocking trade with tariffs or quotas, they recommend programs that help displaced workers retrain for new careers. The Trade Adjustment Assistance (TAA) Program, administered by the U.S. Department of Labor, provides job-skills training, income support, and job search assistance to workers who lose jobs due to trade. The logic: since the gains from trade are large enough to compensate the losers, the winners can fund programs to help those who bear the costs.</p>
+</div>
+<h2 style="margin-top: 30px; color: var(--dark-green);">Trade-Offs: Protection vs. Open Trade</h2>
+<div class="compare-box">
+<div class="compare-side left">
+<h4>✅ Arguments for Open Trade</h4>
+<ul>
+<li>Lower prices for consumers</li>
+<li>Greater variety of goods</li>
+<li>Increased economic efficiency</li>
+<li>Higher total economic surplus</li>
+<li>Growth opportunities for exporters</li>
+<li>Helps developing nations escape poverty</li>
+<li>Reduces risk of trade war retaliation</li>
+</ul>
+</div>
+<div class="compare-side right">
+<h4>⚠️ Arguments for Protection</h4>
+<ul>
+<li>Protects domestic jobs in targeted industries</li>
+<li>Preserves strategic or national security industries</li>
+<li>May be needed during "infant industry" development</li>
+<li><em>But: raises prices for consumers</em></li>
+<li><em>But: reduces total economic surplus</em></li>
+<li><em>But: can trigger retaliatory barriers</em></li>
+<li><em>But: may create long-term dependency</em></li>
+</ul>
+</div>
+</div>
+<div class="dragdrop-activity" id="dd3">
+<h3>🖱️ Practice Activity: Policy or Barrier?</h3>
+<p class="instructions">Click a policy below, then click the category box where it belongs (or drag and drop).</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd3-pool">
+<h4>Policies</h4>
+<div class="dd-term" draggable="true" data-term="Tariff on imports">Tariff on imports</div>
+<div class="dd-term" draggable="true" data-term="Job retraining program">Job retraining</div>
+<div class="dd-term" draggable="true" data-term="Import quota">Import quota</div>
+<div class="dd-term" draggable="true" data-term="Trade Adjustment Assistance">Trade Adjustment Assistance</div>
+</div>
+<div class="dd-definitions">
+<h4>Categories</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Tariff on imports" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text"><strong>Protectionist Barrier:</strong> Reduces imports by making foreign goods more expensive — benefits domestic producers but raises prices for consumers and reduces total surplus.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Import quota" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text"><strong>Protectionist Barrier:</strong> Limits the volume of imports — protects domestic industries but reduces the benefits of open trade.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Job retraining program" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text"><strong>Economist-Preferred Solution:</strong> Helps workers displaced by trade gain new skills — addresses the costs of trade without reducing its benefits.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Trade Adjustment Assistance" ondragover="ddOver(event)" ondrop="ddDrop(event,this)" ondragleave="ddLeave(event)">Drop here</div>
+<div class="dd-def-text"><strong>Economist-Preferred Solution:</strong> A U.S. federal program providing income support and job training to workers who lose jobs due to trade.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd3')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd3')">Reset</button>
+<div class="dd-feedback" id="dd3-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="nav-buttons"><button class="btn-back" onclick="goBack()">← BACK</button> <button class="btn-continue" onclick="advancePage(7)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 8: KNOWLEDGE CHECK -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="green-divider"></div>
+<p style="font-style: italic; color: #555; margin-bottom: 24px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. What is comparative advantage?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The ability to produce more of a good than any other country</button> <button class="quiz-option" onclick="markOption(this,true)">The ability to produce a good at a lower opportunity cost than another country</button> <button class="quiz-option" onclick="markOption(this,false)">Having the most advanced technology in a given industry</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Comparative advantage is about <em>opportunity cost</em>, not absolute output. A country has comparative advantage when it can produce a good at a lower opportunity cost — even if another country is more efficient overall.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Comparative advantage means a country can produce a good at a lower opportunity cost than its trading partners. This is the economic logic behind specialization and international trade.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. According to economists, is international trade a zero-sum or a positive-sum game?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Zero-sum — one country's gain is always another's loss</button> <button class="quiz-option" onclick="markOption(this,true)">Positive-sum — both trading partners can benefit simultaneously</button> <button class="quiz-option" onclick="markOption(this,false)">It depends entirely on the trade balance</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The zero-sum view is associated with <em>mercantilism</em>, which Adam Smith refuted in <em>The Wealth of Nations</em>. When trade occurs voluntarily, both sides gain — making it a positive-sum game.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Trade is a positive-sum game. Just like the cafeteria example, both buyer and seller agree to trade only because both expect to benefit. The same logic applies to trade between nations.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2b-label">
+<p id="q2b-label"><strong>3. What is consumer surplus?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The profit a company earns from selling goods to consumers</button> <button class="quiz-option" onclick="markOption(this,true)">The difference between the maximum price a buyer is willing to pay and the actual market price</button> <button class="quiz-option" onclick="markOption(this,false)">The total amount consumers spend on a good in a given period</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Consumer surplus is not about profit — it measures the benefit consumers get above and beyond what they actually pay. If you'd pay $7 for coffee but only pay $3, your consumer surplus is $4.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Consumer surplus is the "extra" benefit buyers receive — the gap between what they were willing to pay and what they actually pay. International trade increases consumer surplus by lowering prices.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>4. In the video's coffee market example, when the world price is below the domestic price, who loses from trade?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Domestic consumers</button> <button class="quiz-option" onclick="markOption(this,true)">Domestic sellers (producers)</button> <button class="quiz-option" onclick="markOption(this,false)">Foreign consumers</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> When the world price is lower, domestic consumers actually benefit — they pay less. It's the domestic <em>sellers</em> who face increased competition and see their producer surplus shrink.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> When the world price is below the domestic price, domestic sellers face competition from cheaper imports. Their producer surplus falls because they sell fewer units at the lower world price.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3b-label">
+<p id="q3b-label"><strong>5. What happens to total economic surplus (consumer surplus + producer surplus) when a country opens to trade and the world price is below the domestic price?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Total surplus falls because domestic producers lose</button> <button class="quiz-option" onclick="markOption(this,false)">Total surplus stays the same — surplus is just redistributed</button> <button class="quiz-option" onclick="markOption(this,true)">Total surplus increases — the gain to consumers exceeds the loss to producers</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> While domestic producers do lose producer surplus, the gain to consumers is larger. The difference — representing new transactions that wouldn't have occurred at the higher domestic price — is the net gain from trade.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> This is the key insight behind the net benefits of trade. Consumer surplus rises by more than producer surplus falls, so total economic surplus increases. This is why economists broadly support open trade.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q4-label">
+<p id="q4-label"><strong>6. What is a tariff?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">A government payment to a domestic exporter</button> <button class="quiz-option" onclick="markOption(this,false)">A cap on the quantity of goods that can be imported</button> <button class="quiz-option" onclick="markOption(this,true)">A tax on imported goods that raises their price</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> A government payment to an exporter is an <em>export subsidy</em>. A cap on import quantities is an <em>import quota</em>. A tariff is specifically a tax on imported goods.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> A tariff is a tax imposed on imported goods. It raises the price of imports, giving domestic producers a price advantage — but also leads to higher prices for consumers and reduced economic efficiency.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>7. Why do economists tend to prefer job retraining programs over tariffs as a response to job losses from trade?</strong></p>
+<button class="quiz-option" onclick="markOption(this,true)">Retraining preserves the benefits of open trade while helping displaced workers</button> <button class="quiz-option" onclick="markOption(this,false)">Tariffs are illegal under international trade law</button> <button class="quiz-option" onclick="markOption(this,false)">Retraining programs are always cheaper than tariffs</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Tariffs are legal, and cost comparisons depend on context. The key argument is about efficiency: tariffs reduce trade volume and total surplus, while retraining helps workers adjust without sacrificing the broad gains from trade.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Economists prefer solutions that address the costs of trade without reducing its benefits. Retraining programs help displaced workers find new employment while keeping markets open — unlike tariffs, which raise prices for everyone.</div>
+</div>
+<div class="nav-buttons"><button class="btn-back" onclick="goBack()">← BACK</button> <button class="btn-continue" onclick="advancePage(8)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 9: CONCLUSION -->
+<div id="p9" class="editable-block" data-page-label="PAGE 10 — CONCLUSION" role="region" aria-label="Conclusion">
+<h1>Conclusion</h1>
+<div class="green-divider"></div>
+<p>International trade is one of the most powerful forces in the global economy — and one of the most debated. The evidence is clear: trade creates net benefits for society, but those benefits and costs are not shared equally. Understanding who wins and who loses — and why — is essential for making informed judgments about trade policy.</p>
+<p>Throughout this module, you've seen how the economic logic of comparative advantage, consumer and producer surplus, and net benefits all point in the same direction: trade makes the pie larger, even as it changes how the slices are distributed. The policy challenge is not to reject trade, but to ensure its benefits are broadly shared and its costs are addressed fairly.</p>
+<div class="reflection-box">
+<h3>🪞 Your International Trade Self-Assessment</h3>
+<ul>
+<li>Can you explain, in your own words, why economists say trade is a positive-sum game?</li>
+<li>Who are the winners and losers from trade — and why are the losers more visible?</li>
+<li>What are consumer surplus and producer surplus, and how does trade affect each?</li>
+<li>Why do net benefits increase when trade opens, even though domestic producers lose producer surplus?</li>
+<li>What is the difference between a tariff, an import quota, an export subsidy, and a VER?</li>
+<li>Why do most economists prefer retraining programs over tariffs to address job losses from trade?</li>
+<li>Do you think trade is on balance good for the U.S. economy? What evidence supports your view?</li>
+</ul>
+</div>
+<div class="summary-grid" role="list">
+<div class="summary-card" role="listitem">
+<h3>Trade Is a Positive-Sum Game</h3>
+<p>When trade occurs voluntarily, both sides benefit. This holds from school cafeterias to international markets.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Not Everyone Wins Equally</h3>
+<p>The overall benefits exceed the costs, but losses fall unevenly — particularly on workers facing direct competition from imports.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Consumer and Producer Surplus</h3>
+<p>Trade increases consumer surplus (lower prices) and reduces producer surplus for domestic sellers. The consumer gain exceeds the producer loss — creating net benefits.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>The Costs Are More Visible</h3>
+<p>A closed factory is easy to see. Lower prices at the store are not. This visibility gap drives political controversy around trade.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Protectionism Has Real Costs</h3>
+<p>Tariffs and quotas protect some jobs but raise prices for all consumers and reduce total economic surplus through deadweight loss.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Smarter Policies Exist</h3>
+<p>Most economists support open trade paired with programs like Trade Adjustment Assistance to help displaced workers without sacrificing the broad benefits of trade.</p>
+</div>
+</div>
+<div class="info-box">
+<h3>The Bottom Line</h3>
+<p>People trade because trade makes them better off. This is as true between nations as it is in school cafeterias. The challenge for policy is not whether to trade, but how to ensure that the benefits of trade are broadly shared — and that those who bear the costs receive the support they need to adapt.</p>
+</div>
+<p style="font-size: 15px; color: #222;">Congratulations on completing this module on International Trade!</p>
+<div class="nav-buttons"><button class="btn-back" onclick="goBack()">← BACK</button> <button class="btn-continue" onclick="advancePage(9)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 10: CREDITS -->
+<div id="p10" class="editable-block" data-page-label="PAGE 11 — CREDITS" role="region" aria-label="Credits">
+<h1>Credits</h1>
+<div class="green-divider"></div>
+<p style="font-size: 14px; color: #333; line-height: 1.7;">This module is curated from Federal Reserve Education resources by Shelby Frost, Ph.D, Clinical Professor, Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D, Department of Economics, Georgia State University.</p>
+<ul class="citations-list">
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/economics/international-trade/does-international-trade-create-winners-and-losers" target="_blank" rel="noopener">Wolla, Scott A. and Anna Esenther. <em>Does International Trade Create Winners and Losers?</em> — Federal Reserve Education</a></li>
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/economics/international-trade/trade-why-do-nations-trade-infographic" target="_blank" rel="noopener"><em>Trade: Why Do Nations Trade?</em> Infographic — Federal Reserve Education / Federal Reserve Bank of Atlanta</a></li>
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/economics/international-trade/international-trade-101" target="_blank" rel="noopener"><em>International Trade 101</em> Video Assignment — Federal Reserve Education / Federal Reserve Bank of St. Louis</a></li>
+</ul>
+<h2 style="margin: 32px 0 12px 0; color: var(--dark-green); font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Multimedia Credits</h2>
+<ul class="citations-list">
+<li><span class="cite-label">VIDEO</span> <a href="https://www.stlouisfed.org/education/international-trade-101" target="_blank" rel="noopener">International Trade 101 — Economic Lowdown Video Series, Federal Reserve Bank of St. Louis</a></li>
+<li><span class="cite-label">IMAGES</span> All photographs — Unsplash.com (free license)</li>
+<li><span class="cite-label">CURRICULUM</span> <a href="https://www.federalreserveeducation.org" target="_blank" rel="noopener">Federal Reserve Education — federalreserveeducation.org</a></li>
+</ul>
+<div class="nav-buttons"><button class="btn-back" onclick="goBack()">← BACK</button> <button class="btn-continue hidden" aria-hidden="true">CONTINUE →</button></div>
+</div>
+</main></div>
+<p><script>
+  const PAGES = [
+    { label: 'Introduction' },
+    { label: 'Why Do Nations Trade?' },
+    { label: 'The Winners from Trade' },
+    { label: 'The Losers from Trade' },
+    { label: '📹 International Trade 101' },
+    { label: 'Net Benefits of Trade' },
+    { label: 'Trade Barriers' },
+    { label: 'Policy Solutions' },
+    { label: 'Knowledge Check' },
+    { label: 'Conclusion' },
+    { label: 'Credits' },
+  ];
+
+  let currentPage = 0;
+  let highestUnlocked = 0;
+  let sidebarOpen = false;
+
+  function isEmbedded() { try { return window.self !== window.top; } catch(e) { return true; } }
+
+  function toggleSidebar() {
+    sidebarOpen = !sidebarOpen;
+    document.getElementById('course-sidebar').classList.toggle('collapsed', !sidebarOpen);
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebarOpen ? 'true' : 'false');
+  }
+
+  function buildTOC() {
+    const toc = document.getElementById('toc-list');
+    toc.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+      li.setAttribute('role', 'listitem');
+      const left = document.createElement('div'); left.className = 'toc-item-left';
+      const ico = document.createElement('span'); ico.className = 'toc-icon'; ico.setAttribute('aria-hidden','true'); ico.textContent = '≡';
+      const name = document.createElement('span'); name.textContent = p.label;
+      left.appendChild(ico); left.appendChild(name);
+      const right = document.createElement('div'); right.className = 'locked-tooltip';
+      const radio = document.createElement('div'); radio.className = 'toc-radio';
+      if (i < highestUnlocked) radio.classList.add('done');
+      else if (i === highestUnlocked) radio.classList.add('current');
+      right.appendChild(radio);
+      if (i > highestUnlocked) { const badge = document.createElement('div'); badge.className = 'locked-badge'; badge.textContent = 'Complete previous lessons first'; right.appendChild(badge); }
+      li.appendChild(left); li.appendChild(right);
+      if (i <= highestUnlocked) {
+        li.onclick = () => { document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+        li.setAttribute('tabindex', '0');
+        li.onkeydown = e => { if (e.key==='Enter'||e.key===' ') li.click(); };
+      } else { li.setAttribute('aria-disabled', 'true'); }
+      toc.appendChild(li);
+    });
+  }
+
+  function buildSidebar(activeIdx) {
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item' + (i===activeIdx?' active':'') + (i>highestUnlocked?' locked-nav':'');
+      li.setAttribute('role', 'listitem');
+      const span = document.createElement('span'); span.textContent = '≡ ' + p.label;
+      const circle = document.createElement('div'); circle.className = 'circle' + (i<activeIdx?' done':i===activeIdx?' current':'');
+      li.appendChild(span); li.appendChild(circle);
+      if (i <= highestUnlocked) {
+        li.style.cursor = 'pointer';
+        li.onclick = () => showPage(i);
+        li.setAttribute('tabindex', '0');
+        li.onkeydown = e => { if (e.key==='Enter'||e.key===' ') showPage(i); };
+      } else { li.style.cursor = 'not-allowed'; li.setAttribute('aria-disabled', 'true'); }
+      nav.appendChild(li);
+    });
+  }
+
+  function updateTopNavButtons() {
+    document.getElementById('top-back-btn').disabled = currentPage === 0;
+    document.getElementById('top-next-btn').disabled = currentPage >= highestUnlocked;
+    document.getElementById('top-nav-counter').textContent = (currentPage + 1) + ' / ' + PAGES.length;
+  }
+
+  function showPage(idx) {
+    currentPage = idx;
+    document.querySelectorAll('.editable-block').forEach(b => b.classList.remove('active'));
+    document.getElementById('p' + idx).classList.add('active');
+    const progress = Math.round(((idx + 1) / PAGES.length) * 100);
+    document.getElementById('master-progress').style.width = progress + '%';
+    document.getElementById('progress-label').textContent = progress + '% COMPLETE';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow', progress);
+    const t = document.getElementById('top-nav-title');
+    if (t) t.textContent = PAGES[idx].label;
+    buildSidebar(idx);
+    updateTopNavButtons();
+    document.getElementById('main-content').scrollTop = 0;
+    document.getElementById('main-content').focus();
+  }
+
+  function advancePage(currentIdx) {
+    const nextIdx = currentIdx + 1;
+    if (nextIdx >= PAGES.length) return;
+    if (nextIdx > highestUnlocked) highestUnlocked = nextIdx;
+    buildTOC();
+    showPage(nextIdx);
+  }
+
+  function goBack() {
+    if (currentPage > 0) showPage(currentPage - 1);
+  }
+
+  function goForward() {
+    if (currentPage < highestUnlocked) showPage(currentPage + 1);
+  }
+
+  function startCourse() {
+    document.getElementById('landing-page').classList.add('hidden');
+    showPage(0);
+  }
+
+  function markOption(el, isCorrect) {
+    const c = el.closest('.quiz-container');
+    if (c.querySelector('.correct')) return;
+    c.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('wrong'));
+    c.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+    const fb = c.querySelector('.quiz-feedback[data-type="' + (isCorrect ? 'correct' : 'wrong') + '"]');
+    if (fb) fb.classList.add('show');
+  }
+
+  /* ---- Drag & Drop / Click-to-place matching activities ---- */
+  let dragging = null;
+  let selectedTerm = null;
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  // Randomize the order of terms in each term pool on load
+  document.querySelectorAll('.dd-terms-pool').forEach(pool => {
+    const terms = Array.from(pool.querySelectorAll('.dd-term'));
+    shuffle(terms);
+    terms.forEach(t => pool.appendChild(t));
+  });
+
+  document.querySelectorAll('.dd-term').forEach(term => {
+    term.addEventListener('dragstart', e => {
+      if (term.classList.contains('used')) { e.preventDefault(); return; }
+      dragging = term;
+      setTimeout(() => term.classList.add('dragging'), 0);
+    });
+    term.addEventListener('dragend', () => { term.classList.remove('dragging'); dragging = null; });
+
+    term.addEventListener('click', () => {
+      if (term.classList.contains('used')) return;
+      if (selectedTerm === term) {
+        term.classList.remove('selected');
+        selectedTerm = null;
+        return;
+      }
+      document.querySelectorAll('.dd-term.selected').forEach(t => t.classList.remove('selected'));
+      term.classList.add('selected');
+      selectedTerm = term;
+    });
+    term.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); term.click(); }
+    });
+    term.setAttribute('tabindex', '0');
+  });
+
+  document.querySelectorAll('.dd-drop').forEach(drop => {
+    drop.addEventListener('click', () => {
+      if (!selectedTerm) return;
+      placeTermInDrop(selectedTerm, drop);
+      selectedTerm.classList.remove('selected');
+      selectedTerm = null;
+    });
+  });
+
+  function placeTermInDrop(termEl, dropEl) {
+    const prevTerm = dropEl.dataset.placed;
+    if (prevTerm) {
+      const prevEl = document.querySelector('.dd-term[data-term="' + prevTerm + '"]');
+      if (prevEl) prevEl.classList.remove('used');
+    }
+    dropEl.textContent = termEl.dataset.term;
+    dropEl.dataset.placed = termEl.dataset.term;
+    dropEl.classList.remove('correct', 'wrong');
+    termEl.classList.add('used');
+  }
+
+  function ddOver(e) { e.preventDefault(); e.currentTarget.classList.add('over'); }
+  function ddLeave(e) { e.currentTarget.classList.remove('over'); }
+  function ddDrop(e, dropEl) {
+    e.preventDefault();
+    dropEl.classList.remove('over');
+    if (!dragging) return;
+    placeTermInDrop(dragging, dropEl);
+    dragging.classList.remove('dragging');
+    dragging = null;
+  }
+  function ddCheck(id) {
+    const activity = document.getElementById(id);
+    const drops = activity.querySelectorAll('.dd-drop');
+    let correct = 0, total = drops.length;
+    drops.forEach(d => {
+      d.classList.remove('correct','wrong');
+      if (d.dataset.placed) { if (d.dataset.placed === d.dataset.answer) { d.classList.add('correct'); correct++; } else d.classList.add('wrong'); }
+    });
+    const fb = document.getElementById(id+'-feedback');
+    if (correct === total) { fb.style.color='#2e7d32'; fb.textContent='✓ Perfect! All '+total+' correct.'; }
+    else { fb.style.color='#c62828'; fb.textContent=correct+' of '+total+' correct. Red boxes need fixing.'; }
+  }
+  function ddReset(id) {
+    const activity = document.getElementById(id);
+    activity.querySelectorAll('.dd-drop').forEach(d => { d.classList.remove('correct','wrong','over'); d.textContent='Drop here'; delete d.dataset.placed; });
+    activity.querySelectorAll('.dd-term').forEach(t => t.classList.remove('used','selected'));
+    selectedTerm = null;
+    document.getElementById(id+'-feedback').textContent = '';
+  }
+
+  document.body.classList.add('student-mode');
+  buildTOC();
+  buildSidebar(0);
+  if (isEmbedded()) {
+    document.getElementById('course-sidebar').classList.add('collapsed');
+  } else {
+    sidebarOpen = true;
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', 'true');
+  }
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

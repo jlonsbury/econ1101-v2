@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy Now, Pay Later: A Credit Alternative</title>
+  <style>
+    :root {
+      --dark-blue: #1d4d2f;
+      --accent-blue: #2e7d32;
+      --sidebar-width: 320px;
+      --border: #e0e0e0;
+      --light-blue: #e8f5e9;
+      --light-bg: #f4f7f9;
+      --red: #c62828;
+      --light-red: #ffcdd2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+    .skip-link {
+      position: absolute; top: -40px; left: 0; background: var(--dark-blue); color: #ffffff;
+      padding: 8px 16px; z-index: 99999; font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; outline: 3px solid #4caf50; outline-offset: 2px; }
+
+    #landing-page { background: white; display: flex; flex-direction: column; }
+    #landing-page.hidden { display: none !important; }
+
+    .hero-section { display: flex; min-height: 380px; }
+    .hero-left {
+      background: var(--dark-blue); color: #ffffff; width: 50%;
+      padding: 60px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-right {
+      width: 50%;
+      background: url('https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&w=2070&auto=format&fit=crop') center/cover;
+      min-height: 200px;
+    }
+    .hero-left h1 { font-size: 36px; line-height: 1.15; margin: 0 0 10px 0; color: #ffffff; }
+    .hero-left p  { font-size: 13px; color: #e8f5e9; margin: 0 0 28px 0; }
+
+    .landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+    .landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #595959; margin-top: -20px; margin-bottom: 30px; }
+
+    .author-block { text-align: center; margin-bottom: 24px; }
+    .author-block p { font-size: 15px; line-height: 1.5; color: #1a1a1a; margin: 2px 0; }
+    .author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #1a1a1a; }
+
+    .toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .toc-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 22px; border-bottom: 1px solid var(--border);
+      font-size: 14px; color: #555555; background: white; cursor: default; user-select: none;
+    }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-item.unlocked { cursor: pointer; color: #1a1a1a; }
+    .toc-item.unlocked:hover { background: var(--light-blue); }
+    .toc-item-left { display: flex; align-items: center; gap: 12px; }
+    .toc-icon { font-size: 16px; width: 20px; text-align: center; }
+    .toc-radio {
+      width: 18px; height: 18px; border: 2px solid #767676; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .toc-radio.done { background: var(--accent-blue); border-color: var(--accent-blue); }
+    .toc-radio.done::after { content: '✓'; color: #ffffff; font-size: 10px; font-weight: bold; }
+    .toc-radio.current { border-color: var(--accent-blue); }
+    .locked-tooltip { position: relative; display: inline-block; }
+    .locked-badge {
+      background: #1a1a1a; color: #ffffff; font-size: 11px; padding: 4px 10px;
+      border-radius: 4px; white-space: nowrap; display: none;
+      position: absolute; right: 30px; top: -30px; z-index: 10;
+    }
+    .locked-badge::after {
+      content: ''; position: absolute; bottom: -5px; right: 10px;
+      border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #1a1a1a;
+    }
+    .toc-item:not(.unlocked):hover .locked-badge { display: block; }
+
+    .start-btn {
+      background: #ffffff; color: var(--dark-blue); border: none; padding: 11px 28px;
+      border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px;
+      text-transform: uppercase; width: fit-content;
+    }
+    .start-btn:hover { background: #e8f5e9; }
+    .start-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+
+    .dashboard { display: flex; width: 100%; }
+
+    aside {
+      width: var(--sidebar-width); background: #f9f9f9;
+      border-right: 1px solid var(--border); display: flex; flex-direction: column;
+      flex-shrink: 0; transition: width 0.3s ease, min-width 0.3s ease; overflow: hidden;
+    }
+    aside.collapsed { width: 0; min-width: 0; }
+
+    main { flex-grow: 1; background: white; min-width: 0; }
+
+    .editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #cccccc; }
+    .editable-block::before {
+      content: attr(data-page-label);
+      display: block; background: var(--dark-blue); color: #ffffff;
+      font-size: 11px; font-weight: bold; letter-spacing: 1px;
+      padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content;
+    }
+
+    body.student-mode, body.student-mode html { overflow: hidden; height: 100%; }
+    body.student-mode #landing-page { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+    body.student-mode .dashboard { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+    body.student-mode aside { overflow: hidden; height: 100vh; }
+    body.student-mode aside.collapsed { overflow: hidden; }
+    body.student-mode .nav-list { overflow-y: auto; flex: 1; }
+    body.student-mode main { overflow-y: auto; height: 100vh; }
+    body.student-mode .editable-block { display: none; border-bottom: none; }
+    body.student-mode .editable-block.active { display: block; }
+    body.student-mode .editable-block::before { display: none; }
+
+    .nav-header { background: var(--dark-blue); color: #ffffff; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; }
+    .nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; color: #ffffff; }
+    .progress-area { background: var(--dark-blue); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.25); flex-shrink: 0; white-space: nowrap; }
+    .pb-track { height: 4px; background: rgba(255,255,255,0.3); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+    .pb-fill { height: 100%; background: #ffffff; width: 0%; transition: width 0.3s ease; border-radius: 2px; }
+    .pb-text { color: #ffffff; font-size: 11px; font-weight: bold; }
+    .nav-list { list-style: none; padding: 0; margin: 0; }
+    .nav-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px; border-bottom: 1px solid #eeeeee; cursor: pointer;
+      color: #1a1a1a; font-size: 13px; white-space: nowrap;
+    }
+    .nav-item.active { background: #ffffff; font-weight: bold; border-left: 5px solid var(--dark-blue); color: var(--dark-blue); }
+    .nav-item.locked-nav { color: #767676; cursor: not-allowed; }
+    .circle { width: 18px; height: 18px; border: 2px solid #767676; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .circle.done { background: var(--accent-blue); border-color: var(--accent-blue); color: #ffffff; font-size: 10px; }
+    .circle.done::after { content: '✓'; }
+    .circle.current { border-color: var(--accent-blue); border-right-color: transparent; }
+
+    .top-nav-bar {
+      padding: 10px 16px; margin-top: 0; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 12px; background: #ffffff;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .sidebar-toggle-btn {
+      background: none; border: 1px solid #767676; border-radius: 6px;
+      width: 36px; height: 36px; cursor: pointer; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      color: #1a1a1a; flex-shrink: 0;
+    }
+    .sidebar-toggle-btn:hover { background: var(--light-blue); border-color: var(--accent-blue); color: var(--dark-blue); }
+    .sidebar-toggle-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+
+    .nav-btn {
+      background: none; border: 1px solid #767676; border-radius: 6px;
+      height: 36px; padding: 0 14px; cursor: pointer; font-size: 13px; font-weight: bold;
+      display: flex; align-items: center; gap: 6px; color: #1a1a1a; flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .nav-btn:hover:not(:disabled) { background: var(--light-blue); border-color: var(--accent-blue); color: var(--dark-blue); }
+    .nav-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .nav-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .top-nav-center { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+    .top-nav-label { font-size: 11px; color: #595959; letter-spacing: 0.5px; text-transform: uppercase; }
+    .top-nav-page-title { font-size: 14px; font-weight: bold; color: #1a1a1a; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+
+    .blue-divider { height: 4px; width: 70px; background: var(--dark-blue); margin: 20px 0 28px 0; border-radius: 2px; }
+
+    .bottom-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 28px; gap: 12px;
+    }
+    .btn-back {
+      background: #ffffff; color: var(--dark-blue); border: 2px solid var(--dark-blue);
+      padding: 12px 32px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-back:hover:not(:disabled) { background: var(--light-blue); }
+    .btn-back:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-back:disabled { opacity: 0.35; cursor: not-allowed; }
+    .btn-continue {
+      background: var(--dark-blue); color: #ffffff; border: none; padding: 12px 45px;
+      font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .btn-continue:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-continue:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .split-view { display: flex; gap: 40px; align-items: flex-start; }
+    .text-side { flex: 1; min-width: 0; }
+    .img-side { flex: 1; min-width: 0; }
+    .img-side img { width: 100%; height: 420px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; }
+    .page-banner { width: 100%; height: 240px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+
+    .info-box { background: var(--light-blue); border-left: 4px solid var(--dark-blue); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .info-box h3 { margin: 0 0 8px 0; color: var(--dark-blue); font-size: 15px; }
+    .info-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #1a1a1a; }
+
+    .warning-box { background: #fff8e1; border-left: 4px solid #e65100; padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .warning-box h3 { margin: 0 0 8px 0; color: #b34000; font-size: 15px; }
+    .warning-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #1a1a1a; }
+
+    .quote-block { border-left: 4px solid var(--dark-blue); padding: 14px 22px; margin: 22px 0; background: #fafafa; font-style: italic; color: #1a1a1a; font-size: 15px; }
+    .quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #404040; }
+
+    .types-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+    .type-card { border-radius: 14px; padding: 24px 20px; color: #ffffff; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.1); }
+    .type-card.blue1    { background: #0d3b6e; }
+    .type-card.blue2    { background: #1565c0; }
+    .type-card.blue3    { background: #37474f; }
+    .type-card.blue4    { background: #4a235a; }
+    .type-card.blue5    { background: #1b5e20; }
+    .type-card.blue6    { background: #784212; }
+    .type-card.span2    { grid-column: span 2; }
+    .type-card h3 { margin: 0; font-size: 18px; color: #ffffff; }
+    .type-card p  { margin: 0; font-size: 13px; line-height: 1.5; color: #ffffff; }
+    .type-icon { font-size: 30px; }
+    .risk-badge { display: inline-block; background: rgba(255,255,255,0.1); color: #ffffff; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 3px 9px; border-radius: 20px; width: fit-content; border: 1px solid rgba(255,255,255,0.5); }
+
+    .pros-cons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+    .pros-card { background: #e8f5e9; border: 1px solid #a5d6a7; border-radius: 12px; padding: 22px; }
+    .pros-card h3 { color: #1b5e20; margin: 0 0 12px 0; font-size: 16px; }
+    .cons-card { background: #ffebee; border: 1px solid #ef9a9a; border-radius: 12px; padding: 22px; }
+    .cons-card h3 { color: #b71c1c; margin: 0 0 12px 0; font-size: 16px; }
+    .pros-card ul, .cons-card ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; color: #1a1a1a; }
+
+    .tips-list { list-style: none; padding: 0; margin: 20px 0; }
+    .tips-list li {
+      display: flex; align-items: flex-start; gap: 16px;
+      padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px;
+      margin-bottom: 12px; background: #fafafa;
+    }
+    .tip-num { background: var(--dark-blue); color: #ffffff; font-size: 13px; font-weight: bold; min-width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .tip-text strong { display: block; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; }
+    .tip-text span { font-size: 13px; color: #1a1a1a; line-height: 1.6; }
+
+    .styled-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+    .styled-table th { background: var(--dark-blue); color: #ffffff; padding: 11px 14px; text-align: left; }
+    .styled-table td { padding: 10px 14px; border-bottom: 1px solid #eeeeee; color: #1a1a1a; vertical-align: top; }
+    .styled-table tr:nth-child(even) td { background: #f9f9f9; }
+
+    /* ── FLASHCARDS ── */
+    .flashcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .flashcard { width: 100%; min-width: 0; height: 150px; perspective: 1000px; cursor: pointer; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .card-front, .card-back {
+      position: absolute; width: 100%; height: 100%;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; border-radius: 10px; box-sizing: border-box; flex-direction: column;
+      pointer-events: none;
+    }
+    .card-front { background: var(--dark-blue); color: #ffffff; font-size: 17px; font-weight: bold; }
+    .card-back  { background: var(--light-blue); color: var(--dark-blue); transform: rotateY(180deg); border: 2px solid var(--dark-blue); font-size: 12px; line-height: 1.5; }
+    .card-hint  { font-size: 10px; color: #c8e6cc; margin-top: 6px; }
+
+    /* ── QUIZ ── */
+    .quiz-container { background: #fdfdfd; border: 1px solid #e0e0e0; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #1a1a1a; }
+    .quiz-option {
+      display: block; width: 100%; padding: 13px 16px; border: 1px solid #767676;
+      margin-bottom: 9px; border-radius: 5px; cursor: pointer;
+      font-size: 14px; text-align: left; background: #ffffff; color: #1a1a1a;
+      transition: background 0.15s;
+    }
+    .quiz-option:hover:not(:disabled) { background: #f0f0f0; }
+    .quiz-option:focus { outline: 3px solid #4caf50; outline-offset: 1px; }
+    .quiz-option.correct { background: #c8e6c9 !important; border-color: #2e7d32; color: #1b5e20; }
+    .quiz-option.wrong   { background: var(--light-red) !important; border-color: var(--red); color: #7f0000; }
+    .quiz-option:disabled { cursor: default; }
+    .quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct-fb { background: #c8e6c9; color: #1b5e20; border-left: 4px solid #2e7d32; }
+    .quiz-feedback.wrong-fb   { background: var(--light-red); color: #7f0000; border-left: 4px solid var(--red); }
+
+    /* ── DRAG & DROP ── */
+    .dragdrop-activity { background: #fafafa; border: 1px solid #cccccc; border-radius: 10px; padding: 28px; margin: 24px 0; }
+    .dragdrop-activity > h3 { margin: 0 0 6px 0; color: var(--dark-blue); font-size: 16px; }
+    .dragdrop-activity p.instructions { font-size: 13px; color: #404040; margin: 0 0 20px 0; }
+    .dd-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .dd-terms-pool { flex: 0 0 200px; }
+    .dd-terms-pool h4 { font-size: 12px; text-transform: uppercase; color: #404040; margin: 0 0 10px 0; letter-spacing: 1px; font-weight: bold; }
+    .dd-term {
+      background: var(--dark-blue); color: #ffffff; padding: 9px 14px; border-radius: 6px;
+      margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none;
+      touch-action: none;
+    }
+    .dd-term:active { cursor: grabbing; }
+    .dd-term.dragging { opacity: 0.4; }
+    .dd-term.used     { opacity: 0.25; cursor: default; pointer-events: none; }
+    .dd-definitions { flex: 1; min-width: 280px; }
+    .dd-definitions h4 { font-size: 12px; text-transform: uppercase; color: #404040; margin: 0 0 10px 0; letter-spacing: 1px; font-weight: bold; }
+    .dd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .dd-drop {
+      min-height: 38px; min-width: 140px; border: 2px dashed #767676; border-radius: 6px;
+      padding: 6px 10px; font-size: 13px; font-weight: bold; color: #1a1a1a;
+      background: #ffffff; display: flex; align-items: center; transition: background 0.15s;
+    }
+    .dd-drop.over    { border-color: var(--dark-blue); background: var(--light-blue); border-style: solid; }
+    .dd-drop.correct { border-color: #2e7d32; border-style: solid; background: #c8e6c9; color: #1b5e20; }
+    .dd-drop.wrong   { border-color: var(--red); border-style: solid; background: var(--light-red); color: #7f0000; }
+    .dd-def-text { font-size: 13px; color: #1a1a1a; flex: 1; line-height: 1.45; }
+    .dd-check-btn { background: var(--dark-blue); color: #ffffff; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; }
+    .dd-check-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .dd-reset-btn { background: #ffffff; color: var(--dark-blue); border: 2px solid var(--dark-blue); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; }
+    .dd-feedback { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+
+    .scenario-box { background: var(--light-bg); padding: 25px; border-radius: 8px; margin: 24px 0; border: 1px solid var(--border); }
+    .scenario-flex { display: flex; gap: 25px; align-items: flex-start; }
+    .scenario-img { width: 160px; height: 160px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .summary-card h3 { margin: 0 0 8px 0; color: var(--dark-blue); font-size: 14px; }
+    .summary-card p  { margin: 0; font-size: 13px; color: #1a1a1a; line-height: 1.55; }
+
+    .video-embed-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .video-embed-header { background: var(--dark-blue); color: #ffffff; padding: 12px 18px; display: flex; align-items: center; gap: 10px; }
+    .vid-num { background: rgba(255,255,255,0.25); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; flex-shrink: 0; color: #ffffff; }
+    .video-embed-header h3 { margin: 0; font-size: 14px; font-weight: normal; color: #ffffff; }
+    .video-embed-body iframe { display: block; width: 100%; height: 340px; border: none; }
+
+    .flow-steps { display: flex; flex-direction: column; gap: 0; margin: 24px 0; }
+    .flow-step { display: flex; align-items: flex-start; gap: 16px; padding: 18px 0; border-bottom: 1px solid #eeeeee; }
+    .flow-step:last-child { border-bottom: none; }
+    .flow-num { background: var(--dark-blue); color: #ffffff; font-size: 14px; font-weight: bold; min-width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .flow-text strong { display: block; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; }
+    .flow-text span { font-size: 13px; color: #1a1a1a; line-height: 1.6; }
+
+    .citations-list { list-style: none; padding: 0; margin: 0; }
+    .citations-list li { padding: 14px 0; border-bottom: 1px solid #eeeeee; font-size: 14px; line-height: 1.6; color: #1a1a1a; }
+    .citations-list li:last-child { border-bottom: none; }
+    .citations-list a { color: #1a5c1e; text-decoration: underline; word-break: break-all; font-weight: 500; }
+    .citations-list a:hover { color: var(--dark-blue); }
+    .cite-label { display: inline-block; background: var(--dark-blue); color: #ffffff; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.5px; }
+  </style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<!-- LANDING PAGE -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>Buy Now, Pay Later: A Credit Alternative</h1>
+<p>Explore how BNPL works, who uses it, and how to use it wisely.</p>
+<button class="start-btn" aria-label="Start the course" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Online shopping and payment concept"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Federal Reserve Education resources by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p>The module takes approximately 30 minutes to complete.</p>
+<p class="module-desc">In this module, you will explore how Buy Now, Pay Later (BNPL) works as an alternative to traditional credit. You will trace its evolution from 19th-century installment loans to modern fintech, understand who uses BNPL and why, learn the advantages and risks for consumers and retailers, analyze real-world scenarios, and discover your legal rights as a BNPL borrower.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- DASHBOARD -->
+<div class="dashboard" role="application" aria-label="Course dashboard">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>Buy Now, Pay Later: A Credit Alternative</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar" aria-label="Module navigation bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button> <button class="nav-btn" id="top-back-btn" aria-label="Go to previous lesson" disabled="disabled" onclick="goBack()">← Back</button>
+<div class="top-nav-center"><span class="top-nav-label" id="top-nav-counter">Page 1 of 11</span> <span class="top-nav-page-title" id="top-nav-title">Introduction</span></div>
+<button class="nav-btn" id="top-forward-btn" aria-label="Go to next lesson" disabled="disabled" onclick="goForward()">Next →</button></div>
+<!-- PAGE 0: INTRODUCTION -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>Introduction</h1>
+<div class="blue-divider" aria-hidden="true"></div>
+<div class="quote-block">"There is no such thing as a new idea. We simply take a lot of old ideas and put them into a sort of mental kaleidoscope." <cite>— Mark Twain</cite></div>
+<p>Think of all the things that people buy: Gifts, clothing, groceries, furniture, electronics, appliances, airline tickets… But how do people pay for their purchases? Do they use cash, a check, a debit card, or a credit card? Or maybe they try out the alternative credit option known as <strong>"buy now, pay later" (BNPL)</strong>?</p>
+<p>BNPL is an installment loan that provides short-term financing. It is a fast-growing credit product that allows consumers to purchase and use a good or service now, but pay the full price over time with scheduled payments. In this way, it's like a loan or a credit card transaction. But a major difference is that, unlike a loan, BNPL usually charges no interest. The payments are often made in four installments — a down payment of 25% at the time of purchase and then three more payments of 25% over the next six weeks.</p>
+<div class="info-box">
+<h2>Why Does This Matter?</h2>
+<p>BNPL is reshaping consumer credit. Understanding how it works — including its benefits and risks — can help you make smarter financial decisions. In this module, we'll trace the evolution of consumer credit, explore how BNPL works, examine who uses it and why, and help you understand your rights as a borrower.</p>
+</div>
+<h3 style="color: var(--dark-blue); margin-top: 28px;">Learning Objectives</h3>
+<ul style="line-height: 2; color: #1a1a1a; font-size: 14px;">
+<li>Describe the historical evolution of consumer credit from installment loans to BNPL.</li>
+<li>Explain how the BNPL model works for consumers, retailers, and lenders.</li>
+<li>Identify the advantages and disadvantages of using BNPL.</li>
+<li>Analyze real-world scenarios to evaluate smart vs. risky uses of BNPL.</li>
+<li>Describe the key legal protections consumers have when using BNPL.</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" disabled="disabled" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(0)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 1: BNPL EVOLUTION -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — THE BNPL EVOLUTION" role="region" aria-label="The BNPL Evolution">
+<h1>The BNPL Evolution: From Layaway to Fintech</h1>
+<div class="blue-divider" aria-hidden="true"></div>
+<div class="split-view">
+<div class="text-side">
+<p>Over the past decade, BNPL has gained popularity as a "new" alternative credit product for both online and in-person purchases. But old-fashioned credit ideas gave rise to this modernized plan. Let's trace the evolution.</p>
+<div class="info-box">
+<h2>1800s: Installment Loans Begin</h2>
+<p>Back in the 1800s, installment loans made expensive goods such as furniture affordable to consumers. This model required a down payment with the balance paid in scheduled installments. In the mid-1800s, the <strong>Singer Sewing Machine Company</strong> began selling its machines on installment plans — making expensive machines accessible to more households.</p>
+</div>
+<div class="info-box">
+<h2>1919: Auto Financing Arrives</h2>
+<p>In 1919, <strong>General Motors Acceptance Corporation</strong> became the first to make installment loans available to middle-income car buyers, making it easier to purchase a vehicle.</p>
+</div>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&amp;w=1200" alt="Consumer credit evolution concept" loading="lazy"></div>
+</div>
+<p style="margin-top: 22px;"><strong>Click each card to explore each major credit era:</strong></p>
+<div class="flashcard-grid" role="list" aria-label="History of consumer credit flashcards">
+<div class="flashcard" role="button" aria-label="Flashcard: Installment Loans — click to flip" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Installment Loans<span class="card-hint">Click to flip ↩</span></div>
+<div class="card-back" aria-hidden="true">1800s–early 1900s. Required a down payment; balance paid in scheduled installments. Made expensive goods like sewing machines and cars affordable for everyday consumers.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Layaway — click to flip" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Layaway<span class="card-hint">Click to flip ↩</span></div>
+<div class="card-back" aria-hidden="true">A 20th-century plan where consumers reserved items and paid them off before taking possession. Major downside: no access to the item until fully paid. Became less popular in the 1980s due to credit card competition.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Credit Cards — click to flip" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Credit Cards<span class="card-hint">Click to flip ↩</span></div>
+<div class="card-back" aria-hidden="true">Mid-1900s. Unsecured loans with revolving credit, interest rates, and identified credit limits. As of Q3 2025, there were 642 million open credit card accounts. Credit card debt exceeded $1 trillion in Q2 2023.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: BNPL Today — click to flip" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">BNPL Today<span class="card-hint">Click to flip ↩</span></div>
+<div class="card-back" aria-hidden="true">A modern installment plan driven by fintech companies like Affirm, Klarna, and Afterpay. Usually interest-free. Payments split into four installments. Tied to a single purchase. Expanding rapidly online and in-store.</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(1)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 2: WHO USES BNPL -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — WHO USES BNPL?" role="region" aria-label="Who Uses BNPL?">
+<h1>Who Uses BNPL?</h1>
+<div class="blue-divider" aria-hidden="true"></div>
+<img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&amp;w=1200" alt="Diverse group of consumers" class="page-banner" loading="lazy">
+<p style="font-size: 15px; line-height: 1.8; color: #1a1a1a;">Although BNPL is relatively new in the retail marketplace, it is widely offered. In a June 2023 survey, the Board of Governors of the Federal Reserve System reports that <strong>"nearly two-thirds of consumers had been offered a BNPL product in the past year."</strong> The Board's 2024 Survey of Household Economics and Decisionmaking reports 15% of those surveyed used BNPL in the prior 12 months — up 5 percentage points from 2021.</p>
+<div class="info-box">
+<h2>Popular Across Demographics</h2>
+<p>Although BNPL products are popular across ages, races, and income levels, lower-income individuals are more likely to use BNPL. It is also especially attractive to younger consumers.</p>
+</div>
+<h2 style="color: var(--dark-blue); margin-top: 28px;">BNPL Use by Generation (Statista, 2022)</h2>
+<table class="styled-table" aria-label="BNPL usage by generation">
+<thead>
+<tr>
+<th scope="col">Generation</th>
+<th scope="col">Birth Years</th>
+<th scope="col">BNPL Usage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Millennials</strong></td>
+<td>1980–1994</td>
+<td>56% — The "Buy Now, Pay Later" Generation</td>
+</tr>
+<tr>
+<td><strong>Gen Z</strong></td>
+<td>1995–2012</td>
+<td>49%</td>
+</tr>
+<tr>
+<td><strong>Gen X</strong></td>
+<td>1965–1979</td>
+<td>36%</td>
+</tr>
+<tr>
+<td><strong>Baby Boomers</strong></td>
+<td>1946–1964</td>
+<td>26%</td>
+</tr>
+</tbody>
+</table>
+<h2 style="color: var(--dark-blue); margin-top: 28px;">Why Do People Use BNPL?</h2>
+<p style="font-size: 14px; color: #1a1a1a; line-height: 1.7;">The 2024 Survey of Household Economics and Decisionmaking (more than 12,000 adults) identified these top reasons:</p>
+<table class="styled-table" aria-label="Reasons for using BNPL">
+<thead>
+<tr>
+<th scope="col">Reason</th>
+<th scope="col">Percent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Wanted to spread out payments</td>
+<td><strong>87%</strong></td>
+</tr>
+<tr>
+<td>Convenience</td>
+<td><strong>82%</strong></td>
+</tr>
+<tr>
+<td>Avoid interest charges</td>
+<td><strong>58%</strong></td>
+</tr>
+<tr>
+<td>Only way I could afford it</td>
+<td><strong>58%</strong></td>
+</tr>
+<tr>
+<td>Did not want to use a credit card</td>
+<td><strong>53%</strong></td>
+</tr>
+<tr>
+<td>Wanted a fixed number of payments</td>
+<td><strong>49%</strong></td>
+</tr>
+<tr>
+<td>Only accepted payment method I had</td>
+<td><strong>22%</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="font-size: 12px; color: #404040;">NOTE: Among adults who have used BNPL in the past year. Respondents could select multiple answers. SOURCE: Board of Governors of the Federal Reserve System, May 2025.</p>
+<div class="dragdrop-activity" id="dd1" role="region" aria-label="Practice: Match the BNPL reason to category">
+<h3>Practice Activity: Match the Reason to the Category</h3>
+<p class="instructions">Drag each reason to the correct category on the right.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd1-pool">
+<h4>Reasons</h4>
+<div class="dd-term" draggable="true" data-term="Avoid interest">Avoid interest</div>
+<div class="dd-term" draggable="true" data-term="Spread payments">Spread payments</div>
+<div class="dd-term" draggable="true" data-term="Only way to afford it">Only way to afford it</div>
+<div class="dd-term" draggable="true" data-term="Convenience">Convenience</div>
+</div>
+<div class="dd-definitions">
+<h4>Category</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Spread payments" ondragover="ddOver(event)" ondragleave="ddLeave(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text">Top reason (87%) — consumers prefer smaller, scheduled chunks over a lump sum.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Convenience" ondragover="ddOver(event)" ondragleave="ddLeave(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text">Second reason (82%) — quick setup, easy checkout, often app-based.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Avoid interest" ondragover="ddOver(event)" ondragleave="ddLeave(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text">Financial benefit reason (58%) — no interest if payments are made on time.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Only way to afford it" ondragover="ddOver(event)" ondragleave="ddLeave(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text">Income constraint reason (58%) — indicates affordability challenges for some users.</div>
+</div>
+<button class="dd-check-btn" aria-label="Check answers" onclick="ddCheck('dd1')">Check Answers</button> <button class="dd-reset-btn" aria-label="Reset activity" onclick="ddReset('dd1')">Reset</button>
+<div class="dd-feedback" id="dd1-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(2)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 3: HOW BNPL WORKS -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — HOW BNPL WORKS" role="region" aria-label="How BNPL Works">
+<h1>How BNPL Works</h1>
+<div class="blue-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #1a1a1a;">Unlike installment plans of earlier times, the BNPL model starts with lenders — mostly <strong>fintech firms</strong> — who finance the loans. BNPL loans are typically between <strong>$50 and $1,000</strong> and are offered through retailers. Unlike credit cards with revolving credit, BNPL loans are tied to one specific purchase.</p>
+<h2 style="color: var(--dark-blue);">Who Are the BNPL Lenders?</h2>
+<p style="font-size: 14px; color: #1a1a1a; line-height: 1.7;">Today's BNPL providers are mostly fintech companies. Their revenue comes primarily from <strong>fees charged to retailers</strong> for using BNPL services — often higher than credit card fees, but retailers pay them to increase sales.</p>
+<div class="types-grid" role="list">
+<div class="type-card blue1" role="listitem">
+<div class="type-icon" aria-hidden="true">💳</div>
+<div class="risk-badge">FINTECH LENDER</div>
+<h3>Affirm</h3>
+<p>One of the largest U.S. BNPL providers, offering flexible repayment terms ranging from weeks to months. Primarily app-based.</p>
+</div>
+<div class="type-card blue2" role="listitem">
+<div class="type-icon" aria-hidden="true">🛒</div>
+<div class="risk-badge">FINTECH LENDER</div>
+<h3>Klarna</h3>
+<p>A Swedish-founded global BNPL provider widely used in e-commerce. Offers "Pay in 4" and longer financing options.</p>
+</div>
+<div class="type-card blue3" role="listitem">
+<div class="type-icon" aria-hidden="true">📱</div>
+<div class="risk-badge">FINTECH LENDER</div>
+<h3>Afterpay</h3>
+<p>Popular with younger consumers. Splits payments into four equal installments every two weeks. No interest if paid on time.</p>
+</div>
+<div class="type-card blue4" role="listitem">
+<div class="type-icon" aria-hidden="true">💻</div>
+<div class="risk-badge">FINTECH LENDER</div>
+<h3>PayPal / Zip / Sezzle</h3>
+<p>Additional providers offering BNPL at checkout. PayPal "Pay Later" is integrated into its existing payment ecosystem.</p>
+</div>
+</div>
+<h2 style="color: var(--dark-blue); margin-top: 32px;">The BNPL Transaction: Step by Step</h2>
+<p style="font-size: 14px; color: #1a1a1a;">A 2025 CFPB report states most BNPL services require customers to set up automatic payments through their debit card, credit card, or checking account.</p>
+<div class="flow-steps" role="list" aria-label="BNPL transaction steps">
+<div class="flow-step" role="listitem">
+<div class="flow-num">1</div>
+<div class="flow-text"><strong>Consumer selects BNPL at checkout</strong><span>The customer chooses BNPL as their payment method when purchasing an item at a retailer, online or in-store.</span></div>
+</div>
+<div class="flow-step" role="listitem">
+<div class="flow-num">2</div>
+<div class="flow-text"><strong>BNPL lender pays the retailer</strong><span>The BNPL provider pays the retailer the full purchase price upfront, minus its fees. The retailer receives payment immediately.</span></div>
+</div>
+<div class="flow-step" role="listitem">
+<div class="flow-num">3</div>
+<div class="flow-text"><strong>Consumer makes a down payment</strong><span>The consumer pays 25% of the purchase price at the time of the transaction (or as specified in the plan terms).</span></div>
+</div>
+<div class="flow-step" role="listitem">
+<div class="flow-num">4</div>
+<div class="flow-text"><strong>Consumer repays the lender in installments</strong><span>The remaining balance is repaid to the BNPL provider in scheduled installments — typically three more payments of 25% over the following six weeks. Automatic payments are common.</span></div>
+</div>
+</div>
+<div class="info-box">
+<h3>The "Pay in 4" Example</h3>
+<p>You buy $200 headphones using BNPL. You pay <strong>$50 today</strong>, then <strong>$50 every two weeks</strong> for three more payments. No interest — as long as you pay on time. The BNPL provider already paid the store in full and collects its revenue from the retailer's fee.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(3)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 4: ADVANTAGES & DISADVANTAGES -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — ADVANTAGES &amp; DISADVANTAGES" role="region" aria-label="Advantages and Disadvantages">
+<h1>Advantages and Disadvantages of BNPL</h1>
+<div class="blue-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #1a1a1a;">BNPL offers real benefits for both consumers and retailers — but it also carries risks that every borrower should understand before clicking "Pay in 4."</p>
+<h2 style="color: var(--dark-blue);">For Retailers</h2>
+<div class="types-grid" role="list">
+<div class="type-card blue5" role="listitem">
+<div class="type-icon" aria-hidden="true">📈</div>
+<div class="risk-badge">ADVANTAGE</div>
+<h3>Boosts Sales</h3>
+<p>Retailers make sales to customers who may not otherwise make a purchase. Consumers often spend more when using BNPL.</p>
+</div>
+<div class="type-card blue2" role="listitem">
+<div class="type-icon" aria-hidden="true">🎯</div>
+<div class="risk-badge">ADVANTAGE</div>
+<h3>Reaches Younger Consumers</h3>
+<p>BNPL connects retailers with Millennials and Gen Z, who find this service especially attractive and are more likely to complete purchases.</p>
+</div>
+</div>
+<h2 style="color: var(--dark-blue); margin-top: 32px;">For Consumers</h2>
+<div class="pros-cons-grid">
+<div class="pros-card">
+<h3>Advantages</h3>
+<ul>
+<li>Usually <strong>interest-free</strong> if paid on time</li>
+<li>Easy to access and quick approval</li>
+<li>High credit approval rate</li>
+<li>Increasingly packaged in an app-driven format</li>
+<li>Straightforward repayment structure</li>
+<li>Usually not reported to credit bureaus</li>
+<li>Requires only a <strong>soft credit pull</strong> — does not impact your credit score</li>
+<li>Helpful in genuine financial emergencies</li>
+<li>Breaks cost into manageable smaller chunks</li>
+</ul>
+</div>
+<div class="cons-card">
+<h3>Disadvantages</h3>
+<ul>
+<li>May lead to <strong>overspending</strong> — small payments trick the brain</li>
+<li>Multiple BNPL plans can be <strong>hard to track</strong></li>
+<li>Missed payments can result in <strong>late fees</strong></li>
+<li>Some plans add interest if deadline is missed</li>
+<li>Not all BNPL plans help <strong>build credit</strong>, even if you pay on time</li>
+<li>Repeat usage can <strong>overextend budgets</strong></li>
+<li>Risk of not being able to pay essential bills like rent and utilities</li>
+</ul>
+</div>
+</div>
+<div class="warning-box">
+<h3>Important: Read the Fine Print</h3>
+<p>The Federal Trade Commission recommends checking the details of a BNPL plan before making an agreement. Although BNPL advertises no interest payments, most plans do charge <strong>some fees</strong>. There can be fees for each payment, for paying late, or for changing the payment date. Always read the terms before agreeing.</p>
+</div>
+<div class="info-box">
+<h3>Research Finding: Repeat Usage Is Common</h3>
+<p>Findings from the New York Fed (February 2024) show about <strong>72% of financially stable users</strong> and <strong>89% of financially fragile users</strong> had made multiple BNPL purchases in a 12-month period. Overspending and repeat BNPL usage may cause hardships in paying other essential obligations.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(4)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 5: REAL-WORLD SCENARIOS -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — REAL-WORLD SCENARIOS" role="region" aria-label="Real-World Scenarios">
+<h1>Real-World Scenarios: Smart vs. Risky BNPL Use</h1>
+<div class="blue-divider" aria-hidden="true"></div>
+<img src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?q=80&amp;w=1200" alt="Shopping decision" class="page-banner" loading="lazy">
+<p style="font-size: 14px; color: #595959; font-style: italic; margin-bottom: 20px;">Read each scenario and identify the outcome. Click the best answer to check your understanding.</p>
+<div class="scenario-box">
+<div class="scenario-flex"><img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&amp;w=400" alt="Maya" class="scenario-img">
+<div>
+<h2 style="margin: 0 0 10px 0; color: var(--dark-blue); font-size: 18px;">Maya — The Smart BNPL User</h2>
+<p style="font-size: 14px; line-height: 1.7; color: #1a1a1a;">Maya buys sneakers for $120 using BNPL's "Pay in 4" plan. She pays $30 today, sets a phone reminder for each of the next three payments, and pays every installment on time. She never misses a payment and completes the plan with no fees and no stress. Maya had already budgeted for the purchase. What is the likely financial outcome for Maya?</p>
+<div class="quiz-container" style="background: transparent; border: none; padding: 0; margin: 0;" role="group" aria-labelledby="maya-label">
+<p id="maya-label" style="display: none;">Maya scenario question</p>
+<button class="quiz-option" onclick="markOption(this,false)">Maya ends up paying more than $120 due to fees.</button> <button class="quiz-option" onclick="markOption(this,true)">Maya pays exactly $120 — no interest, no fees, no financial harm.</button> <button class="quiz-option" onclick="markOption(this,false)">Maya's credit score is damaged because BNPL was reported to credit bureaus.</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Maya paid on time, so she incurred no late fees. BNPL is usually not reported to credit bureaus, so her credit score is unaffected. When used responsibly with a budget, BNPL can cost the same as paying upfront.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Maya used BNPL responsibly — she budgeted for the purchase, tracked payment dates, and paid on time. Result: no fees, no interest, and no financial stress. This is BNPL working as intended.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="scenario-box">
+<div class="scenario-flex"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&amp;w=400" alt="Jordan" class="scenario-img">
+<div>
+<h2 style="margin: 0 0 10px 0; color: var(--dark-blue); font-size: 18px;">Jordan — The Risky BNPL User</h2>
+<p style="font-size: 14px; line-height: 1.7; color: #1a1a1a;">Jordan buys a $500 gaming console with BNPL. He also has two other active BNPL plans running at the same time. He misses two payments on the console plan, triggering late fees on each. He also has to pay an extra fee to reschedule a missed payment date. By the time the plan is complete, Jordan has paid significantly more than the original $500. What risk does Jordan's situation illustrate?</p>
+<div class="quiz-container" style="background: transparent; border: none; padding: 0; margin: 0;" role="group" aria-labelledby="jordan-label">
+<p id="jordan-label" style="display: none;">Jordan scenario question</p>
+<button class="quiz-option" onclick="markOption(this,false)">Inflation Risk — rising prices reduced his purchasing power.</button> <button class="quiz-option" onclick="markOption(this,false)">Default Risk — the BNPL provider missed a payment to the retailer.</button> <button class="quiz-option" onclick="markOption(this,true)">Overspending and fee risk — juggling multiple plans led to missed payments and extra costs.</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Jordan's problem wasn't inflation or the provider defaulting. The issue is that managing multiple BNPL plans simultaneously caused him to lose track of payment dates, miss payments, and accumulate fees — ending up paying more than the original price.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Jordan's situation illustrates the <strong>overspending and fee risk</strong> of BNPL. Juggling multiple plans made it easy to miss payments. Late fees and rescheduling fees caused Jordan to pay well over the original $500 purchase price.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(5)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 6: YOUR LEGAL RIGHTS -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — YOUR LEGAL RIGHTS" role="region" aria-label="Your Legal Rights">
+<h1>Consumer Rights and Legal Protections with BNPL</h1>
+<div class="blue-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #1a1a1a;">The Consumer Financial Protection Bureau (CFPB) states BNPL has similarities with credit cards, so BNPL lenders <strong>"must provide consumers with some key legal protections and rights that apply to conventional credit cards."</strong> Under the Truth in Lending Act, the following protections apply.</p>
+<h2 style="color: var(--dark-blue);">Key Legal Protections</h2>
+<ul class="tips-list">
+<li>
+<div class="tip-num">1</div>
+<div class="tip-text"><strong>Dispute Resolution</strong><span>Lenders must investigate disputes that consumers initiate. They must also pause payment requirements during the investigation and sometimes must issue credits. You have the right to challenge charges you believe are incorrect.</span></div>
+</li>
+<li>
+<div class="tip-num">2</div>
+<div class="tip-text"><strong>Refund Rights</strong><span>When consumers return products or cancel services for a refund, BNPL lenders must credit the refunds to consumers' accounts. You are entitled to receive refunds when merchandise is returned, just like with a credit card.</span></div>
+</li>
+<li>
+<div class="tip-num">3</div>
+<div class="tip-text"><strong>Periodic Billing Statements</strong><span>Consumers must receive periodic billing statements. You have the right to see a clear record of your account activity, payments due, and any fees charged.</span></div>
+</li>
+</ul>
+<div class="info-box">
+<h3>Know Before You Borrow</h3>
+<p>The Federal Trade Commission (FTC) recommends checking the details of a BNPL plan before making an agreement. Ask these questions: What fees apply if I miss a payment? Can I change my payment date, and at what cost? Is this plan reported to credit bureaus? What happens if I return the item?</p>
+</div>
+<h2 style="color: var(--dark-blue);">Key Terms to Know</h2>
+<p><strong>Click each card to review key BNPL consumer rights terms:</strong></p>
+<div class="flashcard-grid" role="list" aria-label="Consumer rights key term flashcards">
+<div class="flashcard" role="button" aria-label="Flashcard: CFPB — click to flip" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">CFPB<span class="card-hint">Click to flip ↩</span></div>
+<div class="card-back" aria-hidden="true">Consumer Financial Protection Bureau — the federal agency that oversees consumer financial products and services, including BNPL. It issued guidance requiring BNPL lenders to follow credit card-like protections.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Truth in Lending Act — click to flip" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Truth in Lending Act<span class="card-hint">Click to flip ↩</span></div>
+<div class="card-back" aria-hidden="true">Federal law requiring lenders to disclose key terms and costs of credit products so consumers can compare and make informed borrowing decisions.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Soft Credit Pull — click to flip" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Soft Credit Pull<span class="card-hint">Click to flip ↩</span></div>
+<div class="card-back" aria-hidden="true">A credit check that does NOT appear on your credit report or affect your credit score. BNPL typically uses only a soft pull for approval — unlike a hard pull from credit card applications.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Credit Bureau — click to flip" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Credit Bureau<span class="card-hint">Click to flip ↩</span></div>
+<div class="card-back" aria-hidden="true">An organization that compiles credit information on individuals and makes it available to businesses. Most BNPL activity is NOT reported to credit bureaus — which means on-time payments usually don't help your credit score either.</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(6)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 7: VIDEO -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — VIDEO: BUY NOW, PAY LATER" role="region" aria-label="Video: Buy Now, Pay Later">
+<h1>Buy Now, Pay Later Explained</h1>
+<div class="blue-divider" aria-hidden="true"></div>
+<p style="color: #595959; font-size: 14px; margin-bottom: 20px;">Watch this video to see BNPL concepts in action — including how "Pay in 4" works, why smaller payments can feel deceptive, and what happens when borrowers miss installments.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<h2 style="margin: 0; font-size: 14px; font-weight: normal; color: #ffffff;">Buy Now, Pay Later: What You Need to Know — Financial Literacy</h2>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/ttf2geP1tvE?rel=0" title="Buy Now Pay Later explainer video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="info-box">
+<p><strong>As You Watch, Consider These Questions</strong></p>
+<p>1. How do BNPL companies make money if they don't charge interest?<br><br>2. What happened to Jordan in the video when he missed payments? How could he have avoided this?<br><br>3. The video mentions that small payments can "trick your brain." What does this mean for your budget?<br><br>4. What tips from the video could you apply to your own financial decisions?</p>
+</div>
+<div class="warning-box">
+<h3>Key Takeaway from the Video</h3>
+<p>BNPL can be helpful if you're careful — but it's not free money. "$25 here, $40 there" can quickly bust your budget. Always ask: <em>"Would I still buy this if I had to pay full price right now?"</em></p>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(7)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 8: KNOWLEDGE CHECK -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="blue-divider" aria-hidden="true"></div>
+<p style="font-style: italic; color: #595959; margin-bottom: 24px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. What makes BNPL different from a traditional credit card?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">BNPL has revolving credit and no purchase limit</button> <button class="quiz-option" onclick="markOption(this,true)">BNPL is tied to one specific purchase and usually charges no interest</button> <button class="quiz-option" onclick="markOption(this,false)">BNPL always reports to credit bureaus, while credit cards do not</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Credit cards have revolving credit; BNPL does not. BNPL is tied to a single purchase, and — unlike most credit cards — it usually charges no interest if paid on time. BNPL also typically does NOT report to credit bureaus.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Unlike revolving credit cards that can be used repeatedly up to a credit limit, each BNPL loan is linked to one specific purchase and is usually interest-free when payments are made on schedule.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. How do BNPL lenders primarily make money?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">By charging consumers a monthly subscription fee</button> <button class="quiz-option" onclick="markOption(this,false)">By charging consumers high interest rates</button> <button class="quiz-option" onclick="markOption(this,true)">By charging retailers fees for offering BNPL at checkout, plus late fees when consumers miss payments</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> BNPL is usually marketed as interest-free. The primary revenue source is fees charged to retailers — often higher than credit card processing fees — plus late fees from consumers who miss payments.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> BNPL providers charge retailers a fee for each BNPL transaction. They may also collect late fees from consumers who miss payment deadlines. This is how they sustain the "no interest" model.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>3. What was a major disadvantage of the old layaway payment plan?</strong></p>
+<button class="quiz-option" onclick="markOption(this,true)">Consumers could not take possession of the item until it was fully paid off</button> <button class="quiz-option" onclick="markOption(this,false)">Layaway charged very high interest rates</button> <button class="quiz-option" onclick="markOption(this,false)">Layaway required a credit check and hurt consumers' credit scores</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Layaway didn't charge interest and typically didn't involve a credit check. The key disadvantage was that you had to wait until the item was completely paid off before you could take it home — unlike BNPL, where you get the item immediately.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Layaway required consumers to reserve an item and pay it off entirely before taking possession. This major disadvantage contributed to its decline when credit cards offered immediate access to purchases.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q4-label">
+<p id="q4-label"><strong>4. According to the 2024 Federal Reserve survey, what was the top reason consumers used BNPL?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">It was the only payment method accepted</button> <button class="quiz-option" onclick="markOption(this,false)">They wanted to avoid using a credit card</button> <button class="quiz-option" onclick="markOption(this,true)">They wanted to spread out payments (87% of respondents)</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> "Only accepted payment method" was cited by 22%, and avoiding credit cards was cited by 53%. The top reason — selected by 87% of respondents — was the desire to spread payments out over time.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The most common reason (87%) was wanting to spread out payments. Convenience came second at 82%. These results reflect how consumers appreciate the flexibility of smaller, scheduled installments.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>5. What does a "soft credit pull" mean in the context of BNPL?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The lender checks your full credit history and it shows on your report</button> <button class="quiz-option" onclick="markOption(this,true)">The lender verifies basic information without impacting your credit score</button> <button class="quiz-option" onclick="markOption(this,false)">The lender skips the credit check entirely</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> A soft credit pull does verify some information but it does NOT appear on your credit report or affect your score — unlike a hard pull from a credit card application.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> A soft credit pull limits verification to basic factors and does not impact the consumer's credit score. This makes BNPL accessible to people who might not qualify for a traditional credit card.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q6-label">
+<p id="q6-label"><strong>6. Under CFPB rules, which of the following is a legal protection consumers have with BNPL?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">BNPL lenders must offer zero fees under all circumstances</button> <button class="quiz-option" onclick="markOption(this,true)">BNPL lenders must credit refunds to consumers' accounts when products are returned</button> <button class="quiz-option" onclick="markOption(this,false)">BNPL must always be reported to credit bureaus to protect consumers</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> BNPL plans can still charge late fees and other fees. And whether BNPL is reported to credit bureaus varies by provider. The key consumer protection is around dispute resolution, refunds, and receiving billing statements.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The CFPB requires BNPL lenders to credit refunds when consumers return products or cancel services — one of the key credit-card-like protections that now apply to BNPL under the Truth in Lending Act.</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to conclusion" onclick="advancePage(8)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 9: CONCLUSION -->
+<div id="p9" class="editable-block" data-page-label="PAGE 10 — CONCLUSION" role="region" aria-label="Conclusion">
+<h1>Conclusion</h1>
+<div class="blue-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #1a1a1a;">Buy now, pay later illustrates the evolution of consumer credit and offers proof that innovation can grow from old ideas. Both old and new plans are designed to increase sales and make it easier for consumers to spend. BNPL reflects how traditional credit concepts can adapt to meet the demands of a changing world.</p>
+<h2 style="color: var(--dark-blue);">Key Takeaways</h2>
+<div class="summary-grid" role="list">
+<div class="summary-card" role="listitem">
+<h3>BNPL Has Deep Roots</h3>
+<p>From Singer's installment plans in the 1800s to General Motors financing in 1919, the concept of "pay over time" is not new — BNPL is a modern, tech-enabled evolution of that idea.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>It's Popular — and Growing</h3>
+<p>Nearly two-thirds of consumers were offered BNPL in 2023. Millennials lead adoption at 56%. Use has grown 5 percentage points since 2021, especially among younger and lower-income consumers.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Lenders, Not Retailers, Finance BNPL</h3>
+<p>Fintech companies like Klarna, Affirm, and Afterpay pay retailers upfront and collect installments from consumers. They earn revenue from retailer fees and, sometimes, consumer late fees.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Benefits Are Real — So Are the Risks</h3>
+<p>BNPL can be interest-free, easy to access, and flexible. But missed payments bring fees, multiple plans are easy to mismanage, and it may not help build your credit score.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>You Have Legal Protections</h3>
+<p>The CFPB requires BNPL lenders to offer key consumer protections including dispute resolution, refund crediting, and billing statements under the Truth in Lending Act.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Use It Wisely</h3>
+<p>Stick to must-haves, not impulse purchases. Budget for BNPL payments, track due dates, and avoid juggling multiple plans. Always ask: "Would I buy this at full price today?"</p>
+</div>
+</div>
+<div class="info-box">
+<h3>Tips for Using BNPL Wisely</h3>
+<p>✔ Use BNPL for must-haves, not impulse buys.<br>✔ Ask yourself: "Would I still buy this if I had to pay full price right now?"<br>✔ Include BNPL payments in your budget before you click "Pay in 4."<br>✔ Set phone reminders for every payment date.<br>✔ Avoid juggling more than one BNPL plan at a time.<br>✔ Read the terms — check for late fees, rescheduling fees, and interest triggers.<br>✔ For more resources, visit <a href="https://www.federalreserveeducation.org" target="_blank" rel="noopener" style="color: #1a5c1e; font-weight: 500;">FederalReserveEducation.org</a></p>
+</div>
+<p style="font-size: 15px; color: #1a1a1a;">Congratulations on completing this module on Buy Now, Pay Later!</p>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to credits" onclick="advancePage(9)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 10: CREDITS -->
+<div id="p10" class="editable-block" data-page-label="PAGE 11 — CREDITS" role="region" aria-label="Credits">
+<h1>Credits</h1>
+<div class="blue-divider" aria-hidden="true"></div>
+<p style="font-size: 14px; color: #1a1a1a; line-height: 1.7;">This module is curated from Federal Reserve Education resources by Shelby Frost, Ph.D, Clinical Professor, Georgia State University; Sam Kim, Ph.D, Clinical Assistant Professor, Georgia State University; and Ngoc Vo, Ph.D, Georgia State University.</p>
+<ul class="citations-list">
+<li><a href="https://www.stlouisfed.org/publications/page-one-economics/2026/jan/buy-now-pay-later-a-credit-alternative" target="_blank" rel="noopener">Bennett, Jeannette. <em>Buy Now, Pay Later: A Credit Alternative.</em> Federal Reserve Bank of St. Louis, Page One Economics, 2026.</a></li>
+<li><a href="https://www.newyorkfed.org/microeconomics/hhdc" target="_blank" rel="noopener">Federal Reserve Bank of New York — Household Debt and Credit Data</a></li>
+<li><a href="https://www.federalreserve.gov/consumerscommunities/shed.htm" target="_blank" rel="noopener">Board of Governors of the Federal Reserve System — Survey of Household Economics and Decisionmaking (SHED)</a></li>
+</ul>
+<h2 style="margin: 32px 0 12px 0; color: var(--dark-blue); font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Multimedia Credits</h2>
+<ul class="citations-list">
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=ttf2geP1tvE" target="_blank" rel="noopener">Buy Now, Pay Later: What You Need to Know — FederalReserveEducation.org</a></li>
+<li><span class="cite-label">IMAGES</span> All photographs — Unsplash.com (free license)</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" disabled="disabled" style="opacity: 0.35; cursor: default;">END OF MODULE</button></div>
+</div>
+</main></div>
+<p><script>
+  const PAGES = [
+    { label: 'Introduction' },
+    { label: 'The BNPL Evolution' },
+    { label: 'Who Uses BNPL?' },
+    { label: 'How BNPL Works' },
+    { label: 'Advantages & Disadvantages' },
+    { label: 'Real-World Scenarios' },
+    { label: 'Your Legal Rights' },
+    { label: 'BNPL Video' },
+    { label: 'Knowledge Check' },
+    { label: 'Conclusion' },
+    { label: 'Credits' },
+  ];
+
+  let highestUnlocked = 0;
+  let currentPage = 0;
+  let sidebarOpen = false;
+
+  function isEmbedded() {
+    try { return window.self !== window.top; } catch(e) { return true; }
+  }
+
+  function toggleSidebar() {
+    sidebarOpen = !sidebarOpen;
+    const sidebar = document.getElementById('course-sidebar');
+    const btn = document.getElementById('sidebar-toggle');
+    if (sidebarOpen) {
+      sidebar.classList.remove('collapsed');
+      btn.setAttribute('aria-expanded', 'true');
+    } else {
+      sidebar.classList.add('collapsed');
+      btn.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  function updateTopNavButtons() {
+    document.getElementById('top-back-btn').disabled = currentPage === 0;
+    document.getElementById('top-forward-btn').disabled = currentPage >= highestUnlocked;
+    document.getElementById('top-nav-counter').textContent = 'Page ' + (currentPage + 1) + ' of ' + PAGES.length;
+  }
+
+  function goBack() { if (currentPage > 0) showPage(currentPage - 1); }
+  function goForward() { if (currentPage < highestUnlocked) showPage(currentPage + 1); }
+
+  function buildTOC() {
+    const toc = document.getElementById('toc-list');
+    toc.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+      li.setAttribute('role', 'listitem');
+      const left = document.createElement('div'); left.className = 'toc-item-left';
+      const ico = document.createElement('span'); ico.className = 'toc-icon'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = '≡';
+      const name = document.createElement('span'); name.textContent = p.label;
+      left.appendChild(ico); left.appendChild(name);
+      const right = document.createElement('div'); right.className = 'locked-tooltip';
+      const radio = document.createElement('div'); radio.className = 'toc-radio';
+      if (i < highestUnlocked) radio.classList.add('done');
+      else if (i === highestUnlocked) radio.classList.add('current');
+      right.appendChild(radio);
+      if (i > highestUnlocked) {
+        const badge = document.createElement('div'); badge.className = 'locked-badge';
+        badge.textContent = 'Lessons must be completed in order'; right.appendChild(badge);
+      }
+      li.appendChild(left); li.appendChild(right);
+      if (i <= highestUnlocked) {
+        li.onclick = () => { document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', 'Go to lesson: ' + p.label);
+        li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') li.click(); };
+      } else {
+        li.setAttribute('aria-disabled', 'true');
+        li.setAttribute('aria-label', p.label + ' — locked, complete previous lessons first');
+      }
+      toc.appendChild(li);
+    });
+  }
+
+  function buildSidebar(activeIdx) {
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item' + (i === activeIdx ? ' active' : '') + (i > highestUnlocked ? ' locked-nav' : '');
+      li.setAttribute('role', 'listitem');
+      const span = document.createElement('span'); span.textContent = '≡ ' + p.label;
+      const circle = document.createElement('div');
+      circle.className = 'circle' + (i < activeIdx ? ' done' : i === activeIdx ? ' current' : '');
+      li.appendChild(span); li.appendChild(circle);
+      if (i <= highestUnlocked) {
+        li.style.cursor = 'pointer';
+        li.onclick = () => showPage(i);
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', 'Go to: ' + p.label);
+        li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') showPage(i); };
+      } else {
+        li.style.cursor = 'not-allowed';
+        li.setAttribute('aria-disabled', 'true');
+        li.setAttribute('aria-label', p.label + ' (locked)');
+      }
+      nav.appendChild(li);
+    });
+  }
+
+  function showPage(idx) {
+    currentPage = idx;
+    document.querySelectorAll('.editable-block').forEach(b => b.classList.remove('active'));
+    document.getElementById('p' + idx).classList.add('active');
+    const progress = Math.round(((idx + 1) / PAGES.length) * 100);
+    document.getElementById('master-progress').style.width = progress + '%';
+    document.getElementById('progress-label').textContent = progress + '% COMPLETE';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow', progress);
+    const titleEl = document.getElementById('top-nav-title');
+    if (titleEl) titleEl.textContent = PAGES[idx].label;
+    buildSidebar(idx);
+    updateTopNavButtons();
+    document.getElementById('main-content').scrollTop = 0;
+    document.getElementById('main-content').focus();
+  }
+
+  function advancePage(currentIdx) {
+    const nextIdx = currentIdx + 1;
+    if (nextIdx >= PAGES.length) return;
+    if (nextIdx > highestUnlocked) highestUnlocked = nextIdx;
+    buildTOC();
+    showPage(nextIdx);
+  }
+
+  function startCourse() {
+    document.getElementById('landing-page').classList.add('hidden');
+    showPage(0);
+  }
+
+  // ── QUIZ ──────────────────────────────────────────────────────────────────
+  function markOption(el, isCorrect) {
+    const container = el.closest('.quiz-container');
+    // If already answered correctly, do nothing
+    if (container.querySelector('.quiz-option.correct')) return;
+
+    // Clear all option states and feedback
+    container.querySelectorAll('.quiz-option').forEach(o => {
+      o.classList.remove('correct', 'wrong');
+    });
+    container.querySelectorAll('.quiz-feedback').forEach(f => {
+      f.classList.remove('show');
+    });
+
+    // Mark the clicked option
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+
+    // Show the relevant feedback
+    const feedbackType = isCorrect ? 'correct' : 'wrong';
+    const fb = container.querySelector('.quiz-feedback[data-type="' + feedbackType + '"]');
+    if (fb) fb.classList.add('show');
+
+    // Lock all options once correct answer is found
+    if (isCorrect) {
+      container.querySelectorAll('.quiz-option').forEach(o => {
+        o.disabled = true;
+      });
+    }
+  }
+
+  // ── DRAG & DROP ───────────────────────────────────────────────────────────
+  // Use a module-level variable to track the dragged element
+  let _dragging = null;
+
+  // Attach dragstart/dragend to all dd-terms via event delegation
+  document.addEventListener('dragstart', function(e) {
+    const term = e.target.closest('.dd-term');
+    if (!term || term.classList.contains('used')) {
+      e.preventDefault();
+      return;
+    }
+    _dragging = term;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', term.dataset.term);
+    setTimeout(() => term.classList.add('dragging'), 0);
+  });
+
+  document.addEventListener('dragend', function() {
+    if (_dragging) {
+      _dragging.classList.remove('dragging');
+      _dragging = null;
+    }
+  });
+
+  function ddOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    e.currentTarget.classList.add('over');
+  }
+
+  function ddLeave(e) {
+    e.currentTarget.classList.remove('over');
+  }
+
+  function ddDrop(e, dropEl) {
+    e.preventDefault();
+    dropEl.classList.remove('over');
+    if (!_dragging) return;
+
+    // If this drop zone already has a term, return it to unused state
+    const prev = dropEl.dataset.placed;
+    if (prev) {
+      const prevEl = document.querySelector('.dd-term[data-term="' + prev + '"]');
+      if (prevEl) prevEl.classList.remove('used');
+    }
+
+    // Place the dragged term
+    dropEl.textContent = _dragging.dataset.term;
+    dropEl.dataset.placed = _dragging.dataset.term;
+    dropEl.classList.remove('correct', 'wrong');
+
+    // Mark the source term as used
+    _dragging.classList.add('used');
+    _dragging = null;
+  }
+
+  function ddCheck(activityId) {
+    const activity = document.getElementById(activityId);
+    const drops = activity.querySelectorAll('.dd-drop');
+    let correct = 0;
+    const total = drops.length;
+    drops.forEach(d => {
+      d.classList.remove('correct', 'wrong');
+      if (d.dataset.placed) {
+        if (d.dataset.placed === d.dataset.answer) {
+          d.classList.add('correct');
+          correct++;
+        } else {
+          d.classList.add('wrong');
+        }
+      }
+    });
+    const fb = document.getElementById(activityId + '-feedback');
+    if (correct === total) {
+      fb.style.color = '#1b5e20';
+      fb.textContent = '✓ Perfect! All ' + total + ' correct.';
+    } else {
+      fb.style.color = '#c62828';
+      fb.textContent = correct + ' of ' + total + ' correct. Red boxes need fixing.';
+    }
+  }
+
+  function ddReset(activityId) {
+    const activity = document.getElementById(activityId);
+    activity.querySelectorAll('.dd-drop').forEach(d => {
+      d.classList.remove('correct', 'wrong', 'over');
+      d.textContent = 'Drop here';
+      delete d.dataset.placed;
+    });
+    activity.querySelectorAll('.dd-term').forEach(t => t.classList.remove('used'));
+    document.getElementById(activityId + '-feedback').textContent = '';
+  }
+
+  // ── SHUFFLE DRAG-DROP TERM POOLS (Fisher-Yates) ────────────────────────
+  function shufflePool(poolEl) {
+    const terms = Array.from(poolEl.querySelectorAll('.dd-term'));
+    for (let i = terms.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      poolEl.appendChild(terms[j]);
+    }
+  }
+
+  // ── INIT ──────────────────────────────────────────────────────────────────
+  document.body.classList.add('student-mode');
+  document.querySelectorAll('.dd-terms-pool').forEach(shufflePool);
+  buildTOC();
+  buildSidebar(0);
+  updateTopNavButtons();
+
+  if (!isEmbedded()) {
+    sidebarOpen = true;
+    document.getElementById('course-sidebar').classList.remove('collapsed');
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', 'true');
+  } else {
+    document.getElementById('course-sidebar').classList.add('collapsed');
+  }
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

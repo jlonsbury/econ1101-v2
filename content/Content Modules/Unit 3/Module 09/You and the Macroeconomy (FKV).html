@@ -1,0 +1,2237 @@
+<!doctype html>
+<html lang="en"> 
+ <head> 
+  <meta charset="UTF-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+  <title>You and the Macroeconomy (FKV)</title> 
+  <style>
+ :root {
+  --dark:     #0d3b2e;
+  --accent:   #1b6b4a;
+  --mid:      #2e9e72;
+  --border:   #d8e8e2;
+  --light:    #e8f5f0;
+  --lightbg:  #f4faf7;
+  --gold:     #b8860b;
+  --lgold:    #fff8e1;
+  --goldtext: #5d4037;
+  --red:      #c62828;
+  --lred:     #ffcdd2;
+  --redtext:  #7f0000;
+  --sidebar:  320px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #222; }
+*:focus-visible { outline: 3px solid var(--mid); outline-offset: 2px; }
+.skip-link {
+  position: absolute; top: -40px; left: 0; background: var(--dark); color: #fff;
+  padding: 8px 16px; z-index: 99999; font-size: 14px;
+  border-radius: 0 0 4px 0; text-decoration: none;
+}
+.skip-link:focus { top: 0; }
+#landing { background: #fff; display: flex; flex-direction: column; }
+#landing.hidden { display: none !important; }
+.hero { display: flex; min-height: 400px; }
+.hero-l {
+  background: var(--dark); color: #fff; width: 50%;
+  padding: 60px; display: flex; flex-direction: column; justify-content: center;
+}
+.hero-r {
+  width: 50%;
+  background: url('https://plus.unsplash.com/premium_photo-1778790192712-6594e7e3125e?q=80&w=1200') center/cover;
+}
+.hero-l h1 { font-size: 31px; line-height: 1.2; margin: 0 0 10px; }
+.hero-l p  { font-size: 13px; color: #e5f7ed; margin: 0 0 6px; }
+.hero-l .hero-sub { font-size: 12px; color: #aee6cf; font-style: italic; margin-bottom: 28px; }
+.start-btn {
+  background: #fff; color: var(--dark); border: none; padding: 11px 28px;
+  border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px;
+  text-transform: uppercase; width: fit-content;
+}
+.start-btn:hover { background: var(--light); }
+.toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+.toc-area > em { display: block; text-align: center; font-size: 13px; color: #4b4b4b; margin: -16px 0 28px; }
+.author { text-align: center; margin-bottom: 24px; }
+.author p { font-size: 15px; line-height: 1.5; color: #222; margin: 2px 0; }
+.author .desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #222; }
+.toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.toc-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 22px; border-bottom: 1px solid var(--border);
+  font-size: 14px; color: #2b2b2b; background: #fff; cursor: default; user-select: none;
+}
+.toc-item:last-child { border-bottom: none; }
+.toc-item.unlocked { cursor: pointer; color: #111; font-weight: 500; }
+.toc-item.unlocked:hover { background: var(--light); }
+.toc-item-l { display: flex; align-items: center; gap: 12px; }
+.toc-icon { font-size: 16px; width: 20px; text-align: center; }
+.toc-radio { width: 18px; height: 18px; border: 2px solid #888; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.toc-radio.done { background: var(--accent); border-color: var(--accent); }
+.toc-radio.done::after { content: '✓'; color: #fff; font-size: 10px; font-weight: bold; }
+.toc-radio.current { border-color: var(--accent); }
+.locked-tip { position: relative; display: inline-block; }
+.locked-badge { background: #222; color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 4px; white-space: nowrap; display: none; position: absolute; right: 30px; top: -30px; z-index: 10; }
+.locked-badge::after { content: ''; position: absolute; bottom: -5px; right: 10px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #222; }
+.toc-item:not(.unlocked):hover .locked-badge { display: block; }
+.dash { display: flex; width: 100%; }
+aside {
+  width: var(--sidebar); background: #f9fdfb; border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; flex-shrink: 0;
+  transition: width 0.3s ease; overflow: hidden;
+}
+aside.collapsed { width: 0 !important; min-width: 0 !important; }
+main { flex-grow: 1; background: #fff; }
+body.student-mode, body.student-mode html { overflow: hidden; height: 100%; }
+body.student-mode #landing { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+body.student-mode .dash { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+body.student-mode aside { overflow: hidden; height: 100vh; }
+body.student-mode .nav-list { overflow-y: auto; flex: 1; }
+body.student-mode main { overflow-y: auto; height: 100vh; }
+body.student-mode .page { display: none; border-bottom: none; }
+body.student-mode .page.active { display: block; }
+.page { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #ccc; }
+.page::before { content: attr(data-lbl); display: block; background: var(--dark); color: #fff; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content; }
+.nav-hdr { background: var(--dark); color: #fff; padding: 26px 20px; flex-shrink: 0; white-space: nowrap; }
+.nav-hdr h2 { font-size: 13px; margin: 0; font-weight: normal; line-height: 1.5; }
+.prog-area { background: var(--dark); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,.15); flex-shrink: 0; white-space: nowrap; }
+.pb-track { height: 4px; background: rgba(255,255,255,.2); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+.pb-fill  { height: 100%; background: #fff; width: 0%; transition: width .3s; border-radius: 2px; }
+.pb-text  { color: #fff; font-size: 11px; font-weight: bold; }
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-item { display: flex; justify-content: space-between; align-items: center; padding: 13px 20px; border-bottom: 1px solid #e8f0eb; cursor: pointer; color: #222; font-size: 13px; white-space: nowrap; }
+.nav-item.active { background: #fff; font-weight: bold; border-left: 5px solid var(--dark); color: var(--dark); }
+.nav-item.locked-nav { color: #6a7770; cursor: not-allowed; }
+.circle { width: 18px; height: 18px; border: 2px solid #888; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.circle.done { background: var(--accent); border-color: var(--accent); color: #fff; font-size: 10px; }
+.circle.done::after { content: '✓'; }
+.circle.current { border-color: var(--accent); border-right-color: transparent; }
+.top-bar {
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 12px; background: #fff;
+  position: sticky; top: 0; z-index: 100;
+}
+.sidebar-toggle-btn {
+  background: none; border: 1px solid #888; border-radius: 6px;
+  width: 36px; height: 36px; cursor: pointer; font-size: 18px;
+  display: flex; align-items: center; justify-content: center; color: #222; flex-shrink: 0;
+}
+.sidebar-toggle-btn:hover { background: var(--light); border-color: var(--accent); color: var(--dark); }
+.top-bar-title { font-size: 14px; font-weight: bold; color: #111; flex: 1; }
+.top-bar-counter { font-size: 12px; color: #444; white-space: nowrap; }
+.top-mini-btn {
+  background: none; border: 1px solid #888; border-radius: 5px;
+  width: 30px; height: 30px; cursor: pointer; font-size: 14px;
+  display: flex; align-items: center; justify-content: center; color: #222; flex-shrink: 0;
+}
+.top-mini-btn:hover { background: var(--light); border-color: var(--accent); color: var(--dark); }
+.top-mini-btn:disabled { opacity: 0.3; cursor: not-allowed; pointer-events: none; }
+.div { height: 4px; width: 70px; background: var(--dark); margin: 20px 0 28px; border-radius: 2px; }
+.info-box { background: var(--light); border-left: 4px solid var(--dark); padding: 18px 22px; border-radius: 0 4px 4px 0; margin: 18px 0; }
+.info-box h3 { margin: 0 0 8px; color: var(--dark); font-size: 15px; }
+.info-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #222; }
+.gold-box { background: var(--lgold); border-left: 4px solid var(--gold); padding: 18px 22px; border-radius: 0 4px 4px 0; margin: 18px 0; }
+.gold-box h3 { margin: 0 0 8px; color: #825e00; font-size: 15px; }
+.gold-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: var(--goldtext); }
+.red-box { background: #fff3e0; border-left: 4px solid #e65100; padding: 18px 22px; border-radius: 0 4px 4px 0; margin: 18px 0; }
+.red-box h3 { margin: 0 0 8px; color: #b23c00; font-size: 15px; }
+.red-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: var(--goldtext); }
+.quote-block { border-left: 4px solid var(--dark); padding: 14px 22px; margin: 22px 0; background: #fafafa; font-style: italic; color: #222; font-size: 15px; line-height: 1.7; }
+.quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #444; }
+.case-block { background: linear-gradient(135deg, var(--dark), var(--accent)); border-radius: 12px; padding: 28px 32px; margin: 24px 0; color: #fff; }
+.case-block .case-tag { display: inline-block; background: rgba(255,255,255,.2); font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; }
+.case-block h3 { margin: 0 0 10px; font-size: 17px; color: #e5f7ed; }
+.case-block p  { margin: 0 0 10px; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.95); }
+.case-block ul { margin: 0; padding-left: 20px; }
+.case-block li { font-size: 13px; color: #e5f7ed; line-height: 1.8; }
+.cgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 24px 0; }
+.ccard { border-radius: 12px; padding: 20px 18px; color: #fff; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 12px rgba(0,0,0,.1); }
+.ccard.c1 { background: #0d3b2e; } .ccard.c2 { background: #1b6b4a; }
+.ccard.c3 { background: #664900; } .ccard.c4 { background: #112d4a; }
+.ccard.c5 { background: #541406; } .ccard.c6 { background: #2f1752; }
+.ccard h3 { margin: 0; font-size: 16px; color: #fff; }
+.ccard p  { margin: 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,.95); }
+.ccard .cicon { font-size: 26px; }
+.ccard .cbadge {
+  display: inline-block; background: #111827; color: #ffffff;
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  padding: 2px 9px; border-radius: 20px; width: fit-content;
+}
+.banner { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,.1); }
+.split { display: flex; gap: 40px; align-items: flex-start; flex-wrap: wrap; }
+.split .txt { flex: 1; min-width: 260px; }
+.split .img { flex: 1; min-width: 220px; }
+.split .img img { width: 100%; height: 320px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: block; }
+.stbl { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+.stbl th { background: var(--dark); color: #fff; padding: 11px 14px; text-align: left; }
+.stbl td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #222; }
+.stbl tr:nth-child(even) td { background: #f4faf7; }
+.stbl .hl td { background: #c8e6c9; font-weight: bold; color: var(--dark); }
+.tlist { list-style: none; padding: 0; margin: 20px 0; }
+.tlist li { display: flex; align-items: flex-start; gap: 16px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: #fafafa; }
+.tnum { background: var(--dark); color: #fff; font-size: 13px; font-weight: bold; min-width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.ttext strong { display: block; font-size: 14px; color: #111; margin-bottom: 4px; }
+.ttext span { font-size: 13px; color: #222; line-height: 1.6; }
+.chain { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 20px 0; }
+.chain-step { background: var(--dark); color: #fff; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: bold; text-align: center; }
+.chain-arrow { font-size: 20px; color: var(--accent); font-weight: bold; }
+.chain-step.out { background: var(--mid); } .chain-step.end { background: var(--gold); color: #fff; }
+.fcrow { display: flex; flex-wrap: nowrap; gap: 16px; margin: 20px 0; overflow-x: auto; padding-bottom: 6px; }
+.fc { width: 190px; min-width: 160px; height: 150px; perspective: 1000px; cursor: pointer; flex-shrink: 0; }
+.fc-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform .6s; transform-style: preserve-3d; }
+.fc.flipped .fc-inner { transform: rotateY(180deg); }
+.fc-f, .fc-b { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 10px; box-sizing: border-box; flex-direction: column; }
+.fc-f { background: var(--dark); color: #fff; font-size: 15px; font-weight: bold; }
+.fc-b { background: var(--light); color: var(--dark); transform: rotateY(180deg); border: 2px solid var(--accent); font-size: 12px; line-height: 1.5; }
+.fc-hint { font-size: 10px; color: #aee6cf; margin-top: 6px; }
+.qbox { background: #fdfdfd; border: 1px solid #eee; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+.qbox > p { margin: 0 0 14px; font-size: 15px; font-weight: bold; color: #111; }
+.qopt { display: block; width: 100%; padding: 13px 16px; border: 1px solid #888; margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background .2s; font-size: 14px; text-align: left; background: #fff; color: #222; }
+.qopt:hover { background: #f0f0f0; }
+.qopt.correct { background: #c8e6c9 !important; border-color: var(--accent); color: #0d3b2e; font-weight: 600; }
+.qopt.wrong   { background: var(--lred) !important; border-color: var(--red); color: var(--redtext); font-weight: 600; }
+.qfb { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+.qfb.show { display: block; }
+.qfb.cfb { background: #c8e6c9; color: #0d3b2e; border-left: 4px solid var(--accent); }
+.qfb.wfb { background: var(--lred); color: var(--redtext); border-left: 4px solid var(--red); }
+.dda { background: #fafafa; border: 1px solid #ddd; border-radius: 10px; padding: 28px; margin: 24px 0; }
+.dda > h3 { margin: 0 0 6px; color: var(--dark); font-size: 16px; }
+.dda .ddinstr { font-size: 13px; color: #444; margin: 0 0 20px; }
+.ddlayout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.ddpool { flex: 0 0 190px; }
+.ddpool h4 { font-size: 12px; text-transform: uppercase; color: #444; margin: 0 0 10px; letter-spacing: 1px; font-weight: bold; }
+.ddterm { background: var(--dark); color: #fff; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none; transition: opacity .2s; }
+.ddterm.dragging { opacity: .4; } .ddterm.used { opacity: .25; cursor: default; }
+.dddefs { flex: 1; min-width: 280px; }
+.dddefs h4 { font-size: 12px; text-transform: uppercase; color: #444; margin: 0 0 10px; letter-spacing: 1px; font-weight: bold; }
+.ddrow { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.dddrop { min-height: 38px; min-width: 140px; border: 2px dashed #888; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; color: #222; background: #fff; display: flex; align-items: center; transition: border-color .2s, background .2s; }
+.dddrop.over    { border-color: var(--dark); background: var(--light); }
+.dddrop.correct { border-color: var(--accent); background: #c8e6c9; color: #0d3b2e; }
+.dddrop.wrong   { border-color: var(--red); background: var(--lred); color: var(--redtext); }
+.dddeftext { font-size: 13px; color: #222; flex: 1; line-height: 1.45; }
+.ddchk { background: var(--dark); color: #fff; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; }
+.ddrst { background: #fff; color: var(--dark); border: 2px solid var(--dark); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; }
+.ddfb { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+.sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+.scard { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+.scard h3 { margin: 0 0 8px; color: var(--dark); font-size: 14px; }
+.scard p  { margin: 0; font-size: 13px; color: #222; line-height: 1.55; }
+.citlist { list-style: none; padding: 0; margin: 0; }
+.citlist li { padding: 14px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.6; color: #222; }
+.citlist li:last-child { border-bottom: none; }
+.citlist a { color: var(--accent); text-decoration: none; word-break: break-all; font-weight: 500; }
+.citlist a:hover { text-decoration: underline; }
+.clbl { display: inline-block; background: var(--dark); color: #fff; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: .5px; }
+.nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; gap: 12px; }
+.btn-back { background: #fff; color: var(--dark); border: 2px solid var(--dark); padding: 12px 32px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; }
+.btn-back:hover { background: var(--light); }
+.btn-back.hid, .btn-cont.hid { visibility: hidden; pointer-events: none; }
+.btn-cont { background: var(--dark); color: #fff; border: none; padding: 12px 45px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; }
+.btn-cont:hover { background: var(--accent); }
+.infographic-section { margin: 28px 0; }
+.infographic-section h2 { font-size: 17px; color: var(--dark); margin: 0 0 6px; }
+.infographic-section .ig-sub { font-size: 13px; color: #444; margin: 0 0 18px; }
+.role-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0; }
+.role-card {
+  background: var(--lightbg); border: 2px solid var(--border); border-radius: 12px;
+  padding: 18px 14px; text-align: center; cursor: pointer; transition: all .2s;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; color: #222;
+}
+.role-card:hover { border-color: var(--accent); background: var(--light); }
+.role-card.active { border-color: var(--dark); background: var(--dark); color: #fff; }
+.role-card .ricon { font-size: 28px; }
+.role-card .rtitle { font-size: 13px; font-weight: bold; }
+.role-card .rsub { font-size: 11px; color: #444; line-height: 1.4; }
+.role-card.active .rsub { color: #aee6cf; }
+.role-detail { background: var(--light); border: 1px solid var(--border); border-radius: 8px; padding: 20px 24px; margin-top: 4px; min-height: 80px; font-size: 14px; color: #222; line-height: 1.7; transition: opacity .3s; }
+.role-detail strong { color: var(--dark); }
+.fed-chain { display: flex; flex-direction: column; gap: 0; margin: 22px 0; }
+.fed-row { display: flex; align-items: stretch; gap: 0; }
+.fed-node { flex: 1; padding: 16px 18px; border-radius: 8px; position: relative; cursor: pointer; transition: all .2s; }
+.fed-node:hover { filter: brightness(1.05); }
+.fed-node .fn-label { font-size: 13px; font-weight: bold; }
+.fed-node .fn-sub { font-size: 12px; margin-top: 4px; line-height: 1.4; }
+.fed-connector { display: flex; justify-content: center; align-items: center; padding: 6px 0; color: var(--accent); font-size: 22px; font-weight: bold; }
+.fed-effect-box { background: #f0f9f4; border: 2px solid var(--mid); border-radius: 8px; padding: 16px 20px; margin-top: 18px; font-size: 14px; color: var(--dark); line-height: 1.7; display: none; }
+.fed-effect-box.show { display: block; }
+.rate-sim { background: #f0f9f4; border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; margin: 22px 0; }
+.rate-sim h3 { font-size: 16px; color: var(--dark); margin: 0 0 6px; }
+.rate-sim .rs-sub { font-size: 13px; color: #444; margin: 0 0 20px; }
+.rs-slider-row { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.rs-slider-row label { font-size: 13px; color: #222; white-space: nowrap; }
+.rs-slider-row input[type=range] { flex: 1; accent-color: var(--accent); }
+.rs-slider-val { font-size: 18px; font-weight: bold; color: var(--dark); min-width: 60px; text-align: right; }
+.rs-outputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.rs-out { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; }
+.rs-out .ro-label { font-size: 11px; color: #454545; text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; font-weight: bold; }
+.rs-out .ro-val { font-size: 20px; font-weight: bold; color: var(--dark); }
+.rs-out .ro-desc { font-size: 11px; color: #454545; margin-top: 4px; line-height: 1.4; }
+.rs-out.rs-highlight { border-color: var(--accent); background: var(--light); }
+.rs-out.rs-warning { border-color: #e65100; background: #fff3e0; }
+.rs-out.rs-warning .ro-val { color: #b23c00; }
+.rs-note { font-size: 12px; color: #444; margin-top: 14px; font-style: italic; }
+.impact-chain { margin: 22px 0; }
+.ic-step { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; border-radius: 10px; margin-bottom: 6px; cursor: pointer; transition: all .2s; border: 2px solid transparent; background: #fafafa; }
+.ic-step:hover { background: var(--light); border-color: var(--border); }
+.ic-step.open { background: var(--light); border-color: var(--accent); }
+.ic-num { min-width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; flex-shrink: 0; }
+.ic-title { font-size: 14px; font-weight: bold; color: #111; margin-bottom: 2px; }
+.ic-preview { font-size: 12px; color: #444; }
+.ic-body { font-size: 13px; color: #222; line-height: 1.7; margin-top: 10px; display: none; }
+.ic-step.open .ic-body { display: block; }
+.ic-you { background: #e8f5f0; border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 0 6px 6px 0; margin-top: 10px; font-size: 13px; color: var(--dark); font-style: italic; }
+.ic-connector { text-align: center; font-size: 22px; color: #bbb; margin: 2px 0; }
+.ic-chevron { font-size: 18px; color: #888; transition: transform 0.2s; flex-shrink: 0; align-self: flex-start; margin-top: 4px; }
+.ic-step.open .ic-chevron { transform: rotate(180deg); color: var(--accent); }
+.scenario-overlay { position: relative; background: linear-gradient(135deg, #1a0a00, #3d1a00); border-radius: 14px; padding: 28px 32px; margin: 28px 0; color: #fff; overflow: hidden; }
+.scenario-tag { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,100,0,.25); border: 1px solid rgba(255,100,0,.5); color: #ffcc80; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 20px; margin-bottom: 14px; }
+.scenario-tag .pulse { width: 8px; height: 8px; background: #ff6600; border-radius: 50%; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.4); } }
+.scenario-overlay h3 { margin: 0 0 10px; font-size: 18px; color: #ffcc80; }
+.scenario-overlay p { margin: 0 0 12px; font-size: 13px; line-height: 1.7; color: rgba(255,255,255,.95); }
+.scenario-chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px 0; }
+.sc-step { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #fff; padding: 8px 14px; border-radius: 8px; font-size: 12px; font-weight: bold; text-align: center; line-height: 1.4; }
+.sc-step.sc-you { background: rgba(255,100,0,.3); border-color: rgba(255,100,0,.6); color: #ffcc80; }
+.sc-arrow { font-size: 18px; color: #ff9966; font-weight: bold; }
+.scenario-slider-wrap { background: rgba(255,255,255,.07); border-radius: 10px; padding: 18px 20px; margin: 16px 0; }
+.scenario-slider-wrap label { font-size: 12px; color: #ffcc80; margin-bottom: 8px; display: block; font-weight: bold; }
+.scenario-result .sr-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 13px; }
+.scenario-result .sr-label { color: rgba(255,255,255,.8); }
+.scenario-result .sr-val { font-weight: bold; color: #ffcc80; }
+.scenario-result .sr-val.red { color: #ff8a65; }
+.scenario-you-bottom { background: rgba(255,100,0,.2); border: 2px solid rgba(255,100,0,.5); border-radius: 8px; padding: 14px 18px; margin-top: 16px; }
+.scenario-you-bottom strong { color: #ffcc80; display: block; margin-bottom: 4px; font-size: 13px; }
+.scenario-you-bottom p { margin: 0; font-size: 13px; color: rgba(255,255,255,.95); }
+.oil-grocery-flow { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: 22px 0; }
+.oil-grocery-flow h3 { font-size: 15px; color: var(--dark); margin: 0 0 6px; }
+.oil-grocery-flow .og-sub { font-size: 12px; color: #444; margin: 0 0 18px; }
+.og-row { display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 8px; margin-bottom: 4px; }
+.og-row:nth-child(odd) { background: #f8fdf9; }
+.og-icon { font-size: 26px; text-align: center; }
+.og-label { font-size: 13px; font-weight: bold; color: #111; }
+.og-detail { font-size: 12px; color: #444; margin-top: 2px; line-height: 1.4; }
+.og-impact { text-align: right; font-size: 13px; font-weight: bold; color: #c62828; white-space: nowrap; }
+.og-impact.green { color: #2e7d32; }
+.og-arrow { text-align: center; color: #888; font-size: 18px; padding: 2px 0; }
+.stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+.stat-card { border-radius: 10px; padding: 20px 18px; text-align: center; }
+.stat-card .sv { font-size: 34px; font-weight: bold; margin-bottom: 4px; }
+.stat-card .sl { font-size: 12px; line-height: 1.4; }
+.tariff-flow { margin: 22px 0; }
+.tf-step { display: grid; grid-template-columns: 48px 1fr auto; gap: 14px; align-items: center; padding: 16px 18px; border-radius: 10px; border: 2px solid var(--border); margin-bottom: 4px; background: #fff; }
+.tf-step.tf-you { border-color: #e65100; background: #fff3e0; }
+.tf-icon { font-size: 26px; text-align: center; }
+.tf-label { font-size: 14px; font-weight: bold; color: #111; margin-bottom: 3px; }
+.tf-detail { font-size: 13px; color: #222; line-height: 1.5; }
+.tf-price { text-align: right; }
+.tf-before { font-size: 11px; color: #555; }
+.tf-after { font-size: 17px; font-weight: bold; }
+.tf-after.up   { color: #c62828; }
+.tf-after.down { color: #2e7d32; }
+.tf-after.govt { color: #1a237e; }
+.tf-connector { display: flex; justify-content: center; padding: 4px 0; font-size: 20px; color: #888; }
+.tariff-verdict { background: linear-gradient(135deg, #c62828, #b71c1c); border-radius: 12px; padding: 22px 28px; color: #fff; margin: 20px 0; }
+.tariff-verdict h3 { margin: 0 0 10px; font-size: 16px; color: #ffcdd2; }
+.tariff-verdict p { margin: 0; font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.95); }
+.tariff-big-num { font-size: 42px; font-weight: bold; color: #fff; display: block; margin: 8px 0 4px; }
+.tariff-big-label { font-size: 13px; color: rgba(255,255,255,.8); }
+.tab-bar { display: flex; gap: 0; border-bottom: 2px solid var(--border); margin-bottom: 0; }
+.tab-btn { padding: 10px 20px; font-size: 13px; font-weight: bold; cursor: pointer; background: none; border: none; color: #555; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all .2s; }
+.tab-btn.active { color: var(--dark); border-bottom-color: var(--dark); }
+.tab-panel { display: none; padding: 20px 0; }
+.tab-panel.active { display: block; }
+.ppower-vis { margin: 22px 0; }
+.pp-bar-wrap { background: #eee; border-radius: 4px; height: 36px; position: relative; overflow: hidden; margin-bottom: 8px; }
+.pp-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 12px; font-size: 13px; font-weight: bold; color: #fff; transition: width .5s ease; }
+.pp-label { font-size: 12px; color: #4b4b4b; margin-bottom: 12px; }
+.video-section { margin: 28px 0; background: #000; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.25); }
+.video-label { background: var(--dark); color: #fff; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 8px 16px; display: flex; align-items: center; gap: 8px; }
+.video-label span { background: rgba(255,255,255,.2); padding: 2px 8px; border-radius: 20px; }
+.video-container { position: relative; width: 100%; padding-bottom: 56.25%; height: 0; }
+.video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+  </style> 
+ </head> 
+ <body> 
+  <p><a href="#main-content" class="skip-link">Skip to main content</a></p> <!-- LANDING --> 
+  <div id="landing" role="main" aria-labelledby="landing-title"> 
+   <div class="hero"> 
+    <div class="hero-l"> 
+     <h1 id="landing-title">You and the Macroeconomy</h1> 
+     <p class="hero-sub">Your Roles · World Events · The Fed · Trade &amp; Tariffs</p> <button class="start-btn" onclick="startCourse()">START MODULE</button> 
+    </div> 
+    <div class="hero-r" role="img" aria-label="Financial charts representing macroeconomic activity"></div> 
+   </div> 
+   <div class="toc-area"> 
+    <div class="author"> 
+     <p>Curated from Federal Reserve Education, Economic Lowdown, and related resources by</p> 
+     <p>Shelby Frost, Ph.D, Clinical Professor,</p> 
+     <p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p> 
+     <p>Department of Economics, Georgia State University</p> 
+     <p class="desc">The module takes approximately 50 minutes to complete.</p> 
+     <p class="desc">Every macroeconomic force — prices, jobs, interest rates, trade policy — connects directly to your daily financial life. This module starts with <em>you</em>: your roles in the economy, how world events like COVID-19 reach your wallet, how the Federal Reserve connects to your mortgage and savings, and who really pays when tariffs are imposed.</p> 
+    </div> <em>For the best experience with interactive elements, we recommend a tablet or larger screen.</em> 
+    <nav aria-label="Course table of contents"> 
+     <ul class="toc-list" id="toc-list" role="list"></ul> 
+    </nav> 
+   </div> 
+  </div> <!-- DASHBOARD --> 
+  <div class="dash" role="application" aria-label="Course dashboard"> 
+   <aside id="course-sidebar" aria-label="Course sidebar navigation"> 
+    <div class="nav-hdr"> 
+     <h2>You and the Macroeconomy</h2> 
+    </div> 
+    <div class="prog-area" aria-live="polite" aria-atomic="true"> 
+     <div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Course completion progress" id="progress-bar"> 
+      <div class="pb-fill" id="master-progress"></div> 
+     </div> 
+     <div class="pb-text" id="progress-label">
+       0% COMPLETE 
+     </div> 
+    </div> 
+    <nav aria-label="Lesson navigation"> 
+     <ul class="nav-list" id="sidebar-nav" role="list"></ul> 
+    </nav> 
+   </aside> 
+   <main id="main-content" tabindex="-1"> <!-- TOP BAR --> 
+    <div class="top-bar" role="navigation" aria-label="Page navigation"> <button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" aria-controls="course-sidebar" onclick="toggleSidebar()">☰</button> <button class="top-mini-btn" id="top-back-btn" aria-label="Previous page" disabled onclick="goBackTop()">←</button> <span class="top-bar-title" id="top-nav-title" aria-live="polite">Introduction</span> <span class="top-bar-counter" id="top-nav-counter" aria-live="polite">1 / 10</span> <button class="top-mini-btn" id="top-next-btn" aria-label="Next page" onclick="goForwardTop()">→</button> 
+    </div> <!-- PAGE 0: INTRODUCTION --> 
+    <div id="p0" class="page active" data-lbl="PAGE 1 — INTRODUCTION" role="region" aria-labelledby="p0-title"> 
+     <h1 id="p0-title">The Economy Is Personal — Starting With You</h1> 
+     <div class="div" aria-hidden="true"></div> 
+     <blockquote class="quote-block">
+       "You play a big role in the economy, and so does the Fed."<cite>— Federal Reserve Education, <em>Your Connection to the Economy and the Federal Reserve</em></cite> 
+     </blockquote> 
+     <p>Before we look at inflation rates, interest rates, and GDP figures, let's start where it actually matters: <strong>you</strong>. You are not a passive observer of the economy — you are one of millions of participants who drive it every single day.</p> 
+     <p>This module traces five major forces — your economic roles, world shocks, prices and inflation, the Federal Reserve, and international trade — directly back to your daily financial life.</p> 
+     <div class="cgrid" role="list" aria-label="Three real-world anchors used in this module"> 
+      <div class="ccard c1" role="listitem"> 
+       <div class="cicon" aria-hidden="true">
+         🧍 
+       </div> 
+       <div class="cbadge">
+         STARTING POINT 
+       </div> 
+       <h2>You in the Economy</h2> 
+       <p>Your roles as worker, consumer, saver, borrower, taxpayer, and voter — and how each one connects to macroeconomic forces.</p> 
+      </div> 
+      <div class="ccard c3" role="listitem"> 
+       <div class="cicon" aria-hidden="true">
+         🦠 
+       </div> 
+       <div class="cbadge">
+         WORLD EVENT 
+       </div> 
+       <h2>COVID-19 (2020–2022)</h2> 
+       <p>A global shock that collapsed production, wiped out jobs, triggered the worst inflation in 40 years — and reached every household's budget.</p> 
+      </div> 
+      <div class="ccard c4" role="listitem"> 
+       <div class="cicon" aria-hidden="true">
+         🏛️ 
+       </div> 
+       <div class="cbadge">
+         THE CONNECTOR 
+       </div> 
+       <h2>The Fed and You</h2> 
+       <p>How the Federal Reserve's decisions about interest rates connect directly to your mortgage, savings, credit card, and job.</p> 
+      </div> 
+      <div class="ccard c2" role="listitem"> 
+       <div class="cicon" aria-hidden="true">
+         🍷 
+       </div> 
+       <div class="cbadge">
+         CASE STUDY 
+       </div> 
+       <h2>Tariffs — Who Really Pays?</h2> 
+       <p>Research tracking a single bottle of wine through the supply chain reveals that you — the consumer — pay more than 100% of any tariff imposed.</p> 
+      </div> 
+     </div> 
+     <div class="info-box"> 
+      <h2 style="color: var(--dark); margin-top: 0;">Learning Objectives</h2> 
+      <p><span style="font-size: 16px;">After completing this module, you will be able to</span></p> 
+      <ul> 
+       <li>Identify how individuals participate in and influence the macroeconomy.</li> 
+       <li>Analyze how major events, such as COVID-19, affect prices, jobs, and personal finances.</li> 
+       <li>Explain the causes and effects of inflation on purchasing power.</li> 
+       <li>Describe how Federal Reserve policies impact consumers and the economy.</li> 
+       <li>Evaluate how tariffs affect consumers, businesses, and trade.</li> 
+       <li>Connect key macroeconomic concepts and apply them to real-world situations.</li> 
+      </ul> 
+     </div> 
+     <div class="nav-row"> <button class="btn-back hid" aria-hidden="true" tabindex="-1">← BACK</button> <button class="btn-cont" aria-label="Continue to Your Connection to the Economy" onclick="advancePage(0)">CONTINUE →</button> 
+     </div> 
+    </div> <!-- PAGE 1: YOUR CONNECTION TO THE ECONOMY --> 
+    <div id="p1" class="page" data-lbl="PAGE 2 — YOUR CONNECTION TO THE ECONOMY" role="region" aria-labelledby="p1-title"> 
+     <h1 id="p1-title">Your Connection to the Economy</h1> 
+     <div class="div" aria-hidden="true"></div> 
+     <p>Every day, without thinking about it, you participate in the economy in multiple ways. You earn income. You spend it. You save some. You borrow. You pay taxes. You vote. Each of these roles connects you directly to macroeconomic forces — and those forces connect back to you through the Federal Reserve. Source: <a href="https://www.federalreserveeducation.org/teaching-resources/economics/monetary-policy-the-federal-reserve/your-connection-to-the-economy-and-the-federal-reserve-infographic" target="_blank" rel="noopener">Your Connection to the Economy and the Federal Reserve</a></p> 
+     <h2>Your 7 Roles in the Economy</h2> 
+     <p><img src="../../../Question%20Images/Your%20role%20in%20the%20economy.png" alt="Diagram showing your 7 roles in the economy: worker, consumer, seller, saver, borrower, taxpayer, and voter" style="max-width: 100%;"></p> 
+     <h2>The Fed's Role in the Economy</h2> 
+     <p><img src="../../../Question%20Images/The%20Fed%27s%20role%20in%20the%20economy.png" alt="Infographic showing the Federal Reserve's role in the economy" style="max-width: 100%;"></p> 
+     <h2>The Federal Reserve's Connection to You</h2> 
+     <p>The Fed was designed by Congress to be accountable to the public — and every one of its functions eventually reaches your daily life.</p> 
+     <p><img src="../../../Question%20Images/Fed%20affect%20you.png" alt="Infographic showing how the Federal Reserve affects you" style="max-width: 100%;"></p> 
+     <div class="info-box"> 
+      <h3>Congress Designed the Fed to Be Accountable to You</h3> 
+      <p>The Fed is structured to be independent from short-term political pressure — but it is ultimately accountable to the public. Congress provides oversight and the Fed is routinely audited. The FOMC regularly reports to Congress. The Fed also gathers information from banks, businesses, and communities — including yours — to understand regional economic conditions.</p> 
+     </div> 
+     <h2>Key Vocabulary</h2> 
+     <p><strong>Click each card to reveal its definition:</strong></p> 
+     <div class="fcrow" role="list" aria-label="Key vocabulary flashcards"> 
+      <div class="fc" role="button" aria-label="Flashcard: Federal Reserve. Press Enter or Space to flip." aria-pressed="false" tabindex="0"> 
+       <div class="fc-inner" aria-hidden="true"> 
+        <div class="fc-f">
+          Federal Reserve<span class="fc-hint">Click to flip</span> 
+        </div> 
+        <div class="fc-b">
+          The central bank of the United States. Controls the money supply and interest rates. Dual mandate: maximum employment and price stability. 
+        </div> 
+       </div> 
+      </div> 
+      <div class="fc" role="button" aria-label="Flashcard: FOMC. Press Enter or Space to flip." aria-pressed="false" tabindex="0"> 
+       <div class="fc-inner" aria-hidden="true"> 
+        <div class="fc-f">
+          FOMC<span class="fc-hint">Click to flip</span> 
+        </div> 
+        <div class="fc-b">
+          Federal Open Market Committee. 12 voting members who determine U.S. monetary policy. Meets 8 times per year to set the federal funds rate. 
+        </div> 
+       </div> 
+      </div> 
+      <div class="fc" role="button" aria-label="Flashcard: Dual Mandate. Press Enter or Space to flip." aria-pressed="false" tabindex="0"> 
+       <div class="fc-inner" aria-hidden="true"> 
+        <div class="fc-f">
+          Dual Mandate<span class="fc-hint">Click to flip</span> 
+        </div> 
+        <div class="fc-b">
+          Congress requires the Fed to pursue two goals simultaneously: (1) maximum employment and (2) price stability (targeting ~2% inflation). 
+        </div> 
+       </div> 
+      </div> 
+      <div class="fc" role="button" aria-label="Flashcard: Federal Funds Rate. Press Enter or Space to flip." aria-pressed="false" tabindex="0"> 
+       <div class="fc-inner" aria-hidden="true"> 
+        <div class="fc-f">
+          Federal Funds Rate<span class="fc-hint">Click to flip</span> 
+        </div> 
+        <div class="fc-b">
+          The interest rate banks charge each other for overnight loans. When the FOMC changes this rate, the effects ripple to every mortgage, credit card, and savings account. 
+        </div> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="nav-row"> <button class="btn-back" aria-label="Go back to Introduction" onclick="goBack(1)">← BACK</button> <button class="btn-cont" aria-label="Continue to COVID-19 and You" onclick="advancePage(1)">CONTINUE →</button> 
+     </div> 
+    </div> <!-- PAGE 2: COVID-19 AND YOU --> 
+    <div id="p2" class="page" data-lbl="PAGE 3 — COVID-19 AND YOU" role="region" aria-labelledby="p2-title"> 
+     <h1 id="p2-title">COVID-19 and You: How a World Event Hit Your Wallet</h1> 
+     <div class="div" aria-hidden="true"></div> 
+     <p>COVID-19 was not just a health crisis — it was a complete macroeconomic shock that activated every economic force simultaneously. Within weeks, it affected your job prospects, the prices you paid for groceries, your mortgage rate, and your savings.</p> 
+     <div class="stats-strip" aria-label="Key COVID-19 economic statistics"> 
+      <div class="stat-card" style="background: #ffcdd2;"> 
+       <div class="sv" style="color: #c62828;">
+         14.7% 
+       </div> 
+       <div class="sl" style="color: #7f0000;">
+         U.S. unemployment rate, April 2020 — highest since the Great Depression 
+       </div> 
+      </div> 
+      <div class="stat-card" style="background: #fff3e0;"> 
+       <div class="sv" style="color: #e65100;">
+         9.1% 
+       </div> 
+       <div class="sl" style="color: #bf360c;">
+         CPI inflation, June 2022 — highest in 40 years 
+       </div> 
+      </div> 
+      <div class="stat-card" style="background: #e8f5e9;"> 
+       <div class="sv" style="color: #2e7d32;">
+         $5T+ 
+       </div> 
+       <div class="sl" style="color: #1b5e20;">
+         Government relief spending, 2020–2021 — largest peacetime fiscal expansion ever 
+       </div> 
+      </div> 
+     </div> 
+     <div class="infographic-section" aria-label="COVID impact chain — interactive"> 
+      <h2>The COVID Impact Chain: From Pandemic to Your Paycheck</h2> 
+      <p class="ig-sub">Click each step to see exactly how it reached your financial life.</p> 
+      <div class="impact-chain" id="covidChain"> 
+       <div class="ic-step" role="button" aria-expanded="false" aria-controls="ic-body-1" tabindex="0"> 
+        <div class="ic-num" style="background: #ffcdd2; color:#000000;" aria-hidden="true">
+          1 
+        </div> 
+        <div style="flex: 1;color:#000000;"> 
+         <div class="ic-title" style="color:#000000;">
+           Businesses shut down → 22 million jobs vanished in 60 days 
+         </div> 
+         <div class="ic-preview" style="color:#000000;">
+           Unemployment jumped from 3.5% to 14.7% in just two months 
+         </div> 
+         <div class="ic-body" id="ic-body-1" style="color:#000000;">
+           Lockdowns and safety fears forced restaurants, airlines, hotels, and retail stores to close or slash capacity overnight. 22 million Americans lost their jobs in March–April 2020 — the fastest job loss in recorded history. 
+          <div class="ic-you" style="color:#000000;">
+            💡 <strong style="color:#000000;">For you:</strong> If you lost your job, income stopped immediately. Even if you kept yours, employer hiring freezes and pay cuts followed. 
+          </div> 
+         </div> 
+        </div> 
+        <div class="ic-chevron" aria-hidden="true" style="color:#000000;">
+          ▾ 
+        </div> 
+       </div> 
+       <div class="ic-connector" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="ic-step" role="button" aria-expanded="false" aria-controls="ic-body-2" tabindex="0"> 
+        <div class="ic-num" style="background: #fff3e0; color:#000000;" aria-hidden="true">
+          2 
+        </div> 
+        <div style="flex: 1;color:#000000;"> 
+         <div class="ic-title" style="color:#000000;">
+           Supply chains collapsed → goods became scarce 
+         </div> 
+         <div class="ic-preview" style="color:#000000;">
+           Factories closed globally; shipping networks backed up; shelves emptied 
+         </div> 
+         <div class="ic-body" id="ic-body-2" style="color:#000000;">
+           Factories in China, Europe, and the U.S. closed simultaneously. Global shipping ports backed up. A shortage of semiconductor chips shut down auto assembly lines. Lumber prices rose 300%. 
+          <div class="ic-you" style="color:#000000;">
+            💡 <strong style="color:#000000;">For you:</strong> You waited months for a new car. Used car prices shot up over 50%. Grocery store shelves were unpredictably empty. 
+          </div> 
+         </div> 
+        </div> 
+        <div class="ic-chevron" aria-hidden="true" style="color:#000000;">
+          ▾ 
+        </div> 
+       </div> 
+       <div class="ic-connector" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="ic-step" role="button" aria-expanded="false" aria-controls="ic-body-3" tabindex="0"> 
+        <div class="ic-num" style="background: #fff3e0; color:#000000;" aria-hidden="true">
+          3 
+        </div> 
+        <div style="flex: 1;color:#000000;"> 
+         <div class="ic-title" style="color:#000000;">
+           Congress spent $5 trillion → money flooded the economy 
+         </div> 
+         <div class="ic-preview" style="color:#000000;">
+           Stimulus checks, PPP loans, enhanced unemployment — expansionary fiscal policy at historic scale 
+         </div> 
+         <div class="ic-body" id="ic-body-3" style="color:#000000;">
+           Congress passed the CARES Act ($2.2T), plus subsequent relief bills totaling over $5 trillion. This included $1,200 then $1,400 stimulus checks, $600/week enhanced unemployment benefits, and $800B in forgivable PPP loans. 
+          <div class="ic-you" style="color:#000000;">
+            💡 <strong style="color:#000000;">For you:</strong> You likely received stimulus checks. Mortgage rates fell below 3% for the first time in history. But all this money in a supply-constrained economy was setting the stage for what came next. 
+          </div> 
+         </div> 
+        </div> 
+        <div class="ic-chevron" aria-hidden="true" style="color:#000000;">
+          ▾ 
+        </div> 
+       </div> 
+       <div class="ic-connector" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="ic-step" role="button" aria-expanded="false" aria-controls="ic-body-4" tabindex="0"> 
+        <div class="ic-num" style="background: #ffcdd2; color:#000000;" aria-hidden="true">
+          4 
+        </div> 
+        <div style="flex: 1;color:#000000;"> 
+         <div class="ic-title" style="color:#000000;">
+           Too much money + too few goods = 9.1% inflation 
+         </div> 
+         <div class="ic-preview" style="color:#000000;">
+           The worst inflation in 40 years. Gas, groceries, rent — everything cost more 
+         </div> 
+         <div class="ic-body" id="ic-body-4" style="color:#000000;">
+           By 2021–2022, consumers had stimulus savings to spend, supply chains were still knotted, and prices were surging. The Consumer Price Index hit 9.1% in June 2022. Gas averaged $5/gallon nationally. Eggs jumped from $1.47 to over $4.00 a dozen. 
+          <div class="ic-you" style="color:#000000;">
+            💡 <strong style="color:#000000;">For you:</strong> At 9.1% inflation, a family spending $4,000/month effectively lost $364/month in purchasing power. If your salary grew 3% but inflation was 9%, you took a real 6% pay cut. 
+          </div> 
+         </div> 
+        </div> 
+        <div class="ic-chevron" aria-hidden="true" style="color:#000000;">
+          ▾ 
+        </div> 
+       </div> 
+       <div class="ic-connector" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="ic-step" role="button" aria-expanded="false" aria-controls="ic-body-5" tabindex="0"> 
+        <div class="ic-num" style="background: #e8f5e9; color:#000000;" aria-hidden="true">
+          5 
+        </div> 
+        <div style="flex: 1;color:#000000;"> 
+         <div class="ic-title" style="color:#000000;">
+           The Fed raised rates 11 times → borrowing became expensive 
+         </div> 
+         <div class="ic-preview" style="color:#000000;">
+           Federal funds rate went from 0% to 5.25% — the fastest hiking cycle in 40 years 
+         </div> 
+         <div class="ic-body" id="ic-body-5" style="color:#000000;">
+           To cool inflation, the FOMC raised the federal funds rate from near 0% to 5.25–5.50% between March 2022 and July 2023 — the most aggressive tightening cycle in decades. 
+          <div class="ic-you" style="color:#000000;">
+            💡 <strong style="color:#000000;">For you:</strong> A $300,000 home mortgage at 3% costs about $1,265/month. At 7.5%, the same loan costs $2,098/month — $833 more, every month, for the same house. 
+          </div> 
+         </div> 
+        </div> 
+        <div class="ic-chevron" aria-hidden="true" style="color:#000000;">
+          ▾ 
+        </div> 
+       </div> 
+      </div> 
+     </div> <!-- STRAIT OF HORMUZ SCENARIO --> 
+     <div class="scenario-overlay" role="region" aria-labelledby="hormuz-title"> 
+      <div class="scenario-tag"> 
+       <div class="pulse" aria-hidden="true"></div> LIVE SCENARIO — 2026 
+      </div> 
+      <h3 id="hormuz-title">🛢️ Iran Blocks the Strait of Hormuz — How Does That Affect Your Grocery Bill?</h3> 
+      <p>In early 2026, Iran threatened to block — and briefly restricted traffic through — the Strait of Hormuz, a shipping lane just 21 miles wide. About <strong>20% of the world's entire oil supply</strong> passes through this chokepoint every day.</p> 
+      <div class="scenario-chain" aria-label="Oil shock transmission chain"> 
+       <div class="sc-step">
+         🛢️ Oil tankers 
+        <br>blocked / delayed 
+       </div> 
+       <div class="sc-arrow" aria-hidden="true">
+         → 
+       </div> 
+       <div class="sc-step">
+         Global oil supply 
+        <br>falls 20% 
+       </div> 
+       <div class="sc-arrow" aria-hidden="true">
+         → 
+       </div> 
+       <div class="sc-step">
+         Oil price 
+        <br>spikes fast 
+       </div> 
+       <div class="sc-arrow" aria-hidden="true">
+         → 
+       </div> 
+       <div class="sc-step">
+         Diesel &amp; fuel 
+        <br>costs surge 
+       </div> 
+       <div class="sc-arrow" aria-hidden="true">
+         → 
+       </div> 
+       <div class="sc-step">
+         Farming, shipping, 
+        <br>manufacturing costs ↑ 
+       </div> 
+       <div class="sc-arrow" aria-hidden="true">
+         → 
+       </div> 
+       <div class="sc-step sc-you">
+         🛒 Your grocery 
+        <br>bill rises 
+       </div> 
+      </div> 
+      <div class="scenario-slider-wrap"> <label for="oilSlider">📊 Simulate: Oil price per barrel (drag to adjust)</label> 
+       <div style="display: flex; align-items: center; gap: 14px; margin-top: 8px;"> <span style="font-size: 12px; color: rgba(255,255,255,.6);">$60</span> 
+        <input type="range" id="oilSlider" min="60" max="200" value="95" step="5" style="flex: 1;" aria-valuemin="60" aria-valuemax="200" aria-valuenow="95"> <span style="font-size: 12px; color: rgba(255,255,255,.6);">$200</span> <span id="oilPriceVal" style="font-size: 20px; font-weight: bold; color: #ffcc80; min-width: 70px; text-align: right;" aria-live="polite">$95</span> 
+       </div> 
+      </div> 
+      <div class="scenario-result" id="oilSimResult" aria-live="polite"> 
+       <div class="sr-row"> <span class="sr-label">🚛 Average diesel (per gallon)</span><span class="sr-val" id="sr-diesel">$3.80</span> 
+       </div> 
+       <div class="sr-row"> <span class="sr-label">🌽 Farming costs (fertilizer + diesel)</span><span class="sr-val red" id="sr-farm">+12% vs. baseline</span> 
+       </div> 
+       <div class="sr-row"> <span class="sr-label">🚢 Ocean freight rates (per container)</span><span class="sr-val red" id="sr-freight">+8% vs. baseline</span> 
+       </div> 
+       <div class="sr-row"> <span class="sr-label">🏭 Food processing &amp; packaging energy costs</span><span class="sr-val red" id="sr-process">+7% vs. baseline</span> 
+       </div> 
+       <div class="sr-row"> <span class="sr-label">🛒 Your estimated grocery bill change (monthly)</span><span class="sr-val red" id="sr-grocery">+$28/month</span> 
+       </div> 
+      </div> 
+      <div class="scenario-you-bottom"> <strong>💡 What this means for you in the U.S. in 2026:</strong> 
+       <p id="oilYouText">At $95/barrel, energy costs are elevated but manageable. A family spending $800/month on groceries sees roughly $28 more per month — about $336/year.</p> 
+      </div> 
+     </div> <!-- OIL → GROCERY --> 
+     <div class="oil-grocery-flow"> 
+      <h3>Why Oil Price = Grocery Price: The Energy Embedded in Every Bite</h3> 
+      <p class="og-sub">Energy is a cost input at every single stage of getting food from a farm to your table.</p> 
+      <div> 
+       <div class="og-row"> 
+        <div class="og-icon" aria-hidden="true">
+          🚜 
+        </div> 
+        <div> 
+         <div class="og-label">
+           Farming 
+         </div> 
+         <div class="og-detail">
+           Diesel tractors, harvesters, and irrigation pumps. Fertilizers made from natural gas. A 20% rise in oil raises U.S. farm operating costs significantly. 
+         </div> 
+        </div> 
+        <div class="og-impact">
+          +8–15% 
+         <br><span style="font-size: 10px; font-weight: normal;">on production cost</span> 
+        </div> 
+       </div> 
+       <div class="og-arrow" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="og-row"> 
+        <div class="og-icon" aria-hidden="true">
+          🏭 
+        </div> 
+        <div> 
+         <div class="og-label">
+           Food Processing 
+         </div> 
+         <div class="og-detail">
+           Factories that can, bottle, freeze, bake, or package food run on electricity and gas. 
+         </div> 
+        </div> 
+        <div class="og-impact">
+          +5–10% 
+         <br><span style="font-size: 10px; font-weight: normal;">on processing cost</span> 
+        </div> 
+       </div> 
+       <div class="og-arrow" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="og-row"> 
+        <div class="og-icon" aria-hidden="true">
+          🚚 
+        </div> 
+        <div> 
+         <div class="og-label">
+           Trucking &amp; Distribution 
+         </div> 
+         <div class="og-detail">
+           Nearly all food in the U.S. moves by truck at some point. Diesel is the primary fuel. 
+         </div> 
+        </div> 
+        <div class="og-impact">
+          +10–20% 
+         <br><span style="font-size: 10px; font-weight: normal;">per mile driven</span> 
+        </div> 
+       </div> 
+       <div class="og-arrow" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="og-row"> 
+        <div class="og-icon" aria-hidden="true">
+          🏪 
+        </div> 
+        <div> 
+         <div class="og-label">
+           Grocery Store Operations 
+         </div> 
+         <div class="og-detail">
+           Stores are massive energy consumers: lighting, refrigeration cases, HVAC. 
+         </div> 
+        </div> 
+        <div class="og-impact">
+          +3–6% 
+         <br><span style="font-size: 10px; font-weight: normal;">on store operating cost</span> 
+        </div> 
+       </div> 
+       <div class="og-arrow" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="og-row" style="background: #fff3e0; border: 2px solid #e65100; border-radius: 8px;"> 
+        <div class="og-icon" aria-hidden="true">
+          🛒 
+        </div> 
+        <div> 
+         <div class="og-label" style="color:#000000;">
+           Your Grocery Bill 
+         </div> 
+         <div class="og-detail" style="color:#000000;">
+           A 20% oil spike can translate to a <strong style="color:#000000;">5–12% increase</strong> in your grocery total — arriving 4–8 weeks after the initial shock. 
+         </div> 
+        </div> 
+        <div class="og-impact" style="color: #c62828; font-size: 20px;">
+          ↑ $40–$96 
+         <br><span style="font-size: 10px; font-weight: normal;">per month for avg family</span> 
+        </div> 
+       </div> 
+      </div> 
+     </div> <!-- PURCHASING POWER --> 
+     <div class="infographic-section" style="margin-top: 32px;"> 
+      <h2>Inflation: What Does Your Dollar Actually Buy?</h2> 
+      <p class="ig-sub">When inflation runs at 9.1%, a $100 bill's purchasing power erodes fast. Drag the slider to see the real value of $100 after 1–5 years.</p> 
+      <div class="rate-sim" aria-label="Purchasing power simulator"> 
+       <div class="rs-slider-row"> <label for="inflSlider">Annual inflation rate:</label> 
+        <input type="range" id="inflSlider" min="1" max="12" value="9" step="0.5" aria-valuemin="1" aria-valuemax="12" aria-label="Annual inflation rate slider"> 
+        <div class="rs-slider-val" id="inflVal" aria-live="polite">
+          9.0% 
+        </div> 
+       </div> 
+       <div class="ppower-vis" id="ppVis" aria-label="Purchasing power bars" aria-live="polite"></div> 
+       <p class="rs-note">Federal Reserve target is 2% annual inflation. At 2%, $100 retains $90.39 after 5 years. At 9%, it retains only $62.09 — a real loss of nearly $38 on every $100 you hold in cash.</p> 
+      </div> 
+     </div> 
+     <div class="nav-row"> <button class="btn-back" aria-label="Go back to Your Connection to the Economy" onclick="goBack(2)">← BACK</button> <button class="btn-cont" aria-label="Continue to Prices and Inflation" onclick="advancePage(2)">CONTINUE →</button> 
+     </div> 
+    </div> <!-- PAGE 3: PRICES & INFLATION --> 
+    <div id="p3" class="page" data-lbl="PAGE 4 — PRICES &amp; INFLATION" role="region" aria-labelledby="p3-title"> 
+     <h1 id="p3-title">Prices and Inflation: Why Your Dollar Buys Less</h1> 
+     <div class="div" aria-hidden="true"></div> 
+     <p><strong>Inflation</strong> is a sustained increase in the average price level of goods and services. A small amount (~2%) is healthy and expected. But when inflation surges — as it did in 2021–2022 — it erodes your purchasing power, punishes savers, and squeezes household budgets.</p> 
+     <table class="stbl" aria-label="Price comparisons showing COVID inflation impact"> 
+      <thead> 
+       <tr> 
+        <th scope="col">Item</th> 
+        <th scope="col">Price — 2020</th> 
+        <th scope="col">Price — 2022 Peak</th> 
+        <th scope="col">Change</th> 
+       </tr> 
+      </thead> 
+      <tbody> 
+       <tr> 
+        <td>Dozen eggs</td> 
+        <td>$1.47</td> 
+        <td>$4.25</td> 
+        <td>+189%</td> 
+       </tr> 
+       <tr> 
+        <td>Gallon of gas</td> 
+        <td>$2.17</td> 
+        <td>$5.01</td> 
+        <td>+131%</td> 
+       </tr> 
+       <tr> 
+        <td>Used car (avg)</td> 
+        <td>$20,400</td> 
+        <td>$31,000</td> 
+        <td>+52%</td> 
+       </tr> 
+       <tr> 
+        <td>30-yr mortgage rate</td> 
+        <td>3.1%</td> 
+        <td>7.08%</td> 
+        <td>+3.98 pts</td> 
+       </tr> 
+       <tr class="hl"> 
+        <td>CPI Headline Inflation</td> 
+        <td>1.2%</td> 
+        <td>9.1% (June 2022)</td> 
+        <td>Highest in 40 years</td> 
+       </tr> 
+      </tbody> 
+     </table> 
+     <div class="infographic-section"> 
+      <h2>What Causes Inflation? Three Origins, One Outcome</h2> 
+      <p class="ig-sub">Click each tab to trace the cause-and-effect chain from origin to your wallet.</p> 
+      <div class="tab-bar" role="tablist" aria-label="Inflation causes"> <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-demand" id="tab-btn-demand" onclick="switchTab('demand',this)">Too Much Demand</button> <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-supply" id="tab-btn-supply" onclick="switchTab('supply',this)">Supply Shock</button> <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-money" id="tab-btn-money" onclick="switchTab('money',this)">Money Supply Growth</button> 
+      </div> 
+      <div id="tab-demand" class="tab-panel active" role="tabpanel" aria-labelledby="tab-btn-demand"> 
+       <div class="chain" role="list"> 
+        <div class="chain-step" role="listitem">
+          Economy booms 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step" role="listitem">
+          People have jobs &amp; money 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step out" role="listitem" style="color:#000000;">
+          Demand exceeds supply 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step out" role="listitem" style="color:#000000;">
+          Businesses raise prices 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step end" role="listitem" style="color:#000000;">
+          Your costs rise 
+        </div> 
+       </div> 
+       <div class="info-box" style="margin-top: 12px;"> 
+        <h3>Demand-pull inflation</h3> 
+        <p>When everyone has money and wants to buy the same things, sellers can charge more. COVID stimulus flooded the economy with cash before supply chains could recover, creating textbook demand-pull inflation.</p> 
+       </div> 
+      </div> 
+      <div id="tab-supply" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-supply"> 
+       <div class="chain" role="list"> 
+        <div class="chain-step" role="listitem">
+          Shock hits production 
+         <br><small>(oil, war, pandemic)</small> 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step" role="listitem">
+          Fewer goods available 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step out" role="listitem">
+          Same demand, less supply 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step out" role="listitem">
+          Prices rise fast 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step end" role="listitem">
+          Your gas &amp; food bill spikes 
+        </div> 
+       </div> 
+       <div class="gold-box" style="margin-top: 12px;"> 
+        <h3>⛽ 2026 Real-World Example: Iran &amp; The Strait of Hormuz</h3> 
+        <p>In early 2026, Iran's threat to block the Strait of Hormuz — through which 20% of global oil flows daily — caused oil futures to spike within hours. Because energy is embedded in almost every product you buy, an oil price spike becomes a broad inflation spike within weeks.</p> 
+       </div> 
+      </div> 
+      <div id="tab-money" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-money"> 
+       <div class="chain" role="list"> 
+        <div class="chain-step" role="listitem">
+          Government spends heavily 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step" role="listitem">
+          More dollars in economy 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step out" role="listitem">
+          Same goods, more money chasing them 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step out" role="listitem">
+          Each dollar buys less 
+        </div> 
+        <div class="chain-arrow" aria-hidden="true">
+          → 
+        </div> 
+        <div class="chain-step end" role="listitem">
+          Your savings lose real value 
+        </div> 
+       </div> 
+       <div class="info-box" style="margin-top: 12px;"> 
+        <h3>Long-run inflation is always a money supply story</h3> 
+        <p>Short-run inflation can be triggered by supply shocks or demand surges. But <em>sustained</em> inflation over years is caused by excessive growth in the money supply. This is why controlling the money supply is central to the Fed's mandate.</p> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="info-box"> 
+      <h3>How Inflation Affects You Personally</h3> 
+      <p><strong>If you are a saver:</strong> inflation erodes the real value of your savings. At 9% inflation, $10,000 in a 1% savings account loses nearly $800 in real purchasing power in one year.<br><br><strong>If you have variable-rate debt:</strong> as the Fed raises rates to fight inflation, your credit card APR and adjustable mortgage payments rise immediately.<br><br><strong>If you are on a fixed income:</strong> your pension or fixed benefit buys less with each passing month — your standard of living falls even if your check stays the same.</p> 
+     </div> 
+     <div class="nav-row"> <button class="btn-back" aria-label="Go back to COVID-19 and You" onclick="goBack(3)">← BACK</button> <button class="btn-cont" aria-label="Continue to The Fed and You" onclick="advancePage(3)">CONTINUE →</button> 
+     </div> 
+    </div> <!-- PAGE 4: THE FED AND YOU --> 
+    <div id="p4" class="page" data-lbl="PAGE 5 — THE FED AND YOU" role="region" aria-labelledby="p4-title"> 
+     <h1 id="p4-title">The Federal Reserve and You: How Monetary Policy Reaches Your Wallet</h1> 
+     <div class="div" aria-hidden="true"></div> 
+     <p>The Federal Reserve does not set your mortgage rate directly. But when the FOMC votes to raise or lower the federal funds rate, that decision ripples through the entire financial system within days — eventually landing on your monthly bills, your savings account yield, and your ability to borrow.</p> 
+     <div class="infographic-section"> 
+      <h2>How the Fed's Decision Reaches You</h2> 
+      <p class="ig-sub">Click each step in the chain to see how a FOMC decision travels from Washington to your bank account.</p> 
+      <div class="fed-chain" id="fedChain" aria-label="Monetary policy transmission chain"> 
+       <div class="fed-row"> 
+        <div class="fed-node" style="background: #0d3b2e; color: #fff;" role="button" aria-label="FOMC Meets and Votes — click for details" aria-expanded="false" data-step="fomc" tabindex="0"> 
+         <div class="fn-label">
+           🏛️ FOMC Meets &amp; Votes 
+         </div> 
+         <div class="fn-sub" style="color: #a8d5c2;">
+           8 times per year — sets the federal funds rate 
+         </div> 
+        </div> 
+       </div> 
+       <div class="fed-connector" aria-hidden="true">
+         ↓ 
+       </div> 
+       <div class="fed-row" style="gap: 12px;"> 
+        <div class="fed-node" style="background: #1b6b4a; color: #fff; flex: 1;" role="button" aria-label="Banks Adjust — click for details" aria-expanded="false" data-step="banks" tabindex="0"> 
+         <div class="fn-label">
+           🏦 Banks Adjust 
+         </div> 
+         <div class="fn-sub" style="color: #c8ead8;">
+           Prime rate &amp; lending rates shift immediately 
+         </div> 
+        </div> 
+        <div class="fed-node" style="background: #1b6b4a; color: #fff; flex: 1;" role="button" aria-label="Bond Markets React — click for details" aria-expanded="false" data-step="bonds" tabindex="0"> 
+         <div class="fn-label">
+           📈 Bond Markets React 
+         </div> 
+         <div class="fn-sub" style="color: #c8ead8;">
+           Treasury yields and mortgage-backed securities reprice 
+         </div> 
+        </div> 
+       </div> 
+       <div class="fed-connector" aria-hidden="true">
+         ↓ 
+       </div> 
+       <div class="fed-row" style="gap: 12px;"> 
+        <div class="fed-node" style="background: #2e9e72; color: #fff; flex: 1;" role="button" aria-label="Your Mortgage Rate — click for details" aria-expanded="false" data-step="mortgage" tabindex="0"> 
+         <div class="fn-label" style="color:#000000;">
+           🏠 Your Mortgage Rate 
+         </div> 
+         <div class="fn-sub" style="color:#000000;">
+           30-year fixed rates track the Fed's direction 
+         </div> 
+        </div> 
+        <div class="fed-node" style="background: #2e9e72; color: #fff; flex: 1;" role="button" aria-label="Your Credit Card APR — click for details" aria-expanded="false" data-step="cc" tabindex="0"> 
+         <div class="fn-label" style="color:#000000;">
+           💳 Your Credit Card APR 
+         </div> 
+         <div class="fn-sub" style="color:#000000;">
+           Variable rates follow within weeks 
+         </div> 
+        </div> 
+        <div class="fed-node" style="background: #2e9e72; color: #fff; flex: 1;" role="button" aria-label="Your Savings Yield — click for details" aria-expanded="false" data-step="savings" tabindex="0"> 
+         <div class="fn-label" style="color:#000000;">
+           💰 Your Savings Yield 
+         </div> 
+         <div class="fn-sub" style="color:#000000;">
+           High-yield accounts finally pay meaningful interest 
+         </div> 
+        </div> 
+       </div> 
+       <div class="fed-connector" aria-hidden="true">
+         ↓ 
+       </div> 
+       <div class="fed-row"> 
+        <div class="fed-node" style="background: #b8860b; color: #fff;" role="button" aria-label="Your Monthly Budget Changes — click for details" aria-expanded="false" data-step="you" tabindex="0"> 
+         <div class="fn-label" style="color:#000000;">
+           💼 Your Monthly Budget Changes 
+         </div> 
+         <div class="fn-sub" style="color:#000000;">
+           More or less money available for everything else 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+      <div class="fed-effect-box" id="fedEffect" aria-live="polite" aria-atomic="true"></div> 
+     </div> <!-- ═══════════════════════════════════
+     RATE SIMULATOR — ALL DESCRIPTIONS DYNAMIC
+     ═══════════════════════════════════ --> 
+     <div class="infographic-section" style="margin-top: 32px;"> 
+      <h2>Interest Rate Simulator: How the Fed Rate Affects Your Life</h2> 
+      <p class="ig-sub">Move the slider to see how different federal funds rates ripple through to your financial products.</p> 
+      <div class="rate-sim" aria-label="Federal funds rate simulator"> 
+       <div class="rs-slider-row"> <label for="fedSlider">Federal funds rate:</label> 
+        <input type="range" id="fedSlider" min="0" max="8" value="5.25" step="0.25" aria-valuemin="0" aria-valuemax="8" aria-label="Federal funds rate slider"> 
+        <div class="rs-slider-val" id="fedRateVal" aria-live="polite">
+          5.25% 
+        </div> 
+       </div> 
+       <div class="rs-outputs" id="rateOutputs"> 
+        <div class="rs-out rs-warning" id="roMortgage"> 
+         <div class="ro-label">
+           30-yr mortgage rate 
+         </div> 
+         <div class="ro-val" id="roMortgageVal">
+           7.6% 
+         </div> 
+         <div class="ro-desc" id="roMortgageDesc">
+           $300k loan: ~$2,120/mo 
+         </div> 
+        </div> 
+        <div class="rs-out" id="roCCAPR"> 
+         <div class="ro-label">
+           Avg credit card APR 
+         </div> 
+         <div class="ro-val" id="roCCAPRVal">
+           21.5% 
+         </div> 
+         <div class="ro-desc" id="roCCAPRDesc">
+           Carrying $5k balance costs ~$90/mo in interest 
+         </div> 
+        </div> 
+        <div class="rs-out rs-highlight" id="roSavings"> 
+         <div class="ro-label">
+           High-yield savings APY 
+         </div> 
+         <div class="ro-val" id="roSavingsVal">
+           4.8% 
+         </div> 
+         <div class="ro-desc" id="roSavingsDesc">
+           $10,000 earns ~$480/yr 
+         </div> 
+        </div> 
+        <div class="rs-out" id="roAuto"> 
+         <div class="ro-label">
+           5-yr auto loan rate 
+         </div> 
+         <div class="ro-val" id="roAutoVal">
+           7.0% 
+         </div> 
+         <div class="ro-desc" id="roAutoDesc">
+           $25k car: ~$495/mo 
+         </div> 
+        </div> 
+        <div class="rs-out" id="roStudent"> 
+         <div class="ro-label">
+           Student loan (variable) 
+         </div> 
+         <div class="ro-val" id="roStudentVal">
+           7.8% 
+         </div> 
+         <div class="ro-desc" id="roStudentDesc">
+           $50k debt: ~$601/mo (10yr) 
+         </div> 
+        </div> 
+        <div class="rs-out rs-highlight" id="roCD"> 
+         <div class="ro-label">
+           1-yr CD rate 
+         </div> 
+         <div class="ro-val" id="roCDVal">
+           4.9% 
+         </div> 
+         <div class="ro-desc" id="roCDDesc">
+           $20k earns ~$980 in one year 
+         </div> 
+        </div> 
+       </div> 
+       <p class="rs-note" id="rateNote" aria-live="polite">At 5.25%, borrowing is expensive — but savers finally earn meaningful returns for the first time since 2008.</p> 
+      </div> 
+     </div> <!-- Video --> 
+     <div class="infographic-section" style="margin-top: 32px;"> 
+      <h2>Watch: How the Fed and Inflation Connect to You</h2> 
+      <p class="ig-sub">This Federal Reserve Education video walks through the connection between the Fed's interest rate decisions and your daily financial life.</p> 
+      <div class="video-section" role="region" aria-label="Video: Inflation, the Fed, and You"> 
+       <div class="video-label">
+         🎬 <span>FEDERAL RESERVE EDUCATION — VIDEO</span> 
+       </div> 
+       <div class="video-container"> <iframe src="https://www.youtube.com/embed/27VBcTt4p1U?start=2" title="Inflation, the Fed, and You — Federal Reserve Education" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe> 
+       </div> 
+       <div class="video-caption" style="background: #111; color: #aaa; font-size: 11px; padding: 8px 16px;">
+         Source: Federal Reserve Education — <em>Inflation, the Fed, and You</em>. 
+       </div> 
+      </div> 
+     </div> 
+     <div class="case-block" role="region" aria-label="Fed COVID response case study"> 
+      <div class="case-tag">
+        CASE STUDY — THE FED'S COVID CYCLE 
+      </div> 
+      <h3>From Zero to 5.25%: The Most Dramatic Rate Cycle in 40 Years</h3> 
+      <ul> 
+       <li><strong>March 2020:</strong> FOMC cuts to 0–0.25% in an emergency meeting. Mortgage rates fall below 3%.</li> 
+       <li><strong>2020–2021:</strong> Near-zero rates + $5T fiscal stimulus → housing prices surge 40%.</li> 
+       <li><strong>March 2022:</strong> Inflation at 7.9% and rising. Fed begins hiking.</li> 
+       <li><strong>July 2023:</strong> Federal funds rate reaches 5.25–5.50% — the highest since 2001. Mortgage rates top 7.5%.</li> 
+       <li><strong>The homebuyer math:</strong> A $400,000 home at 3% = $1,686/month. At 7.5% = $2,797/month. Same house — $1,111 more per month.</li> 
+       <li><strong>The saver's gain:</strong> High-yield savings APY rose from 0.06% to over 5%. $100,000 went from earning $60/year to $5,000/year.</li> 
+      </ul> 
+     </div> <!-- Drag & Drop 1 --> 
+     <div class="dda" id="dd1" role="region" aria-labelledby="dd1-title"> 
+      <h3 id="dd1-title">Practice Activity: Fed Tool → Your Financial Life</h3> 
+      <p class="ddinstr">Drag each Fed action to its direct personal financial impact on you.</p> 
+      <div class="ddlayout"> 
+       <div class="ddpool" role="list" aria-label="Fed actions to drag"> 
+        <h4>Fed Actions</h4> 
+        <div class="ddterm" draggable="true" data-term="Rate Cut" role="listitem" tabindex="0">
+          Rate Cut 
+        </div> 
+        <div class="ddterm" draggable="true" data-term="Rate Hike" role="listitem" tabindex="0">
+          Rate Hike 
+        </div> 
+        <div class="ddterm" draggable="true" data-term="Bond Buying" role="listitem" tabindex="0">
+          Bond Buying 
+        </div> 
+        <div class="ddterm" draggable="true" data-term="Forward Guidance" role="listitem" tabindex="0">
+          Forward Guidance 
+        </div> 
+       </div> 
+       <div class="dddefs"> 
+        <h4>Personal Financial Impact</h4> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="Rate Cut" role="textbox" aria-label="Drop zone: answer is Rate Cut" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext">
+           Your mortgage and auto loan payments fall; your savings account earns less; borrowing to start a business becomes cheaper. Used during recessions to stimulate the economy. 
+         </div> 
+        </div> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="Rate Hike" role="textbox" aria-label="Drop zone: answer is Rate Hike" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext">
+           Your credit card APR rises; new home buyers face higher monthly payments; but your savings account finally earns meaningful interest. Used to fight inflation. 
+         </div> 
+        </div> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="Bond Buying" role="textbox" aria-label="Drop zone: answer is Bond Buying" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext">
+           Injects money into financial markets; keeps long-term rates (like mortgages) low even when short-term rates are at zero. Used in 2008 and 2020 as an emergency tool. 
+         </div> 
+        </div> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="Forward Guidance" role="textbox" aria-label="Drop zone: answer is Forward Guidance" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext">
+           The Fed's statements about future policy change your expectations TODAY — influencing when you decide to buy a home, refinance a loan, or lock in a CD rate. 
+         </div> 
+        </div> <button class="ddchk" onclick="ddCheck('dd1')">Check Answers</button> <button class="ddrst" onclick="ddReset('dd1')">Reset</button> 
+        <div class="ddfb" id="dd1-feedback" aria-live="polite" aria-atomic="true"></div> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="nav-row"> <button class="btn-back" aria-label="Go back to Prices and Inflation" onclick="goBack(4)">← BACK</button> <button class="btn-cont" aria-label="Continue to Tariffs and You" onclick="advancePage(4)">CONTINUE →</button> 
+     </div> 
+    </div> <!-- PAGE 5: TARIFFS AND YOU --> 
+    <div id="p5" class="page" data-lbl="PAGE 6 — TARIFFS AND YOU" role="region" aria-labelledby="p5-title"> 
+     <h1 id="p5-title">Tariffs and You: Who Really Pays?</h1> 
+     <div class="div" aria-hidden="true"></div> 
+     <p>When governments impose tariffs — taxes on imported goods — politicians often claim that foreign countries pay the cost. But economic research tells a very different story. A 2025 study published by the National Bureau of Economic Research tracked a single bottle of imported wine through every step of the global supply chain to find out exactly who bears the burden.</p> 
+     <div class="infographic-section"> 
+      <h2><img src="../../../Question%20Images/Tariff-Wine-v7.png" alt="Infographic: Follow the Tariff on a Bottle of Wine through the supply chain" style="max-width: 100%;"></h2> 
+      <p><span style="font-size: 12px;">Source: <a href="https://reason.com/2026/04/02/infographic-who-really-pays-for-tariffs-these-scholars-tracked-a-bottle-of-wine-to-find-out/" target="_blank" rel="noopener">Infographic: Who Really Pays for Tariffs? These Scholars Tracked a Bottle of Wine To Find Out</a>.</span></p> 
+      <h2>Following a Bottle of Wine Through a 25% Tariff</h2> 
+      <p class="ig-sub">Before the tariff: a bottle of imported wine costs $23 on your local liquor store shelf. After a 25% tariff is imposed, watch what happens at each stage of the supply chain.</p> 
+      <div class="tariff-flow" aria-label="Tariff supply chain flow"> 
+       <div class="tf-step"> 
+        <div class="tf-icon" aria-hidden="true">
+          🍇 
+        </div> 
+        <div> 
+         <div class="tf-label">
+           Foreign wine producer (exporter) 
+         </div> 
+         <div class="tf-detail">
+           To stay competitive, the foreign producer lowers their export price slightly, absorbing part of the tariff hit. 
+         </div> 
+        </div> 
+        <div class="tf-price"> 
+         <div class="tf-before">
+           Export price before: $5.00 
+         </div> 
+         <div class="tf-after down">
+           After tariff: $4.74 ↓ 
+         </div> 
+         <div style="font-size: 11px; color:#000000;">
+           Producer absorbs: −$0.26 
+         </div> 
+        </div> 
+       </div> 
+       <div class="tf-connector" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="tf-step"> 
+        <div class="tf-icon" aria-hidden="true">
+          🏛️ 
+        </div> 
+        <div> 
+         <div class="tf-label">
+           U.S. Customs — tariff collected at the border 
+         </div> 
+         <div class="tf-detail">
+           When the wine arrives in the U.S., a 25% tariff is applied. This money goes directly to the U.S. Treasury. 
+         </div> 
+        </div> 
+        <div class="tf-price"> 
+         <div class="tf-before">
+           Applied to: $4.74 
+         </div> 
+         <div class="tf-after govt">
+           Tariff collected: +$1.19 
+         </div> 
+         <div style="font-size: 11px; color:#000000;">
+           Goes to: U.S. government 
+         </div> 
+        </div> 
+       </div> 
+       <div class="tf-connector" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="tf-step"> 
+        <div class="tf-icon" aria-hidden="true">
+          🚢 
+        </div> 
+        <div> 
+         <div class="tf-label">
+           U.S. importer 
+         </div> 
+         <div class="tf-detail">
+           The importer paid the tariff at the border. To protect their margin, they raise the price they charge distributors. 
+         </div> 
+        </div> 
+        <div class="tf-price"> 
+         <div class="tf-before">
+           Their cost: higher 
+         </div> 
+         <div class="tf-after up">
+           Price to distributor: ↑ 
+         </div> 
+         <div style="font-size: 11px; color:#000000;">
+           Markup applied to higher base 
+         </div> 
+        </div> 
+       </div> 
+       <div class="tf-connector" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="tf-step"> 
+        <div class="tf-icon" aria-hidden="true">
+          🏭 
+        </div> 
+        <div> 
+         <div class="tf-label">
+           Distributor &amp; wholesaler 
+         </div> 
+         <div class="tf-detail">
+           The distributor receives the bottle at a higher cost and applies their own standard percentage markup on top. 
+         </div> 
+        </div> 
+        <div class="tf-price"> 
+         <div class="tf-before">
+           Cost: rising 
+         </div> 
+         <div class="tf-after up">
+           Markup on top of markup ↑ 
+         </div> 
+         <div style="font-size: 11px; color:#000000;">
+           Tariff cost amplified 
+         </div> 
+        </div> 
+       </div> 
+       <div class="tf-connector" aria-hidden="true" style="color:#000000;">
+         ↓ 
+       </div> 
+       <div class="tf-step tf-you"> 
+        <div class="tf-icon" aria-hidden="true">
+          🛒 
+        </div> 
+        <div> 
+         <div class="tf-label">
+           You — at the liquor store shelf 
+         </div> 
+         <div class="tf-detail">
+           After all the markups have been applied at each step, the bottle arrives at the retail shelf. You see one number: the final price. You don't see the tariff. You just pay more. 
+         </div> 
+        </div> 
+        <div class="tf-price"> 
+         <div class="tf-before">
+           Shelf price before tariff: $23.00 
+         </div> 
+         <div class="tf-after up">
+           Shelf price after tariff: $24.59 ↑ 
+         </div> 
+         <div style="font-size: 11px; color:#000000;">
+           Your extra cost: +$1.59 
+         </div> 
+        </div> 
+       </div> 
+      </div> 
+      <div class="tariff-verdict" role="region" aria-label="Tariff research finding"> 
+       <h3>What the NBER Research Found</h3> <span class="tariff-big-num">134%</span> 
+       <div class="tariff-big-label">
+         of the tariff cost was paid by consumers — even though the foreign producer lowered their price 
+       </div> 
+       <p style="margin-top: 16px;">The foreign producer absorbed $0.26 per bottle. The government collected $1.19 per bottle. But you ended up paying <strong>$1.59 more</strong> — more than the tariff itself. The main finding: markups along a distribution chain make it possible for the consumer to fully pay for the cost of the tariffs in dollar terms even when the foreign supplier partially absorbs the tariff. — NBER Working Paper #34392, 2025</p> 
+      </div> 
+     </div> 
+     <h2>Tariffs Beyond Wine: Your Everyday Purchases</h2> 
+     <p class="ig-sub">The same supply-chain math applies to everything you buy that relies on imported components or materials.</p> 
+     <div class="cgrid" role="list"> 
+      <div class="ccard c4" role="listitem"> 
+       <div class="cicon" aria-hidden="true">
+         📱 
+       </div> 
+       <div class="cbadge">
+         ELECTRONICS 
+       </div> 
+       <h3>Phones, Laptops &amp; Appliances</h3> 
+       <p>Components — chips, screens, batteries — are often manufactured in China or Taiwan. Tariffs on these components raise production costs, which manufacturers pass on to consumers.</p> 
+      </div> 
+      <div class="ccard c1" role="listitem"> 
+       <div class="cicon" aria-hidden="true">
+         🚗 
+       </div> 
+       <div class="cbadge">
+         AUTOMOBILES 
+       </div> 
+       <h3>New and Used Cars</h3> 
+       <p>Auto parts cross the U.S.–Mexico–Canada border multiple times during assembly. Tariffs on steel, aluminum, or imported parts directly raise manufacturing costs — and your monthly payment.</p> 
+      </div> 
+      <div class="ccard c3" role="listitem"> 
+       <div class="cicon" aria-hidden="true">
+         🌽 
+       </div> 
+       <div class="cbadge">
+         FOOD &amp; AGRICULTURE 
+       </div> 
+       <h3>Groceries</h3> 
+       <p>When the U.S. imposes tariffs, trading partners retaliate. China responded to U.S. tariffs by buying Brazilian soybeans instead — costing U.S. farmers billions in lost sales.</p> 
+      </div> 
+      <div class="ccard c6" role="listitem"> 
+       <div class="cicon" aria-hidden="true">
+         👕 
+       </div> 
+       <div class="cbadge">
+         CLOTHING &amp; HOUSEHOLD GOODS 
+       </div> 
+       <h3>Retail &amp; Apparel</h3> 
+       <p>Most clothing sold in the U.S. is manufactured abroad. Broad tariffs on imports translate almost directly into higher prices on shelves within months.</p> 
+      </div> 
+     </div> 
+     <div class="red-box"> 
+      <h3>⚠️ The Cost to Your Household</h3> 
+      <p>Federal Reserve economists estimated that broad tariff regimes implemented in 2025 could raise average U.S. household costs by <strong>$2,000–$3,800 per year</strong>. That is a significant hidden tax on every American family.</p> 
+     </div> 
+     <h2>Watch: Powell on Tariff-Related Price Increases</h2> 
+     <p class="ig-sub">Jerome Powell, Chair of the Federal Reserve, argues that the U.S. economy remains strong despite lingering inflation, and that the Federal Reserve must carefully balance lowering inflation with protecting jobs by adjusting interest rates cautiously and independently from political pressure.</p> 
+     <div class="video-section" role="region" aria-label="Video: Powell on Tariff-Related Price Increases"> 
+      <div class="video-label">
+        🎬 <span>FEDERAL RESERVE — VIDEO</span> 
+      </div> 
+      <div class="video-container"> <iframe src="https://www.youtube.com/embed/lYFf49WWkt8?start=2" title="Powell Asked: What Makes You So Certain Tariff-Related Price Increases Will Be A One-Time Effect?" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe> 
+      </div> 
+      <div class="video-caption" style="background: #111; color: #aaa; font-size: 11px; padding: 8px 16px;">
+        Source: Powell Asked: 'What Makes You So Certain' Tariff-Related Price Increases Will Be A One-Time Effect? 
+      </div> 
+     </div> 
+     <h2>As you watch the videos, answer these questions:</h2> 
+     <ul> 
+      <li>Why does Powell believe controlling inflation is important for the U.S. economy?</li> 
+      <li>How do higher interest rates affect consumers, businesses, and borrowers?</li> 
+      <li>Powell says the economy is still strong. Do you agree based on current prices and living costs?</li> 
+      <li>Why is it important for the Federal Reserve to remain independent from political influence?</li> 
+      <li>Do you agree with Powell's approach to lowering inflation slowly and cautiously? Why or why not?</li> 
+     </ul> <!-- Drag & Drop 2 --> 
+     <div class="dda" id="dd2" role="region" aria-labelledby="dd2-title"> 
+      <h3 id="dd2-title">Practice Activity: Match the Tariff Fact to Who It Affects</h3> 
+      <p class="ddinstr">Drag each tariff effect to the party it primarily impacts.</p> 
+      <div class="ddlayout"> 
+       <div class="ddpool" role="list" aria-label="Tariff effects to drag"> 
+        <h4>Tariff Effect</h4> 
+        <div class="ddterm" draggable="true" data-term="Higher shelf prices" role="listitem" tabindex="0">
+          Higher shelf prices 
+        </div> 
+        <div class="ddterm" draggable="true" data-term="Tariff revenue" role="listitem" tabindex="0">
+          Tariff revenue 
+        </div> 
+        <div class="ddterm" draggable="true" data-term="Lower export price" role="listitem" tabindex="0">
+          Lower export price 
+        </div> 
+        <div class="ddterm" draggable="true" data-term="Retaliatory tariffs" role="listitem" tabindex="0">
+          Retaliatory tariffs 
+        </div> 
+       </div> 
+       <div class="dddefs"> 
+        <h4>Who Bears the Impact</h4> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="Higher shelf prices" role="textbox" aria-label="Drop zone: You, the domestic consumer" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext"> <strong>You (the domestic consumer)</strong> — You pay more for the imported product after supply chain markups amplify the original tariff cost. Research shows consumers pay 100%+ of the tariff. 
+         </div> 
+        </div> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="Tariff revenue" role="textbox" aria-label="Drop zone: The U.S. government" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext"> <strong>The U.S. government</strong> — Tariff revenue goes to the Treasury. For the wine example: $1.19 per bottle. Governments use this framing to make tariffs sound "free." 
+         </div> 
+        </div> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="Lower export price" role="textbox" aria-label="Drop zone: The foreign producer" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext"> <strong>The foreign producer</strong> — They lower their price slightly to stay competitive, absorbing part of the tariff. In the wine study: $0.26 per bottle. 
+         </div> 
+        </div> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="Retaliatory tariffs" role="textbox" aria-label="Drop zone: U.S. exporters" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext"> <strong>U.S. exporters (farmers, manufacturers)</strong> — When the U.S. imposes tariffs, trading partners retaliate. American farmers, automakers, and tech companies lose access to foreign markets. 
+         </div> 
+        </div> <button class="ddchk" onclick="ddCheck('dd2')">Check Answers</button> <button class="ddrst" onclick="ddReset('dd2')">Reset</button> 
+        <div class="ddfb" id="dd2-feedback" aria-live="polite" aria-atomic="true"></div> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="nav-row"> <button class="btn-back" aria-label="Go back to The Fed and You" onclick="goBack(5)">← BACK</button> <button class="btn-cont" aria-label="Continue to Connecting the Dots" onclick="advancePage(5)">CONTINUE →</button> 
+     </div> 
+    </div> <!-- PAGE 6: CONNECTING THE DOTS --> 
+    <div id="p6" class="page" data-lbl="PAGE 7 — CONNECTING THE DOTS" role="region" aria-labelledby="p6-title"> 
+     <h1 id="p6-title">Connecting the Dots: How It All Reaches You</h1> 
+     <div class="div" aria-hidden="true"></div> 
+     <p>Every macroeconomic force we studied — production, employment, prices, monetary policy, and trade — connects directly to your financial life. COVID-19 showed all of them activating simultaneously.</p> 
+     <ul class="tlist" aria-label="How macroeconomic events connect to your personal finances"> 
+      <li> 
+       <div class="tnum" aria-hidden="true">
+         1 
+       </div> 
+       <div class="ttext"> <strong>Your roles → the economy's outcomes</strong><span>You are not just affected by the economy — you shape it. Your spending drives demand. Your labor creates output. Your saving funds investment. Millions of individual decisions like yours aggregate into GDP, employment, and price levels.</span> 
+       </div> </li> 
+      <li> 
+       <div class="tnum" aria-hidden="true">
+         2 
+       </div> 
+       <div class="ttext"> <strong>World event → your job and income</strong><span>COVID showed how fast a global shock reaches your paycheck. An emergency fund covering 3–6 months of expenses is not financial theory — it is a direct hedge against cyclical unemployment.</span> 
+       </div> </li> 
+      <li> 
+       <div class="tnum" aria-hidden="true">
+         3 
+       </div> 
+       <div class="ttext"> <strong>Inflation → your real wage</strong><span>If your salary grows 3% but inflation is 9%, you effectively took a 6% pay cut. Tracking CPI alongside your income is fundamental personal finance.</span> 
+       </div> </li> 
+      <li> 
+       <div class="tnum" aria-hidden="true">
+         4 
+       </div> 
+       <div class="ttext"> <strong>Fed rate hike → your mortgage and credit</strong><span>The FOMC's rate decisions change your monthly mortgage payment, your credit card interest, your auto loan, and what your savings earn. A 4-percentage-point rise in mortgage rates adds over $1,000/month to a typical home purchase.</span> 
+       </div> </li> 
+      <li> 
+       <div class="tnum" aria-hidden="true">
+         5 
+       </div> 
+       <div class="ttext"> <strong>Tariff → your checkout total</strong><span>When tariffs are imposed, you don't see a line item on your receipt. You just see higher prices. The NBER wine study showed consumers pay 134% of the tariff cost. The cost is real; it's just invisible.</span> 
+       </div> </li> 
+      <li> 
+       <div class="tnum" aria-hidden="true">
+         6 
+       </div> 
+       <div class="ttext"> <strong>Oil shock (Strait of Hormuz, 2026) → everything costs more</strong><span>Energy is embedded in almost every product and service. When Iran restricted traffic through the Strait of Hormuz in 2026, oil futures spiked within hours. Your grocery bill felt a geopolitical event 7,000 miles away within weeks.</span> 
+       </div> </li> 
+     </ul> 
+     <div class="case-block" role="region" aria-label="COVID as a complete macroeconomic story"> 
+      <div class="case-tag">
+        PUTTING IT ALL TOGETHER — COVID AS THE COMPLETE MACRO STORY 
+      </div> 
+      <h2>Every Chapter in One Crisis</h2> 
+      <ul> 
+       <li><strong>Your job:</strong> 22 million jobs lost in 60 days. Unemployment hit 14.7%.</li> 
+       <li><strong>Your prices:</strong> Inflation hit 9.1% — eggs cost 3× more, gas doubled.</li> 
+       <li><strong>Your stimulus check:</strong> $5T in government spending gave relief but seeded the inflation.</li> 
+       <li><strong>Your mortgage:</strong> Fell below 3% in 2020, then rocketed above 7.5% by 2023.</li> 
+       <li><strong>Your savings:</strong> Earned nearly nothing for two years, then earned 5%+ after rate hikes.</li> 
+       <li><strong>Your supply chain:</strong> Cars, chips, baby formula, and lumber all became scarce.</li> 
+      </ul> 
+     </div> <!-- Drag & Drop 3 --> 
+     <div class="dda" id="dd3" role="region" aria-labelledby="dd3-title"> 
+      <h3 id="dd3-title">Practice Activity: Connect the Macro Event to Your Personal Financial Impact</h3> 
+      <p class="ddinstr">Drag each macroeconomic event to its direct personal financial consequence.</p> 
+      <div class="ddlayout"> 
+       <div class="ddpool" role="list" aria-label="Macro events to drag"> 
+        <h4>Macro Event</h4> 
+        <div class="ddterm" draggable="true" data-term="GDP Falls" role="listitem" tabindex="0">
+          GDP Falls 
+        </div> 
+        <div class="ddterm" draggable="true" data-term="Inflation Spikes" role="listitem" tabindex="0">
+          Inflation Spikes 
+        </div> 
+        <div class="ddterm" draggable="true" data-term="Fed Raises Rates" role="listitem" tabindex="0">
+          Fed Raises Rates 
+        </div> 
+        <div class="ddterm" draggable="true" data-term="Tariff Imposed" role="listitem" tabindex="0">
+          Tariff Imposed 
+        </div> 
+       </div> 
+       <div class="dddefs"> 
+        <h4>Your Personal Financial Impact</h4> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="GDP Falls" role="textbox" aria-label="Drop zone: GDP Falls impact" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext">
+           Your employer cuts hours, freezes hiring, or begins layoffs. Your income and job security are directly threatened by reduced economic activity. 
+         </div> 
+        </div> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="Inflation Spikes" role="textbox" aria-label="Drop zone: Inflation Spikes impact" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext">
+           Your paycheck buys fewer groceries; your rent renewal is sharply higher; your savings lose real value even if the nominal dollar amount doesn't change. 
+         </div> 
+        </div> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="Fed Raises Rates" role="textbox" aria-label="Drop zone: Fed Raises Rates impact" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext">
+           Your mortgage payment rises for new or adjustable loans; your credit card interest increases; but your savings account and CDs finally earn a real return. 
+         </div> 
+        </div> 
+        <div class="ddrow"> 
+         <div class="dddrop" data-answer="Tariff Imposed" role="textbox" aria-label="Drop zone: Tariff Imposed impact" aria-dropeffect="move" tabindex="0">
+           Drop here 
+         </div> 
+         <div class="dddeftext">
+           Electronics, clothing, and everyday goods cost more. You pay 100%+ of the tariff through supply-chain markups — even though politicians claim foreign countries pay. 
+         </div> 
+        </div> <button class="ddchk" onclick="ddCheck('dd3')">Check Answers</button> <button class="ddrst" onclick="ddReset('dd3')">Reset</button> 
+        <div class="ddfb" id="dd3-feedback" aria-live="polite" aria-atomic="true"></div> 
+       </div> 
+      </div> 
+     </div> 
+     <div class="nav-row"> <button class="btn-back" aria-label="Go back to Tariffs and You" onclick="goBack(6)">← BACK</button> <button class="btn-cont" aria-label="Continue to Knowledge Check" onclick="advancePage(6)">CONTINUE →</button> 
+     </div> 
+    </div> <!-- PAGE 7: KNOWLEDGE CHECK --> 
+    <div id="p7" class="page" data-lbl="PAGE 8 — KNOWLEDGE CHECK" role="region" aria-labelledby="p7-title"> 
+     <h1 id="p7-title">Knowledge Check</h1> 
+     <div class="div" aria-hidden="true"></div> 
+     <p style="font-style: italic; color: #555; margin-bottom: 24px;">Click the best answer for each question. Immediate feedback will appear below each question.</p> 
+     <div class="qbox" role="group" aria-labelledby="q1-lbl"> 
+      <p id="q1-lbl"><strong>1. According to the Federal Reserve's own infographic, you play a big role in the economy. Which of the following is NOT listed as one of your economic roles?</strong></p> <button class="qopt" onclick="markOpt(this,false)">Worker who earns wages</button> <button class="qopt" onclick="markOpt(this,false)">Consumer who buys and sells things</button> <button class="qopt" onclick="markOpt(this,true)">Central banker who sets interest rates</button> <button class="qopt" onclick="markOpt(this,false)">Saver and borrower who makes major financial decisions</button> 
+      <div class="qfb wfb" data-type="wrong">
+        ❌ <strong>Not quite.</strong> The Federal Reserve Education infographic identifies your roles as: worker, consumer, seller, saver, borrower, bill payer, taxpayer, voter, and major financial decision-maker. Setting interest rates is the Federal Reserve's role — not yours. 
+      </div> 
+      <div class="qfb cfb" data-type="correct">
+        ✅ <strong>Correct!</strong> Central banking is the Fed's role, not yours. But every other option describes a real economic role you play daily. 
+      </div> 
+     </div> 
+     <div class="qbox" role="group" aria-labelledby="q2-lbl"> 
+      <p id="q2-lbl"><strong>2. During COVID-19, U.S. inflation hit 9.1% in June 2022. Your salary grew 3% that year. What happened to your real purchasing power?</strong></p> <button class="qopt" onclick="markOpt(this,false)">It improved — you got a raise</button> <button class="qopt" onclick="markOpt(this,true)">It fell by about 6% — your raise did not keep pace with inflation</button> <button class="qopt" onclick="markOpt(this,false)">It stayed the same — wages and prices cancel each other out</button> 
+      <div class="qfb wfb" data-type="wrong">
+        ❌ <strong>Not quite.</strong> A nominal raise that is smaller than the inflation rate is a real pay cut. Real purchasing power = nominal wage growth minus inflation. 3% − 9% = −6%. 
+      </div> 
+      <div class="qfb cfb" data-type="correct">
+        ✅ <strong>Correct!</strong> Real wages = nominal wages − inflation. 3% − 9.1% = −6.1% in real terms. 
+      </div> 
+     </div> 
+     <div class="qbox" role="group" aria-labelledby="q3-lbl"> 
+      <p id="q3-lbl"><strong>3. The NBER study tracked a bottle of imported wine through a 25% U.S. tariff. Who ended up paying the most?</strong></p> <button class="qopt" onclick="markOpt(this,false)">The foreign wine producer — they absorb the full tariff cost</button> <button class="qopt" onclick="markOpt(this,false)">The U.S. government — it collects the revenue and passes benefits back to consumers</button> <button class="qopt" onclick="markOpt(this,true)">You — the domestic consumer — who paid 134% of the tariff cost through supply chain markups</button> 
+      <div class="qfb wfb" data-type="wrong">
+        ❌ <strong>Not quite.</strong> The foreign producer did lower their price slightly ($0.26/bottle), and the government did collect $1.19/bottle. But because each step in the supply chain applies percentage markups, the final consumer price rose by $1.59 — more than the tariff itself. 
+      </div> 
+      <div class="qfb cfb" data-type="correct">
+        ✅ <strong>Correct!</strong> Consumers paid 134% of the tariff cost. The tariff is invisible on your receipt; it shows up as a higher price tag. 
+      </div> 
+     </div> 
+     <div class="qbox" role="group" aria-labelledby="q4-lbl"> 
+      <p id="q4-lbl"><strong>4. The Federal Reserve raised interest rates from near 0% to 5.25% between 2022 and 2023. What was the most direct impact on someone trying to buy a home?</strong></p> <button class="qopt" onclick="markOpt(this,false)">Home prices fell proportionally, making houses equally affordable</button> <button class="qopt" onclick="markOpt(this,true)">Monthly mortgage payments rose by over $1,000 for the same home price</button> <button class="qopt" onclick="markOpt(this,false)">The Fed directly reduced lending to first-time buyers</button> 
+      <div class="qfb wfb" data-type="wrong">
+        ❌ <strong>Not quite.</strong> Home prices are slow to adjust. The immediate, massive impact was on monthly mortgage payments, which nearly doubled as 30-year rates moved from ~3% to over 7.5%. 
+      </div> 
+      <div class="qfb cfb" data-type="correct">
+        ✅ <strong>Correct!</strong> A $400,000 mortgage at 3% = ~$1,686/month. At 7.5% = ~$2,797/month. Over $1,100 more per month for the same house. 
+      </div> 
+     </div> 
+     <div class="qbox" role="group" aria-labelledby="q5-lbl"> 
+      <p id="q5-lbl"><strong>5. Which best describes why COVID-19 caused long-lasting inflation through 2022?</strong></p> <button class="qopt" onclick="markOpt(this,false)">Businesses became greedy and raised prices unfairly once lockdowns ended</button> <button class="qopt" onclick="markOpt(this,true)">Massive stimulus spending created demand while supply chains were still broken — too much money chasing too few goods</button> <button class="qopt" onclick="markOpt(this,false)">The Federal Reserve printed money directly and gave it to banks, which caused hyperinflation</button> 
+      <div class="qfb wfb" data-type="wrong">
+        ❌ <strong>Not quite.</strong> The fundamental driver was an economic imbalance: trillions in stimulus boosted consumer demand at the same time global supply chains were still recovering. 
+      </div> 
+      <div class="qfb cfb" data-type="correct">
+        ✅ <strong>Correct!</strong> COVID inflation had two simultaneous drivers: supply collapsed and demand was supercharged by $5 trillion in government stimulus. 
+      </div> 
+     </div> 
+     <div class="qbox" role="group" aria-labelledby="q6-lbl"> 
+      <p id="q6-lbl"><strong>6. In 2026, Iran restricted traffic through the Strait of Hormuz. Why would this raise your grocery bill in the United States within weeks?</strong></p> <button class="qopt" onclick="markOpt(this,false)">U.S. food is imported directly through the Strait of Hormuz</button> <button class="qopt" onclick="markOpt(this,false)">The U.S. government raises food prices in response to oil market risk</button> <button class="qopt" onclick="markOpt(this,true)">Energy is embedded in every step of food production and delivery — farming, fertilizers, processing, and transportation all run on oil</button> 
+      <div class="qfb wfb" data-type="wrong">
+        ❌ <strong>Not quite.</strong> U.S. food doesn't travel through the Strait of Hormuz. But oil does — and energy is embedded in every step of food reaching your table. 
+      </div> 
+      <div class="qfb cfb" data-type="correct">
+        ✅ <strong>Correct!</strong> Energy is a cost input in almost every product and service. A spike in oil prices raises costs at every step of the food supply chain — typically within 4–8 weeks of the initial shock. 
+      </div> 
+     </div> 
+     <div class="nav-row"> <button class="btn-back" aria-label="Go back to Connecting the Dots" onclick="goBack(7)">← BACK</button> <button class="btn-cont" aria-label="Continue to Conclusion" onclick="advancePage(7)">CONTINUE →</button> 
+     </div> 
+    </div> <!-- PAGE 8: CONCLUSION --> 
+    <div id="p8" class="page" data-lbl="PAGE 9 — CONCLUSION" role="region" aria-labelledby="p8-title"> 
+     <h1 id="p8-title">Conclusion: The Macro Is Personal</h1> 
+     <div class="div" aria-hidden="true"></div> 
+     <p>The macroeconomy is not something that happens to other people. Every force we studied — your economic roles, world events, inflation, the Fed's interest rates, and tariffs — connects directly to your paycheck, your grocery bill, your monthly mortgage, and your financial security.</p> 
+     <div class="sgrid" role="list" aria-label="Summary of key module concepts"> 
+      <div class="scard" role="listitem"> 
+       <h2>You Are the Economy</h2> 
+       <p>Your daily decisions aggregate into GDP, employment, and price levels. The Fed monitors your collective behavior because you and millions like you ARE the economy.</p> 
+      </div> 
+      <div class="scard" role="listitem"> 
+       <h3>World Events Reach Your Wallet Fast</h3> 
+       <p>COVID showed jobs vanished in 60 days. The Strait of Hormuz crisis showed oil shocks reach your grocery bill in weeks.</p> 
+      </div> 
+      <div class="scard" role="listitem"> 
+       <h3>Inflation Is a Hidden Tax</h3> 
+       <p>When prices rise faster than wages, your standard of living falls — even if your paycheck grows.</p> 
+      </div> 
+      <div class="scard" role="listitem"> 
+       <h3>The Fed's Rate Decisions Are Your Budget</h3> 
+       <p>FOMC rate decisions change your mortgage, car loan, credit card, and savings yield. Understanding the rate cycle helps you time major financial decisions.</p> 
+      </div> 
+      <div class="scard" role="listitem"> 
+       <h3>Tariffs Are Paid by You</h3> 
+       <p>Economic research is clear: domestic consumers bear 100%+ of tariff costs through supply-chain markups. The cost is real and measurable — it just doesn't appear as a line item on your receipt.</p> 
+      </div> 
+      <div class="scard" role="listitem"> 
+       <h3>Financial Literacy Requires Macro Literacy</h3> 
+       <p>Budgeting, saving, and investing decisions made without understanding macroeconomic context are incomplete.</p> 
+      </div> 
+     </div> 
+     <div class="case-block" role="note" aria-label="The big picture takeaway"> 
+      <div class="case-tag">
+        THE BIG PICTURE 
+      </div> 
+      <h3>You Play a Big Role in the Economy. And the Economy Plays a Big Role in You.</h3> 
+      <p>The Federal Reserve Education infographic says it plainly: you play a big role in the economy, and so does the Fed. That relationship runs in both directions.</p> 
+      <p>COVID-19 was not an edge case — it was a demonstration of how fast the macro becomes personal. Tariffs are not abstract trade policy — they are a direct cost on your household budget. <strong>Financial literacy without macroeconomic literacy is incomplete.</strong></p> 
+     </div> 
+     <p style="font-size: 15px; color: #222;">Congratulations on completing <em>You and the Macroeconomy</em>!</p> 
+     <div class="nav-row"> <button class="btn-back" aria-label="Go back to Knowledge Check" onclick="goBack(8)">← BACK</button> <button class="btn-cont" aria-label="Continue to Credits" onclick="advancePage(8)">CONTINUE →</button> 
+     </div> 
+    </div> <!-- PAGE 9: CREDITS --> 
+    <div id="p9" class="page" data-lbl="PAGE 10 — CREDITS" role="region" aria-labelledby="p9-title"> 
+     <h1 id="p9-title">Credits</h1> 
+     <div class="div" aria-hidden="true"></div> 
+     <p style="font-size: 14px; color: #333; line-height: 1.7;">This module is curated from Federal Reserve Education, Economic Lowdown, and related resources by Shelby Frost, Ph.D, Clinical Professor, Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D, Department of Economics, Georgia State University.</p> 
+     <ul class="citlist"> 
+      <li><a href="https://www.federalreserveeducation.org/teaching-resources/economics/monetary-policy-the-federal-reserve/your-connection-to-the-economy-and-the-federal-reserve-infographic" target="_blank" rel="noopener"><em>Your Connection to the Economy and the Federal Reserve</em> (Infographic) — Federal Reserve Education</a></li> 
+      <li><a href="https://www.youtube.com/watch?v=27VBcTt4p1U&amp;t=2s" target="_blank" rel="noopener"><em>Inflation, the Fed, and You</em> — Federal Reserve Education Video (YouTube)</a></li> 
+      <li><a href="https://www.federalreserveeducation.org/teaching-resources/economics/monetary-policy-the-federal-reserve/monetary-policy-fed-and-you" target="_blank" rel="noopener"><em>Monetary Policy: The Fed and You</em> — Federal Reserve Education</a></li> 
+      <li><a href="https://www.federalreserveeducation.org/teaching-resources/economics/monetary-policy-the-federal-reserve/price-stability" target="_blank" rel="noopener"><em>Price Stability</em> — Federal Reserve Education</a></li> 
+      <li><a href="https://reason.com/2026/04/02/infographic-who-really-pays-for-tariffs-these-scholars-tracked-a-bottle-of-wine-to-find-out/" target="_blank" rel="noopener"><em>Who Really Pays for Tariffs? These Scholars Tracked a Bottle of Wine to Find Out</em> — Reason.com / Eric Boehm (April 2, 2026). Based on NBER Working Paper #34392.</a></li> 
+      <li><a href="https://www.nber.org/papers/w34392" target="_blank" rel="noopener">NBER Working Paper #34392 — Supply Chain Markups and the Incidence of Tariffs (2025)</a></li> 
+      <li><a href="https://fred.stlouisfed.org/" target="_blank" rel="noopener">FRED Economic Data — Federal Reserve Bank of St. Louis</a></li> 
+     </ul> 
+     <div class="nav-row"> <button class="btn-back" aria-label="Go back to Conclusion" onclick="goBack(9)">← BACK</button> <button class="btn-cont hid" aria-hidden="true" tabindex="-1">CONTINUE →</button> 
+     </div> 
+    </div> 
+   </main> 
+  </div> 
+  <p><script>
+  // ═══════════════════════════════════════════
+  // PAGE CONFIG
+  // ═══════════════════════════════════════════
+  const PAGES = [
+    { label: 'Introduction' },
+    { label: 'Your Connection to the Economy' },
+    { label: 'COVID-19 and You' },
+    { label: 'Prices and Inflation' },
+    { label: 'The Fed and You' },
+    { label: 'Tariffs and You' },
+    { label: 'Connecting the Dots' },
+    { label: 'Knowledge Check' },
+    { label: 'Conclusion' },
+    { label: 'Credits' },
+  ];
+
+  let currentPage = 0;
+  let highestUnlocked = 0;
+  let sidebarOpen = false;
+
+  function toggleSidebar() {
+    sidebarOpen = !sidebarOpen;
+    const sidebar = document.getElementById('course-sidebar');
+    const btn = document.getElementById('sidebar-toggle');
+    sidebar.classList.toggle('collapsed', !sidebarOpen);
+    btn.setAttribute('aria-expanded', sidebarOpen ? 'true' : 'false');
+  }
+
+  function buildTOC() {
+    const toc = document.getElementById('toc-list');
+    toc.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+      li.setAttribute('role', 'listitem');
+      const left = document.createElement('div'); left.className = 'toc-item-l';
+      const ico = document.createElement('span'); ico.className = 'toc-icon'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = '≡';
+      const name = document.createElement('span'); name.textContent = p.label;
+      left.appendChild(ico); left.appendChild(name);
+      const right = document.createElement('div'); right.className = 'locked-tip';
+      const radio = document.createElement('div'); radio.className = 'toc-radio';
+      if (i < highestUnlocked) radio.classList.add('done');
+      else if (i === highestUnlocked) radio.classList.add('current');
+      right.appendChild(radio);
+      if (i > highestUnlocked) {
+        const badge = document.createElement('div'); badge.className = 'locked-badge';
+        badge.textContent = 'Lessons must be completed in order';
+        right.appendChild(badge);
+      }
+      li.appendChild(left); li.appendChild(right);
+      if (i <= highestUnlocked) {
+        li.onclick = () => { document.getElementById('landing').classList.add('hidden'); showPage(i); };
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', 'Go to lesson: ' + p.label);
+        li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') li.click(); };
+      } else {
+        li.setAttribute('aria-disabled', 'true');
+        li.setAttribute('aria-label', p.label + ' — locked, complete previous lessons first');
+      }
+      toc.appendChild(li);
+    });
+  }
+
+  function buildSidebar(activeIdx) {
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item' + (i === activeIdx ? ' active' : '') + (i > highestUnlocked ? ' locked-nav' : '');
+      li.setAttribute('role', 'listitem');
+      const span = document.createElement('span'); span.textContent = '≡ ' + p.label;
+      const circle = document.createElement('div');
+      circle.className = 'circle' + (i < activeIdx ? ' done' : i === activeIdx ? ' current' : '');
+      li.appendChild(span); li.appendChild(circle);
+      if (i <= highestUnlocked) {
+        li.style.cursor = 'pointer';
+        li.onclick = () => showPage(i);
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', 'Go to: ' + p.label);
+        li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') showPage(i); };
+      } else {
+        li.style.cursor = 'not-allowed';
+        li.setAttribute('aria-disabled', 'true');
+        li.setAttribute('aria-label', p.label + ' (locked)');
+      }
+      nav.appendChild(li);
+    });
+  }
+
+  function showPage(idx) {
+    currentPage = idx;
+    document.querySelectorAll('.page').forEach(b => b.classList.remove('active'));
+    document.getElementById('p' + idx).classList.add('active');
+    const pct = Math.round(((idx + 1) / PAGES.length) * 100);
+    document.getElementById('master-progress').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = pct + '% COMPLETE';
+    const pb = document.getElementById('progress-bar');
+    pb.setAttribute('aria-valuenow', pct);
+    const titleEl = document.getElementById('top-nav-title');
+    if (titleEl) titleEl.textContent = PAGES[idx].label;
+    const counterEl = document.getElementById('top-nav-counter');
+    if (counterEl) counterEl.textContent = (idx + 1) + ' / ' + PAGES.length;
+    const backBtn = document.getElementById('top-back-btn');
+    const fwdBtn = document.getElementById('top-next-btn');
+    if (backBtn) backBtn.disabled = idx === 0;
+    if (fwdBtn) fwdBtn.disabled = idx >= highestUnlocked;
+    buildSidebar(idx);
+    document.getElementById('main-content').scrollTop = 0;
+    document.getElementById('main-content').focus();
+  }
+
+  function advancePage(cur) {
+    const next = cur + 1;
+    if (next >= PAGES.length) return;
+    if (next > highestUnlocked) highestUnlocked = next;
+    buildTOC();
+    showPage(next);
+  }
+
+  function goBack(cur) {
+    const prev = cur - 1;
+    if (prev < 0) return;
+    showPage(prev);
+  }
+
+  function goBackTop() { if (currentPage > 0) showPage(currentPage - 1); }
+  function goForwardTop() { if (currentPage < highestUnlocked) showPage(currentPage + 1); }
+
+  function startCourse() {
+    document.getElementById('landing').classList.add('hidden');
+    showPage(0);
+  }
+
+  // ═══════════════════════════════════════════
+  // FLASHCARDS
+  // ═══════════════════════════════════════════
+  document.addEventListener('click', function(e) {
+    const card = e.target.closest('.fc');
+    if (!card) return;
+    const isFlipped = card.classList.toggle('flipped');
+    card.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const card = e.target.closest('.fc');
+    if (!card) return;
+    e.preventDefault();
+    const isFlipped = card.classList.toggle('flipped');
+    card.setAttribute('aria-pressed', isFlipped ? 'true' : 'false');
+  });
+
+  // ═══════════════════════════════════════════
+  // QUIZ
+  // ═══════════════════════════════════════════
+  function markOpt(el, isCorrect) {
+    const c = el.closest('.qbox');
+    if (c.querySelector('.correct')) return;
+    c.querySelectorAll('.qopt').forEach(o => o.classList.remove('wrong'));
+    c.querySelectorAll('.qfb').forEach(f => f.classList.remove('show'));
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+    const fb = c.querySelector('.qfb[data-type="' + (isCorrect ? 'correct' : 'wrong') + '"]');
+    if (fb) fb.classList.add('show');
+  }
+
+  // ═══════════════════════════════════════════
+  // DRAG & DROP
+  // ═══════════════════════════════════════════
+  let dragging = null;
+
+  document.addEventListener('dragstart', function(e) {
+    const t = e.target.closest('.ddterm');
+    if (!t || t.classList.contains('used')) { e.preventDefault(); return; }
+    dragging = t;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', t.dataset.term);
+    setTimeout(() => t.classList.add('dragging'), 0);
+  });
+
+  document.addEventListener('dragend', function() {
+    if (dragging) dragging.classList.remove('dragging');
+  });
+
+  document.addEventListener('dragover', function(e) {
+    const drop = e.target.closest('.dddrop');
+    if (!drop) return;
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    drop.classList.add('over');
+  });
+
+  document.addEventListener('dragleave', function(e) {
+    const drop = e.target.closest('.dddrop');
+    if (!drop) return;
+    if (!drop.contains(e.relatedTarget)) drop.classList.remove('over');
+  });
+
+  document.addEventListener('drop', function(e) {
+    const drop = e.target.closest('.dddrop');
+    if (!drop) return;
+    e.preventDefault();
+    drop.classList.remove('over');
+    if (!dragging) return;
+    const prev = drop.dataset.placed;
+    if (prev) {
+      const pe = document.querySelector('.ddterm[data-term="' + prev + '"]');
+      if (pe) pe.classList.remove('used');
+    }
+    drop.textContent = dragging.dataset.term;
+    drop.dataset.placed = dragging.dataset.term;
+    drop.classList.remove('correct', 'wrong');
+    dragging.classList.add('used');
+    dragging = null;
+  });
+
+  function ddCheck(id) {
+    const act = document.getElementById(id);
+    const drops = act.querySelectorAll('.dddrop');
+    let correct = 0; const total = drops.length;
+    drops.forEach(d => {
+      d.classList.remove('correct', 'wrong');
+      if (d.dataset.placed) {
+        if (d.dataset.placed === d.dataset.answer) { d.classList.add('correct'); correct++; }
+        else d.classList.add('wrong');
+      }
+    });
+    const fb = document.getElementById(id + '-feedback');
+    if (correct === total) { fb.style.color = '#0d3b2e'; fb.textContent = '✓ Perfect! All ' + total + ' correct.'; }
+    else { fb.style.color = '#c62828'; fb.textContent = correct + ' of ' + total + ' correct. Red boxes need fixing.'; }
+  }
+
+  function ddReset(id) {
+    const act = document.getElementById(id);
+    act.querySelectorAll('.dddrop').forEach(d => {
+      d.classList.remove('correct', 'wrong'); d.textContent = 'Drop here'; delete d.dataset.placed;
+    });
+    act.querySelectorAll('.ddterm').forEach(t => t.classList.remove('used'));
+    document.getElementById(id + '-feedback').textContent = '';
+  }
+
+  // ═══════════════════════════════════════════
+  // COVID IMPACT CHAIN ACCORDION
+  // ═══════════════════════════════════════════
+  document.addEventListener('click', function(e) {
+    const step = e.target.closest('.ic-step');
+    if (!step) return;
+    const isOpen = step.classList.toggle('open');
+    step.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter') return;
+    const step = e.target.closest('.ic-step');
+    if (!step) return;
+    e.preventDefault();
+    const isOpen = step.classList.toggle('open');
+    step.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+
+  // ═══════════════════════════════════════════
+  // TAB SWITCHER
+  // ═══════════════════════════════════════════
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  // ═══════════════════════════════════════════
+  // FED CHAIN NODES
+  // ═══════════════════════════════════════════
+  const fedStepData = {
+    fomc: '<strong>The FOMC meeting:</strong> The Federal Open Market Committee includes 7 Federal Reserve Board of Governors members, the President of the New York Fed, and 4 rotating Reserve Bank presidents. They vote on the target federal funds rate — the lever that moves all other rates.',
+    banks: '<strong>Banks adjust immediately:</strong> Within hours of an FOMC decision, banks change their prime lending rate — typically exactly 0.25% per FOMC move. This directly affects variable-rate loans and home equity lines of credit.',
+    bonds: '<strong>Bond markets reprice:</strong> Mortgage rates are closely tied to 10-year Treasury yields. When the Fed raises rates, Treasury prices fall and yields rise. Mortgage-backed securities follow.',
+    mortgage: '<strong>Your mortgage rate:</strong> A 1% increase in the federal funds rate typically raises 30-year mortgage rates by 0.5–1%. The COVID cycle was extreme: rates went from below 3% in 2020 to over 7.5% by late 2022.',
+    cc: '<strong>Your credit card APR:</strong> Most credit cards have variable APRs tied directly to the prime rate. When the Fed raised rates 5.25 percentage points in 2022–2023, credit card rates rose nearly as much.',
+    savings: '<strong>Your savings yield:</strong> In 2021, high-yield savings accounts paid 0.06% APY. By 2023, they were paying 5%+. A $50,000 emergency fund went from earning $30/year to earning $2,500/year.',
+    you: '<strong>Your monthly budget:</strong> Higher rates mean higher monthly bills for anyone with a mortgage, car loan, student loan, or credit card. But they also mean higher returns on savings and CDs.'
+  };
+
+  document.addEventListener('click', function(e) {
+    const node = e.target.closest('.fed-node');
+    if (!node || !node.dataset.step) return;
+    showFedStep(node.dataset.step, node);
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const node = e.target.closest('.fed-node');
+    if (!node || !node.dataset.step) return;
+    e.preventDefault();
+    showFedStep(node.dataset.step, node);
+  });
+
+  function showFedStep(key, node) {
+    const box = document.getElementById('fedEffect');
+    box.innerHTML = fedStepData[key];
+    box.classList.add('show');
+    document.querySelectorAll('.fed-node').forEach(n => n.setAttribute('aria-expanded', 'false'));
+    if (node) node.setAttribute('aria-expanded', 'true');
+  }
+
+  // ═══════════════════════════════════════════
+  // PURCHASING POWER SIMULATOR
+  // ═══════════════════════════════════════════
+  function updatePP() {
+    const rate = parseFloat(document.getElementById('inflSlider').value);
+    document.getElementById('inflVal').textContent = rate.toFixed(1) + '%';
+    const vis = document.getElementById('ppVis');
+    vis.innerHTML = '';
+    const years = [1, 2, 3, 4, 5];
+    const colors = ['#2e9e72', '#1b6b4a', '#0d3b2e', '#b8860b', '#c62828'];
+    years.forEach((y, i) => {
+      const val = 100 * Math.pow(1 - rate / 100, y);
+      const pct = Math.max(0, Math.min(100, val));
+      const label = document.createElement('div'); label.className = 'pp-label';
+      label.textContent = 'After ' + y + ' year' + (y > 1 ? 's' : '') + ':  $' + val.toFixed(2) + ' real value (from $100)';
+      const wrap = document.createElement('div'); wrap.className = 'pp-bar-wrap';
+      wrap.setAttribute('aria-hidden', 'true');
+      const bar = document.createElement('div'); bar.className = 'pp-bar';
+      bar.style.width = pct + '%'; bar.style.background = colors[i];
+      bar.textContent = '$' + val.toFixed(0);
+      wrap.appendChild(bar);
+      vis.appendChild(label);
+      vis.appendChild(wrap);
+    });
+  }
+  document.getElementById('inflSlider').addEventListener('input', updatePP);
+  updatePP();
+
+  // ═══════════════════════════════════════════
+  // RATE SIMULATOR — FIXED: ALL DESCRIPTIONS NOW DYNAMIC
+  // ═══════════════════════════════════════════
+  function updateRateSim() {
+    const rate = parseFloat(document.getElementById('fedSlider').value);
+    document.getElementById('fedRateVal').textContent = rate.toFixed(2) + '%';
+
+    // --- Mortgage ---
+    const mortgageRate = rate + 2.35;
+    const mr = mortgageRate / 100 / 12;
+    const loanAmt = 300000;
+    const mortgagePayment = mr > 0
+      ? Math.round(loanAmt * mr * Math.pow(1 + mr, 360) / (Math.pow(1 + mr, 360) - 1))
+      : Math.round(loanAmt / 360);
+    document.getElementById('roMortgageVal').textContent = mortgageRate.toFixed(1) + '%';
+    document.getElementById('roMortgageDesc').textContent = '$300k loan: ~$' + mortgagePayment.toLocaleString() + '/mo';
+
+    // Warning color for high mortgage
+    const mortgageBox = document.getElementById('roMortgage');
+    mortgageBox.classList.toggle('rs-warning', mortgageRate >= 6);
+    mortgageBox.classList.toggle('rs-highlight', mortgageRate < 4);
+
+    // --- Credit Card ---
+    const ccAPR = rate + 16.25;
+    document.getElementById('roCCAPRVal').textContent = ccAPR.toFixed(1) + '%';
+    const ccInterest = Math.round(5000 * (ccAPR / 100) / 12);
+    document.getElementById('roCCAPRDesc').textContent = 'Carrying $5k balance costs ~$' + ccInterest + '/mo in interest';
+
+    // --- Savings ---
+    const savingsAPY = Math.max(0.05, rate - 0.45);
+    document.getElementById('roSavingsVal').textContent = savingsAPY.toFixed(2) + '%';
+    const savingsEarn = Math.round(10000 * savingsAPY / 100);
+    document.getElementById('roSavingsDesc').textContent = '$10,000 earns ~$' + savingsEarn.toLocaleString() + '/yr';
+
+    // --- Auto Loan ---
+    const autoRate = rate + 1.75;
+    document.getElementById('roAutoVal').textContent = autoRate.toFixed(1) + '%';
+    const ar = autoRate / 100 / 12;
+    const autoPayment = ar > 0
+      ? Math.round(25000 * ar * Math.pow(1 + ar, 60) / (Math.pow(1 + ar, 60) - 1))
+      : Math.round(25000 / 60);
+    document.getElementById('roAutoDesc').textContent = '$25k car: ~$' + autoPayment.toLocaleString() + '/mo';
+
+    // --- Student Loan ---
+    const studentRate = rate + 2.55;
+    document.getElementById('roStudentVal').textContent = studentRate.toFixed(1) + '%';
+    const sr = studentRate / 100 / 12;
+    const studentPayment = sr > 0
+      ? Math.round(50000 * sr * Math.pow(1 + sr, 120) / (Math.pow(1 + sr, 120) - 1))
+      : Math.round(50000 / 120);
+    document.getElementById('roStudentDesc').textContent = '$50k debt: ~$' + studentPayment.toLocaleString() + '/mo (10yr)';
+
+    // --- CD ---
+    const cdRate = Math.max(0.05, rate - 0.35);
+    document.getElementById('roCDVal').textContent = cdRate.toFixed(2) + '%';
+    const cdEarn = Math.round(20000 * cdRate / 100);
+    document.getElementById('roCDDesc').textContent = '$20k earns ~$' + cdEarn.toLocaleString() + ' in one year';
+
+    // --- Note ---
+    const note = document.getElementById('rateNote');
+    if (rate <= 1) note.textContent = 'At near-zero rates, borrowing is cheap — great for homebuyers and businesses. But savers earn almost nothing, and inflation risk builds.';
+    else if (rate <= 3) note.textContent = 'At moderate rates, the economy is in balance: borrowing is accessible, and savings earn a modest but real return.';
+    else if (rate <= 5.5) note.textContent = 'At higher rates, borrowing is expensive — first-time homebuyers feel the squeeze. But savers finally earn meaningful returns.';
+    else note.textContent = 'At very high rates, credit becomes expensive and economic activity slows. The Fed uses rates this high only when fighting serious inflation.';
+  }
+  document.getElementById('fedSlider').addEventListener('input', updateRateSim);
+  updateRateSim(); // Initialize on load
+
+  // ═══════════════════════════════════════════
+  // OIL SHOCK SIMULATOR
+  // ═══════════════════════════════════════════
+  function updateOilSim() {
+    const oil = parseInt(document.getElementById('oilSlider').value);
+    document.getElementById('oilPriceVal').textContent = '$' + oil;
+    const baseline = 70;
+    const diesel = (3.50 + (oil - baseline) * 0.018).toFixed(2);
+    const farmPct = Math.max(0, Math.round((oil - baseline) / baseline * 55));
+    const freightPct = Math.max(0, Math.round((oil - baseline) / baseline * 35));
+    const processPct = Math.max(0, Math.round((oil - baseline) / baseline * 30));
+    const groceryExtra = Math.max(0, Math.round((oil - baseline) / baseline * 160));
+    document.getElementById('sr-diesel').textContent = '$' + diesel + '/gal';
+    document.getElementById('sr-farm').textContent = oil <= baseline ? 'At baseline' : '+' + farmPct + '% vs. baseline';
+    document.getElementById('sr-freight').textContent = oil <= baseline ? 'At baseline' : '+' + freightPct + '% vs. baseline';
+    document.getElementById('sr-process').textContent = oil <= baseline ? 'At baseline' : '+' + processPct + '% vs. baseline';
+    document.getElementById('sr-grocery').textContent = oil <= baseline ? 'No change' : '+$' + groceryExtra + '/month';
+    const youText = document.getElementById('oilYouText');
+    if (oil <= 75) youText.textContent = 'At $' + oil + '/barrel, oil prices are relatively low. Energy costs remain contained, and your grocery bill is not significantly affected.';
+    else if (oil <= 100) youText.textContent = 'At $' + oil + '/barrel — near 2026 Strait of Hormuz baseline levels — a family spending $800/month on groceries sees roughly $' + groceryExtra + ' more per month.';
+    else if (oil <= 140) youText.textContent = 'At $' + oil + '/barrel, energy costs are significantly elevated. Your grocery bill rises by approximately $' + groceryExtra + '/month. This level of oil would trigger Fed concern about inflation re-accelerating.';
+    else youText.textContent = 'At $' + oil + '/barrel, this is a severe energy shock. Your grocery bill could rise by $' + groceryExtra + '/month or more. The Fed would likely respond with policy adjustments.';
+  }
+  document.getElementById('oilSlider').addEventListener('input', updateOilSim);
+  updateOilSim();
+
+  // ═══════════════════════════════════════════
+  // INIT
+  // ═══════════════════════════════════════════
+  document.body.classList.add('student-mode');
+  buildTOC();
+  buildSidebar(0);
+  document.getElementById('course-sidebar').classList.add('collapsed');
+  document.getElementById('sidebar-toggle').setAttribute('aria-expanded', 'false');
+</script></p>  
+ <link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body>
+</html>

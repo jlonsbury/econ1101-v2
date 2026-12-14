@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understanding Yourself to Build Wealth</title>
+  <style>
+    :root {
+      --dark-green: #1d4d2f;
+      --accent-green: #2e7d32;
+      --teal: #006064;
+      --teal-bg: #e0f7fa;
+      --purple: #4a148c;
+      --purple-bg: #f3e5f5;
+      --orange: #bf360c;
+      --orange-bg: #fff3e0;
+      --sidebar-width: 320px;
+      --border: #c8c8c8;
+      --light-green: #d7eedb;
+      --light-bg: #f4f7f9;
+      --red: #b71c1c;
+      --light-red: #ffcdd2;
+    }
+
+    aside.collapsed { width: 0 !important; min-width: 0 !important; }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+    /* ── LANDING ── */
+    #landing-page { background: white; display: flex; flex-direction: column; }
+    #landing-page.hidden { display: none !important; }
+
+    .hero-section { display: flex; min-height: 380px; }
+    .hero-left { background: var(--dark-green); color: white; width: 50%; padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-right { width: 50%; background: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?q=80&w=1000') center/cover; min-height: 200px; }
+    .hero-left h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px 0; color: #ffffff; }
+    .hero-left p  { font-size: 14px; color: #c8e6c9; margin: 0 0 28px 0; }
+
+    .landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+    .landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #444; margin-top: -20px; margin-bottom: 30px; }
+
+    .author-block { text-align: center; margin-bottom: 24px; }
+    .author-block p { font-size: 15px; line-height: 1.5; color: #222; margin: 2px 0; }
+    .author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #222; }
+
+    .toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .toc-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--border); font-size: 14px; color: #444; background: white; cursor: default; user-select: none; }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-item.unlocked { cursor: pointer; color: #111; }
+    .toc-item.unlocked:hover { background: var(--light-green); }
+    .toc-item-left { display: flex; align-items: center; gap: 12px; }
+    .toc-icon { font-size: 16px; width: 20px; text-align: center; }
+    .toc-radio { width: 18px; height: 18px; border: 2px solid #888; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .toc-radio.done { background: var(--accent-green); border-color: var(--accent-green); }
+    .toc-radio.done::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; }
+    .toc-radio.current { border-color: var(--accent-green); }
+    .locked-tooltip { position: relative; display: inline-block; }
+    .locked-badge { background: #222; color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 4px; white-space: nowrap; display: none; position: absolute; right: 30px; top: -30px; z-index: 10; }
+    .locked-badge::after { content: ''; position: absolute; bottom: -5px; right: 10px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #222; }
+    .toc-item:not(.unlocked):hover .locked-badge { display: block; }
+
+    .start-btn { background: white; color: var(--dark-green); border: 2px solid white; padding: 11px 28px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; text-transform: uppercase; width: fit-content; }
+    .start-btn:hover { background: #e8f5e9; }
+    .start-btn:focus { outline: 3px solid #ffff00; outline-offset: 2px; }
+
+    /* ── DASHBOARD ── */
+    .dashboard { display: flex; width: 100%; }
+    aside { width: var(--sidebar-width); background: #f9f9f9; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.3s ease; overflow: hidden; }
+    main { flex-grow: 1; background: white; }
+
+    .editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #ccc; }
+    .editable-block::before { content: attr(data-page-label); display: block; background: var(--dark-green); color: white; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content; }
+
+    body.student-mode, body.student-mode html { overflow: hidden; height: 100%; }
+    body.student-mode #landing-page { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+    body.student-mode .dashboard { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+    body.student-mode aside { overflow: hidden; height: 100vh; }
+    body.student-mode .nav-list { overflow-y: auto; flex: 1; }
+    body.student-mode main { overflow-y: auto; height: 100vh; }
+    body.student-mode .editable-block { display: none; border-bottom: none; }
+    body.student-mode .editable-block.active { display: block; }
+    body.student-mode .editable-block::before { display: none; }
+
+    .nav-header { background: var(--dark-green); color: white; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; }
+    .nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; color: #ffffff; }
+    .progress-area { background: var(--dark-green); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.25); flex-shrink: 0; white-space: nowrap; }
+    .pb-track { height: 4px; background: rgba(255,255,255,0.3); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+    .pb-fill { height: 100%; background: white; width: 0%; transition: width 0.3s ease; border-radius: 2px; }
+    .pb-text { color: #ffffff; font-size: 11px; font-weight: bold; }
+    .nav-list { list-style: none; padding: 0; margin: 0; }
+    .nav-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #ddd; cursor: pointer; color: #222; font-size: 13px; white-space: nowrap; }
+    .nav-item.active { background: white; font-weight: bold; border-left: 5px solid var(--dark-green); color: #111; }
+    .nav-item.locked-nav { color: #767676; cursor: not-allowed; }
+    .circle { width: 18px; height: 18px; border: 2px solid #888; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .circle.done { background: var(--accent-green); border-color: var(--accent-green); color: white; font-size: 10px; }
+    .circle.done::after { content: '✓'; }
+    .circle.current { border-color: var(--accent-green); border-right-color: transparent; }
+
+    .green-divider { height: 4px; width: 70px; background: var(--dark-green); margin: 20px 0 28px 0; border-radius: 2px; }
+
+    /* ── NAV BUTTONS ── */
+    .page-nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; gap: 12px; }
+    .btn-back { background: white; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 12px 36px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; }
+    .btn-back:hover { background: var(--light-green); }
+    .btn-back:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-continue { background: var(--dark-green); color: white; border: none; padding: 12px 45px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; }
+    .btn-continue:hover { background: #145a28; }
+    .btn-continue:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-spacer { width: 120px; }
+
+    /* ── LAYOUT ── */
+    .split-view { display: flex; gap: 40px; align-items: flex-start; }
+    .text-side { flex: 1; min-width: 0; }
+    .img-side { flex: 1; min-width: 0; }
+    .img-side img { width: 100%; height: 420px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; }
+    .page-banner { width: 100%; height: 240px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+
+    /* ── INFO BOXES ── */
+    .info-box { background: var(--light-green); border-left: 4px solid var(--dark-green); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .info-box h3 { margin: 0 0 8px 0; color: #14391f; font-size: 15px; }
+    .info-box p  { margin: 0; font-size: 14px; line-height: 1.7; color: #1a1a1a; }
+    .info-box.purple { background: var(--purple-bg); border-left-color: var(--purple); }
+    .info-box.purple h3 { color: #2d0066; }
+    .info-box.purple p  { color: #1a1a1a; }
+    .info-box.teal { background: var(--teal-bg); border-left-color: var(--teal); }
+    .info-box.teal h3 { color: #004952; }
+    .info-box.teal p  { color: #1a1a1a; }
+    .info-box.orange { background: var(--orange-bg); border-left-color: var(--orange); }
+    .info-box.orange h3 { color: #7f2200; }
+    .info-box.orange p  { color: #1a1a1a; }
+
+    .quote-block { border-left: 4px solid var(--dark-green); padding: 14px 22px; margin: 22px 0; background: #f5f5f5; font-style: italic; color: #1a1a1a; font-size: 15px; }
+    .quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #333; }
+
+    /* ── CARDS ── */
+    .types-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+    .type-card { border-radius: 14px; padding: 24px 20px; color: white; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.15); }
+    .type-card.green  { background: #1d4d2f; }
+    .type-card.teal   { background: #006064; }
+    .type-card.purple { background: #4a148c; }
+    .type-card.orange { background: #bf360c; }
+    .type-card.blue   { background: #1a3d6b; }
+    .type-card.full   { grid-column: span 2; background: #3d1a52; }
+    .type-card h3 { margin: 0; font-size: 18px; color: #ffffff; }
+    .type-card p  { margin: 0; font-size: 14px; line-height: 1.5; color: #f0f0f0; }
+    .type-icon { font-size: 30px; }
+    .risk-badge { display: inline-block; background: rgba(255,255,255,0.25); color: #000000; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 2px 9px; border-radius: 20px; width: fit-content; }
+
+    .tips-list { list-style: none; padding: 0; margin: 20px 0; }
+    .tips-list li { display: flex; align-items: flex-start; gap: 16px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: #fafafa; }
+    .tip-num { background: var(--dark-green); color: white; font-size: 13px; font-weight: bold; min-width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .tip-text strong { display: block; font-size: 14px; color: #111; margin-bottom: 4px; }
+    .tip-text span { font-size: 13px; color: #333; line-height: 1.6; }
+
+    .styled-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+    .styled-table th { background: var(--dark-green); color: #ffffff; padding: 11px 14px; text-align: left; }
+    .styled-table td { padding: 10px 14px; border-bottom: 1px solid #ddd; color: #111; }
+    .styled-table tr:nth-child(even) td { background: #f5f5f5; }
+
+    /* ── FLASHCARDS ── */
+    .flashcard-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .flashcard { width: 100%; min-width: 0; height: 150px; perspective: 1000px; cursor: pointer; flex-shrink: 0; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .card-front, .card-back {
+      position: absolute; width: 100%; height: 100%;
+      backface-visibility: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; border-radius: 10px; box-sizing: border-box; flex-direction: column;
+    }
+    .card-front { background: var(--dark-green); color: #ffffff; font-size: 17px; font-weight: bold; }
+    .card-back  { background: var(--light-green); color: #14391f; transform: rotateY(180deg); border: 2px solid var(--dark-green); font-size: 13px; }
+    .card-hint  { font-size: 11px; color: #c8e6c9; margin-top: 6px; }
+
+    /* ── QUIZ ── */
+    .quiz-container { background: #fdfdfd; border: 1px solid #ccc; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #111; }
+    .quiz-option { display: block; width: 100%; padding: 13px 16px; border: 2px solid #bbb; margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background 0.2s; font-size: 14px; text-align: left; background: white; color: #111; }
+    .quiz-option:hover { background: #ececec; }
+    .quiz-option:focus { outline: 3px solid #1d4d2f; outline-offset: 2px; }
+    .quiz-option.correct { background: #c8e6c9 !important; border-color: #1b5e20; color: #0a3a10; }
+    .quiz-option.wrong   { background: var(--light-red) !important; border-color: var(--red); color: #5d0000; }
+    .quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct-fb { background: #c8e6c9; color: #0a3a10; border-left: 4px solid #1b5e20; }
+    .quiz-feedback.wrong-fb   { background: var(--light-red); color: #5d0000; border-left: 4px solid var(--red); }
+
+    /* ── DRAG & DROP ── */
+    .dragdrop-activity { background: #fafafa; border: 1px solid #ccc; border-radius: 10px; padding: 28px; margin: 24px 0; }
+    .dragdrop-activity > h3 { margin: 0 0 6px 0; color: var(--dark-green); font-size: 16px; }
+    .dragdrop-activity p.instructions { font-size: 13px; color: #333; margin: 0 0 20px 0; }
+    .dd-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .dd-terms-pool { flex: 0 0 200px; }
+    .dd-terms-pool h4 { font-size: 12px; text-transform: uppercase; color: #444; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-term { background: var(--dark-green); color: #ffffff; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none; transition: opacity 0.2s; }
+    .dd-term:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .dd-term.dragging { opacity: 0.4; }
+    .dd-term.used     { opacity: 0.3; cursor: default; }
+    .dd-definitions { flex: 1; min-width: 280px; }
+    .dd-definitions h4 { font-size: 12px; text-transform: uppercase; color: #444; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .dd-drop { min-height: 38px; min-width: 140px; border: 2px dashed #999; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; color: #333; background: white; display: flex; align-items: center; transition: border-color 0.2s, background 0.2s; }
+    .dd-drop.over    { border-color: var(--dark-green); background: var(--light-green); }
+    .dd-drop.correct { border-color: #1b5e20; background: #c8e6c9; color: #0a3a10; }
+    .dd-drop.wrong   { border-color: var(--red); background: var(--light-red); color: #5d0000; }
+    .dd-def-text { font-size: 13px; color: #222; flex: 1; line-height: 1.45; }
+    .dd-check-btn { background: var(--dark-green); color: #ffffff; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; }
+    .dd-check-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .dd-reset-btn { background: white; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; }
+    .dd-reset-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .dd-feedback { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+
+    /* ── VIDEO ── */
+    .video-embed-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .video-embed-header { background: var(--dark-green); color: #ffffff; padding: 12px 18px; display: flex; align-items: center; gap: 10px; }
+    .vid-num { background: rgba(255,255,255,0.25); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; flex-shrink: 0; color: #ffffff; }
+    .video-embed-header h3 { margin: 0; font-size: 14px; font-weight: normal; color: #ffffff; }
+    .video-embed-body iframe { display: block; width: 100%; height: 380px; border: none; }
+    .video-caption-note { background: #f5f5f5; border: 1px solid #ccc; border-top: none; padding: 10px 18px; font-size: 12px; color: #333; display: flex; align-items: center; gap: 8px; }
+    .video-caption-note::before { content: 'CC'; background: #111; color: #fff; font-size: 10px; font-weight: bold; padding: 2px 5px; border-radius: 3px; flex-shrink: 0; }
+
+    /* ── SUMMARY / REFLECTION ── */
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .summary-card h3 { margin: 0 0 8px 0; color: #14391f; font-size: 14px; }
+    .summary-card p  { margin: 0; font-size: 13px; color: #222; line-height: 1.55; }
+
+    .citations-list { list-style: none; padding: 0; margin: 0; }
+    .citations-list li { padding: 14px 0; border-bottom: 1px solid #ddd; font-size: 14px; line-height: 1.6; color: #222; }
+    .citations-list li:last-child { border-bottom: none; }
+    .citations-list a { color: #1a5f27; text-decoration: underline; word-break: break-all; }
+    .citations-list a:hover { color: #0d3a17; }
+    .cite-label { display: inline-block; background: var(--dark-green); color: #ffffff; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.5px; }
+
+    /* ── TOP NAV ── */
+    .top-nav-bar { padding: 10px 16px; margin-top: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #fff; position: sticky; top: 0; z-index: 100; }
+    .sidebar-toggle-btn { background: none; border: 2px solid #888; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: #222; flex-shrink: 0; }
+    .sidebar-toggle-btn:hover { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); }
+    .sidebar-toggle-btn:focus { outline: 3px solid #1d4d2f; outline-offset: 2px; }
+    .top-nav-page-title { font-size: 14px; font-weight: bold; color: #111; }
+
+    /* ── SMART TABLE ── */
+    .smart-table { width: 100%; border-collapse: collapse; margin: 18px 0; }
+    .smart-table th { padding: 12px 14px; text-align: left; font-size: 13px; background: var(--dark-green); color: #ffffff; }
+    .smart-table td { padding: 12px 14px; font-size: 13px; line-height: 1.6; border-bottom: 1px solid #ddd; color: #111; }
+    .smart-table tr:nth-child(even) td { background: #f5f5f5; }
+    .smart-letter { font-size: 26px; font-weight: 900; color: var(--dark-green); }
+
+    /* ── REFLECTION ── */
+    .reflection-box { background: linear-gradient(135deg, #1d4d2f 0%, #006064 100%); color: #ffffff; border-radius: 12px; padding: 28px 32px; margin: 24px 0; }
+    .reflection-box h3 { margin: 0 0 16px 0; font-size: 18px; color: #ffffff; }
+    .reflection-box ul { margin: 0; padding-left: 20px; }
+    .reflection-box li { margin-bottom: 8px; font-size: 14px; line-height: 1.6; color: #f0f0f0; }
+
+    /* ── PACED ── */
+    .paced-grid { display: flex; gap: 10px; margin: 20px 0; flex-wrap: wrap; }
+    .paced-step { flex: 1; min-width: 120px; border-radius: 8px; padding: 18px 14px; text-align: center; }
+    .paced-step .letter { font-size: 36px; font-weight: 900; margin-bottom: 6px; }
+    .paced-step .word { font-size: 14px; font-weight: bold; margin-bottom: 4px; }
+    .paced-step .desc { font-size: 12px; line-height: 1.4; }
+    .paced-step.p { background: #c8e6c9; color: #1a3a1d; }
+    .paced-step.a { background: #b2ebf2; color: #004d57; }
+    .paced-step.c { background: #e1bee7; color: #3a006b; }
+    .paced-step.e { background: #ffe0b2; color: #7a2800; }
+    .paced-step.d { background: #f8bbd0; color: #6a0032; }
+
+    /* ── TRUE/FALSE ── */
+    .tf-container { background: #fdfdfd; border: 1px solid #ccc; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .tf-question { font-size: 16px; font-weight: bold; color: #111; margin-bottom: 16px; text-align: center; }
+    .tf-btn-row { display: flex; gap: 16px; justify-content: center; margin-bottom: 14px; }
+    .tf-btn { padding: 12px 40px; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .tf-btn.true-btn { background: #2e7d32; color: #ffffff; }
+    .tf-btn.true-btn:hover { background: #1b5e20; }
+    .tf-btn.false-btn { background: #bf360c; color: #ffffff; }
+    .tf-btn.false-btn:hover { background: #8a2400; }
+    .tf-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .tf-btn:focus { outline: 3px solid #111; outline-offset: 2px; }
+    .tf-feedback { display: none; padding: 14px 18px; border-radius: 6px; font-size: 14px; line-height: 1.6; }
+    .tf-feedback.show { display: block; }
+    .tf-feedback.correct-tf { background: #c8e6c9; color: #0a3a10; border-left: 4px solid #1b5e20; }
+    .tf-feedback.wrong-tf   { background: var(--light-red); color: #5d0000; border-left: 4px solid var(--red); }
+
+    /* ── SKIP LINK ── */
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--dark-green); color: #ffffff; padding: 8px 16px; z-index: 99999; font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+
+    /* ── RISK SPECTRUM ── */
+    .spectrum-bar { display: flex; height: 44px; border-radius: 8px; overflow: hidden; margin: 16px 0; }
+    .spectrum-seg { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; color: #ffffff; }
+    .spectrum-seg.conservative { background: #1565c0; }
+    .spectrum-seg.moderate-con { background: #0277bd; }
+    .spectrum-seg.moderate     { background: #2e7d32; }
+    .spectrum-seg.moderate-agg { background: #e65100; }
+    .spectrum-seg.aggressive   { background: #b71c1c; }
+
+    .risk-compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 20px 0; }
+    .risk-box { border-radius: 10px; padding: 20px 18px; }
+    .risk-box.tolerance { background: #e3f2fd; border: 2px solid #1565c0; }
+    .risk-box.capacity  { background: #e8f5e9; border: 2px solid #2e7d32; }
+    .risk-box h3 { margin: 0 0 10px 0; font-size: 16px; }
+    .risk-box.tolerance h3 { color: #0d47a1; }
+    .risk-box.capacity  h3 { color: #1b5e20; }
+    .risk-box p { margin: 0; font-size: 13px; color: #111; line-height: 1.6; }
+    .risk-box ul { margin: 8px 0 0 0; padding-left: 18px; }
+    .risk-box li { font-size: 13px; color: #111; margin-bottom: 4px; line-height: 1.5; }
+
+    .oer-credit { background: #f5f5f5; border: 1px solid #ccc; border-radius: 6px; padding: 12px 16px; margin: 20px 0; font-size: 12px; color: #333; }
+    .oer-credit a { color: #1a5f27; }
+
+    /* ── BLS CHART ── */
+    .bls-chart-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 24px 0; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+    .bls-chart-header { background: var(--dark-green); color: #fff; padding: 14px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .bls-chart-badge { background: rgba(255,255,255,0.25); color: #fff; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+    .bls-chart-header h3 { margin: 0; font-size: 14px; font-weight: bold; color: #fff; flex: 1; }
+    .bls-year-tag { background: #fff; color: var(--dark-green); font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+    .bls-chart-note { font-size: 13px; color: #444; margin: 0; padding: 12px 20px 0 20px; line-height: 1.5; }
+    .bls-toggle-row { display: flex; gap: 0; padding: 14px 20px 0 20px; }
+    .bls-toggle { border: 2px solid var(--dark-green); background: white; color: var(--dark-green); font-size: 13px; font-weight: bold; padding: 8px 20px; cursor: pointer; transition: background 0.2s, color 0.2s; }
+    .bls-toggle:first-child { border-radius: 4px 0 0 4px; }
+    .bls-toggle:last-child  { border-radius: 0 4px 4px 0; border-left: none; }
+    .bls-toggle.active { background: var(--dark-green); color: #fff; }
+    .bls-toggle:focus { outline: 3px solid #4caf50; outline-offset: 2px; z-index: 1; position: relative; }
+    .bls-chart-wrap { padding: 20px 20px 4px 20px; }
+    .bls-chart-wrap.hidden { display: none; }
+    .bls-bars { display: flex; flex-direction: column; gap: 10px; }
+    .bls-row { display: flex; align-items: center; gap: 10px; }
+    .bls-label { font-size: 12px; color: #222; width: 170px; flex-shrink: 0; text-align: right; line-height: 1.3; }
+    .bls-bar-wrap { flex: 1; background: #eee; border-radius: 4px; height: 34px; position: relative; overflow: visible; }
+    .bls-bar { height: 100%; border-radius: 4px; transition: width 0.6s cubic-bezier(.4,0,.2,1), opacity 0.2s; cursor: pointer; position: relative; display: flex; align-items: center; }
+    .bls-bar:hover { filter: brightness(1.08); }
+    .bls-bar-val { position: absolute; right: -52px; font-size: 12px; font-weight: bold; color: #222; white-space: nowrap; }
+    .bls-axis-label { text-align: center; font-size: 11px; color: #666; margin-top: 10px; padding-bottom: 4px; }
+    .bls-chart-footer { padding: 14px 20px 16px 20px; background: #f8f8f8; border-top: 1px solid #e0e0e0; }
+    .bls-chart-footer p { margin: 0 0 8px 0; font-size: 12px; color: #444; line-height: 1.6; }
+    .bls-live-link { display: inline-block; background: var(--dark-green); color: #fff; font-size: 12px; font-weight: bold; padding: 8px 16px; border-radius: 4px; text-decoration: none; }
+    .bls-live-link:hover { background: #145a28; }
+    .bls-live-link:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .bls-tooltip { min-height: 0; font-size: 13px; color: #1a1a1a; padding: 0 20px; line-height: 1.5; }
+    .bls-tooltip.active { padding: 10px 20px; background: #f0f7f1; border-top: 1px solid #c8e6c9; }
+
+    /* ── GLOBAL TEXT ── */
+    p, span, li { font-size: 16px; line-height: 1.7; }
+    h1 { color: #111; font-size: 28px; }
+    h2 { color: #111; font-size: 22px; }
+    h3 { color: #111; }
+  </style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<!-- ══════════ LANDING PAGE ══════════ -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>Understanding Yourself to Build Wealth</h1>
+<p>Know your values, goals, and decision-making style — the foundation of financial success.</p>
+<button class="start-btn" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Person reflecting and planning for the future"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Federal Reserve Education resources by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p class="module-desc">The module takes approximately 35 minutes to complete.</p>
+<p class="module-desc">In this module, you will explore the internal foundations of wealth-building: your personal values, financial goals, decision-making process, human capital, and risk tolerance. Understanding yourself is the critical first step before budgeting, investing, or saving can be effective.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="dashboard" role="application">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>Understanding Yourself to Build Wealth</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button> <span class="top-nav-page-title" id="top-nav-title">Introduction</span></div>
+<!-- ══ PAGE 0: INTRODUCTION ══ -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>Introduction</h1>
+<div class="green-divider"></div>
+<div class="quote-block">"Knowing yourself is the beginning of all wisdom." <cite>— Aristotle</cite></div>
+<p>Before you can successfully manage a budget, choose investments, or build wealth, you need to understand <em>yourself</em>. Your values, goals, and decision-making habits shape every financial choice you make — often without you realizing it.</p>
+<div class="info-box">
+<h2>Why Self-Understanding Matters for Wealth</h2>
+<p>Research from the Federal Reserve Bank of Dallas shows that wealth-building is not just about income — it is shaped by natural abilities, effort, motivation, and even some luck. But the most powerful factor you can control is how well you understand your own priorities, strengths, and decision-making style. This self-knowledge lets you design a financial plan that actually works for you.</p>
+</div>
+<p>In this module, we explore five pillars of self-understanding for financial success: your values, your goals, your decision-making process, your human capital — the skills and education you bring to the wealth-building journey — and your risk tolerance.</p>
+<!-- ══ VIDEO: Financial Literacy ══ -->
+<h2 style="color: var(--dark-green); margin-top: 36px;">📹 Watch: Financial Literacy Overview</h2>
+<p style="font-size: 14px; color: #444; margin-bottom: 16px;">Before diving into the module, watch this overview of core financial literacy concepts — budgeting, saving, compound interest, and investing — to set the stage for everything we cover.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<h3>Financial Literacy — Full Video (izzitEDU)</h3>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/4j2emMn7UaI?rel=0" title="Financial Literacy Full Video — izzitEDU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+<div class="video-caption-note">Closed captions are available. Click the CC button in the video player to enable them.</div>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 28px;">Learning Objectives</h2>
+<p>After completing this module, you will be able to</p>
+<ul>
+<li>identify and apply the five pillars of self-understanding for financial success: your values, your goals, your decision-making process, your human capital, and your risk tolerance;</li>
+<li>create SMART financial goals, which are specific, measurable, achievable, relevant, and time-bound;</li>
+<li>identify and apply the steps of a PACED decision-making model to define the problem, list alternatives, state criteria, evaluate alternatives according to your stated criteria, and make a decision;</li>
+<li>define human capital and identify ways to invest in your own human capital;</li>
+<li>distinguish between risk tolerance and risk capacity; and</li>
+<li>identify the relationship between risk and return.</li>
+</ul>
+<div class="page-nav-row">
+<div class="btn-spacer"></div>
+<button class="btn-continue" onclick="advancePage(0)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 1: VALUES ══ -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — YOUR VALUES" role="region" aria-label="Your Values">
+<div class="split-view">
+<div class="text-side">
+<h1>What Are Your Values?</h1>
+<div class="green-divider"></div>
+<p><strong>Values</strong> are the principles and beliefs that guide how you live and spend your money. They are the foundation of every financial decision. Before setting a goal or creating a budget, you must understand what truly matters to you.</p>
+<div class="info-box">
+<h3>Values vs. Wants vs. Needs</h3>
+<p><strong>Needs</strong> — essentials for survival: food, shelter, clothing, healthcare<br><strong>Wants</strong> — things that improve quality of life but aren't essential<br><strong>Values</strong> — the deeper "why" behind your spending; what you believe is most important in life</p>
+</div>
+<p>When your spending aligns with your values, you feel financially satisfied. When they conflict, no amount of money ever feels like enough.</p>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&amp;w=600" alt="Person thinking and reflecting on values and goals" width="387" height="447"></div>
+</div>
+<p style="margin-top: 28px;"><strong>Click each card to explore common financial values:</strong></p>
+<div class="flashcard-grid-2x2" role="list">
+<div class="flashcard flipped" role="listitem" aria-label="Flashcard: Security. Press Enter or Space to flip." onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner" aria-hidden="true">
+<div class="card-front">Security<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Prioritizing savings, emergency funds, and stable income. You feel best when you have a financial cushion.</div>
+</div>
+</div>
+<div class="flashcard" role="listitem" aria-label="Flashcard: Freedom. Press Enter or Space to flip." onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner" aria-hidden="true">
+<div class="card-front">Freedom<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Valuing independence and flexibility — you want money to give you choices, not chains. You resist rigid budgets.</div>
+</div>
+</div>
+<div class="flashcard" role="listitem" aria-label="Flashcard: Family. Press Enter or Space to flip." onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner" aria-hidden="true">
+<div class="card-front">Family<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Prioritizing the needs of loved ones — paying for education, family experiences, or leaving an inheritance. Relationships drive financial decisions.</div>
+</div>
+</div>
+<div class="flashcard" role="listitem" aria-label="Flashcard: Growth. Press Enter or Space to flip." onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner" aria-hidden="true">
+<div class="card-front">Growth<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Investing in education, skills, and experiences that improve yourself. You see spending on learning as a long-term wealth strategy.</div>
+</div>
+</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(1)">← BACK</button> <button class="btn-continue" onclick="advancePage(1)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 2: TRUE/FALSE — VALUES ══ -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — VALUES TRUE / FALSE" role="region" aria-label="Values True False">
+<h1>What Do You Really Know About Values &amp; Wealth?</h1>
+<div class="green-divider"></div>
+<p>Let's test some common assumptions. Click <strong>True</strong> or <strong>False</strong> for each statement.</p>
+<div class="tf-container" role="group" aria-labelledby="tf1-q">
+<p class="tf-question" id="tf1-q">Your financial values are fixed and cannot change over time.</p>
+<div class="tf-btn-row"><button class="tf-btn true-btn" aria-describedby="tf1-q" onclick="tfAnswer(this,'false')">True</button> <button class="tf-btn false-btn" aria-describedby="tf1-q" onclick="tfAnswer(this,'false')">False</button></div>
+<div class="tf-feedback wrong-tf" role="alert" aria-live="polite"><strong>False.</strong> Values evolve as life circumstances change. A young adult may value freedom and experiences; a parent may shift to security and family. Revisiting your values regularly keeps your financial plan aligned with who you are <em>now</em>.</div>
+</div>
+<div class="tf-container" role="group" aria-labelledby="tf2-q">
+<p class="tf-question" id="tf2-q">People who earn more money are automatically better at building wealth.</p>
+<div class="tf-btn-row"><button class="tf-btn true-btn" aria-describedby="tf2-q" onclick="tfAnswer(this,'false')">True</button> <button class="tf-btn false-btn" aria-describedby="tf2-q" onclick="tfAnswer(this,'false')">False</button></div>
+<div class="tf-feedback wrong-tf" role="alert" aria-live="polite"><strong>False.</strong> According to the Federal Reserve Bank of Dallas, one-third of millionaires earned less than $100,000 in a single year. Wealth is built through consistent behavior, values-aligned spending, and long-term habits — not income alone.</div>
+</div>
+<div class="tf-container" role="group" aria-labelledby="tf3-q">
+<p class="tf-question" id="tf3-q">Spending that aligns with your core values tends to bring more satisfaction than impulse spending.</p>
+<div class="tf-btn-row"><button class="tf-btn true-btn" aria-describedby="tf3-q" onclick="tfAnswer(this,'true')">True</button> <button class="tf-btn false-btn" aria-describedby="tf3-q" onclick="tfAnswer(this,'true')">False</button></div>
+<div class="tf-feedback correct-tf" role="alert" aria-live="polite"><strong>True.</strong> Research consistently shows that value-aligned spending — spending on things that matter most to you — produces lasting satisfaction, while impulse purchases tied to social pressure often lead to regret and financial stress.</div>
+</div>
+<div class="tf-container" role="group" aria-labelledby="tf4-q">
+<p class="tf-question" id="tf4-q">Understanding your values is unnecessary if you have a good income.</p>
+<div class="tf-btn-row"><button class="tf-btn true-btn" aria-describedby="tf4-q" onclick="tfAnswer(this,'false')">True</button> <button class="tf-btn false-btn" aria-describedby="tf4-q" onclick="tfAnswer(this,'false')">False</button></div>
+<div class="tf-feedback wrong-tf" role="alert" aria-live="polite"><strong>False.</strong> Income without self-understanding often leads to "lifestyle inflation" — spending rises to match earnings, leaving nothing to build wealth with. Values clarity is the compass that tells you <em>where</em> to direct income, regardless of how much you earn.</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(2)">← BACK</button> <button class="btn-continue" onclick="advancePage(2)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 3: FINANCIAL GOALS ══ -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — SETTING FINANCIAL GOALS" role="region" aria-label="Setting Financial Goals">
+<h1>Setting Financial Goals</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?q=80&amp;w=1200" alt="Person writing goals and planning their financial future" class="page-banner">
+<p>A financial goal is a target you set for how you will save, spend, or invest money. Goals translate your values into a concrete action plan. Without them, even a large income can disappear with little to show for it.</p>
+<div class="types-grid" role="list">
+<div class="type-card green" role="listitem">
+<div class="type-icon" aria-hidden="true">📅</div>
+<div class="risk-badge">SHORT-TERM</div>
+<h3>Short-Term Goals</h3>
+<p>Achievable within one year. Examples: building an emergency fund of $1,000, paying off a credit card balance, saving for a vacation.</p>
+</div>
+<div class="type-card teal" role="listitem">
+<div class="type-icon" aria-hidden="true">📆</div>
+<div class="risk-badge">MEDIUM-TERM</div>
+<h3>Medium-Term Goals</h3>
+<p>Achievable in 1–5 years. Examples: saving for a car down payment, completing a degree, building a 3-month emergency fund.</p>
+</div>
+<div class="type-card purple" role="listitem">
+<div class="type-icon" aria-hidden="true">🏆</div>
+<div class="risk-badge">LONG-TERM</div>
+<h3>Long-Term Goals</h3>
+<p>Achievable in 5+ years. Examples: buying a home, funding children's education, retiring comfortably with financial independence.</p>
+</div>
+<div class="type-card orange" role="listitem">
+<div class="type-icon" aria-hidden="true">🎯</div>
+<div class="risk-badge">KEY INSIGHT</div>
+<h3>Goals Must Be Prioritized</h3>
+<p>Scarcity means you can't pursue all goals at once. Ranking your goals by importance — based on your values — guides where to direct limited resources first.</p>
+</div>
+</div>
+<h2>The SMART Goal Framework</h2>
+<p>The Federal Reserve Education Building Wealth curriculum recommends using <strong>SMART goals</strong> — a structured method that transforms vague wishes into achievable targets.</p>
+<table class="smart-table"><caption class="sr-only">SMART Goal Framework: each letter, its meaning, and an example</caption>
+<thead>
+<tr>
+<th scope="col">Letter</th>
+<th scope="col">What It Means</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="smart-letter">S</span></td>
+<td><strong>Specific</strong> — clearly defined, not vague</td>
+<td>"Save $2,400 for an emergency fund"</td>
+</tr>
+<tr>
+<td><span class="smart-letter">M</span></td>
+<td><strong>Measurable</strong> — you can track progress</td>
+<td>"Save $200 per month"</td>
+</tr>
+<tr>
+<td><span class="smart-letter">A</span></td>
+<td><strong>Achievable</strong> — realistic given your income</td>
+<td>Confirm $200/month fits after expenses</td>
+</tr>
+<tr>
+<td><span class="smart-letter">R</span></td>
+<td><strong>Relevant</strong> — aligns with your values</td>
+<td>Security is a top value for you</td>
+</tr>
+<tr>
+<td><span class="smart-letter">T</span></td>
+<td><strong>Time-bound</strong> — has a clear deadline</td>
+<td>"Completed in 12 months"</td>
+</tr>
+</tbody>
+</table>
+<div class="info-box">
+<h3>From the Federal Reserve: A Real Savings Goal</h3>
+<p>The Federal Reserve Bank of Dallas Building Wealth curriculum shows that saving just $103 a week (or $450 a month) starting at age 16 — assuming a 4% return — can grow to $1 million by age 70. The power is not the large amount, but the <em>consistent, goal-directed habit</em>.</p>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(3)">← BACK</button> <button class="btn-continue" onclick="advancePage(3)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 4: DECISION MAKING ══ -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — MAKING SMART DECISIONS" role="region" aria-label="Making Smart Decisions">
+<h1>Making Smart Financial Decisions: The PACED Model</h1>
+<div class="green-divider"></div>
+<p>Every financial choice involves trade-offs. Because resources — time, money, energy — are scarce, choosing one thing means giving up something else. The Federal Reserve Education system teaches the PACED decision-making model as a structured way to make sound financial choices aligned with your values and goals.</p>
+<div class="paced-grid" role="list">
+<div class="paced-step p" role="listitem">
+<div class="letter">P</div>
+<div class="word">Problem</div>
+<div class="desc">Define the financial problem or decision you face</div>
+</div>
+<div class="paced-step a" role="listitem">
+<div class="letter">A</div>
+<div class="word">Alternatives</div>
+<div class="desc">List the realistic options available to you</div>
+</div>
+<div class="paced-step c" role="listitem">
+<div class="letter">C</div>
+<div class="word">Criteria</div>
+<div class="desc">Identify what matters most — your values and priorities</div>
+</div>
+<div class="paced-step e" role="listitem">
+<div class="letter">E</div>
+<div class="word">Evaluate</div>
+<div class="desc">Score each alternative against your criteria</div>
+</div>
+<div class="paced-step d" role="listitem">
+<div class="letter">D</div>
+<div class="word">Decide</div>
+<div class="desc">Choose the option that best matches your values and goals</div>
+</div>
+</div>
+<h2>Watch: The PACED Decision-Making Model in Action</h2>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<h3>The PACED Decision-Making Model — Federal Reserve Education</h3>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/l391aIBni4U?si=3n5LFPhsYneJ0VlD&amp;cc_load_policy=1&amp;cc_lang_pref=en" title="The PACED Decision-Making Model — Federal Reserve Education video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="allowfullscreen"></iframe></div>
+<div class="video-caption-note">Closed captions are available. Click the CC button in the video player to enable them. If captions do not appear, select the settings gear and choose Subtitles/CC → English.</div>
+</div>
+<div class="info-box purple">
+<h3>Why the PACED Model Connects to Self-Understanding</h3>
+<p>The Criteria step is where self-knowledge does its work. If you don't know your values, you can't define meaningful criteria. Two people facing the exact same financial decision may reach completely different — yet equally correct — conclusions based on what matters most to them.</p>
+</div>
+<h2>Common Decision-Making Traps to Avoid</h2>
+<table class="styled-table"><caption class="sr-only">Common financial decision-making traps, what they look like, and how to fix them</caption>
+<thead>
+<tr>
+<th scope="col">Trap</th>
+<th scope="col">What It Looks Like</th>
+<th scope="col">The Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Impulsive spending</strong></td>
+<td>Buying on emotion without checking goals or values</td>
+<td>Apply the PACED model before major purchases</td>
+</tr>
+<tr>
+<td><strong>Lifestyle inflation</strong></td>
+<td>Spending rises automatically as income rises</td>
+<td>Pre-commit savings before upgrading lifestyle</td>
+</tr>
+<tr>
+<td><strong>Social comparison</strong></td>
+<td>Spending to match what others appear to have</td>
+<td>Anchor decisions to YOUR values, not others' lifestyles</td>
+</tr>
+<tr>
+<td><strong>Present bias</strong></td>
+<td>Overvaluing immediate rewards vs. future gain</td>
+<td>Visualize your long-term goal to make it feel real</td>
+</tr>
+<tr>
+<td><strong>Sunk cost fallacy</strong></td>
+<td>Continuing a bad financial path because you've already invested</td>
+<td>Focus on future outcomes, not past spending</td>
+</tr>
+</tbody>
+</table>
+<div class="dragdrop-activity" id="dd1">
+<h3>🖱️ Practice Activity: Match the PACED Step</h3>
+<p class="instructions">Drag each PACED step to its correct description. The steps are shuffled — match carefully!</p>
+<div class="dd-layout">
+<div class="dd-terms-pool">
+<h4>PACED Steps</h4>
+<div id="dd1-terms-pool"></div>
+</div>
+<div class="dd-definitions">
+<h4>Descriptions</h4>
+<div id="dd1-defs"></div>
+<button class="dd-check-btn" onclick="ddCheck('dd1')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd1')">Reset</button>
+<div class="dd-feedback" id="dd1-feedback" aria-live="polite" role="status"></div>
+</div>
+</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(4)">← BACK</button> <button class="btn-continue" onclick="advancePage(4)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 5: HUMAN CAPITAL ══ -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — HUMAN CAPITAL" role="region" aria-label="Human Capital">
+<h1>Your Human Capital: The Wealth You Already Have</h1>
+<div class="green-divider"></div>
+<div class="split-view">
+<div class="text-side">
+<p>Human capital is the combination of your education, skills, experience, work habits, and personal qualities that enable you to earn income. It is the most important wealth-building asset you have — and unlike stocks or real estate, no one can take it from you.</p>
+<div class="info-box teal">
+<h3>What the Data Say About Education and Earnings</h3>
+<p>According to the U.S. Bureau of Labor Statistics (BLS) <em>Education Pays, 2024</em> report, workers with a bachelor's degree earn a median of <strong>$1,543 per week</strong> — compared to <strong>$930</strong> for high school graduates, a premium of roughly 66%. Higher education also dramatically reduces unemployment risk. The interactive chart below shows the full picture across all education levels. (Data are for persons age 25 and over; earnings are for full-time wage and salary workers.)</p>
+</div>
+<div class="info-box orange">
+<h3>Forms of Human Capital Investment</h3>
+<p><strong>Formal education</strong> — degrees and certifications<br><strong>On-the-job training</strong> — skills gained through work experience<br><strong>Self-directed learning</strong> — reading, online courses, workshops<br><strong>Health &amp; wellness</strong> — physical and mental fitness enable productivity<br><strong>Social capital</strong> — professional networks that open doors</p>
+</div>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&amp;w=600" alt="Student learning and investing in education to build human capital"></div>
+</div>
+<div class="bls-chart-card" style="margin-top: 28px;">
+<div class="bls-chart-header"><span class="bls-chart-badge">📊 DATA</span>
+<h3>Education Pays: Earnings &amp; Unemployment by Education Level</h3>
+<span class="bls-year-tag">2024 BLS Data</span></div>
+<p class="bls-chart-note">Median usual weekly earnings and unemployment rates for full-time wage and salary workers age 25 and over. Click or tap any bar to see details. Toggle between the two views using the buttons below.</p>
+<div class="bls-toggle-row" role="group" aria-label="Switch between earnings and unemployment views"><button class="bls-toggle active" id="btn-earnings" onclick="blsSwitch('earnings')">Weekly Earnings</button> <button class="bls-toggle" id="btn-unemployment" onclick="blsSwitch('unemployment')">Unemployment Rate</button></div>
+<div class="bls-chart-wrap" id="bls-chart-earnings" role="img" aria-label="Bar chart of median weekly earnings by education level, 2024">
+<div class="bls-bars" id="bls-bars-earnings"></div>
+<div class="bls-axis-label">← Less Education &nbsp;&nbsp;&nbsp;&nbsp; More Education →</div>
+</div>
+<div class="bls-chart-wrap hidden" id="bls-chart-unemployment" role="img" aria-label="Bar chart of unemployment rates by education level, 2024">
+<div class="bls-bars" id="bls-bars-unemployment"></div>
+<div class="bls-axis-label">← Less Education &nbsp;&nbsp;&nbsp;&nbsp; More Education →</div>
+</div>
+<div class="bls-tooltip" id="bls-tooltip" role="status" aria-live="polite"></div>
+<div class="bls-chart-footer">
+<p>Source: U.S. Bureau of Labor Statistics, <em>Education Pays, 2024</em>, published May 2025. Data from the Current Population Survey (CPS). Note: These education categories reflect only the highest level of educational attainment and do not account for apprenticeships or other on-the-job training programs, which may also influence earnings and unemployment rates.</p>
+<a href="https://www.bls.gov/careeroutlook/2025/data-on-display/education-pays.htm" target="_blank" rel="noopener" class="bls-live-link">View Current BLS Data (updates annually) →</a></div>
+</div>
+<h2 style="margin-top: 36px;">What Shapes Your Wealth Potential?</h2>
+<p>The Federal Reserve's <em>Making Personal Finance Decisions</em> curriculum identifies four determinants of wealth that you should honestly assess about yourself:</p>
+<div class="types-grid" role="list">
+<div class="type-card green" role="listitem">
+<div class="type-icon" aria-hidden="true">🧠</div>
+<div class="risk-badge">CONTROLLABLE</div>
+<h3>Natural Abilities</h3>
+<p>Talents and aptitudes you were born with. Knowing your strengths helps you choose careers and paths where you will excel and earn more.</p>
+</div>
+<div class="type-card teal" role="listitem">
+<div class="type-icon" aria-hidden="true">💪</div>
+<div class="risk-badge">FULLY CONTROLLABLE</div>
+<h3>Effort &amp; Discipline</h3>
+<p>The most controllable factor. Consistent effort in saving, learning, and working compounds over time into significant wealth. 88% of millionaires graduated from college through sustained effort.</p>
+</div>
+<div class="type-card purple" role="listitem">
+<div class="type-icon" aria-hidden="true">🔥</div>
+<div class="risk-badge">HIGHLY CONTROLLABLE</div>
+<h3>Motivation &amp; Mindset</h3>
+<p>Your drive to pursue goals even when it is hard. A growth mindset — believing you can improve through effort — directly correlates with long-term financial success.</p>
+</div>
+<div class="type-card orange" role="listitem">
+<div class="type-icon" aria-hidden="true">🍀</div>
+<div class="risk-badge">NOT CONTROLLABLE</div>
+<h3>Luck &amp; Circumstance</h3>
+<p>Timing, economic conditions, family background. You cannot control these — but understanding them honestly helps you make realistic plans without excuse-making.</p>
+</div>
+</div>
+<p style="margin-top: 28px;"><strong>Click each card to review key economic concepts:</strong></p>
+<div class="flashcard-grid-2x2" role="list">
+<div class="flashcard" role="listitem" aria-label="Flashcard: Human Capital. Press Enter or Space to flip." onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner" aria-hidden="true">
+<div class="card-front">Human Capital<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The skills, education, experience, and personal qualities that enable a person to earn income. Investing in human capital increases earning power.</div>
+</div>
+</div>
+<div class="flashcard" role="listitem" aria-label="Flashcard: Opportunity Cost. Press Enter or Space to flip." onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner" aria-hidden="true">
+<div class="card-front">Opportunity Cost<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The value of the next best alternative you give up when making a choice. Every financial decision has an opportunity cost — even inaction.</div>
+</div>
+</div>
+<div class="flashcard" role="listitem" aria-label="Flashcard: Trade-off. Press Enter or Space to flip." onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner" aria-hidden="true">
+<div class="card-front">Trade-off<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Giving up some of one thing to get more of another. Building wealth requires consistent trade-offs: sacrificing present spending for future security.</div>
+</div>
+</div>
+<div class="flashcard" role="listitem" aria-label="Flashcard: Scarcity. Press Enter or Space to flip." onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner" aria-hidden="true">
+<div class="card-front">Scarcity<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Resources — money, time, energy — are limited. Scarcity forces choices. Every financial decision is really a decision about priorities.</div>
+</div>
+</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(5)">← BACK</button> <button class="btn-continue" onclick="advancePage(5)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 6: VIDEO — INVESTING IN YOURSELF ══ -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — VIDEO: INVESTING IN YOURSELF" role="region" aria-label="Video: Investing in Yourself">
+<h1>📹 Investing in Yourself: Human Capital and Earning Income</h1>
+<div class="green-divider"></div>
+<p>Watch this Federal Reserve Education video that explores how investing in your own skills and education directly increases your earning power — and ultimately your wealth-building capacity.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<h3>Wealth Creation for All — Federal Reserve Education</h3>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/yCuep7rHZbg?si=G76eEsc4gTkzFHnJ&amp;cc_load_policy=1&amp;cc_lang_pref=en" title="Wealth Creation for All — Federal Reserve Education video on human capital and earning income" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="allowfullscreen"></iframe></div>
+<div class="video-caption-note">Closed captions are available. Click the CC button in the video player to enable them. If captions do not appear, select the settings gear and choose Subtitles/CC → English.</div>
+</div>
+<div class="info-box">
+<h3>As You Watch, Reflect on These Questions</h3>
+<p>1. What personal values are reflected in how the people in the video make financial decisions?<br><br>2. What forms of human capital investment do you currently have? What could you add?<br><br>3. How does understanding your own strengths help you set better financial goals?<br><br>4. What is one trade-off you are currently making — or should be making — to build your financial future?</p>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(6)">← BACK</button> <button class="btn-continue" onclick="advancePage(6)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 7: RISK TOLERANCE ══ -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — RISK TOLERANCE &amp; RISK CAPACITY" role="region" aria-label="Risk Tolerance and Risk Capacity">
+<h1>Understanding Risk: Tolerance vs. Capacity</h1>
+<div class="green-divider"></div>
+<p>Understanding yourself as an investor means more than knowing your values and goals — it also means understanding how you relate to risk. Before you can build a wealth plan, you need to answer two distinct questions: How much risk can you <em>afford</em> to take? And how much risk are you <em>comfortable</em> taking?</p>
+<div class="info-box">
+<h3>Why Risk Understanding Is Part of Self-Knowledge</h3>
+<p>Two people with identical incomes and goals may make completely different — yet equally rational — investment decisions based on their risk tolerance and capacity. Like values, these factors are personal. Ignoring them leads to financial plans that people abandon under pressure.</p>
+</div>
+<div class="risk-compare-grid" role="list">
+<div class="risk-box tolerance" role="listitem">
+<h3>Risk Tolerance</h3>
+<p>How much uncertainty or volatility you can emotionally handle when investing. It is a measure of how comfortable you feel when investment values rise and fall.</p>
+<ul>
+<li>Some investors remain calm during market downturns</li>
+<li>Others feel anxious or tempted to sell when prices decline</li>
+<li>Influenced by past experiences, personality, and financial knowledge</li>
+<li>A <em>psychological</em> measure — not a math calculation</li>
+</ul>
+</div>
+<div class="risk-box capacity" role="listitem">
+<h3>Risk Capacity</h3>
+<p>How much risk you can financially afford to take based on your actual situation. It is an objective assessment of your ability to absorb losses.</p>
+<ul>
+<li>Determined by income stability, time horizon, and total assets</li>
+<li>A longer time horizon generally means higher risk capacity</li>
+<li>Debt levels and financial obligations reduce risk capacity</li>
+<li>A <em>mathematical</em> measure — based on hard numbers</li>
+</ul>
+</div>
+</div>
+<div class="info-box teal">
+<h3>The Key Difference</h3>
+<p>Risk tolerance answers: <em>"How do I feel about risk?"</em><br>Risk capacity answers: <em>"How much risk can my financial situation actually support?"</em><br><br>Both must be considered. High tolerance with low capacity is dangerous — you may be willing to take more risk than your finances can withstand. Low tolerance with high capacity may mean you're leaving growth opportunities on the table.</p>
+</div>
+<h2>What Factors Influence Risk Tolerance?</h2>
+<table class="styled-table"><caption class="sr-only">Factors that raise or lower risk tolerance</caption>
+<thead>
+<tr>
+<th scope="col">Factor</th>
+<th scope="col">Raises Risk Tolerance</th>
+<th scope="col">Lowers Risk Tolerance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Past experience</strong></td>
+<td>Positive returns in the past</td>
+<td>Having lived through major market losses</td>
+</tr>
+<tr>
+<td><strong>Personality</strong></td>
+<td>Natural optimism; comfort with uncertainty</td>
+<td>Anxiety-prone; preference for certainty</td>
+</tr>
+<tr>
+<td><strong>Financial knowledge</strong></td>
+<td>Understanding how markets work long-term</td>
+<td>Limited experience with investing</td>
+</tr>
+<tr>
+<td><strong>Life stage</strong></td>
+<td>Young adult with many working years ahead</td>
+<td>Near retirement; reliant on savings</td>
+</tr>
+</tbody>
+</table>
+<h2>What Factors Influence Risk Capacity?</h2>
+<table class="styled-table"><caption class="sr-only">Factors that raise or lower risk capacity</caption>
+<thead>
+<tr>
+<th scope="col">Factor</th>
+<th scope="col">Raises Risk Capacity</th>
+<th scope="col">Lowers Risk Capacity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Time horizon</strong></td>
+<td>Decades until funds are needed</td>
+<td>Funds needed within 1–3 years</td>
+</tr>
+<tr>
+<td><strong>Income stability</strong></td>
+<td>Steady salary; multiple income sources</td>
+<td>Irregular or uncertain income</td>
+</tr>
+<tr>
+<td><strong>Emergency fund</strong></td>
+<td>3–6 months of expenses saved</td>
+<td>No financial cushion available</td>
+</tr>
+<tr>
+<td><strong>Debt obligations</strong></td>
+<td>Low or no high-interest debt</td>
+<td>Significant debt payments each month</td>
+</tr>
+</tbody>
+</table>
+<h2>The Risk-Return Relationship</h2>
+<p>A fundamental principle of investing is that higher potential returns come with higher risk. Understanding this relationship — and where you sit on the spectrum — is essential before making any investment decision.</p>
+<div role="img" aria-label="Risk spectrum from Conservative (low risk, low return) through Moderate to Aggressive (high risk, high return)">
+<div class="spectrum-bar">
+<div class="spectrum-seg conservative">Conservative</div>
+<div class="spectrum-seg moderate-con">Mod.-Con.</div>
+<div class="spectrum-seg moderate">Moderate</div>
+<div class="spectrum-seg moderate-agg">Mod.-Agg.</div>
+<div class="spectrum-seg aggressive">Aggressive</div>
+</div>
+<p style="text-align: center; font-size: 12px; color: #333; margin-top: 4px;">← Lower Risk / Lower Return &nbsp;&nbsp;&nbsp; Higher Risk / Higher Return →</p>
+</div>
+<div class="types-grid" role="list">
+<div class="type-card blue" role="listitem">
+<div class="type-icon" aria-hidden="true">🛡️</div>
+<div class="risk-badge">CONSERVATIVE</div>
+<h3>Conservative Investor</h3>
+<p>Prioritizes preserving capital over growth. Prefers bonds, savings accounts, CDs. Lower returns but also lower volatility. Best for short time horizons or low risk capacity.</p>
+</div>
+<div class="type-card teal" role="listitem">
+<div class="type-icon" aria-hidden="true">⚖️</div>
+<div class="risk-badge">MODERATE</div>
+<h3>Moderate Investor</h3>
+<p>Balances growth and stability. Typically a mix of stocks and bonds. Accepts some market swings in exchange for better long-term returns. Most common investor profile.</p>
+</div>
+<div class="type-card orange" role="listitem">
+<div class="type-icon" aria-hidden="true">🚀</div>
+<div class="risk-badge">AGGRESSIVE</div>
+<h3>Aggressive Investor</h3>
+<p>Maximizes long-term growth. Primarily stocks, may include alternative assets. Accepts significant short-term swings. Requires both high tolerance and high capacity for risk.</p>
+</div>
+<div class="type-card green" role="listitem">
+<div class="type-icon" aria-hidden="true">🔑</div>
+<div class="risk-badge">KEY INSIGHT</div>
+<h3>Alignment Is Everything</h3>
+<p>The right profile isn't the one with the highest returns — it's the one you can stick with during market downturns. Investors who panic and sell at the wrong time lose the most.</p>
+</div>
+</div>
+<div class="info-box orange">
+<h3>The Danger of Misalignment</h3>
+<p>If your investment strategy doesn't match your actual risk tolerance and capacity, you are likely to make poor decisions under pressure. An investor with low tolerance who holds aggressive investments may panic-sell during a downturn — locking in losses. An investor with high capacity but an overly conservative strategy may not reach their retirement goals. Knowing yourself is the fix.</p>
+</div>
+<div class="oer-credit"><strong>Source:</strong> Content on this page is adapted from <a href="https://biz.libretexts.org/Courses/Reedley_College/Investment_Fundamentals_for_College_Students/03%3A_Risk_Return_and_Investor_Behavior/3.02%3A_Risk_Tolerance_and_Risk_Capacity" target="_blank" rel="noopener">"3.2: Risk Tolerance and Risk Capacity"</a> by Sarah Maokosy, Fresno City College, published in <em>Investment Fundamentals for College Students</em> on LibreTexts Business. Licensed under <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>.</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(7)">← BACK</button> <button class="btn-continue" onclick="advancePage(7)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 8: KNOWLEDGE CHECK ══ -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="green-divider"></div>
+<p style="font-style: italic; color: #333; margin-bottom: 24px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. Which of the following BEST describes "human capital"?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The amount of money in your savings account</button> <button class="quiz-option" onclick="markOption(this,true)">The skills, education, and experience that allow you to earn income</button> <button class="quiz-option" onclick="markOption(this,false)">Investments in the stock market</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> Human capital is not a financial account or investment — it is the productive capacity you carry within yourself: your knowledge, skills, and experience that generate earning power.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> Human capital is the combination of education, skills, training, and experience that enables a person to earn income. Investing in human capital — through education and training — is one of the most powerful wealth-building strategies available.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. In the PACED decision-making model, what does the "C" stand for?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Calculate — run the numbers on each option</button> <button class="quiz-option" onclick="markOption(this,true)">Criteria — the values and priorities that guide your decision</button> <button class="quiz-option" onclick="markOption(this,false)">Commitment — deciding and sticking to the plan</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> While calculating costs is useful, the "C" specifically stands for Criteria — the values and priorities that matter most to you. This is where self-understanding does its most important work.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> Criteria are the standards and values you use to evaluate your alternatives. This is why self-knowledge is essential: without knowing your values, you cannot identify meaningful criteria to guide your decisions.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>3. Which of the following is a SMART financial goal?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">"I want to save more money soon."</button> <button class="quiz-option" onclick="markOption(this,false)">"I will be financially secure someday."</button> <button class="quiz-option" onclick="markOption(this,true)">"I will save $200 per month for 12 months to build a $2,400 emergency fund by December."</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> Vague goals like "save more" or "be secure someday" lack the specificity, measurability, and timeline that make goals actionable. Without these elements, there is no clear path to achievement.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> This goal is Specific ($2,400 emergency fund), Measurable ($200/month), Achievable (a realistic monthly amount), Relevant (security is a core value), and Time-bound (12 months, by December). All five SMART criteria are met.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>4. What is "opportunity cost"?</strong></p>
+<button class="quiz-option" onclick="markOption(this,true)">The value of the next best alternative you give up when making a choice</button> <button class="quiz-option" onclick="markOption(this,false)">The interest you pay on a loan</button> <button class="quiz-option" onclick="markOption(this,false)">The cost of a missed investment opportunity</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> Opportunity cost is broader than loan interest or missed investments. It is the value of whatever you must give up to pursue your chosen option — and it applies to every financial (and life) decision you make.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> Opportunity cost is the value of the best alternative you forfeit when making any decision. Understanding opportunity cost is a cornerstone of smart financial decision-making.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q6-label">
+<p id="q6-label"><strong>5. Which determinant of wealth is MOST within your personal control?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Luck and economic circumstances</button> <button class="quiz-option" onclick="markOption(this,false)">Natural abilities you were born with</button> <button class="quiz-option" onclick="markOption(this,true)">Effort, discipline, and motivation</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> While natural abilities and luck play a role, the Federal Reserve Education framework emphasizes that effort, discipline, and motivation are the determinants most fully within your control.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> Effort, discipline, and motivation are the wealth determinants most fully within your control. 79% of millionaires are the first in their family to reach that level of wealth — built through consistent, disciplined effort over time.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q7-label">
+<p id="q7-label"><strong>6. What is the key difference between risk tolerance and risk capacity?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">They are the same thing — both measure how much risk you should take</button> <button class="quiz-option" onclick="markOption(this,true)">Risk tolerance is emotional comfort with volatility; risk capacity is financial ability to absorb losses</button> <button class="quiz-option" onclick="markOption(this,false)">Risk capacity is about your personality; risk tolerance is about your income</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> These are two distinct concepts. Risk tolerance is psychological — how comfortable you feel with market swings. Risk capacity is financial — how much loss your situation can actually withstand without derailing your goals.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> Risk tolerance measures emotional comfort with volatility, while risk capacity measures your objective financial ability to absorb losses. Both must be considered when building an investment strategy that you can stick with long-term.</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(8)">← BACK</button> <button class="btn-continue" onclick="advancePage(8)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 9: CONCLUSION ══ -->
+<div id="p9" class="editable-block" data-page-label="PAGE 10 — CONCLUSION" role="region" aria-label="Conclusion">
+<h1>Conclusion</h1>
+<div class="green-divider"></div>
+<p>Building wealth begins from the inside out. Before spreadsheets, investment accounts, or budgets, you need a clear picture of who you are, what you value, where you want to go, and how you relate to risk. That self-knowledge is the compass that keeps every other financial tool pointed in the right direction.</p>
+<div class="reflection-box">
+<h3>🪞 Your Personal Wealth Self-Assessment</h3>
+<ul>
+<li>What are your top 2–3 core financial values? Do your spending habits reflect them?</li>
+<li>Do you have at least one SMART short-term, medium-term, and long-term financial goal?</li>
+<li>What human capital investments have you made? What should you pursue next?</li>
+<li>Which decision-making trap (impulsive spending, lifestyle inflation, etc.) is your biggest risk?</li>
+<li>What is your risk tolerance — and does your risk capacity match it?</li>
+<li>How does your effort and motivation level today align with the financial future you want?</li>
+</ul>
+</div>
+<div class="summary-grid" role="list">
+<div class="summary-card" role="listitem">
+<h3>Know Your Values</h3>
+<p>Your financial values are the foundation. Revisit them regularly as life changes. All goals and decisions should flow from what matters most to you.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Set SMART Goals</h3>
+<p>Vague wishes don't build wealth. Transform values into specific, measurable, achievable, relevant, time-bound targets — then track and celebrate progress.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Use the PACED Model</h3>
+<p>Structure every major financial decision: define the problem, list alternatives, apply your criteria, evaluate honestly, and decide with confidence.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Invest in Human Capital</h3>
+<p>Your skills, education, and work ethic are your most powerful wealth-building assets. Continuously invest in yourself — the returns compound over a lifetime.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Know Your Risk Profile</h3>
+<p>Understand both your emotional tolerance for risk and your financial capacity to absorb losses. Align your investment strategy with both — it's the only plan you'll stick to when markets get volatile.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Effort Over Luck</h3>
+<p>79% of millionaires are the first in their family to reach that milestone. Wealth is built through consistent, disciplined effort over time — and that is within your control.</p>
+</div>
+</div>
+<div class="info-box">
+<h3>The Bottom Line</h3>
+<p>Self-understanding is not soft knowledge — it is the strategic foundation of every financial plan that actually works. The more clearly you know your values, goals, strengths, decision-making patterns, and risk profile, the more effectively you can direct every dollar toward the life you want to build.</p>
+</div>
+<p>Congratulations on completing this module on understanding yourself to build wealth!</p>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(9)">← BACK</button> <button class="btn-continue" onclick="advancePage(9)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 10: CREDITS ══ -->
+<div id="p10" class="editable-block" data-page-label="PAGE 11 — CREDITS" role="region" aria-label="Credits">
+<h1>Credits</h1>
+<div class="green-divider"></div>
+<p style="font-size: 14px; color: #222; line-height: 1.7;">This module is curated from Federal Reserve Education resources by Shelby Frost, Ph.D, Clinical Professor, Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D, Department of Economics, Georgia State University.</p>
+<ul class="citations-list">
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/curriculum/building-wealth" target="_blank" rel="noopener"><em>Building Wealth Curriculum</em> — Federal Reserve Education / Dallas Fed</a><br><span style="font-size: 12px; color: #444;">Source for SMART goals, wealth-building assets vs. depreciating assets, net worth formula, and savings milestones.</span></li>
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/curriculum/making-personal-finance-decisions-curriculum" target="_blank" rel="noopener"><em>Making Personal Finance Decisions Curriculum</em> — Federal Reserve Education</a><br><span style="font-size: 12px; color: #444;">Source for the PACED decision-making model, wealth determinants, and the Wealth Game framework.</span></li>
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/earning-income/invest-in-yourself" target="_blank" rel="noopener"><em>Invest in Yourself</em> — Federal Reserve Education</a><br><span style="font-size: 12px; color: #444;">Source for human capital concepts, the link between education and earning income.</span></li>
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/investing/wealth-creation-for-all" target="_blank" rel="noopener"><em>Wealth Creation for All</em> (Video) — Federal Reserve Education</a></li>
+<li><a href="https://www.dallasfed.org/educate" target="_blank" rel="noopener"><em>Education Resources</em> — Federal Reserve Bank of Dallas</a></li>
+<li><a href="https://www.bls.gov/careeroutlook/2025/data-on-display/education-pays.htm" target="_blank" rel="noopener"><em>Education Pays, 2024</em> — U.S. Bureau of Labor Statistics, Career Outlook, May 2025</a><br><span style="font-size: 12px; color: #444;">Source for median weekly earnings and unemployment rates by education level. Data are for persons age 25 and over; earnings are for full-time wage and salary workers. Updated annually — visit the link for the most current data.</span></li>
+<li><a href="https://biz.libretexts.org/Courses/Reedley_College/Investment_Fundamentals_for_College_Students/03%3A_Risk_Return_and_Investor_Behavior/3.02%3A_Risk_Tolerance_and_Risk_Capacity" target="_blank" rel="noopener"><em>3.2: Risk Tolerance and Risk Capacity</em> — Sarah Maokosy, Fresno City College (LibreTexts Business)</a><br><span style="font-size: 12px; color: #444;">Licensed under <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener">CC BY 4.0</a>. Source for risk tolerance, risk capacity concepts, and investor profiles.</span></li>
+<li><a href="https://daveramsey.com/research/the-national-study-of-millionaires" target="_blank" rel="noopener"><em>National Study of Millionaires</em> — Dave Ramsey Research</a></li>
+<li><a href="https://bls.gov/careeroutlook/2025/data-on-display/education-pays.htm" target="_blank" rel="noopener"><em>Education Pays</em> — U.S. Bureau of Labor Statistics (updated annually)</a></li>
+</ul>
+<h2 style="margin: 32px 0 12px 0; font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Multimedia Credits</h2>
+<ul class="citations-list">
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=4j2emMn7UaI" target="_blank" rel="noopener">Financial Literacy — Full Video (izzitEDU)</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/investing/wealth-creation-for-all" target="_blank" rel="noopener">Wealth Creation for All — Federal Reserve Education</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://youtu.be/l391aIBni4U" target="_blank" rel="noopener">The PACED Decision-Making Model — Federal Reserve Education</a></li>
+<li><span class="cite-label">IMAGES</span> All photographs — Unsplash.com (free license)</li>
+<li><span class="cite-label">DATA</span> <a href="https://www.bls.gov/emp/chart-unemployment-earnings-education.htm" target="_blank" rel="noopener">Earnings &amp; Unemployment by Education Level — BLS (interactive chart, updates annually)</a></li>
+<li><span class="cite-label">CURRICULUM</span> <a href="https://www.federalreserveeducation.org" target="_blank" rel="noopener">Federal Reserve Education — federalreserveeducation.org</a></li>
+</ul>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(10)">← BACK</button>
+<div class="btn-spacer"></div>
+</div>
+</div>
+</main></div>
+<p><script>
+  const PAGES = [
+    { label: 'Introduction' },
+    { label: 'Your Values' },
+    { label: 'Values True/False' },
+    { label: 'Setting Financial Goals' },
+    { label: 'Making Smart Decisions' },
+    { label: 'Your Human Capital' },
+    { label: '📹 Investing in Yourself' },
+    { label: 'Risk Tolerance & Capacity' },
+    { label: 'Knowledge Check' },
+    { label: 'Conclusion' },
+    { label: 'Credits' },
+  ];
+
+  let highestUnlocked = 0;
+  let sidebarOpen = false;
+
+  function isEmbedded() { try { return window.self !== window.top; } catch(e) { return true; } }
+
+  function toggleSidebar() {
+    sidebarOpen = !sidebarOpen;
+    document.getElementById('course-sidebar').classList.toggle('collapsed', !sidebarOpen);
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebarOpen ? 'true' : 'false');
+  }
+
+  function buildTOC() {
+    const toc = document.getElementById('toc-list');
+    toc.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+      li.setAttribute('role','listitem');
+      const left = document.createElement('div');
+      left.className = 'toc-item-left';
+      const ico = document.createElement('span');
+      ico.className = 'toc-icon'; ico.setAttribute('aria-hidden','true'); ico.textContent = '≡';
+      const name = document.createElement('span');
+      name.textContent = p.label;
+      left.appendChild(ico); left.appendChild(name);
+      const right = document.createElement('div');
+      right.className = 'locked-tooltip';
+      const radio = document.createElement('div');
+      radio.className = 'toc-radio';
+      if (i < highestUnlocked) radio.classList.add('done');
+      else if (i === highestUnlocked) radio.classList.add('current');
+      right.appendChild(radio);
+      if (i > highestUnlocked) {
+        const badge = document.createElement('div');
+        badge.className = 'locked-badge';
+        badge.textContent = 'Complete previous lessons first';
+        right.appendChild(badge);
+        li.setAttribute('aria-disabled','true');
+      } else {
+        li.setAttribute('tabindex','0');
+        li.onclick = () => { document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+        li.onkeydown = e => { if (e.key==='Enter'||e.key===' ') li.click(); };
+      }
+      li.appendChild(left); li.appendChild(right);
+      toc.appendChild(li);
+    });
+  }
+
+  function buildSidebar(activeIdx) {
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item' + (i===activeIdx?' active':'') + (i>highestUnlocked?' locked-nav':'');
+      li.setAttribute('role','listitem');
+      const span = document.createElement('span');
+      span.textContent = '≡ ' + p.label;
+      const circle = document.createElement('div');
+      circle.className = 'circle' + (i<activeIdx?' done':i===activeIdx?' current':'');
+      li.appendChild(span); li.appendChild(circle);
+      if (i <= highestUnlocked) {
+        li.style.cursor = 'pointer';
+        li.onclick = () => showPage(i);
+        li.setAttribute('tabindex','0');
+        li.onkeydown = e => { if (e.key==='Enter'||e.key===' ') showPage(i); };
+      } else {
+        li.setAttribute('aria-disabled','true');
+      }
+      nav.appendChild(li);
+    });
+  }
+
+  function showPage(idx) {
+    document.querySelectorAll('.editable-block').forEach(b => b.classList.remove('active'));
+    document.getElementById('p'+idx).classList.add('active');
+    const progress = Math.round(((idx+1)/PAGES.length)*100);
+    document.getElementById('master-progress').style.width = progress+'%';
+    document.getElementById('progress-label').textContent = progress+'% COMPLETE';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow', progress);
+    const t = document.getElementById('top-nav-title');
+    if (t) t.textContent = PAGES[idx].label;
+    buildSidebar(idx);
+    document.getElementById('main-content').scrollTop = 0;
+    document.getElementById('main-content').focus();
+    if (idx === 5) { setTimeout(buildBlsChart, 150); }
+  }
+
+  function advancePage(currentIdx) {
+    const nextIdx = currentIdx + 1;
+    if (nextIdx >= PAGES.length) return;
+    if (nextIdx > highestUnlocked) highestUnlocked = nextIdx;
+    buildTOC();
+    showPage(nextIdx);
+  }
+
+  function goBack(currentIdx) {
+    const prevIdx = currentIdx - 1;
+    if (prevIdx < 0) return;
+    showPage(prevIdx);
+  }
+
+  function startCourse() {
+    document.getElementById('landing-page').classList.add('hidden');
+    showPage(0);
+  }
+
+  /* ── QUIZ ── */
+  function markOption(el, isCorrect) {
+    const c = el.closest('.quiz-container');
+    if (c.querySelector('.correct')) return;
+    c.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('wrong'));
+    c.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+    const fb = c.querySelector('.quiz-feedback[data-type="'+(isCorrect?'correct':'wrong')+'"]');
+    if (fb) fb.classList.add('show');
+  }
+
+  /* ── TRUE/FALSE ── */
+  function tfAnswer(btn, correctAnswer) {
+    const c = btn.closest('.tf-container');
+    if (c.querySelector('[disabled]')) return;
+    c.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);
+    const userAnswer = btn.classList.contains('true-btn') ? 'true' : 'false';
+    const isCorrect = (userAnswer === correctAnswer);
+    const fb = c.querySelector('.tf-feedback');
+    fb.classList.remove('correct-tf','wrong-tf');
+    fb.classList.add('show', isCorrect ? 'correct-tf' : 'wrong-tf');
+    btn.style.outline = isCorrect ? '3px solid #1b5e20' : '3px solid #b71c1c';
+  }
+
+  /* ── DRAG & DROP ── */
+  const PACED_DATA = [
+    { term: 'Problem',      def: 'Clearly state the financial decision or challenge you are facing.' },
+    { term: 'Alternatives', def: 'Brainstorm all realistic options available for addressing the situation.' },
+    { term: 'Criteria',     def: 'Identify your values and priorities that will guide the decision.' },
+    { term: 'Evaluate',     def: 'Rate each option against your criteria to see which fits best.' },
+    { term: 'Decide',       def: 'Choose the option that best aligns with your values and goals.' },
+  ];
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function buildPacedActivity() {
+    const pool = document.getElementById('dd1-terms-pool');
+    const defs = document.getElementById('dd1-defs');
+    if (!pool || !defs) return;
+    const shuffledTerms = shuffle(PACED_DATA);
+    const shuffledDefs  = shuffle(PACED_DATA);
+    pool.innerHTML = '';
+    shuffledTerms.forEach(item => {
+      const d = document.createElement('div');
+      d.className = 'dd-term';
+      d.draggable = true;
+      d.dataset.term = item.term;
+      d.textContent = item.term;
+      d.setAttribute('tabindex','0');
+      d.setAttribute('role','button');
+      d.setAttribute('aria-label', 'Drag: ' + item.term);
+      pool.appendChild(d);
+    });
+    defs.innerHTML = '';
+    shuffledDefs.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'dd-row';
+      const drop = document.createElement('div');
+      drop.className = 'dd-drop';
+      drop.dataset.answer = item.term;
+      drop.textContent = 'Drop here';
+      drop.setAttribute('role','region');
+      drop.setAttribute('aria-label', 'Drop zone for: ' + item.def);
+      drop.addEventListener('dragover', ddOver);
+      drop.addEventListener('drop', e => ddDrop(e, drop));
+      const defText = document.createElement('div');
+      defText.className = 'dd-def-text';
+      defText.textContent = item.def;
+      row.appendChild(drop);
+      row.appendChild(defText);
+      defs.appendChild(row);
+    });
+  }
+
+  let dragging = null;
+  document.addEventListener('dragstart', e => {
+    const t = e.target.closest('.dd-term');
+    if (!t || t.classList.contains('used')) { e.preventDefault(); return; }
+    dragging = t;
+    setTimeout(() => t.classList.add('dragging'), 0);
+  });
+  document.addEventListener('dragend', () => {
+    if (dragging) dragging.classList.remove('dragging');
+  });
+  function ddOver(e) { e.preventDefault(); e.currentTarget.classList.add('over'); }
+  function ddDrop(e, dropEl) {
+    e.preventDefault();
+    dropEl.classList.remove('over');
+    if (!dragging) return;
+    const prev = dropEl.dataset.placed;
+    if (prev) {
+      const prevEl = document.querySelector('.dd-term[data-term="'+prev+'"]');
+      if (prevEl) prevEl.classList.remove('used');
+    }
+    dropEl.textContent = dragging.dataset.term;
+    dropEl.dataset.placed = dragging.dataset.term;
+    dropEl.classList.remove('correct','wrong');
+    dragging.classList.add('used');
+    dragging = null;
+  }
+  function ddCheck(id) {
+    const activity = document.getElementById(id);
+    const drops = activity.querySelectorAll('.dd-drop');
+    let correct = 0, total = drops.length;
+    drops.forEach(d => {
+      d.classList.remove('correct','wrong');
+      if (d.dataset.placed) {
+        if (d.dataset.placed === d.dataset.answer) { d.classList.add('correct'); correct++; }
+        else d.classList.add('wrong');
+      }
+    });
+    const fb = document.getElementById(id+'-feedback');
+    if (correct === total) {
+      fb.style.color='#1b5e20';
+      fb.textContent='✓ Perfect! All '+total+' correct.';
+    } else {
+      fb.style.color='#b71c1c';
+      fb.textContent=correct+' of '+total+' correct. Red boxes need fixing.';
+    }
+  }
+  function ddReset(id) {
+    buildPacedActivity();
+    const fb = document.getElementById(id+'-feedback');
+    if (fb) fb.textContent = '';
+  }
+
+  /* ══ BLS EDUCATION PAYS CHART ══ */
+  const BLS_DATA = [
+    { label: 'Less than\nHS diploma',    earnings: 738,  unemp: 6.2, color: '#b71c1c' },
+    { label: 'High school\ndiploma',     earnings: 930,  unemp: 4.2, color: '#c75000' },
+    { label: "Some college,\nno degree", earnings: 1040, unemp: 3.5, color: '#e67e00' },
+    { label: "Associate's\ndegree",      earnings: 1110, unemp: 3.3, color: '#c89a00' },
+    { label: "Bachelor's\ndegree",       earnings: 1543, unemp: 2.5, color: '#2e7d32' },
+    { label: "Master's\ndegree",         earnings: 1840, unemp: 2.2, color: '#1b5e20' },
+    { label: 'Professional\ndegree',     earnings: 2363, unemp: 1.3, color: '#006064' },
+    { label: 'Doctoral\ndegree',         earnings: 2278, unemp: 1.2, color: '#1d4d2f' },
+  ];
+
+  let blsMode = 'earnings';
+  let blsBuilt = false;
+
+  function blsSwitch(mode) {
+    blsMode = mode;
+    document.getElementById('btn-earnings').classList.toggle('active', mode==='earnings');
+    document.getElementById('btn-unemployment').classList.toggle('active', mode==='unemployment');
+    document.getElementById('bls-chart-earnings').classList.toggle('hidden', mode!=='earnings');
+    document.getElementById('bls-chart-unemployment').classList.toggle('hidden', mode!=='unemployment');
+    document.getElementById('bls-tooltip').textContent = '';
+    document.getElementById('bls-tooltip').classList.remove('active');
+  }
+
+  function buildBlsChart() {
+    if (blsBuilt) return;
+    blsBuilt = true;
+    const maxE = Math.max(...BLS_DATA.map(d=>d.earnings));
+    const eContainer = document.getElementById('bls-bars-earnings');
+    eContainer.innerHTML = '';
+    BLS_DATA.forEach((d, i) => {
+      const row = document.createElement('div');
+      row.className = 'bls-row';
+      const lbl = document.createElement('div');
+      lbl.className = 'bls-label';
+      lbl.innerHTML = d.label.replace('\n','<br>');
+      const wrap = document.createElement('div');
+      wrap.className = 'bls-bar-wrap';
+      const bar = document.createElement('div');
+      bar.className = 'bls-bar';
+      bar.style.width = '0%';
+      bar.style.background = d.color;
+      const val = document.createElement('span');
+      val.className = 'bls-bar-val';
+      val.textContent = '$' + d.earnings.toLocaleString() + '/wk';
+      bar.appendChild(val);
+      bar.setAttribute('tabindex','0');
+      bar.setAttribute('role','button');
+      bar.setAttribute('aria-label', d.label.replace('\n',' ') + ': $' + d.earnings.toLocaleString() + ' per week median earnings, 2024');
+      const showTip = () => {
+        const tip = document.getElementById('bls-tooltip');
+        tip.textContent = d.label.replace('\n',' ') + ' — Median weekly earnings: $' + d.earnings.toLocaleString() + ' | Annual (est.): $' + (d.earnings * 52).toLocaleString() + ' | Unemployment: ' + d.unemp + '%';
+        tip.classList.add('active');
+      };
+      bar.addEventListener('mouseenter', showTip);
+      bar.addEventListener('focus', showTip);
+      bar.addEventListener('mouseleave', () => { document.getElementById('bls-tooltip').classList.remove('active'); });
+      bar.addEventListener('blur', () => { document.getElementById('bls-tooltip').classList.remove('active'); });
+      bar.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') showTip(); });
+      wrap.appendChild(bar);
+      row.appendChild(lbl);
+      row.appendChild(wrap);
+      eContainer.appendChild(row);
+      setTimeout(() => { bar.style.width = ((d.earnings / maxE) * 90) + '%'; }, 80 + i * 60);
+    });
+    const maxU = Math.max(...BLS_DATA.map(d=>d.unemp));
+    const uContainer = document.getElementById('bls-bars-unemployment');
+    uContainer.innerHTML = '';
+    BLS_DATA.forEach((d, i) => {
+      const row = document.createElement('div');
+      row.className = 'bls-row';
+      const lbl = document.createElement('div');
+      lbl.className = 'bls-label';
+      lbl.innerHTML = d.label.replace('\n','<br>');
+      const wrap = document.createElement('div');
+      wrap.className = 'bls-bar-wrap';
+      const bar = document.createElement('div');
+      bar.className = 'bls-bar';
+      bar.style.width = '0%';
+      bar.style.background = d.color;
+      const val = document.createElement('span');
+      val.className = 'bls-bar-val';
+      val.textContent = d.unemp + '%';
+      bar.appendChild(val);
+      bar.setAttribute('tabindex','0');
+      bar.setAttribute('role','button');
+      bar.setAttribute('aria-label', d.label.replace('\n',' ') + ': ' + d.unemp + '% unemployment rate, 2024');
+      const showTip = () => {
+        const tip = document.getElementById('bls-tooltip');
+        tip.textContent = d.label.replace('\n',' ') + ' — Unemployment rate: ' + d.unemp + '% | Median weekly earnings: $' + d.earnings.toLocaleString();
+        tip.classList.add('active');
+      };
+      bar.addEventListener('mouseenter', showTip);
+      bar.addEventListener('focus', showTip);
+      bar.addEventListener('mouseleave', () => { document.getElementById('bls-tooltip').classList.remove('active'); });
+      bar.addEventListener('blur', () => { document.getElementById('bls-tooltip').classList.remove('active'); });
+      bar.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') showTip(); });
+      wrap.appendChild(bar);
+      row.appendChild(lbl);
+      row.appendChild(wrap);
+      uContainer.appendChild(row);
+      setTimeout(() => { bar.style.width = ((d.unemp / maxU) * 90) + '%'; }, 80 + i * 60);
+    });
+  }
+
+  /* ── INIT ── */
+  document.body.classList.add('student-mode');
+  buildTOC();
+  buildSidebar(0);
+  buildPacedActivity();
+  if (isEmbedded()) {
+    document.getElementById('course-sidebar').classList.add('collapsed');
+  } else {
+    sidebarOpen = true;
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', 'true');
+  }
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Understanding Personal Taxes: What You Owe and Why</title>
+  <style>
+ :root {
+  --dark-green:    #1d4d2f;
+  --accent-green:  #2e7d32;
+  --light-green:   #e8f5e9;
+  --light-bg:      #f4f7f9;
+  --border:        #d1d5db;
+  --red:           #c62828;
+  --light-red:     #ffebee;
+  --dark-red-text: #7f0000;
+  --warning-gold:  #b26a00;
+  --warning-bg:    #fff8e1;
+  --sidebar-width: 320px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; color: #1a1a1a; }
+.skip-link { position: absolute; top: -40px; left: 0; background: var(--dark-green); color: #fff; padding: 8px 16px; z-index: 99999; font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none; }
+.skip-link:focus { top: 0; outline: 3px solid var(--accent-green); outline-offset: 2px; }
+*:focus-visible { outline: 3px solid var(--accent-green); outline-offset: 2px; }
+#landing-page { background: #fff; display: flex; flex-direction: column; }
+#landing-page.hidden { display: none !important; }
+.hero-section { display: flex; min-height: 380px; }
+.hero-left { background: var(--dark-green); color: #fff; width: 50%; padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+.hero-right { width: 50%; background: url('https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?q=80&w=2070&auto=format&fit=crop') center/cover; min-height: 200px; }
+.hero-left h1 { font-size: 36px; line-height: 1.15; margin: 0 0 10px 0; }
+.hero-left p  { font-size: 13.5px; color: #f0f7f2; margin: 0 0 28px 0; }
+.start-btn { background: #fff; color: var(--dark-green); border: none; padding: 11px 28px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; text-transform: uppercase; width: fit-content; }
+.start-btn:hover { background: var(--light-green); }
+.landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+.landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #404040; margin-top: -20px; margin-bottom: 30px; }
+.author-block { text-align: center; margin-bottom: 24px; }
+.author-block p { font-size: 15px; line-height: 1.5; color: #222; margin: 2px 0; }
+.author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #222; }
+.toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.toc-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--border); font-size: 14px; color: #2b2b2b; background: #fff; cursor: default; user-select: none; }
+.toc-item:last-child { border-bottom: none; }
+.toc-item.unlocked { cursor: pointer; color: #111; font-weight: 500; }
+.toc-item.unlocked:hover { background: var(--light-green); }
+.toc-item-left { display: flex; align-items: center; gap: 12px; }
+.toc-icon { font-size: 16px; width: 20px; text-align: center; }
+.toc-radio { width: 18px; height: 18px; border: 2px solid #767676; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.toc-radio.done { background: var(--accent-green); border-color: var(--accent-green); }
+.toc-radio.done::after { content: '✓'; color: #fff; font-size: 10px; font-weight: bold; }
+.toc-radio.current { border-color: var(--accent-green); }
+.locked-tooltip { position: relative; display: inline-block; }
+.locked-badge { background: #111; color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 4px; white-space: nowrap; display: none; position: absolute; right: 30px; top: -30px; z-index: 10; }
+.locked-badge::after { content: ''; position: absolute; bottom: -5px; right: 10px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #111; }
+.toc-item:not(.unlocked):hover .locked-badge { display: block; }
+.dashboard { display: flex; width: 100%; }
+aside { width: var(--sidebar-width); background: #fafafa; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.3s ease, min-width 0.3s ease; overflow: hidden; }
+aside.collapsed { width: 0; min-width: 0; }
+main { flex-grow: 1; background: #fff; min-width: 0; }
+.editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed var(--border); }
+.editable-block::before { content: attr(data-page-label); display: block; background: var(--dark-green); color: #fff; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content; }
+body.student-mode, body.student-mode html { overflow: hidden; height: 100%; }
+body.student-mode #landing-page { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+body.student-mode .dashboard { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+body.student-mode aside { overflow: hidden; height: 100vh; }
+body.student-mode aside.collapsed { overflow: hidden; }
+body.student-mode .nav-list { overflow-y: auto; flex: 1; }
+body.student-mode main { overflow-y: auto; height: 100vh; }
+body.student-mode .editable-block { display: none; border-bottom: none; }
+body.student-mode .editable-block.active { display: block; }
+body.student-mode .editable-block::before { display: none; }
+.nav-header { background: var(--dark-green); color: #fff; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; }
+.nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; }
+.progress-area { background: var(--dark-green); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.15); flex-shrink: 0; white-space: nowrap; }
+.pb-track { height: 4px; background: rgba(255,255,255,0.20); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+.pb-fill { height: 100%; background: #fff; width: 0%; transition: width 0.3s ease; border-radius: 2px; }
+.pb-text { color: #fff; font-size: 11px; font-weight: bold; }
+.nav-list { list-style: none; padding: 0; margin: 0; }
+.nav-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #e5e7eb; cursor: pointer; color: #222; font-size: 13px; white-space: nowrap; }
+.nav-item.active { background: #fff; font-weight: bold; border-left: 5px solid var(--dark-green); color: var(--dark-green); }
+.nav-item.locked-nav { color: #556058; cursor: not-allowed; }
+.circle { width: 18px; height: 18px; border: 2px solid #767676; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.circle.done { background: var(--accent-green); border-color: var(--accent-green); color: #fff; font-size: 10px; }
+.circle.done::after { content: '✓'; }
+.circle.current { border-color: var(--accent-green); border-right-color: transparent; }
+.top-nav-bar { padding: 10px 16px; margin-top: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #fff; position: sticky; top: 0; z-index: 100; }
+.sidebar-toggle-btn { background: none; border: 1px solid #767676; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: #222; flex-shrink: 0; transition: background 0.15s, border-color 0.15s; }
+.sidebar-toggle-btn:hover { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); }
+.nav-btn { background: none; border: 1px solid #767676; border-radius: 6px; height: 36px; padding: 0 14px; cursor: pointer; font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 6px; color: #222; flex-shrink: 0; transition: background 0.15s, border-color 0.15s, color 0.15s; white-space: nowrap; }
+.nav-btn:hover:not(:disabled) { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); }
+.nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+.nav-btn .arrow { font-size: 16px; line-height: 1; }
+.top-nav-center { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.top-nav-label { font-size: 11px; color: #454545; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 600; }
+.top-nav-page-title { font-size: 14px; font-weight: bold; color: #111; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+.green-divider { height: 4px; width: 70px; background: var(--dark-green); margin: 20px 0 28px 0; border-radius: 2px; }
+.info-box { background: var(--light-green); border-left: 4px solid var(--dark-green); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+.info-box h3 { margin: 0 0 8px 0; color: var(--dark-green); font-size: 15px; }
+.info-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #222; }
+.warning-box { background: var(--warning-bg); border-left: 4px solid var(--warning-gold); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+.warning-box h3 { margin: 0 0 8px 0; color: #804c00; font-size: 15px; }
+.warning-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #222; }
+.quote-block { border-left: 4px solid var(--dark-green); padding: 14px 22px; margin: 22px 0; background: #fafafa; font-style: italic; color: #222; font-size: 15px; }
+.quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #454545; }
+.types-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+.type-card { border-radius: 14px; padding: 24px 20px; color: #fff; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.1); }
+.type-card.income   { background: #114263; }
+.type-card.payroll  { background: #133821; }
+.type-card.sales    { background: #5c320d; }
+.type-card.property { background: #3d1c4a; }
+.type-card.capital  { background: #7a221a; }
+.type-card.excise   { background: #072a52; }
+.type-card h3 { margin: 0; font-size: 17px; color: #fff; }
+.type-card p  { margin: 0; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.95); }
+.type-icon { font-size: 28px; }
+.risk-badge { display: inline-block; background: #fff; color: #111; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 3px 9px; border-radius: 20px; width: fit-content; }
+.scenario-box { background: var(--light-bg); padding: 25px; border-radius: 8px; margin: 24px 0; border: 1px solid var(--border); }
+.scenario-flex { display: flex; gap: 25px; align-items: flex-start; }
+.scenario-img { width: 160px; height: 160px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+.summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+.summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; background: #fff; }
+.summary-card h3 { margin: 0 0 8px 0; color: var(--dark-green); font-size: 14px; }
+.summary-card p  { margin: 0; font-size: 13px; color: #222; line-height: 1.55; }
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0; }
+.col-box { border: 1px solid var(--border); border-radius: 10px; padding: 20px; background: #fff; }
+.col-box h3 { margin: 0 0 10px 0; color: var(--dark-green); font-size: 15px; }
+.col-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: #222; line-height: 1.8; }
+.split-view { display: flex; gap: 40px; align-items: flex-start; }
+.text-side { flex: 1; min-width: 0; }
+.img-side { flex: 1; min-width: 0; }
+.img-side img { width: 100%; height: 420px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; }
+.page-banner { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+.styled-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+.styled-table th { background: var(--dark-green); color: #fff; padding: 11px 14px; text-align: left; }
+.styled-table td { padding: 10px 14px; border-bottom: 1px solid #e5e7eb; color: #222; vertical-align: top; }
+.styled-table tr:nth-child(even) td { background: #f9f9f9; }
+.styled-table .hl td { background: #c8e6c9 !important; font-weight: bold; color: #0f3319; }
+.tips-list { list-style: none; padding: 0; margin: 20px 0; }
+.tips-list li { display: flex; align-items: flex-start; gap: 16px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: #fafafa; }
+.tip-num { background: var(--dark-green); color: #fff; font-size: 13px; font-weight: bold; min-width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.tip-text strong { display: block; font-size: 14px; color: #111; margin-bottom: 4px; }
+.tip-text span { font-size: 13px; color: #222; line-height: 1.6; }
+.bracket-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.bracket-bar .rate-label { font-size: 13px; font-weight: bold; color: #fff; min-width: 42px; text-align: center; padding: 5px 0; border-radius: 4px; }
+.bracket-bar .range-bar { flex: 1; height: 32px; display: flex; align-items: center; padding-left: 12px; border-radius: 4px; font-size: 12px; color: #1a1a1a; font-weight: 500; }
+.tax-system-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.tax-system-label { font-size: 13px; font-weight: bold; color: #222; width: 130px; flex-shrink: 0; }
+.tax-system-bar-wrap { flex: 1; height: 36px; background: #e5e7eb; border-radius: 4px; position: relative; overflow: hidden; }
+.tax-system-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 10px; font-size: 12px; color: #fff; font-weight: bold; }
+.tax-system-note { font-size: 12px; color: #454545; width: 180px; line-height: 1.4; }
+.flashcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+.flashcard { width: 100%; min-width: 0; height: 155px; perspective: 1000px; cursor: pointer; }
+.flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+.flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+.card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 10px; box-sizing: border-box; flex-direction: column; pointer-events: none; }
+.card-front { background: var(--dark-green); color: #fff; font-size: 16px; font-weight: bold; }
+.card-back  { background: var(--light-green); color: var(--dark-green); transform: rotateY(180deg); border: 2px solid var(--dark-green); font-size: 12px; line-height: 1.55; }
+.card-hint  { font-size: 10px; color: #cae6cd; margin-top: 6px; font-weight: bold; }
+.quiz-container { background: #fdfdfd; border: 1px solid var(--border); padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+.quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #111; }
+.quiz-option { display: block; width: 100%; padding: 13px 16px; border: 1px solid #767676; margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background 0.2s; font-size: 14px; text-align: left; background: #fff; color: #222; }
+.quiz-option:hover { background: #f3f4f6; }
+.quiz-option.correct { background: #c8e6c9 !important; border-color: var(--accent-green); color: #0f3319; font-weight: 600; }
+.quiz-option.wrong   { background: var(--light-red) !important; border-color: var(--red); color: var(--dark-red-text); font-weight: 600; }
+.quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct-fb { background: #c8e6c9; color: #0f3319; border-left: 4px solid var(--accent-green); }
+.quiz-feedback.wrong-fb   { background: var(--light-red); color: var(--dark-red-text); border-left: 4px solid var(--red); }
+.dragdrop-activity { background: #fafafa; border: 1px solid var(--border); border-radius: 10px; padding: 28px; margin: 24px 0; }
+.dragdrop-activity > h3 { margin: 0 0 6px 0; color: var(--dark-green); font-size: 16px; }
+.dragdrop-activity p.instructions { font-size: 13px; color: #454545; margin: 0 0 20px 0; }
+.dd-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+.dd-terms-pool { flex: 0 0 200px; }
+.dd-terms-pool h4 { font-size: 12px; text-transform: uppercase; color: #454545; margin: 0 0 10px 0; letter-spacing: 1px; font-weight: bold; }
+.dd-term { background: var(--dark-green); color: #fff; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none; transition: opacity 0.2s; }
+.dd-term.dragging { opacity: 0.4; }
+.dd-term.used { opacity: 0.25; cursor: default; }
+.dd-definitions { flex: 1; min-width: 280px; }
+.dd-definitions h4 { font-size: 12px; text-transform: uppercase; color: #454545; margin: 0 0 10px 0; letter-spacing: 1px; font-weight: bold; }
+.dd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.dd-drop { min-height: 38px; min-width: 140px; border: 2px dashed #767676; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; color: #222; background: #fff; display: flex; align-items: center; transition: border-color 0.2s, background 0.2s; }
+.dd-drop.over    { border-color: var(--dark-green); background: var(--light-green); }
+.dd-drop.correct { border-color: var(--accent-green); background: #c8e6c9; color: #0f3319; }
+.dd-drop.wrong   { border-color: var(--red); background: var(--light-red); color: var(--dark-red-text); }
+.dd-def-text { font-size: 13px; color: #222; flex: 1; line-height: 1.45; }
+.dd-check-btn { background: var(--dark-green); color: #fff; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; }
+.dd-reset-btn { background: #fff; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; }
+.dd-feedback { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+.citations-list { list-style: none; padding: 0; margin: 0; }
+.citations-list li { padding: 14px 0; border-bottom: 1px solid #e5e7eb; font-size: 14px; line-height: 1.6; color: #222; }
+.citations-list li:last-child { border-bottom: none; }
+.citations-list a { color: var(--accent-green); text-decoration: none; word-break: break-all; font-weight: 500; }
+.citations-list a:hover { text-decoration: underline; }
+.cite-label { display: inline-block; background: var(--dark-green); color: #fff; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.5px; }
+.bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px; }
+.btn-back { background: #fff; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 12px 32px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: background 0.15s; }
+.btn-back:hover:not(:disabled) { background: var(--light-green); }
+.btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+.btn-continue { background: var(--dark-green); color: #fff; border: none; padding: 12px 45px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.btn-continue:hover { background: var(--accent-green); }
+  </style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>Understanding Personal Taxes: What You Owe and Why</h1>
+<p>Taxes are certain — but confusion about them doesn't have to be.</p>
+<button class="start-btn" aria-label="Start the course" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Tax documents and calculator"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Federal Reserve Education resources,</p>
+<p>the IRS, and the Tax Foundation by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p class="module-desc">The module takes approximately 35 minutes to complete.</p>
+<p class="module-desc">In this module, you will explore how the U.S. tax system works — including the types of taxes Americans pay, how progressive income taxation operates through brackets, how to calculate your actual tax bill using 2026 rates, the key deductions and credits that reduce what you owe, and how to handle your refund wisely.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- DASHBOARD -->
+<div class="dashboard" role="application" aria-label="Course dashboard">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>Understanding Personal Taxes: What You Owe and Why</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar" aria-label="Module navigation bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" title="Show/hide lesson navigation" onclick="toggleSidebar()">☰</button> <button class="nav-btn" id="top-back-btn" aria-label="Go to previous lesson" disabled="disabled" onclick="goBack()"><span class="arrow">←</span> Back</button>
+<div class="top-nav-center"><span class="top-nav-label" id="top-nav-counter">Page 1 of 12</span> <span class="top-nav-page-title" id="top-nav-title">Introduction</span></div>
+<button class="nav-btn" id="top-forward-btn" aria-label="Go to next lesson" disabled="disabled" onclick="goForward()">Next <span class="arrow">→</span></button></div>
+<!-- PAGE 0: INTRODUCTION -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>Introduction: Taxes Are Certain</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<div class="quote-block">"In this world nothing can be said to be certain, except death and taxes." <cite>— Benjamin Franklin</cite></div>
+<div class="split-view">
+<div class="text-side">
+<p>Taxes fund the schools, roads, military, courts, and social safety nets that shape daily American life. The federal individual income tax alone represents nearly half of all federal government revenue. Yet most people file their taxes every year without fully understanding how the system works — or how to make it work for them.</p>
+<p>Understanding your taxes isn't just an obligation — it's a financial skill that pays off. Knowing how tax brackets work, what deductions and credits you qualify for, and how to avoid common filing mistakes can save you real money every year.</p>
+<div class="info-box">
+<h2>A Brief History</h2>
+<p>The federal government first introduced an income tax during the Civil War, beginning in 1861 and expanding in 1862 to help fund the war effort and create the Commissioner of Internal Revenue. It was eliminated in 1872, then revived permanently after the <strong>16th Amendment to the Constitution</strong> was ratified in 1913. That amendment gave Congress explicit authority to tax income — and the federal income tax has been a part of American life ever since.</p>
+</div>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&amp;w=1200" alt="Person reviewing tax documents" loading="lazy"></div>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 28px;">Learning Objectives</h2>
+<ul style="line-height: 2; color: #333; font-size: 14px;">
+<li>Describe the types of taxes Americans pay — on what they earn, buy, and own.</li>
+<li>Distinguish between progressive, regressive, and proportional tax systems.</li>
+<li>Explain how the marginal tax bracket system works and calculate a tax bill step by step.</li>
+<li>Apply the 2026 federal income tax brackets to real income examples.</li>
+<li>Define key terms: gross income, adjusted gross income, taxable income, deductions, and credits.</li>
+<li>Compare the standard deduction versus itemized deductions.</li>
+<li>Explain the difference between deductions, credits, and refunds — and how to handle a refund wisely.</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" disabled="disabled" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(0)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 1: TYPES OF TAXES -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — TYPES OF TAXES" role="region" aria-label="Types of Taxes">
+<h1>What Do Americans Pay Taxes On?</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&amp;w=1200" alt="Government building representing tax authority" class="page-banner" loading="lazy">
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Americans pay taxes in three broad categories: on what they earn, on what they buy, and on what they own. Each type of tax serves different purposes and affects different people in different ways.</p>
+<div class="types-grid" role="list">
+<div class="type-card income" role="listitem">
+<div class="type-icon" aria-hidden="true">💼</div>
+<div class="risk-badge">WHAT YOU EARN</div>
+<h2>Individual Income Tax</h2>
+<p>Levied by the federal government (and most states) on wages, salaries, tips, freelance income, investment income, and other earnings. Individual income taxes make up roughly half of all federal revenue. Filed annually using IRS Form 1040.</p>
+</div>
+<div class="type-card payroll" role="listitem">
+<div class="type-icon" aria-hidden="true">🏥</div>
+<div class="risk-badge">WHAT YOU EARN</div>
+<h2>Payroll Taxes (FICA)</h2>
+<p>Automatically withheld from every paycheck to fund Social Security (6.2%) and Medicare (1.45%). Your employer matches these amounts. Self-employed individuals pay both the employee and employer share — called the self-employment tax.</p>
+</div>
+<div class="type-card sales" role="listitem">
+<div class="type-icon" aria-hidden="true">🛒</div>
+<div class="risk-badge">WHAT YOU BUY</div>
+<h2>Sales Tax</h2>
+<p>Collected at the point of purchase — a percentage added to the price of goods and services. Set by state and local governments; rates vary widely. Some states exempt groceries or prescription drugs. No federal sales tax exists in the U.S.</p>
+</div>
+<div class="type-card property" role="listitem">
+<div class="type-icon" aria-hidden="true">🏠</div>
+<div class="risk-badge">WHAT YOU OWN</div>
+<h2>Property Tax</h2>
+<p>Assessed on real estate (homes, land, commercial buildings) by local governments. Rates depend on the assessed value of the property and local tax rates. A primary source of funding for public schools and local services.</p>
+</div>
+<div class="type-card capital" role="listitem">
+<div class="type-icon" aria-hidden="true">📈</div>
+<div class="risk-badge">WHAT YOU EARN</div>
+<h2>Capital Gains Tax</h2>
+<p>Applied to profit from the sale of an asset (stocks, real estate, collectibles). Short-term gains (assets held less than one year) are taxed as ordinary income. Long-term gains (held more than one year) are taxed at preferential rates of 0%, 15%, or 20%.</p>
+</div>
+<div class="type-card excise" role="listitem">
+<div class="type-icon" aria-hidden="true">⛽</div>
+<div class="risk-badge">WHAT YOU BUY</div>
+<h2>Excise Tax</h2>
+<p>Applied to specific goods — gasoline, tobacco, alcohol, firearms. Often "hidden" in the price of a product rather than listed separately. These "sin taxes" both generate revenue and discourage consumption of products with social costs.</p>
+</div>
+</div>
+<div class="info-box">
+<h3>💡 Individual Income Tax: The Foundation of Federal Revenue</h3>
+<p>Individual income taxes make up about half of all revenue the U.S. government collects, and payroll taxes (Social Security and Medicare) contribute roughly another third. Together, these two taxes — both tied to earnings — represent more than 80% of what funds the federal government. These shares shift somewhat from year to year, but the overall pattern has held steady for decades. Understanding them is essential for every working American.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(1)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 2: TAX SYSTEMS -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — THREE TAX SYSTEMS" role="region" aria-label="Three Tax Systems">
+<h1>Three Ways to Structure a Tax System</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Not all taxes are structured the same way. The way a tax is designed determines who bears the greatest burden relative to their income. There are three fundamental tax structures: <strong>progressive</strong>, <strong>regressive</strong>, and <strong>proportional</strong>.</p>
+<h2 style="color: var(--dark-green); margin-top: 24px;">The Three Systems Compared</h2>
+<div style="margin: 24px 0;">
+<div class="tax-system-row">
+<div class="tax-system-label">📈 Progressive</div>
+<div class="tax-system-bar-wrap">
+<div class="tax-system-bar" style="width: 85%; background: linear-gradient(to right, #1d6d3f, #1d4d2f);">Higher income → Higher rate</div>
+</div>
+<div class="tax-system-note">Federal income tax — those who earn more pay a higher percentage</div>
+</div>
+<div class="tax-system-row">
+<div class="tax-system-label">📉 Regressive</div>
+<div class="tax-system-bar-wrap">
+<div class="tax-system-bar" style="width: 70%; background: linear-gradient(to right, #c62828, #922b21);">Lower income → Higher burden</div>
+</div>
+<div class="tax-system-note">Sales tax — takes a larger share of a low earner's income</div>
+</div>
+<div class="tax-system-row">
+<div class="tax-system-label">➡️ Proportional</div>
+<div class="tax-system-bar-wrap">
+<div class="tax-system-bar" style="width: 75%; background: linear-gradient(to right, #1a5276, #0d3b6e);">Same rate for all incomes</div>
+</div>
+<div class="tax-system-note">Flat tax — everyone pays the same percentage</div>
+</div>
+</div>
+<div class="two-col">
+<div class="col-box" style="border-color: var(--dark-green);">
+<h3>📈 Progressive Tax (Federal Income Tax)</h3>
+<ul>
+<li>Rate increases as income increases</li>
+<li>Based on the <strong>ability-to-pay principle</strong></li>
+<li>Lower-income earners pay a smaller share of income</li>
+<li>Higher-income earners pay a larger percentage</li>
+<li>Uses tax brackets to apply different rates to different income ranges</li>
+<li>Example: U.S. federal individual income tax</li>
+</ul>
+</div>
+<div class="col-box" style="border-color: #c62828;">
+<h3>📉 Regressive Tax (Sales Tax)</h3>
+<ul>
+<li>Lower-income households pay a <em>higher share</em> of their income</li>
+<li>A flat dollar amount or percentage hits lower earners harder</li>
+<li>Example: A 7% sales tax takes a bigger slice of a $25,000 salary than a $250,000 salary</li>
+<li>Payroll taxes can also be regressive since they cap at a certain income level for Social Security</li>
+</ul>
+</div>
+</div>
+<div class="info-box">
+<h3>Why Does the Structure Matter?</h3>
+<p>The structure of a tax determines <em>who bears the burden</em>. A progressive income tax is designed so the wealthy contribute proportionally more. A regressive sales tax, by contrast, takes a larger share from those who must spend nearly all of their income on necessities. Understanding these structures helps you think critically about tax policy debates you will hear throughout your life.</p>
+</div>
+<p><strong>Click each card to review key tax system concepts:</strong></p>
+<div class="flashcard-grid" role="list" aria-label="Tax system key term flashcards">
+<div class="flashcard" role="button" data-flip-card="true" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Progressive Tax<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">A tax where the rate increases as income increases. Based on the ability-to-pay principle. The U.S. federal income tax is a progressive tax with seven brackets ranging from 10% to 37%.</div>
+</div>
+</div>
+<div class="flashcard" role="button" data-flip-card="true" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Regressive Tax<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">A tax that takes a larger percentage of income from lower-income earners. Sales taxes are regressive because everyone pays the same rate, but it represents a greater share of a smaller budget.</div>
+</div>
+</div>
+<div class="flashcard" role="button" data-flip-card="true" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Proportional Tax<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">A flat tax where everyone pays the same percentage of their income regardless of how much they earn. Sometimes called a flat tax — proposed but not currently used for federal income tax in the U.S.</div>
+</div>
+</div>
+<div class="flashcard" role="button" data-flip-card="true" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Ability-to-Pay Principle<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">The principle that those who earn more should contribute more in taxes. It is the philosophical foundation of the progressive income tax system in the United States.</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(2)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 3: HOW INCOME IS TAXED -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — FROM GROSS INCOME TO TAXABLE INCOME" role="region" aria-label="From Gross Income to Taxable Income">
+<h1>From Gross Income to Taxable Income: The Key Steps</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">You don't pay taxes on everything you earn. The tax system allows you to subtract certain amounts before calculating what you owe. Understanding each step is essential — it's how you legally minimize your tax bill.</p>
+<ul class="tips-list">
+<li>
+<div class="tip-num">1</div>
+<div class="tip-text"><strong>Gross Income</strong><span>All income you receive — wages, salaries, tips, freelance earnings, investment income, rental income, and more. This is your starting point before any deductions.</span></div>
+</li>
+<li>
+<div class="tip-num">2</div>
+<div class="tip-text"><strong>Adjusted Gross Income (AGI)</strong><span>Gross income minus certain "above-the-line" deductions — such as student loan interest, contributions to a traditional IRA, or self-employment taxes. AGI is a crucial number because many tax benefits phase out as your AGI rises.</span></div>
+</li>
+<li>
+<div class="tip-num">3</div>
+<div class="tip-text"><strong>Taxable Income</strong><span>AGI minus either the standard deduction or itemized deductions. This is the amount on which your actual tax is calculated. Taxable income is almost always lower than your gross income — sometimes significantly so.</span></div>
+</li>
+<li>
+<div class="tip-num">4</div>
+<div class="tip-text"><strong>Tax Liability (Tax Owed)</strong><span>Calculated by applying the tax bracket rates to your taxable income. This is your gross tax bill before subtracting any tax credits.</span></div>
+</li>
+<li>
+<div class="tip-num">5</div>
+<div class="tip-text"><strong>After Credits: Final Tax Due or Refund</strong><span>Subtract eligible tax credits from your tax liability. If more tax was withheld from your paycheck than you owe, you get a refund. If not enough was withheld, you pay the difference.</span></div>
+</li>
+</ul>
+<div class="info-box">
+<h3>📌 Standard Deduction vs. Itemized Deductions</h3>
+<p>When reducing your AGI to reach taxable income, you choose <em>whichever is larger</em>:<br><br><strong>Standard Deduction (2026):</strong> A flat amount the IRS lets you subtract without itemizing:<br>• Single filers: <strong>$16,100</strong><br>• Married filing jointly: <strong>$32,200</strong><br>• Head of household: <strong>$24,150</strong><br><br><strong>Itemized Deductions:</strong> You add up actual qualifying expenses — mortgage interest, charitable contributions (up to 60% of AGI), and state/local taxes (capped at $10,000). If your total itemized deductions exceed the standard deduction, itemizing saves more money. Most taxpayers take the standard deduction.</p>
+</div>
+<div class="dragdrop-activity" id="dd1" role="region" aria-label="Practice: Order the income tax steps">
+<h3>🖱️ Practice Activity: Match the Tax Term to Its Definition</h3>
+<p class="instructions">Drag each term to the correct definition on the right.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool">
+<h4>Terms</h4>
+<div class="dd-term" draggable="true" data-term="Gross Income">Gross Income</div>
+<div class="dd-term" draggable="true" data-term="AGI">AGI</div>
+<div class="dd-term" draggable="true" data-term="Taxable Income">Taxable Income</div>
+<div class="dd-term" draggable="true" data-term="Tax Credit">Tax Credit</div>
+</div>
+<div class="dd-definitions">
+<h4>Definitions</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Gross Income">Drop here</div>
+<div class="dd-def-text">Total income from all sources before any deductions are subtracted — wages, tips, freelance pay, and investment income.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="AGI">Drop here</div>
+<div class="dd-def-text">Gross income minus specific "above-the-line" deductions like student loan interest and IRA contributions.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Taxable Income">Drop here</div>
+<div class="dd-def-text">The amount your tax rate is actually applied to — AGI minus the standard deduction or itemized deductions.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Tax Credit">Drop here</div>
+<div class="dd-def-text">A dollar-for-dollar reduction in the amount of tax you owe — more powerful than a deduction because it directly cuts your bill.</div>
+</div>
+<button class="dd-check-btn" aria-label="Check answers" onclick="ddCheck('dd1')">Check Answers</button> <button class="dd-reset-btn" aria-label="Reset activity" onclick="ddReset('dd1')">Reset</button>
+<div class="dd-feedback" id="dd1-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(3)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 4: 2026 BRACKETS -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — 2026 TAX BRACKETS" role="region" aria-label="2026 Federal Tax Brackets">
+<h1>The 2026 Federal Income Tax Brackets</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">The federal income tax uses <strong>seven brackets</strong> with rates from 10% to 37%. The critical point: <em>you are never taxed at your highest rate on all of your income</em>. Only the income that falls within each bracket is taxed at that bracket's rate. This is the marginal tax system.</p>
+<h2 style="color: var(--dark-green);">2026 Tax Brackets — Single Filers</h2>
+<div style="margin: 16px 0 28px 0;">
+<div class="bracket-bar">
+<div class="rate-label" style="background: #1a5276;">10%</div>
+<div class="range-bar" style="background: #e8f0f8;">$0 – $12,400</div>
+</div>
+<div class="bracket-bar">
+<div class="rate-label" style="background: #1d4d2f;">12%</div>
+<div class="range-bar" style="background: #e8f5e9;">$12,401 – $50,400</div>
+</div>
+<div class="bracket-bar">
+<div class="rate-label" style="background: #784212;">22%</div>
+<div class="range-bar" style="background: #fef9e7;">$50,401 – $105,700</div>
+</div>
+<div class="bracket-bar">
+<div class="rate-label" style="background: #4a235a;">24%</div>
+<div class="range-bar" style="background: #f5eef8;">$105,701 – $201,775</div>
+</div>
+<div class="bracket-bar">
+<div class="rate-label" style="background: #922b21;">32%</div>
+<div class="range-bar" style="background: #fdedec;">$201,776 – $256,225</div>
+</div>
+<div class="bracket-bar">
+<div class="rate-label" style="background: #6e2f1a;">35%</div>
+<div class="range-bar" style="background: #fce8e8;">$256,226 – $640,600</div>
+</div>
+<div class="bracket-bar">
+<div class="rate-label" style="background: #1c1c1c;">37%</div>
+<div class="range-bar" style="background: #f2f2f2;">$640,601 and above</div>
+</div>
+</div>
+<table class="styled-table">
+<thead>
+<tr>
+<th scope="col">Rate</th>
+<th scope="col">Single Filers</th>
+<th scope="col">Married Filing Jointly</th>
+<th scope="col">Head of Household</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>10%</strong></td>
+<td>$0 – $12,400</td>
+<td>$0 – $24,800</td>
+<td>$0 – $17,700</td>
+</tr>
+<tr>
+<td><strong>12%</strong></td>
+<td>$12,401 – $50,400</td>
+<td>$24,801 – $100,800</td>
+<td>$17,701 – $67,450</td>
+</tr>
+<tr>
+<td><strong>22%</strong></td>
+<td>$50,401 – $105,700</td>
+<td>$100,801 – $211,400</td>
+<td>$67,451 – $105,700</td>
+</tr>
+<tr>
+<td><strong>24%</strong></td>
+<td>$105,701 – $201,775</td>
+<td>$211,401 – $403,550</td>
+<td>$105,701 – $201,775</td>
+</tr>
+<tr>
+<td><strong>32%</strong></td>
+<td>$201,776 – $256,225</td>
+<td>$403,551 – $512,450</td>
+<td>$201,776 – $256,200</td>
+</tr>
+<tr>
+<td><strong>35%</strong></td>
+<td>$256,226 – $640,600</td>
+<td>$512,451 – $768,700</td>
+<td>$256,201 – $640,600</td>
+</tr>
+<tr>
+<td><strong>37%</strong></td>
+<td>$640,601+</td>
+<td>$768,701+</td>
+<td>$640,601+</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size: 12px; color: #555; margin-top: -6px;">Source: Internal Revenue Service, Rev. Proc. 2025-32; Tax Foundation, <em>2026 Tax Brackets</em>.</p>
+<div class="info-box">
+<h3>📌 2026 Standard Deductions (IRS — Revenue Procedure 2025-32)</h3>
+<p><strong>Single / Married Filing Separately:</strong> $16,100<br><strong>Married Filing Jointly:</strong> $32,200<br><strong>Head of Household:</strong> $24,150<br><br>These amounts are subtracted from your AGI to reach taxable income <em>before</em> the brackets are applied. The standard deduction increased significantly after the 2017 Tax Cuts and Jobs Act and is adjusted annually for inflation.</p>
+</div>
+<div class="warning-box">
+<h3>⚠️ Common Misconception: "A Raise Put Me in a Higher Bracket!"</h3>
+<p>Moving into a higher bracket does NOT mean all your income is taxed at the higher rate. <em>Only the portion of income that falls within the higher bracket</em> is taxed at that rate. If you are a single filer and your taxable income goes from $49,000 to $52,000, only the $1,600 above $50,400 is taxed at 22% — not your entire income. You always keep more money from a raise.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(4)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 5: CALCULATING YOUR TAX -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — CALCULATING YOUR TAX BILL" role="region" aria-label="Calculating Your Tax Bill">
+<h1>Calculating Your Tax Bill: Step by Step</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Let's walk through a real example. The marginal bracket system means you apply each rate only to the income in that bracket — like filling a series of buckets before moving to the next.</p>
+<div class="scenario-box">
+<h3 style="margin: 0 0 14px 0; color: var(--dark-green);">📋 Example: Maya — Single Filer, 2026</h3>
+<p style="font-size: 14px; line-height: 1.7; color: #333;"><strong>Gross Income:</strong> $72,000 (salary)<br><strong>Above-the-Line Deductions:</strong> $2,500 (student loan interest)<br><strong>Adjusted Gross Income (AGI):</strong> $69,500<br><strong>Standard Deduction (single, 2026):</strong> $16,100<br><strong>Taxable Income:</strong> $69,500 − $16,100 = <strong>$53,400</strong></p>
+<hr style="margin: 16px 0; border-color: #ddd;">
+<p style="font-size: 14px; line-height: 1.7; color: #333;"><strong>Applying the Brackets to $53,400 of Taxable Income:</strong></p>
+<table class="styled-table" style="margin: 8px 0;">
+<thead>
+<tr>
+<th>Bracket</th>
+<th>Income in This Bracket</th>
+<th>Rate</th>
+<th>Tax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hl">
+<td>1st Bracket (10%)</td>
+<td>$12,400</td>
+<td>10%</td>
+<td>$1,240.00</td>
+</tr>
+<tr>
+<td>2nd Bracket (12%)</td>
+<td>$50,400 − $12,400 = $38,000</td>
+<td>12%</td>
+<td>$4,560.00</td>
+</tr>
+<tr class="hl">
+<td>3rd Bracket (22%)</td>
+<td>$53,400 − $50,400 = $3,000</td>
+<td>22%</td>
+<td>$660.00</td>
+</tr>
+<tr style="font-weight: bold; background: #e8f5e9;">
+<td colspan="3"><strong>Total Tax Liability</strong></td>
+<td><strong>$6,460.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><strong>Marginal Rate:</strong> 22% (the highest bracket Maya's income reaches)<br><strong>Effective Tax Rate:</strong> $6,460 ÷ $72,000 ≈ <strong>9.0%</strong> (her actual average rate on gross income)</p>
+</div>
+<!-- NEW CASE STUDY 2: Tax Credits -->
+<div class="scenario-box">
+<h3 style="margin: 0 0 14px 0; color: var(--dark-green);">📋 Example: Destiny — Single Parent with Tax Credits, 2026</h3>
+<p style="font-size: 14px; line-height: 1.7; color: #333;"><strong>Filing Status:</strong> Head of Household<br><strong>Gross Income:</strong> $48,000 (full-time retail manager)<br><strong>Above-the-Line Deductions:</strong> $0<br><strong>AGI:</strong> $48,000<br><strong>Standard Deduction (head of household, 2026):</strong> $24,150<br><strong>Taxable Income:</strong> $48,000 − $24,150 = <strong>$23,850</strong></p>
+<hr style="margin: 16px 0; border-color: #ddd;">
+<p style="font-size: 14px; line-height: 1.7; color: #333;"><strong>Applying the Brackets to $23,850 of Taxable Income:</strong></p>
+<table class="styled-table" style="margin: 8px 0;">
+<thead>
+<tr>
+<th>Bracket</th>
+<th>Income in This Bracket</th>
+<th>Rate</th>
+<th>Tax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hl">
+<td>1st Bracket (10%)</td>
+<td>$17,700</td>
+<td>10%</td>
+<td>$1,770.00</td>
+</tr>
+<tr>
+<td>2nd Bracket (12%)</td>
+<td>$23,850 − $17,700 = $6,150</td>
+<td>12%</td>
+<td>$738.00</td>
+</tr>
+<tr style="font-weight: bold; background: #e8f5e9;">
+<td colspan="3"><strong>Tax Liability Before Credits</strong></td>
+<td><strong>$2,508.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="font-size: 14px; line-height: 1.7; color: #333; margin-top: 12px;"><strong>Applying Tax Credits:</strong></p>
+<table class="styled-table" style="margin: 8px 0;">
+<thead>
+<tr>
+<th>Credit</th>
+<th>Amount</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Child Tax Credit (1 qualifying child)</td>
+<td>$2,200</td>
+<td>Reduces tax dollar-for-dollar (up to $1,700 refundable)</td>
+</tr>
+<tr>
+<td>Earned Income Tax Credit (1 child, $48,000 income)</td>
+<td>~$580</td>
+<td>Refundable — but mostly phased out at this income level</td>
+</tr>
+<tr style="font-weight: bold; background: #e8f5e9;">
+<td colspan="2"><strong>Total Credits Applied</strong></td>
+<td><strong>$2,780</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><strong>Tax After Credits:</strong> The $2,200 Child Tax Credit first reduces Destiny's $2,508 tax bill to $308. Her ~$580 EITC (which is fully refundable) then more than covers that remaining $308, leaving $2,508 − $2,200 − $580 = <strong>−$272</strong> → Destiny receives a <strong>$272 refund</strong>.<br><strong>Key Takeaway:</strong> At $48,000, Destiny's income is high enough that the EITC has nearly phased out entirely — for a one-child filer in 2026, the EITC reaches $0 around $51,600. Her Child Tax Credit covers most of her tax bill, with the EITC's full refundability producing the small remaining refund. This shows why it's important to know where you fall on the EITC phase-out curve rather than assuming the maximum credit applies.</p>
+</div>
+<!-- NEW CASE STUDY 3: Side Hustle / Second Job -->
+<div class="scenario-box">
+<h3 style="margin: 0 0 14px 0; color: var(--dark-green);">📋 Example: DeShawn — Main Job + Side Hustle, 2026</h3>
+<p style="font-size: 14px; line-height: 1.7; color: #333;"><strong>Filing Status:</strong> Single<br><strong>W-2 Income (day job):</strong> $45,000<br><strong>Side Hustle Income (freelance video editing):</strong> $15,000<br><strong>Gross Income:</strong> $60,000<br><strong>Self-Employment Tax Deduction:</strong> $1,147.50 (half of 15.3% SE tax on $15,000, simplified)<br><strong>AGI:</strong> $60,000 − $1,147.50 = $58,852.50<br><strong>Standard Deduction (single, 2026):</strong> $16,100<br><strong>Taxable Income:</strong> $58,852.50 − $16,100 = <strong>$42,752.50</strong></p>
+<hr style="margin: 16px 0; border-color: #ddd;">
+<p style="font-size: 14px; line-height: 1.7; color: #333;"><strong>Applying the Brackets to $42,752.50 of Taxable Income:</strong></p>
+<table class="styled-table" style="margin: 8px 0;">
+<thead>
+<tr>
+<th>Bracket</th>
+<th>Income in This Bracket</th>
+<th>Rate</th>
+<th>Tax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hl">
+<td>1st Bracket (10%)</td>
+<td>$12,400</td>
+<td>10%</td>
+<td>$1,240.00</td>
+</tr>
+<tr>
+<td>2nd Bracket (12%)</td>
+<td>$42,752.50 − $12,400 = $30,352.50</td>
+<td>12%</td>
+<td>$3,642.30</td>
+</tr>
+<tr style="font-weight: bold; background: #e8f5e9;">
+<td colspan="3"><strong>Income Tax Liability</strong></td>
+<td><strong>$4,882.30</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="font-size: 14px; line-height: 1.7; color: #333; margin-top: 12px;"><strong>Self-Employment Tax (on $15,000 side income):</strong> $15,000 × 15.3% = <strong>$2,295.00</strong> (covers both Social Security and Medicare — no employer to split it; simplified here by applying the rate to the full $15,000 rather than the IRS's 92.35% net-earnings base)<br><strong>Total Federal Tax Obligation:</strong> $4,882.30 + $2,295.00 = <strong>$7,177.30</strong></p>
+<p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><strong>Marginal Rate:</strong> 12% (the highest bracket DeShawn's taxable income reaches)</p>
+<div class="warning-box" style="margin-top: 14px;">
+<h3>⚠️ Side Hustlers Must Pay Quarterly Estimated Taxes</h3>
+<p>DeShawn's employer withholds taxes on his $45,000 W-2 salary — but <em>no one withholds taxes on his freelance income</em>. If his net self-employment income exceeds $400, he is required to pay <strong>quarterly estimated taxes</strong> to the IRS (due in April, June, September, and January). Failing to do so can result in an underpayment penalty — even if he pays in full by April 15. He should also track business expenses (software subscriptions, equipment) as they may be deductible against his self-employment income.</p>
+</div>
+</div>
+<!-- NEW CASE STUDY 4: Married Filing Jointly -->
+<div class="scenario-box">
+<h3 style="margin: 0 0 14px 0; color: var(--dark-green);">📋 Example: Alex &amp; Sam — Married Filing Jointly, 2026</h3>
+<p style="font-size: 14px; line-height: 1.7; color: #333;"><strong>Filing Status:</strong> Married Filing Jointly<br><strong>Alex's W-2 Income:</strong> $68,000<br><strong>Sam's W-2 Income:</strong> $52,000<br><strong>Combined Gross Income:</strong> $120,000<br><strong>Above-the-Line Deductions:</strong> $3,500 (traditional IRA contribution)<br><strong>AGI:</strong> $116,500<br><strong>Standard Deduction (MFJ, 2026):</strong> $32,200<br><strong>Taxable Income:</strong> $116,500 − $32,200 = <strong>$84,300</strong></p>
+<hr style="margin: 16px 0; border-color: #ddd;">
+<p style="font-size: 14px; line-height: 1.7; color: #333;"><strong>Applying the Brackets to $84,300 of Taxable Income (MFJ brackets):</strong></p>
+<table class="styled-table" style="margin: 8px 0;">
+<thead>
+<tr>
+<th>Bracket</th>
+<th>Income in This Bracket</th>
+<th>Rate</th>
+<th>Tax</th>
+</tr>
+</thead>
+<tbody>
+<tr class="hl">
+<td>1st Bracket (10%)</td>
+<td>$24,800</td>
+<td>10%</td>
+<td>$2,480.00</td>
+</tr>
+<tr>
+<td>2nd Bracket (12%)</td>
+<td>$84,300 − $24,800 = $59,500</td>
+<td>12%</td>
+<td>$7,140.00</td>
+</tr>
+<tr style="font-weight: bold; background: #e8f5e9;">
+<td colspan="3"><strong>Total Tax Liability</strong></td>
+<td><strong>$9,620.00</strong></td>
+</tr>
+</tbody>
+</table>
+<p style="font-size: 13px; color: #555; margin: 10px 0 0 0;"><strong>Marginal Rate:</strong> 12%<br><strong>Effective Tax Rate:</strong> $9,620 ÷ $120,000 ≈ <strong>8.0%</strong><br><br><strong>Key Takeaway:</strong> By filing jointly, Alex and Sam benefit from the larger MFJ standard deduction ($32,200 vs. $16,100 each if single) and wider brackets — keeping their combined income taxed mostly at the 12% rate. Filing status is one of the most impactful decisions a couple can make at tax time.</p>
+<div class="info-box" style="margin-top: 14px;">
+<h3>📌 Filing Status Matters</h3>
+<p>Married couples may file jointly or separately. <strong>Married Filing Jointly (MFJ)</strong> usually results in a lower combined tax bill because the brackets and standard deduction are doubled. <strong>Married Filing Separately</strong> can occasionally be advantageous — for example, when one spouse has high medical expenses subject to the AGI threshold — but it disqualifies couples from certain credits like the EITC. Most couples benefit from filing jointly.</p>
+</div>
+</div>
+<div class="info-box">
+<h3>Marginal Rate vs. Effective Rate</h3>
+<p><strong>Marginal rate</strong> = the rate that applies to your last (highest) dollar of income. Maya's marginal rate is 22%.<br><br><strong>Effective rate</strong> = total tax divided by total gross income. Maya's effective rate is about 9.0% — much lower than 22%. This is because most of her income was taxed at 10% and 12%. Your effective rate is usually lower than your marginal rate because only part of your income is taxed at the highest bracket you reach.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(5)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 6: WITHHOLDING AND THE W-4 -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — WITHHOLDING &amp; THE W-4" role="region" aria-label="Withholding and the W-4">
+<h1>How Taxes Are Collected: Withholding and the W-4</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<img src="https://images.unsplash.com/photo-1568992687947-868a62a9f521?q=80&amp;w=1200" alt="Paycheck and tax forms" class="page-banner" loading="lazy">
+<p style="font-size: 15px; line-height: 1.8; color: #333;">The U.S. collects most income taxes on a <strong>pay-as-you-earn</strong> basis. Rather than waiting until April 15, employers withhold estimated income taxes from every paycheck and send the money directly to the IRS on your behalf. This system began with the <strong>Current Tax Payment Act of 1943</strong>.</p>
+<h2 style="color: var(--dark-green);">The W-4 Form</h2>
+<p style="font-size: 14px; line-height: 1.8; color: #333;">When you start a new job, you complete an <strong>IRS Form W-4 (Employee's Withholding Certificate)</strong>. The information you provide — filing status, dependents, additional income — helps your employer calculate how much federal income tax to withhold from each paycheck.</p>
+<div class="tips-list">
+<div class="tip-num">W-4</div>
+<div class="tip-text"><strong>Completed at the Start of Employment</strong><span>You fill out the W-4 when hired. Your answers tell your employer how much tax to withhold. Update it any time your situation changes — marriage, a new child, a second job, or a major income change.</span></div>
+<div class="tip-num">W-2</div>
+<div class="tip-text"><strong>Received by January 31 Each Year</strong><span>Your employer sends a W-2 Wage and Tax Statement by January 31 showing your total wages earned and total federal (and state) income tax withheld during the year. You use this to complete your tax return.</span></div>
+<div class="tip-num">1040</div>
+<div class="tip-text"><strong>Annual Tax Return — Filed by April 15</strong><span>IRS Form 1040 is the standard individual income tax return. You report all income, claim deductions and credits, and reconcile what you owe against what was withheld. If too much was withheld — you get a refund. If too little — you pay the difference.</span></div>
+</div>
+<div class="two-col">
+<div class="col-box" style="border-color: var(--dark-green);">
+<h3>✅ If Too Much Is Withheld</h3>
+<ul>
+<li>You receive a <strong>tax refund</strong> after filing</li>
+<li>The average refund in recent years was $2,800–$3,000</li>
+<li>A refund is not "bonus money" — it is <em>your money</em> that was held interest-free</li>
+<li>You can adjust your W-4 to reduce overwithholding and get more in each paycheck</li>
+</ul>
+</div>
+<div class="col-box" style="border-color: #c62828;">
+<h3>⚠️ If Too Little Is Withheld</h3>
+<ul>
+<li>You <strong>owe additional tax</strong> when you file</li>
+<li>You may also owe an <strong>underpayment penalty</strong></li>
+<li>Self-employed workers must pay <strong>quarterly estimated taxes</strong> — there is no employer to withhold for them</li>
+<li>Adjust your W-4 or make estimated payments to avoid a surprise bill</li>
+</ul>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(6)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 7: DEDUCTIONS AND CREDITS -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — DEDUCTIONS &amp; CREDITS" role="region" aria-label="Deductions and Credits">
+<h1>Deductions and Credits: Reducing What You Owe</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Tax deductions and tax credits both reduce your tax burden — but they work very differently. Understanding the difference is one of the most valuable things you can learn about taxes.</p>
+<div class="types-grid" role="list">
+<div class="type-card income" role="listitem">
+<div class="type-icon">📉</div>
+<div class="risk-badge">REDUCES TAXABLE INCOME</div>
+<h3>Tax Deduction</h3>
+<p>Subtracts from your income <em>before</em> the tax rate is applied. Value depends on your tax bracket — a $1,000 deduction saves a 22% bracket taxpayer $220, but saves a 32% bracket taxpayer $320. The higher your rate, the more valuable a deduction.</p>
+</div>
+<div class="type-card payroll" role="listitem">
+<div class="type-icon">💵</div>
+<div class="risk-badge">REDUCES TAX OWED DOLLAR-FOR-DOLLAR</div>
+<h3>Tax Credit</h3>
+<p>Subtracts directly from your tax bill — $1,000 credit = $1,000 less owed, regardless of income level. Credits are more powerful than deductions. <strong>Refundable credits</strong> can even result in a refund if the credit exceeds the tax owed.</p>
+</div>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 28px;">Key Tax Credits and Deductions to Know</h2>
+<table class="styled-table">
+<thead>
+<tr>
+<th scope="col">Name</th>
+<th scope="col">Type</th>
+<th scope="col">What It Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard Deduction</strong></td>
+<td>Deduction</td>
+<td>Flat subtraction from AGI: $16,100 (single) or $32,200 (MFJ) in 2026. No documentation required. Most taxpayers take this.</td>
+</tr>
+<tr>
+<td><strong>Mortgage Interest</strong></td>
+<td>Itemized Deduction</td>
+<td>Interest paid on a home mortgage is deductible if you itemize — one reason homeowners often benefit from itemizing.</td>
+</tr>
+<tr>
+<td><strong>Charitable Contributions</strong></td>
+<td>Itemized Deduction</td>
+<td>Donations to qualifying nonprofits are deductible up to 60% of AGI when itemizing.</td>
+</tr>
+<tr>
+<td><strong>Student Loan Interest</strong></td>
+<td>Above-the-Line Deduction</td>
+<td>Up to $2,500 in student loan interest per year can be deducted from gross income — available even if you take the standard deduction.</td>
+</tr>
+<tr>
+<td><strong>Earned Income Tax Credit (EITC)</strong></td>
+<td>Refundable Credit</td>
+<td>Designed for low-to-moderate income workers. In 2026, maximum of $8,231 for families with three or more children. Can produce a refund even with no tax owed.</td>
+</tr>
+<tr>
+<td><strong>Child Tax Credit</strong></td>
+<td>Partially Refundable Credit</td>
+<td>Up to $2,200 per qualifying child under 17. Up to $1,700 is refundable. Phase-out begins at $200,000 ($400,000 for MFJ).</td>
+</tr>
+<tr>
+<td><strong>Traditional IRA Contribution</strong></td>
+<td>Above-the-Line Deduction</td>
+<td>Contributions to a traditional IRA (up to $7,000 in 2026 if under age 50; $8,000 if 50+) may be fully deductible if you're not covered by a workplace plan.</td>
+</tr>
+</tbody>
+</table>
+<div class="info-box">
+<h3>💡 Deduction vs. Credit: A Concrete Comparison</h3>
+<p>Imagine you are in the 22% bracket and have $1,000 to choose between:<br><br><strong>$1,000 Deduction</strong> → Reduces taxable income by $1,000 → Saves you $220 in taxes<br><strong>$1,000 Credit</strong> → Reduces your tax bill by $1,000 → Saves you $1,000 in taxes<br><br>The credit is worth 4.5× more. Credits are usually more valuable dollar-for-dollar, but taxpayers should still check both deductions and credits when looking for ways to reduce their tax bill.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(7)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 8: REFUNDS & WISE USE -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — TAX REFUNDS &amp; USING THEM WISELY" role="region" aria-label="Tax Refunds and Using Them Wisely">
+<h1>Tax Refunds: Your Money Coming Back — Use It Wisely</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Each year, millions of Americans receive tax refunds. <strong>A refund means you overpaid taxes throughout the year</strong> — the IRS held your money and is now returning it, without paying you any interest. While getting a refund feels good, it is not a windfall — it is your own money. Use it strategically.</p>
+<div class="warning-box">
+<h3>⚠️ Watch Out for Refund-Anticipation Fees</h3>
+<p>Some tax preparation services and "rapid refund" products charge fees to give you access to your refund faster. These fees — often 1% to 4% of your refund — add up quickly and are paid from money that was already yours. Free filing options exist: <strong>IRS Free File</strong> (free for incomes under $79,000), <strong>VITA</strong> (Volunteer Income Tax Assistance), and direct deposit with standard IRS processing (21 days or less) all deliver refunds without fees.</p>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 28px;">Smart Ways to Use Your Tax Refund</h2>
+<ul class="tips-list">
+<li>
+<div class="tip-num">1</div>
+<div class="tip-text"><strong>Build or Top Off Your Emergency Fund</strong><span>Financial experts recommend 3–6 months of expenses in an accessible savings account. A tax refund is an opportunity to fund this essential buffer — or replenish it after an unexpected expense.</span></div>
+</li>
+<li>
+<div class="tip-num">2</div>
+<div class="tip-text"><strong>Pay Down High-Interest Debt</strong><span>If you carry credit card balances at 18–29% APR, paying them down with your refund delivers an immediate guaranteed "return" equal to your interest rate. This is one of the highest financial returns available.</span></div>
+</li>
+<li>
+<div class="tip-num">3</div>
+<div class="tip-text"><strong>Contribute to a Retirement Account</strong><span>Putting your refund into a Roth IRA or traditional IRA keeps the money growing for your future. Compound interest over 30–40 years can turn a $2,000 refund contribution into tens of thousands of dollars.</span></div>
+</li>
+<li>
+<div class="tip-num">4</div>
+<div class="tip-text"><strong>Save Toward a Goal</strong><span>A down payment on a home, a car repair fund, or upcoming education costs are all productive uses. A refund is a natural annual savings event — plan for it in advance.</span></div>
+</li>
+<li>
+<div class="tip-num">5</div>
+<div class="tip-text"><strong>Adjust Your Withholding Instead</strong><span>If you consistently receive a large refund, consider updating your W-4 to have less withheld — putting more money in each paycheck throughout the year rather than waiting for a lump-sum return of your own money with no interest.</span></div>
+</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(8)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 9: REAL-WORLD SCENARIOS — FIXED PHOTOS -->
+<div id="p9" class="editable-block" data-page-label="PAGE 10 — REAL-WORLD SCENARIOS" role="region" aria-label="Real-World Scenarios">
+<h1>Real-World Scenarios: Applying Tax Concepts</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p style="font-size: 14px; color: #555; font-style: italic; margin-bottom: 20px;">Read each scenario and select the best answer.</p>
+<!-- SCENARIO 1: Jordan — male photo -->
+<div class="scenario-box">
+<div class="scenario-flex"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&amp;w=400" alt="Jordan, a young man at his first job" class="scenario-img">
+<div>
+<h3 style="margin: 0 0 10px 0; color: var(--dark-green);">Jordan (24, First Job, Single)</h3>
+<p style="font-size: 14px; line-height: 1.7; color: #333;">Jordan earns $55,000. After a $2,000 student loan interest deduction, his AGI is $53,000. He takes the standard deduction of $16,100, leaving taxable income of $36,900. A coworker tells Jordan: "You'll pay 22% on everything now that you're above $12,400!" Is the coworker correct?</p>
+<div class="quiz-container" style="background: transparent; border: none; padding: 0; margin: 0;"><button class="quiz-option" data-correct="false">Yes — once you reach the 22% bracket all your income is taxed at 22%</button> <button class="quiz-option" data-correct="true">No — only income above each bracket threshold is taxed at that bracket's rate; the rest is taxed at lower rates</button> <button class="quiz-option" data-correct="false">Yes — the IRS taxes your total income at your highest bracket rate</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> This is the most common tax misconception. The marginal system means Jordan's first $12,400 is taxed at 10% and the next portion at 12% — NOT all at 22%.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Jordan's taxable income of $36,900 is taxed bracket by bracket: 10% on the first $12,400, then 12% on the remaining $24,500. His marginal rate is 12% — not 22%. He never reaches the 22% bracket at all.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SCENARIO 2: Priya — female photo -->
+<div class="scenario-box">
+<div class="scenario-flex"><img src="https://images.unsplash.com/photo-1594311418510-ee5485be4f73?q=80&amp;w=400" alt="Priya, a freelance designer" class="scenario-img">
+<div>
+<h3 style="margin: 0 0 10px 0; color: var(--dark-green);">Maria (32, Freelance Designer)</h3>
+<p style="font-size: 14px; line-height: 1.7; color: #333;">Maria earns $80,000 as a self-employed designer. No employer withholds taxes for her. She receives a $5,000 tax credit for eligible childcare expenses. Which statement about her tax situation is correct?</p>
+<div class="quiz-container" style="background: transparent; border: none; padding: 0; margin: 0;"><button class="quiz-option" data-correct="false">She does not need to pay taxes until she files in April since she has no withholding</button> <button class="quiz-option" data-correct="true">She must make quarterly estimated tax payments throughout the year and her $5,000 credit reduces her tax bill dollar-for-dollar</button> <button class="quiz-option" data-correct="false">Her $5,000 credit reduces her taxable income by $5,000</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Self-employed individuals are required to make quarterly estimated payments — waiting until April results in an underpayment penalty. Also, a credit reduces your tax bill — not your taxable income.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Self-employed workers must pay quarterly estimated taxes in April, June, September, and January. A $5,000 tax credit directly reduces her tax bill by $5,000 — far more valuable than a $5,000 deduction, which would only reduce taxes by a fraction of that amount.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SCENARIO 3: Marcus -->
+<div class="scenario-box">
+<div class="scenario-flex"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&amp;w=400" alt="Marcus" class="scenario-img">
+<div>
+<h3 style="margin: 0 0 10px 0; color: var(--dark-green);">Marcus (28, Received a $2,400 Refund)</h3>
+<p style="font-size: 14px; line-height: 1.7; color: #333;">Marcus just received his $2,400 tax refund. A tax prep service offered him an "instant refund" for a $95 fee last year. This year he wants to do better with both the filing and the refund. What are his two best moves?</p>
+<div class="quiz-container" style="background: transparent; border: none; padding: 0; margin: 0;"><button class="quiz-option" data-correct="false">Pay the $95 fee again for speed and spend the refund on a vacation as a reward for working hard</button> <button class="quiz-option" data-correct="true">File for free using IRS Free File and put the $2,400 toward high-interest debt or his emergency fund</button> <button class="quiz-option" data-correct="false">Request the largest possible refund next year by having more tax withheld — a bigger refund is always better</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The fee costs Marcus money for no real benefit — IRS Free File delivers refunds within 21 days at no cost. And a larger refund just means more of your money was held interest-free by the IRS.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> IRS Free File is available to taxpayers with income under $79,000 at zero cost. High-interest debt and emergency savings are the highest-impact uses of a lump-sum cash infusion. A refund is not bonus money — it is your own money returned without interest.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SCENARIO 6: Louisa — side hustle -->
+<div class="scenario-box">
+<div class="scenario-flex"><img src="https://images.unsplash.com/photo-1573496799436-5c34ef41818d?q=80&amp;w=400" alt="Marcus, a teacher with a side hustle" class="scenario-img">
+<div>
+<h3 style="margin: 0 0 10px 0; color: var(--dark-green);">Louisa (40, Teacher &amp; Rideshare Driver)</h3>
+<p style="font-size: 14px; line-height: 1.7; color: #333;">Louisa earns $55,000 as a public school teacher. During evenings and weekends, she earns an additional $12,000 driving for a rideshare company. Taxes are withheld from her teaching paycheck but not from her rideshare earnings. Which statement is correct?</p>
+<div class="quiz-container" style="background: transparent; border: none; padding: 0; margin: 0;"><button class="quiz-option" data-correct="false">Only her teaching income is taxable because it is her primary job</button> <button class="quiz-option" data-correct="true">Both income sources are taxable and must be reported on her tax return.</button> <button class="quiz-option" data-correct="false">Her rideshare earnings are tax-free because she receives a 1099 instead of a W-2</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Income from both jobs is taxable. Receiving a 1099 does not make income tax-free.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Louisa must report income from both jobs. Because no taxes are withheld from her rideshare earnings, she may need to make estimated tax payments or increase withholding from her teaching job to avoid penalties.</div>
+</div>
+</div>
+</div>
+</div>
+<!-- SCENARIO 6: Emily and Jason — married filing jointly -->
+<div class="scenario-box">
+<div class="scenario-flex"><img src="https://images.unsplash.com/photo-1546560534-a9644bda527a?q=80&amp;w=400" alt="Emily and Jason, married taxpayers" class="scenario-img">
+<div>
+<h3 style="margin: 0 0 10px 0; color: var(--dark-green);">Emily and Jason (Married Filing Jointly)</h3>
+<p style="font-size: 14px; line-height: 1.7; color: #333;">Emily earns $60,000 and Jason earns $45,000. They are considering whether to file a joint tax return or file separately. Which statement best describes a common advantage of filing jointly?</p>
+<div class="quiz-container" style="background: transparent; border: none; padding: 0; margin: 0;"><button class="quiz-option" data-correct="true">Married couples who file jointly often qualify for larger deductions, credits, and more favorable tax brackets</button> <button class="quiz-option" data-correct="false">Filing jointly means only one spouse's income is taxed</button> <button class="quiz-option" data-correct="false">Filing separately always results in a lower tax bill</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Both spouses' incomes are considered when filing jointly, and filing separately does not automatically reduce taxes.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Married Filing Jointly often provides access to larger standard deductions, valuable tax credits, and wider tax brackets, which can reduce a couple's overall tax liability.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to knowledge check" onclick="advancePage(9)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 10: KNOWLEDGE CHECK -->
+<div id="p10" class="editable-block" data-page-label="PAGE 11 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p style="font-style: italic; color: #555; margin-bottom: 24px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. What constitutional authority allows the federal government to impose an income tax?</strong></p>
+<button class="quiz-option" data-correct="false">The First Amendment, which grants Congress freedom to establish revenue sources</button> <button class="quiz-option" data-correct="true">The 16th Amendment (1913), which explicitly granted Congress the power to levy a tax on income</button> <button class="quiz-option" data-correct="false">The Commerce Clause, which allows Congress to regulate economic activity between states</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The First Amendment addresses free speech and religion. The Commerce Clause covers interstate trade. The 16th Amendment is the specific provision that gave Congress the permanent legal authority to tax income.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Ratified in 1913, the 16th Amendment gave Congress legal authority to "lay and collect taxes on incomes, from whatever source derived." Before this, the Supreme Court had ruled an earlier income tax unconstitutional.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. Why is a sales tax considered regressive?</strong></p>
+<button class="quiz-option" data-correct="false">Because wealthier people buy more expensive items and pay more in absolute terms</button> <button class="quiz-option" data-correct="true">Because the same rate takes a larger share of a lower-income earner's income than a higher-income earner's</button> <button class="quiz-option" data-correct="false">Because sales tax rates increase as the price of goods increases</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> A regressive tax is defined by its relationship to income — not the absolute dollar amount paid. The key is that a flat percentage hits lower earners proportionally harder because they spend a larger share of their income on taxable purchases.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> A person earning $25,000 who pays 7% sales tax on $20,000 in spending pays 5.6% of their total income in sales tax. Someone earning $250,000 spending the same $20,000 pays just 0.56% of their income. Same rate — very different burden.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>3. A single filer has taxable income of $60,000 in 2026. What is their marginal tax rate?</strong></p>
+<button class="quiz-option" data-correct="false">12% — because most of their income falls in the 12% bracket</button> <button class="quiz-option" data-correct="true">22% — because their income exceeds $50,400, pushing the top portion into the 22% bracket</button> <button class="quiz-option" data-correct="false">24% — because $60,000 is close to the 24% threshold</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The marginal rate is the rate applied to the last dollar of income. For a single filer with $60,000 in taxable income, that last dollar falls between $50,401 and $105,700 — the 22% bracket.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> With taxable income of $60,000, the last $9,600 ($60,000 minus $50,400) falls in the 22% bracket. The marginal rate is 22%. The effective rate on the full $60,000 is much lower — around 14% — because most income was taxed at 10% and 12%.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q4-label">
+<p id="q4-label"><strong>4. What is the 2026 standard deduction for a married couple filing jointly?</strong></p>
+<button class="quiz-option" data-correct="false">$16,100</button> <button class="quiz-option" data-correct="true">$32,200</button> <button class="quiz-option" data-correct="false">$24,150</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> $16,100 is the single filer standard deduction. $24,150 is the head of household amount. The married filing jointly deduction is exactly double the single filer amount in 2026.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The 2026 standard deduction for married couples filing jointly is $32,200 (based on IRS Revenue Procedure 2025-32). This amount is subtracted from AGI before applying the tax brackets to calculate tax liability.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>5. Which is more valuable — a $1,000 tax deduction or a $1,000 tax credit for a taxpayer in the 22% bracket?</strong></p>
+<button class="quiz-option" data-correct="false">The deduction — because it reduces income before taxes are calculated</button> <button class="quiz-option" data-correct="true">The credit — because it reduces the actual tax bill dollar-for-dollar, saving the full $1,000</button> <button class="quiz-option" data-correct="false">They are equal — both reduce your tax by the same amount</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> A $1,000 deduction in the 22% bracket saves you $220 in taxes. A $1,000 credit saves you $1,000 in taxes. Credits are almost always more valuable than deductions of the same dollar amount.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> A $1,000 tax credit saves $1,000 in taxes regardless of your bracket. A $1,000 deduction at the 22% rate saves only $220. Credits reduce your tax liability dollar-for-dollar — deductions only reduce it by the deduction amount times your marginal rate.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q6-label">
+<p id="q6-label"><strong>6. What is the Earned Income Tax Credit (EITC)?</strong></p>
+<button class="quiz-option" data-correct="false">A deduction for workers who contribute to their employer's 401(k) plan</button> <button class="quiz-option" data-correct="true">A refundable tax credit for low-to-moderate income workers that can result in a refund even if no tax is owed</button> <button class="quiz-option" data-correct="false">A credit available only to married taxpayers with three or more children</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The EITC is not a deduction — it is a refundable credit. It is not limited to married filers and the maximum amount varies by income and number of children. It can produce a refund even when the taxpayer owes zero in taxes.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The EITC is one of the most important tax benefits for working families with lower to moderate incomes. As a refundable credit, it can reduce your tax liability below zero — resulting in a refund even if you owe no income tax. In 2026, the maximum credit reaches $8,231 for families with three or more children.</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to conclusion" onclick="advancePage(10)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 11: CONCLUSION -->
+<div id="p11" class="editable-block" data-page-label="PAGE 12 — CONCLUSION &amp; CREDITS" role="region" aria-label="Conclusion and Credits">
+<h1>Conclusion: What You Know Now Saves Money</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Taxes are not just something that happens to you — they are a system you can learn to navigate. Understanding how brackets, deductions, and credits work means you can make better decisions all year, not just in April. The financial habits you build now — accurate withholding, strategic use of deductions, smart use of refunds — pay dividends for decades.</p>
+<div class="summary-grid" role="list">
+<div class="summary-card" role="listitem">
+<h3>💼 Three Types of Taxes</h3>
+<p>Americans pay taxes on what they earn (income and payroll), what they buy (sales and excise), and what they own (property). Individual income tax is the largest source of federal revenue.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>📊 Three Tax Systems</h3>
+<p>Progressive taxes increase with income (federal income tax). Regressive taxes take a larger share from lower earners (sales tax). Proportional taxes apply the same rate to all (flat tax). The U.S. federal system is progressive.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>📈 Marginal Brackets</h3>
+<p>Seven brackets from 10% to 37% in 2026. Each bracket's rate applies only to income within that range — not to all income. Your effective rate is usually lower than your marginal rate.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>📋 Deductions Reduce Income; Credits Reduce Taxes</h3>
+<p>Deductions lower taxable income; their value depends on your bracket. Credits cut your tax bill dollar-for-dollar and are usually more valuable. Refundable credits can even produce a refund.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>📄 Key Forms: W-4, W-2, 1040</h3>
+<p>The W-4 controls withholding. The W-2 reports what you earned and paid. Form 1040 is your annual tax return — reconciling what you owe with what was withheld. Keep these organized.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>💰 Use Your Refund Wisely</h3>
+<p>A refund is your own money returned interest-free. Avoid fee-based "rapid refund" products. Use IRS Free File at no cost. Put refunds toward debt, savings, or retirement contributions.</p>
+</div>
+</div>
+<div class="info-box">
+<h3>Free Tax Filing Resources</h3>
+<p><strong>IRS Free File:</strong> <a href="https://www.irs.gov/filing/free-file-do-your-federal-taxes-for-free" target="_blank" rel="noopener" style="color: var(--dark-green);">irs.gov/freefile</a> — Free federal filing for incomes under $79,000<br><strong>VITA:</strong> Volunteer Income Tax Assistance — free in-person help for those who qualify<br><strong>IRS Interactive Tax Assistant:</strong> Answer basic tax questions at <a href="https://www.irs.gov/help/ita" target="_blank" rel="noopener" style="color: var(--dark-green);">irs.gov/help/ita</a><br><strong>Check Your Withholding:</strong> <a href="https://www.irs.gov/individuals/tax-withholding-estimator" target="_blank" rel="noopener" style="color: var(--dark-green);">IRS Tax Withholding Estimator</a></p>
+</div>
+<h1>Credits</h1>
+<div class="green-divider"></div>
+<p style="font-size: 14px; color: #333333; line-height: 1.7;">This module is curated from Federal Reserve Education resources by Shelby Frost, Ph.D, Clinical Professor, Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D, Department of Economics, Georgia State University.</p>
+<ul class="citations-list">
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/earning-income/paying-taxes-infographic" target="_blank" rel="noopener"><em>Paying Taxes — Infographic</em> — Federal Reserve Education</a></li>
+<li><a href="https://www.stlouisfed.org/publications/page-one-economics/2018/12/07/individual-income-tax-the-basics-and-new-changes?print=true" target="_blank" rel="noopener"><em>Individual Income Tax: The Basics and New Changes</em> — Jeannette Bennett, Federal Reserve Bank of St. Louis, Page One Economics, 2018</a></li>
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/earning-income/understanding-taxes-lesson-4b" target="_blank" rel="noopener"><em>Understanding Taxes — Lesson 4B</em> — Federal Reserve Education</a></li>
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/spending-budgeting/banks-and-alternatives-101-tax-refund-fees" target="_blank" rel="noopener"><em>Banks and Alternatives 101: Tax Refund Fees</em> — Federal Reserve Education</a></li>
+<li><a href="https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill" target="_blank" rel="noopener"><em>IRS Releases Tax Inflation Adjustments for Tax Year 2026</em> — Internal Revenue Service</a></li>
+<li><a href="https://taxfoundation.org/data/all/federal/2026-tax-brackets/" target="_blank" rel="noopener"><em>2026 Tax Brackets and Federal Income Tax Rates</em> — Tax Foundation</a></li>
+<li><a href="https://www.congress.gov/crs-product/RL34498" target="_blank" rel="noopener"><em>Federal Individual Income Tax Brackets, Standard Deductions, and Personal Exemption: 1988–2026</em> — Congressional Research Service</a></li>
+<li><a href="https://www.irs.gov" target="_blank" rel="noopener">IRS.gov — Tax forms, filing instructions, and free filing resources</a></li>
+<li><span class="cite-label">IMAGES</span> All photographs — Unsplash.com (free license)</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" disabled="disabled" aria-label="This is the last page" style="opacity: 0.3; cursor: default;">END OF MODULE</button></div>
+</div>
+</main></div>
+<p><script>
+(function () {
+  const PAGES = [
+    { label: 'Introduction' },
+    { label: 'Types of Taxes' },
+    { label: 'Three Tax Systems' },
+    { label: 'Gross to Taxable Income' },
+    { label: '2026 Tax Brackets' },
+    { label: 'Calculating Your Tax Bill' },
+    { label: 'Withholding & the W-4' },
+    { label: 'Deductions & Credits' },
+    { label: 'Tax Refunds & Wise Use' },
+    { label: 'Real-World Scenarios' },
+    { label: 'Knowledge Check' },
+    { label: 'Conclusion & Credits' },
+  ];
+
+  let highestUnlocked = 0, currentPage = 0, sidebarOpen = false;
+
+  function isEmbedded() { try { return window.self !== window.top; } catch(e) { return true; } }
+
+  function toggleSidebar() {
+    sidebarOpen = !sidebarOpen;
+    const sidebar = document.getElementById('course-sidebar');
+    const btn = document.getElementById('sidebar-toggle');
+    if (sidebarOpen) { sidebar.classList.remove('collapsed'); btn.setAttribute('aria-expanded','true'); btn.title='Hide lesson navigation'; }
+    else { sidebar.classList.add('collapsed'); btn.setAttribute('aria-expanded','false'); btn.title='Show lesson navigation'; }
+  }
+
+  function updateTopNavButtons() {
+    document.getElementById('top-back-btn').disabled = currentPage === 0;
+    document.getElementById('top-forward-btn').disabled = currentPage >= highestUnlocked;
+    document.getElementById('top-nav-counter').textContent = 'Page ' + (currentPage+1) + ' of ' + PAGES.length;
+  }
+
+  function goBack() { if (currentPage > 0) showPage(currentPage - 1); }
+  function goForward() { if (currentPage < highestUnlocked) showPage(currentPage + 1); }
+
+  function buildTOC() {
+    const toc = document.getElementById('toc-list'); toc.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+      li.setAttribute('role','listitem');
+      const left = document.createElement('div'); left.className = 'toc-item-left';
+      const ico = document.createElement('span'); ico.className = 'toc-icon'; ico.setAttribute('aria-hidden','true'); ico.textContent = '≡';
+      const name = document.createElement('span'); name.textContent = p.label;
+      left.appendChild(ico); left.appendChild(name);
+      const right = document.createElement('div'); right.className = 'locked-tooltip';
+      const radio = document.createElement('div'); radio.className = 'toc-radio';
+      if (i < highestUnlocked) radio.classList.add('done');
+      else if (i === highestUnlocked) radio.classList.add('current');
+      right.appendChild(radio);
+      if (i > highestUnlocked) { const badge = document.createElement('div'); badge.className = 'locked-badge'; badge.textContent = 'Lessons must be completed in order'; right.appendChild(badge); }
+      li.appendChild(left); li.appendChild(right);
+      if (i <= highestUnlocked) {
+        li.onclick = () => { document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+        li.setAttribute('tabindex','0'); li.setAttribute('aria-label','Go to lesson: '+p.label);
+        li.onkeydown = (e) => { if (e.key==='Enter'||e.key===' ') li.click(); };
+      } else { li.setAttribute('aria-disabled','true'); li.setAttribute('aria-label',p.label+' — locked'); }
+      toc.appendChild(li);
+    });
+  }
+
+  function buildSidebar(activeIdx) {
+    const nav = document.getElementById('sidebar-nav'); nav.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item'+(i===activeIdx?' active':'')+(i>highestUnlocked?' locked-nav':'');
+      li.setAttribute('role','listitem');
+      const span = document.createElement('span'); span.textContent = '≡ '+p.label;
+      const circle = document.createElement('div');
+      circle.className = 'circle'+(i<activeIdx?' done':i===activeIdx?' current':'');
+      li.appendChild(span); li.appendChild(circle);
+      if (i <= highestUnlocked) {
+        li.style.cursor='pointer'; li.onclick = ()=>showPage(i);
+        li.setAttribute('tabindex','0'); li.setAttribute('aria-label','Go to: '+p.label);
+        li.onkeydown = (e) => { if (e.key==='Enter'||e.key===' ') showPage(i); };
+      } else { li.style.cursor='not-allowed'; li.setAttribute('aria-disabled','true'); li.setAttribute('aria-label',p.label+' (locked)'); }
+      nav.appendChild(li);
+    });
+  }
+
+  function showPage(idx) {
+    currentPage = idx;
+    document.querySelectorAll('.editable-block').forEach(b=>b.classList.remove('active'));
+    document.getElementById('p'+idx).classList.add('active');
+    const progress = Math.round(((idx+1)/PAGES.length)*100);
+    document.getElementById('master-progress').style.width = progress+'%';
+    document.getElementById('progress-label').textContent = progress+'% COMPLETE';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow',progress);
+    const titleEl = document.getElementById('top-nav-title');
+    if (titleEl) titleEl.textContent = PAGES[idx].label;
+    buildSidebar(idx); updateTopNavButtons();
+    document.getElementById('main-content').scrollTop = 0;
+    document.getElementById('main-content').focus();
+  }
+
+  function advancePage(currentIdx) {
+    const nextIdx = currentIdx + 1;
+    if (nextIdx >= PAGES.length) return;
+    if (nextIdx > highestUnlocked) highestUnlocked = nextIdx;
+    buildTOC(); showPage(nextIdx);
+  }
+
+  function startCourse() { document.getElementById('landing-page').classList.add('hidden'); showPage(0); }
+
+  function markOption(el, isCorrect) {
+    const c = el.closest('.quiz-container');
+    if (c.querySelector('.correct')) return;
+    c.querySelectorAll('.quiz-option').forEach(o=>o.classList.remove('wrong'));
+    c.querySelectorAll('.quiz-feedback').forEach(f=>f.classList.remove('show'));
+    el.classList.add(isCorrect?'correct':'wrong');
+    const fb = c.querySelector('.quiz-feedback[data-type="'+(isCorrect?'correct':'wrong')+'"]');
+    if (fb) fb.classList.add('show');
+  }
+
+  let dragging = null;
+  function ddOver(e) { e.preventDefault(); e.currentTarget.classList.add('over'); }
+  function ddLeave(e) { e.currentTarget.classList.remove('over'); }
+  function ddDrop(e, dropEl) {
+    e.preventDefault(); dropEl.classList.remove('over');
+    if (!dragging) return;
+    const prev = dropEl.dataset.placed;
+    if (prev) { const prevEl = document.querySelector('.dd-term[data-term="'+prev+'"]'); if (prevEl) prevEl.classList.remove('used'); }
+    dropEl.textContent = dragging.dataset.term;
+    dropEl.dataset.placed = dragging.dataset.term;
+    dropEl.classList.remove('correct','wrong');
+    dragging.classList.remove('dragging');
+    dragging.classList.add('used'); dragging = null;
+  }
+  function ddCheck(id) {
+    const activity = document.getElementById(id);
+    const drops = activity.querySelectorAll('.dd-drop');
+    let correct=0, total=drops.length;
+    drops.forEach(d=>{
+      d.classList.remove('correct','wrong');
+      if(d.dataset.placed){ if(d.dataset.placed===d.dataset.answer){d.classList.add('correct');correct++;}else d.classList.add('wrong'); }
+    });
+    const fb = document.getElementById(id+'-feedback');
+    if(correct===total){fb.style.color='#2e7d32';fb.textContent='✓ Perfect! All '+total+' correct.';}
+    else{fb.style.color='#c62828';fb.textContent=correct+' of '+total+' correct. Red boxes need fixing.';}
+  }
+  function ddReset(id) {
+    const activity = document.getElementById(id);
+    activity.querySelectorAll('.dd-drop').forEach(d=>{ d.classList.remove('correct','wrong','over'); d.textContent='Drop here'; delete d.dataset.placed; });
+    activity.querySelectorAll('.dd-term').forEach(t=>t.classList.remove('used','dragging'));
+    document.getElementById(id+'-feedback').textContent='';
+  }
+
+  function initInteractivity() {
+    // Flashcards — flip on click/keyboard
+    document.querySelectorAll('.flashcard[data-flip-card]').forEach(card => {
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('flipped'); }
+      });
+    });
+
+    // Quiz options — bind click handlers from data-correct attribute
+    document.querySelectorAll('.quiz-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isCorrect = btn.getAttribute('data-correct') === 'true';
+        markOption(btn, isCorrect);
+      });
+    });
+
+    // Drag and drop — terms
+    document.querySelectorAll('.dd-term').forEach(term => {
+      term.addEventListener('dragstart', (e) => {
+        if (term.classList.contains('used')) { e.preventDefault(); return; }
+        dragging = term;
+        setTimeout(() => term.classList.add('dragging'), 0);
+      });
+      term.addEventListener('dragend', () => { term.classList.remove('dragging'); });
+    });
+
+    // Drag and drop — drop zones
+    document.querySelectorAll('.dd-drop').forEach(zone => {
+      zone.addEventListener('dragover', ddOver);
+      zone.addEventListener('dragleave', ddLeave);
+      zone.addEventListener('drop', (e) => ddDrop(e, zone));
+    });
+
+    // Buttons that use onclick="" attributes already work via inline handlers
+    // (goBack, goForward, advancePage, startCourse, toggleSidebar, ddCheck, ddReset)
+  }
+
+  // Expose functions needed by inline onclick="" attributes in the HTML
+  window.goBack = goBack;
+  window.goForward = goForward;
+  window.advancePage = advancePage;
+  window.startCourse = startCourse;
+  window.toggleSidebar = toggleSidebar;
+  window.ddCheck = ddCheck;
+  window.ddReset = ddReset;
+
+  function init() {
+    document.body.classList.add('student-mode');
+    buildTOC(); buildSidebar(0); updateTopNavButtons();
+    if (!isEmbedded()) {
+      sidebarOpen = true;
+      document.getElementById('course-sidebar').classList.remove('collapsed');
+      document.getElementById('sidebar-toggle').setAttribute('aria-expanded','true');
+    } else {
+      document.getElementById('course-sidebar').classList.add('collapsed');
+    }
+    initInteractivity();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

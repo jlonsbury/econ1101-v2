@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insurance: Managing Risk and Balancing Responsibility with Affordability</title>
+  <style>
+    :root {
+      --dark-green: #1d4d2f;
+      --accent-green: #2e7d32;
+      --sidebar-width: 320px;
+      --border: #e0e0e0;
+      --light-green: #e8f5e9;
+      --light-bg: #f4f7f9;
+      --red: #c62828;
+      --light-red: #ffcdd2;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+    #landing-page { background: white; display: flex; flex-direction: column; }
+    #landing-page.hidden { display: none !important; }
+
+    .hero-section { display: flex; min-height: 380px; }
+    .hero-left {
+      background: var(--dark-green); color: white; width: 50%;
+      padding: 60px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-right {
+      width: 50%;
+      background: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=1000') center/cover;
+      min-height: 200px;
+    }
+    .hero-left h1 { font-size: 36px; line-height: 1.15; margin: 0 0 10px 0; }
+    .hero-left p  { font-size: 13px; color: #d4e8da; margin: 0 0 28px 0; }
+
+    .landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+    .landing-toc-area > p { font-size: 15px; line-height: 1.7; color: #333; margin-bottom: 32px; text-align: center; }
+    .landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #666; margin-top: -20px; margin-bottom: 30px; }
+
+    .author-block { text-align: center; margin-bottom: 24px; }
+    .author-block p { font-size: 15px; line-height: 1.5; color: #333; margin: 2px 0; }
+    .author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #333; }
+
+    .toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .toc-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 22px; border-bottom: 1px solid var(--border);
+      font-size: 14px; color: #555; background: white; cursor: default; user-select: none;
+    }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-item.unlocked { cursor: pointer; color: #222; }
+    .toc-item.unlocked:hover { background: var(--light-green); }
+    .toc-item-left { display: flex; align-items: center; gap: 12px; }
+    .toc-icon { font-size: 16px; width: 20px; text-align: center; }
+    .toc-radio {
+      width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .toc-radio.done { background: var(--accent-green); border-color: var(--accent-green); }
+    .toc-radio.done::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; }
+    .toc-radio.current { border-color: var(--accent-green); }
+    .locked-tooltip { position: relative; display: inline-block; }
+    .locked-badge {
+      background: #333; color: white; font-size: 11px; padding: 4px 10px;
+      border-radius: 4px; white-space: nowrap; display: none;
+      position: absolute; right: 30px; top: -30px; z-index: 10;
+    }
+    .locked-badge::after {
+      content: ''; position: absolute; bottom: -5px; right: 10px;
+      border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #333;
+    }
+    .toc-item:not(.unlocked):hover .locked-badge { display: block; }
+
+    .start-btn {
+      background: white; color: var(--dark-green); border: none; padding: 11px 28px;
+      border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px;
+      text-transform: uppercase; width: fit-content;
+    }
+    .start-btn:hover { background: #e8f5e9; }
+
+    /* ── DASHBOARD LAYOUT ── */
+    .dashboard { display: flex; width: 100%; }
+
+    aside {
+      width: var(--sidebar-width);
+      background: #f9f9f9;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: width 0.3s ease, min-width 0.3s ease;
+      overflow: hidden;
+    }
+    aside.collapsed { width: 0; min-width: 0; }
+
+    main { flex-grow: 1; background: white; min-width: 0; }
+
+    .editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #ccc; }
+    .editable-block::before {
+      content: attr(data-page-label);
+      display: block; background: var(--dark-green); color: white;
+      font-size: 11px; font-weight: bold; letter-spacing: 1px;
+      padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content;
+    }
+
+    body.student-mode, body.student-mode html { overflow: hidden; height: 100%; }
+    body.student-mode #landing-page { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+    body.student-mode .dashboard { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+    body.student-mode aside { overflow: hidden; height: 100vh; }
+    body.student-mode aside.collapsed { overflow: hidden; }
+    body.student-mode .nav-list { overflow-y: auto; flex: 1; }
+    body.student-mode main { overflow-y: auto; height: 100vh; }
+    body.student-mode .editable-block { display: none; border-bottom: none; }
+    body.student-mode .editable-block.active { display: block; }
+    body.student-mode .editable-block::before { display: none; }
+
+    /* ── SIDEBAR ── */
+    .nav-header { background: var(--dark-green); color: white; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; }
+    .nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; }
+    .progress-area { background: var(--dark-green); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.15); flex-shrink: 0; white-space: nowrap; }
+    .pb-track { height: 4px; background: rgba(255,255,255,0.2); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+    .pb-fill { height: 100%; background: white; width: 0%; transition: width 0.3s ease; border-radius: 2px; }
+    .pb-text { color: white; font-size: 11px; font-weight: bold; }
+    .nav-list { list-style: none; padding: 0; margin: 0; }
+    .nav-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px; border-bottom: 1px solid #eee; cursor: pointer; color: #333; font-size: 13px;
+      white-space: nowrap;
+    }
+    .nav-item.active { background: white; font-weight: bold; border-left: 5px solid var(--dark-green); }
+    .nav-item.locked-nav { color: #aaa; cursor: not-allowed; }
+    .circle { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .circle.done { background: var(--accent-green); border-color: var(--accent-green); color: white; font-size: 10px; }
+    .circle.done::after { content: '✓'; }
+    .circle.current { border-color: var(--accent-green); border-right-color: transparent; }
+
+    /* ── TOP NAV BAR (collapsible toggle + prev/next) ── */
+    .top-nav-bar {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .sidebar-toggle-btn {
+      background: none; border: 1px solid #ccc; border-radius: 6px;
+      width: 36px; height: 36px; cursor: pointer; font-size: 18px;
+      display: flex; align-items: center; justify-content: center;
+      color: #444; flex-shrink: 0; transition: background 0.15s, border-color 0.15s;
+    }
+    .sidebar-toggle-btn:hover { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); }
+    .sidebar-toggle-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+
+    .nav-btn {
+      background: none; border: 1px solid #ccc; border-radius: 6px;
+      height: 36px; padding: 0 14px; cursor: pointer; font-size: 13px;
+      font-weight: bold; display: flex; align-items: center; gap: 6px;
+      color: #444; flex-shrink: 0; transition: background 0.15s, border-color 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .nav-btn:hover:not(:disabled) { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); }
+    .nav-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .nav-btn .arrow { font-size: 16px; line-height: 1; }
+
+    .top-nav-center { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+    .top-nav-counter { font-size: 14px; font-weight: bold; color: #222; text-align: center; white-space: nowrap; }
+
+    /* ── PAGE CONTENT ── */
+    .green-divider { height: 4px; width: 70px; background: var(--dark-green); margin: 20px 0 28px 0; border-radius: 2px; }
+
+    .page-nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+    .btn-continue {
+      background: var(--dark-green); color: white; border: none; padding: 12px 45px;
+      font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px;
+    }
+    .btn-continue:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-continue:hover { background: #163d24; }
+    .btn-back {
+      background: white; color: var(--dark-green); border: 2px solid var(--dark-green);
+      padding: 12px 32px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px;
+    }
+    .btn-back:hover { background: var(--light-green); }
+    .btn-back:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-back-placeholder { visibility: hidden; padding: 12px 32px; font-size: 14px; }
+
+    .split-view { display: flex; gap: 40px; align-items: flex-start; }
+    .text-side { flex: 1; min-width: 0; }
+    .img-side { flex: 1; min-width: 0; }
+    .img-side img { width: 100%; height: 420px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; }
+    .page-banner { width: 100%; height: 240px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+
+    .info-box { background: var(--light-green); border-left: 4px solid var(--dark-green); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .info-box h3 { margin: 0 0 8px 0; color: var(--dark-green); font-size: 15px; }
+    .info-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #333; }
+
+    .quote-block { border-left: 4px solid var(--dark-green); padding: 14px 22px; margin: 22px 0; background: #fafafa; font-style: italic; color: #333; font-size: 15px; }
+    .quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #555; }
+
+    .types-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+    .type-card { border-radius: 14px; padding: 24px 20px; color: white; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.1); }
+    .type-card.health    { background: #0f5f6b; }
+    .type-card.property  { background: #24552d; }
+    .type-card.auto      { background: #a34712; grid-column: span 2; }
+    .type-card.protection { background: #7a5700; }
+    .type-card.life      { background: #1c3261; }
+    .type-card h3 { margin: 0; font-size: 18px; color: #fff; }
+    .type-card p  { margin: 0; font-size: 13px; line-height: 1.5; color: #fff; }
+    .type-icon { font-size: 30px; }
+    .risk-badge { display: inline-block; background: rgba(255,255,255,0.15); color: #fff; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 2px 9px; border-radius: 20px; width: fit-content; }
+
+    .styled-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+    .styled-table th { background: var(--dark-green); color: white; padding: 11px 14px; text-align: left; }
+    .styled-table td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #333; }
+    .styled-table tr:nth-child(even) td { background: #f9f9f9; }
+
+    /* ── FLASHCARDS ── */
+    .flashcard-row { display: flex; flex-wrap: nowrap; gap: 16px; margin: 20px 0; }
+    .flashcard { width: 200px; min-width: 160px; height: 150px; perspective: 1000px; cursor: pointer; flex-shrink: 0; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .card-front, .card-back {
+      position: absolute; width: 100%; height: 100%; backface-visibility: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; border-radius: 10px; box-sizing: border-box; flex-direction: column;
+    }
+    .card-front { background: var(--dark-green); color: white; font-size: 17px; font-weight: bold; }
+    .card-back  { background: var(--light-green); color: var(--dark-green); transform: rotateY(180deg); border: 2px solid var(--dark-green); font-size: 12px; }
+    .card-hint  { font-size: 10px; color: #a8d5b0; margin-top: 6px; }
+
+    /* ── QUIZ ── */
+    .quiz-container { background: #fdfdfd; border: 1px solid #eee; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #222; }
+    .quiz-option {
+      display: block; width: 100%; padding: 13px 16px; border: 1px solid #ddd;
+      margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background 0.2s;
+      font-size: 14px; text-align: left; background: white; color: #222;
+    }
+    .quiz-option:hover:not(:disabled) { background: #f0f0f0; }
+    .quiz-option:focus { outline: 3px solid #4caf50; outline-offset: 1px; }
+    .quiz-option.correct { background: #c8e6c9 !important; border-color: #2e7d32; color: #1b5e20; }
+    .quiz-option.wrong   { background: var(--light-red) !important; border-color: var(--red); color: #7f0000; }
+    .quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct-fb { background: #c8e6c9; color: #1b5e20; border-left: 4px solid #2e7d32; }
+    .quiz-feedback.wrong-fb   { background: var(--light-red); color: #7f0000; border-left: 4px solid var(--red); }
+
+    /* ── DRAG & DROP ── */
+    .dragdrop-activity { background: #fafafa; border: 1px solid #ddd; border-radius: 10px; padding: 28px; margin: 24px 0; }
+    .dragdrop-activity > h3 { margin: 0 0 6px 0; color: var(--dark-green); font-size: 16px; }
+    .dragdrop-activity p.instructions { font-size: 13px; color: #555; margin: 0 0 20px 0; }
+    .dd-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .dd-terms-pool { flex: 0 0 200px; }
+    .dd-terms-pool h4 { font-size: 12px; text-transform: uppercase; color: #666; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-term {
+      background: var(--dark-green); color: white; padding: 9px 14px; border-radius: 6px;
+      margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none;
+      transition: opacity 0.2s; touch-action: none;
+    }
+    .dd-term:active { cursor: grabbing; }
+    .dd-term.dragging { opacity: 0.4; }
+    .dd-term.used { opacity: 0.25; cursor: default; pointer-events: none; }
+    .dd-definitions { flex: 1; min-width: 280px; }
+    .dd-definitions h4 { font-size: 12px; text-transform: uppercase; color: #666; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .dd-drop {
+      min-height: 38px; min-width: 140px; border: 2px dashed #ccc; border-radius: 6px;
+      padding: 6px 10px; font-size: 13px; font-weight: bold; color: #555; background: white;
+      display: flex; align-items: center; transition: border-color 0.2s, background 0.2s;
+    }
+    .dd-drop.over    { border-color: var(--dark-green); background: var(--light-green); }
+    .dd-drop.correct { border-color: #2e7d32; background: #c8e6c9; color: #1b5e20; }
+    .dd-drop.wrong   { border-color: var(--red); background: var(--light-red); color: #7f0000; }
+    .dd-def-text { font-size: 13px; color: #333; flex: 1; line-height: 1.45; }
+    .dd-check-btn { background: var(--dark-green); color: white; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; }
+    .dd-check-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .dd-reset-btn { background: white; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; }
+    .dd-feedback { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+
+    .video-embed-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .video-embed-header { background: var(--dark-green); color: white; padding: 12px 18px; display: flex; align-items: center; gap: 10px; }
+    .vid-num { background: rgba(255,255,255,0.2); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; flex-shrink: 0; }
+    .video-embed-header p { margin: 0; font-size: 14px; }
+    .video-embed-body iframe { display: block; width: 100%; height: 380px; border: none; }
+
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .summary-card h2 { margin: 0 0 8px 0; color: var(--dark-green); font-size: 14px; }
+    .summary-card p  { margin: 0; font-size: 13px; color: #444; line-height: 1.55; }
+
+    .citations-list { list-style: none; padding: 0; margin: 0; }
+    .citations-list li { padding: 14px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.6; color: #333; }
+    .citations-list li:last-child { border-bottom: none; }
+    .citations-list a { color: var(--accent-green); text-decoration: none; word-break: break-all; }
+    .citations-list a:hover { text-decoration: underline; }
+    .cite-label { display: inline-block; background: var(--dark-green); color: white; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.5px; }
+
+    .skip-link {
+      position: absolute; top: -40px; left: 0; background: var(--dark-green); color: white;
+      padding: 8px 16px; z-index: 99999; font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+  </style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<!-- ══════════ LANDING PAGE ══════════ -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>Insurance: Managing Risk and Balancing Responsibility with Affordability</h1>
+<p>Learn how insurance works — and how to choose the right coverage.</p>
+<button class="start-btn" aria-label="Start the course" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Person reviewing financial documents at a desk"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Federal Reserve Education resources by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,&nbsp;</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p class="module-desc">The module takes approximately 30 minutes to complete.</p>
+<p>In this module, you will learn how insurance works, why people buy it, and how to choose the right coverage. You will explore the history of insurance, the major types of coverage available, and how factors like age, lifestyle, and deductibles affect what you pay.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="dashboard" role="application" aria-label="Course dashboard">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>Insurance: Managing Risk and Balancing Responsibility with Affordability</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1"><!-- ══ TOP NAV BAR ══ -->
+<div class="top-nav-bar" aria-label="Module navigation bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" title="Show/hide lesson navigation" onclick="toggleSidebar()">☰</button> <button class="nav-btn" id="top-back-btn" aria-label="Go to previous lesson" disabled="disabled" onclick="goBack()"><span class="arrow">←</span> Back</button>
+<div class="top-nav-center"><span class="top-nav-counter" id="top-nav-counter">Page 1 of 9</span></div>
+<button class="nav-btn" id="top-forward-btn" aria-label="Go to next lesson" disabled="disabled" onclick="goForward()">Next <span class="arrow">→</span></button></div>
+<!-- PAGE 1 -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>Introduction</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<div class="quote-block">"I've never been able to skydive, and I've always wanted to. I've probably done everything else, but for some reason the insurance company won't let me do it." <cite>— Nick Cannon, rapper, comedian, entrepreneur, record producer</cite></div>
+<p>Have you ever wanted to go bungee jumping, hang gliding, or drive a race car? How about skydiving? Nick Cannon would like to try skydiving, but his insurance company objects. The difference is that skydiving is riskier than standing on a stage being funny. Cannon would be putting himself — and his insurance company — at risk. He could get seriously injured — or worse — and the company would have to pay hospital bills and maybe lost income, which, considering Cannon's income, could be very expensive.</p>
+<div class="info-box">
+<h2>Why Do People Buy Insurance?</h2>
+<p>Transferring risk, or the chance of loss, is the main reason people buy insurance. When people buy insurance, they pay fees, or premiums, to protect themselves in the event of an accident or other covered loss. Insurance differs from many goods and services because people generally do not want to have to use their coverage.</p>
+</div>
+<h3>Learning Objectives</h3>
+<p>After completing this module, you will be able to</p>
+<ul style="margin: 8px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.9; color: #333;">
+<li>explain how insurance transfers financial risk from individuals to insurers;</li>
+<li>define key insurance concepts including premiums, deductibles, and underwriting;</li>
+<li>compare major types of insurance such as health, auto, life, and property insurance;</li>
+<li>analyze how real-world economic conditions affect insurance pricing and availability;</li>
+<li>interpret basic insurance policy structures and coverage terms; and</li>
+<li>evaluate tradeoffs between insurance cost and level of protection.</li>
+</ul>
+<div class="page-nav-row"><span class="btn-back-placeholder" aria-hidden="true">BACK</span> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(0)">CONTINUE</button></div>
+</div>
+<!-- PAGE 2 -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — HISTORY OF INSURANCE" role="region" aria-label="History of Insurance">
+<div class="split-view">
+<div class="text-side">
+<h1>A Brief History of Insurance</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p>Fear of loss provides a strong motivation for people to protect themselves. Insurance has existed in some form since ancient times.</p>
+<p>In Babylonia during the eighteenth century BC, the Code of Hammurabi included the first record of a form of insurance — providing legal freedom from loan repayment if disasters such as floods or death prevented repayment.</p>
+<p>In the Middle Ages, tradespeople paid into organizations called guilds. In the event of fire, robbery, death, or disability, the guild would pay rebuilding costs or provide for the affected family. This shared-risk arrangement is the basis of group insurance still used today.</p>
+<p>Over time, insurance became more sophisticated using actuarial science. In the seventeenth century, Blaise Pascal and Pierre de Fermat developed methods to calculate the probability of events. These methods underpin modern underwriting and rate setting.</p>
+<p><strong>Click each card to reveal its definition:</strong></p>
+<div class="flashcard-row" role="list" aria-label="Vocabulary flashcards">
+<div class="flashcard" role="button" aria-label="Flashcard: Premium" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Premium<span class="card-hint">Click to flip</span></div>
+<div class="card-back">A fee paid to an insurance company to maintain coverage and transfer risk of loss.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Actuarial Science" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Actuarial Science<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Math used to calculate the probability of events like death or fire to set insurance rates.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Underwriting" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Underwriting<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Evaluating risk to decide whether to offer insurance and at what price.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&amp;w=600" alt="Historical document with handwritten text representing early legal records" loading="lazy"></div>
+</div>
+<div class="page-nav-row"><button class="btn-back" aria-label="Go back" onclick="goBack()">← BACK</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(1)">CONTINUE</button></div>
+</div>
+<!-- PAGE 3 -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — TYPES OF INSURANCE" role="region" aria-label="Types of Insurance">
+<h1>Types of Insurance</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p>Insurance transfers the risk of financial loss from you to an insurance company. In exchange for premium payments, the company agrees to cover certain losses. Here are the main types:</p>
+<div class="types-grid" role="list">
+<div class="type-card health" role="listitem">
+<div class="type-icon" aria-hidden="true">🏥</div>
+<div class="risk-badge">RISK TRANSFER</div>
+<h2>Health Insurance</h2>
+<p>Transfers the risk of liability for medical expenses related to an injury or illness from a person to an insurance company.</p>
+</div>
+<div class="type-card protection" role="listitem">
+<div class="type-icon" aria-hidden="true">💻</div>
+<div class="risk-badge">RISK TRANSFER</div>
+<h2>Protection Plan</h2>
+<p>Transfers the risk of loss of or damage to a specific product, such as a cell phone or computer, from the owner to an insurance company. These plans go beyond standard product warranties.</p>
+</div>
+<div class="type-card property" role="listitem">
+<div class="type-icon" aria-hidden="true">🏠</div>
+<div class="risk-badge">RISK TRANSFER</div>
+<h2>Property Insurance</h2>
+<p>Transfers the risk of loss from the owner or occupant of a dwelling to an insurance company. Loss can come from fire, theft, storms, and other causes.</p>
+</div>
+<div class="type-card life" role="listitem">
+<div class="type-icon" aria-hidden="true">👨‍👩‍👧</div>
+<div class="risk-badge">RISK TRANSFER</div>
+<h2>Life Insurance</h2>
+<p>Provides a payment to designated beneficiaries when the insured person dies, in exchange for premium payments.</p>
+</div>
+<div class="type-card auto" role="listitem">
+<div class="type-icon" aria-hidden="true">🚗</div>
+<div class="risk-badge">RISK TRANSFER</div>
+<h2>Auto Insurance</h2>
+<p>Transfers the risk of loss when your car is damaged or when your car damages something else or injures someone else. Most states require at least a minimum level of liability coverage.</p>
+</div>
+</div>
+<div class="dragdrop-activity" id="dd1" role="region" aria-label="Practice activity: Match the insurance type">
+<h3>🖱️ Practice Activity: Match the Insurance Type</h3>
+<p class="instructions">Drag each insurance type from the left and drop it onto the matching description on the right.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd1-pool">
+<h4>Insurance Types</h4>
+</div>
+<div class="dd-definitions" id="dd1-defs">
+<h4>Definitions</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Health Insurance" id="dd1-drop-0">Drop here</div>
+<div class="dd-def-text">Covers medical expenses related to injury or illness.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Property Insurance" id="dd1-drop-1">Drop here</div>
+<div class="dd-def-text">Covers loss of a dwelling from fire, theft, or storms.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Auto Insurance" id="dd1-drop-2">Drop here</div>
+<div class="dd-def-text">Covers loss when your car is damaged or injures someone else.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Life Insurance" id="dd1-drop-3">Drop here</div>
+<div class="dd-def-text">Pays designated beneficiaries when the insured person dies.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Protection Plan" id="dd1-drop-4">Drop here</div>
+<div class="dd-def-text">Covers loss or damage to a specific product like a phone or laptop — beyond a standard warranty.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd1')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd1')">Reset</button>
+<div class="dd-feedback" id="dd1-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" aria-label="Go back" onclick="goBack()">← BACK</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(2)">CONTINUE</button></div>
+</div>
+<!-- PAGE 4 -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — FOCUS: LIFE, HEALTH &amp; DISABILITY" role="region" aria-label="Focus: Life, Health, and Disability Insurance">
+<h1>Focus: Life, Health &amp; Disability Insurance</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&amp;w=1200" alt="Family at a medical appointment representing health coverage" class="page-banner" loading="lazy">
+<h2>Life Insurance</h2>
+<p>Life insurance is used primarily to replace the income of a deceased person and pay for funeral expenses. For example, if two parents each earn $50,000 per year and one dies, the family income is immediately cut in half. Life insurance protects a family financially, giving them time to adjust.</p>
+<div class="flashcard-row" role="list" aria-label="Life insurance vocabulary flashcards">
+<div class="flashcard" role="button" aria-label="Flashcard: Term Insurance" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Term Insurance<span class="card-hint">Click to flip</span></div>
+<div class="card-back">A death benefit for a specific time period (e.g., $50,000 for 10 years). After the term ends, no payment is made.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Permanent Insurance" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Permanent Insurance<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Coverage for the insured's entire life, up to age 100. A payout is certain, so it costs more.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Beneficiary" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Beneficiary<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The person designated in a policy to receive the benefit payment.</div>
+</div>
+</div>
+</div>
+<h2>Health Insurance</h2>
+<p>If you broke your arm, would you have $2,500 to pay for treatment? An emergency room visit alone can cost over $1,000. Health insurance provides coverage to offset the costs associated with injury and illness.</p>
+<div class="info-box">
+<h3>Key Terms</h3>
+<p><strong>Co-pay:</strong> A set dollar amount you pay before insurance covers the rest (typically $15–$30 per visit, vs. an actual charge of $120–$150).<br><br><strong>Deductible:</strong> The amount you must pay before the insurance company pays. Example: with a $500 annual deductible, you pay the first $500 of medical expenses each year.</p>
+</div>
+<h2>Disability Insurance</h2>
+<p>If you couldn't work due to injury, disability insurance provides income replacement. Policies typically have a 30-, 60-, or 90-day waiting period before payments begin. It usually replaces less than 100% of income and has a time limit — but it can be the bridge through a tough period of no work and no income.</p>
+<div class="dragdrop-activity" id="dd2" role="region" aria-label="Practice activity: Health and life insurance terms">
+<h3>🖱️ Practice Activity: Health &amp; Life Insurance Terms</h3>
+<p class="instructions">Drag each term to its correct definition.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd2-pool">
+<h4>Terms</h4>
+</div>
+<div class="dd-definitions" id="dd2-defs">
+<h4>Definitions</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Deductible" id="dd2-drop-0">Drop here</div>
+<div class="dd-def-text">The amount you must pay for medical expenses before insurance kicks in.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Co-pay" id="dd2-drop-1">Drop here</div>
+<div class="dd-def-text">A fixed dollar amount paid per office visit before insurance covers the rest.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Beneficiary" id="dd2-drop-2">Drop here</div>
+<div class="dd-def-text">The person designated in a life insurance policy to receive the payout.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Term Insurance" id="dd2-drop-3">Drop here</div>
+<div class="dd-def-text">Life insurance that provides a death benefit for a set period, such as 10 or 20 years.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd2')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd2')">Reset</button>
+<div class="dd-feedback" id="dd2-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" aria-label="Go back" onclick="goBack()">← BACK</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(3)">CONTINUE</button></div>
+</div>
+<!-- PAGE 5 -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — FOCUS: CAR INSURANCE" role="region" aria-label="Focus: Car Insurance">
+<h1>Focus: Car Insurance</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?q=80&amp;w=1200" alt="Car driving on an open road" class="page-banner" loading="lazy">
+<p>Most states require <strong>liability insurance</strong> on motor vehicles. Liability means legal responsibility — it covers damage you cause if you are at fault in an accident. Understanding car insurance is a key personal finance skill.</p>
+<div class="info-box">
+<h2>Reading a Liability Policy: BI 100/300 PD100</h2>
+<p>These codes tell you exactly how much your insurer will pay on your behalf.</p>
+</div>
+<table class="styled-table">
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>Maximum Payout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BI 100</td>
+<td>Bodily Injury per person</td>
+<td>$100,000 per person</td>
+</tr>
+<tr>
+<td>300</td>
+<td>Bodily Injury per accident</td>
+<td>$300,000 total per accident</td>
+</tr>
+<tr>
+<td>PD100</td>
+<td>Property Damage</td>
+<td>$100,000 for others' property</td>
+</tr>
+</tbody>
+</table>
+<div class="flashcard-row" role="list" aria-label="Car insurance vocabulary flashcards">
+<div class="flashcard" role="button" aria-label="Flashcard: Comprehensive" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Comprehensive<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Covers non-collision damage: fire, theft, falling tree limbs, etc.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Collision" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Collision<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Covers damage from colliding with another car, a mailbox, or a street sign.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Liability" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Liability<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Covers damage you cause to others if you are at fault in an accident.</div>
+</div>
+</div>
+</div>
+<h2 style="margin-top: 32px;">📹 Understanding Car Insurance — Video Series</h2>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">Watch the three-part series from Federal Reserve Education.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">1</div>
+<p><span style="color: #fff;">Premiums and How Coverage Works</span></p>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/N5BFbkeqFbE?si=6WyCkfSHqH46PJrx" title="Understanding Car Insurance Part 1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">2</div>
+<p><span style="color: #fff;">Losses, Deductibles, and Types of Coverage</span></p>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/iS-6yFfVoB8?si=oJ0tgiZ4BWo3lXhX" title="Understanding Car Insurance Part 2" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">3</div>
+<p><span style="color: #fff;">Applying for Insurance Coverage</span></p>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/61SVRPzZUCg?si=wLocllrmj_hKF9HG" title="Understanding Car Insurance Part 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<h2>Factors That Affect Your Rate</h2>
+<p>Young men typically pay more because they get more speeding tickets, engage in riskier behaviors, and make more expensive claims. Rates decrease as drivers age without accidents. Some insurers offer a <strong>good student discount</strong> for a "B" average or above. Other factors: age, marital status, annual mileage, accident history, license suspensions, car type, and other household drivers.</p>
+<div class="dragdrop-activity" id="dd3" role="region" aria-label="Practice activity: What does each coverage cover?">
+<h3>🖱️ Practice Activity: What Does Each Coverage Cover?</h3>
+<p class="instructions">Drag each coverage type to the correct scenario.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd3-pool">
+<h4>Coverage Types</h4>
+</div>
+<div class="dd-definitions" id="dd3-defs">
+<h4>Scenarios</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Liability" id="dd3-drop-0">Drop here</div>
+<div class="dd-def-text">You rear-end another car and damage their bumper. This coverage pays for their repairs.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Comprehensive" id="dd3-drop-1">Drop here</div>
+<div class="dd-def-text">A tree branch falls on your parked car during a storm. This coverage pays for repairs.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Collision" id="dd3-drop-2">Drop here</div>
+<div class="dd-def-text">You back into a mailbox and dent your bumper. This coverage pays for your car's damage.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd3')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd3')">Reset</button>
+<div class="dd-feedback" id="dd3-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" aria-label="Go back" onclick="goBack()">← BACK</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(4)">CONTINUE</button></div>
+</div>
+<!-- PAGE 6 -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — FOCUS: PROPERTY INSURANCE" role="region" aria-label="Focus: Property Insurance">
+<h1>Focus: Property Insurance</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?q=80&amp;w=1200" alt="Suburban house representing homeowner and renter's insurance" class="page-banner" loading="lazy">
+<p>Property insurance transfers the risk of loss from the owner or occupant of a dwelling to an insurance company. Loss can come from fire, theft, storms, and other causes. Just as guild members shared risk in the Middle Ages, today's insurance premiums spread large losses across many policyholders.</p>
+<p>In 2012, Hurricane Sandy destroyed or damaged thousands of homes. The large repair bills were paid by many people's insurance premiums, so no single person bore the full cost. Renters can also buy insurance for their personal property — it is usually inexpensive and provides important protection.</p>
+<div class="info-box">
+<h2>How Underwriters Evaluate Property Risk</h2>
+<p>Underwriters look at the building's location, when and how it was built, type of construction, its condition, and even how close it is to a fire hydrant.</p>
+</div>
+<h2 style="margin-top: 32px;">📹 Property Insurance Video</h2>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">▶</div>
+<p><span style="color: #fff;">Property Insurance — Federal Reserve Education</span></p>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/OdWNmmn89Wk?si=VtPvB4uzjs_AdPbX" title="Property Insurance — Federal Reserve Education" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="dragdrop-activity" id="dd4" role="region" aria-label="Practice activity: Homeowner or Renter insurance?">
+<h3>🖱️ Practice Activity: Homeowner or Renter?</h3>
+<p class="instructions">Drag each statement to the correct category.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd4-pool">
+<h4>Statements</h4>
+</div>
+<div class="dd-definitions" id="dd4-defs">
+<h4>Categories</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Covers the building structure" id="dd4-drop-0">Drop here</div>
+<div class="dd-def-text"><strong>Homeowner's Insurance:</strong> This type of property insurance protects the physical structure.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Required by mortgage lender" id="dd4-drop-1">Drop here</div>
+<div class="dd-def-text"><strong>Homeowner's Insurance:</strong> Banks typically mandate this if you have a mortgage.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Covers personal belongings only" id="dd4-drop-2">Drop here</div>
+<div class="dd-def-text"><strong>Renter's Insurance:</strong> This type only covers the tenant's possessions, not the structure.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Usually inexpensive" id="dd4-drop-3">Drop here</div>
+<div class="dd-def-text"><strong>Renter's Insurance:</strong> This type is known for being affordable and accessible.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd4')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd4')">Reset</button>
+<div class="dd-feedback" id="dd4-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" aria-label="Go back" onclick="goBack()">← BACK</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(5)">CONTINUE</button></div>
+</div>
+<!-- PAGE 7 -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p style="font-style: italic; color: #555; margin-bottom: 24px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. What is the main reason people buy insurance?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">To invest money and earn interest</button> <button class="quiz-option" onclick="markOption(this,true)">To transfer the risk of financial loss</button> <button class="quiz-option" onclick="markOption(this,false)">To avoid paying taxes</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Insurance is not an investment vehicle — it doesn't grow your money. Its core purpose is to protect you from financial loss by transferring risk to the insurer.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The main purpose of insurance is to transfer the risk of financial loss. You pay a premium so the insurer absorbs the cost if something bad happens.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. Which historical document contained the earliest known form of insurance?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The Magna Carta</button> <button class="quiz-option" onclick="markOption(this,true)">The Code of Hammurabi</button> <button class="quiz-option" onclick="markOption(this,false)">The U.S. Constitution</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The Magna Carta (1215) and U.S. Constitution (1787) are important legal documents, but neither addresses insurance. The earliest record comes from ancient Babylonia.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The Code of Hammurabi (18th century BC) is the earliest known record of insurance-like protection, excusing borrowers from repaying loans if disasters like floods prevented them.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>3. What does "BI 100/300" mean on a car insurance policy?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">$100 per person, $300 per year in property damage</button> <button class="quiz-option" onclick="markOption(this,true)">$100,000 per person / $300,000 total per accident in bodily injury</button> <button class="quiz-option" onclick="markOption(this,false)">$100,000 comprehensive and $300,000 collision</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The numbers in a BI policy code represent thousands of dollars in bodily injury coverage — not property damage amounts or comprehensive/collision limits.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> BI 100/300 means your insurer will pay up to $100,000 per injured person and up to $300,000 total for all injuries in a single accident.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q4-label">
+<p id="q4-label"><strong>4. A tree branch falls and dents your parked car. Which coverage applies?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Collision</button> <button class="quiz-option" onclick="markOption(this,true)">Comprehensive</button> <button class="quiz-option" onclick="markOption(this,false)">Liability</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Collision covers damage from your car hitting another object. Liability covers damage you cause to others. A falling tree branch is a non-collision event.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Comprehensive coverage handles non-collision damage such as falling objects, fire, theft, and storms — including a tree branch landing on your parked car.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>5. What is a deductible?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The monthly fee you pay for insurance</button> <button class="quiz-option" onclick="markOption(this,true)">The amount you must pay before the insurance company pays</button> <button class="quiz-option" onclick="markOption(this,false)">The maximum amount an insurer will pay per accident</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The monthly fee is called a <em>premium</em>. The maximum payout limit is your <em>coverage limit</em>. A deductible is specifically what you pay first before coverage kicks in.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> A deductible is the out-of-pocket amount you pay before your insurer covers the rest. For example, a $500 deductible means you pay the first $500 of any claim.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q6-label">
+<p id="q6-label"><strong>6. Which type of life insurance stays in force for your entire life?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Term Insurance</button> <button class="quiz-option" onclick="markOption(this,true)">Permanent Insurance</button> <button class="quiz-option" onclick="markOption(this,false)">Disability Insurance</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Term insurance only covers a set period (e.g., 10 or 20 years). Disability insurance replaces income if you can't work — it's not life insurance at all.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Permanent insurance provides coverage for your entire life (up to age 100). Because a payout is guaranteed, it costs more than term insurance.</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" aria-label="Go back" onclick="goBack()">← BACK</button> <button class="btn-continue" aria-label="Continue to conclusion" onclick="advancePage(6)">CONTINUE</button></div>
+</div>
+<!-- PAGE 8 -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — CONCLUSION" role="region" aria-label="Conclusion">
+<h1>Conclusion</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p>With all the insurance options available, buying the right coverage can feel overwhelming. But it comes down to logic and cost-benefit analysis.</p>
+<div class="summary-grid" role="list">
+<div class="summary-card" role="listitem">
+<h2>Some Insurance Is Mandatory</h2>
+<p>Car liability insurance is required in most states. If you have a mortgage, the bank will require homeowners insurance.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h2>Some Insurance Just Makes Sense</h2>
+<p>Renter's insurance is usually inexpensive and will help replace your personal possessions in the event of a loss.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h2>Deductibles Affect Premiums</h2>
+<p>The lower the deductible, the higher the premium. If you have savings to cover a higher deductible, you can save money long-term.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h2>Coordinate Your Coverage</h2>
+<p>When you start working, understand what benefits your employer provides and coordinate your health, life, and disability insurance accordingly.</p>
+</div>
+</div>
+<div class="info-box">
+<h2>The Bottom Line</h2>
+<p>Find a good balance between having enough insurance to protect yourself, your assets, and your family — but not more than you can afford.</p>
+</div>
+<p style="font-size: 15px; color: #222;">Congratulations on completing this module on insurance!</p>
+<div class="page-nav-row"><button class="btn-back" aria-label="Go back" onclick="goBack()">← BACK</button> <button class="btn-continue" aria-label="Continue to credits" onclick="advancePage(7)">CONTINUE</button></div>
+</div>
+<!-- PAGE 9 -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — CREDITS" role="region" aria-label="Credits">
+<h1>Credits</h1>
+<div class="green-divider" aria-hidden="true"></div>
+<p style="font-size: 14px; color: #333; line-height: 1.7;">This module is curated from Federal Reserve Education resources by Shelby Frost, Ph.D, Clinical Professor, Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D, Department of Economics, Georgia State University.</p>
+<ul class="citations-list">
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/managing-risk/insurance-managing-risk-and-balancing-responsibility-with-affordability?q=insurance" target="_blank" rel="noopener">Bertelsen, Kris. <em>Insurance: Managing Risk and Balancing Responsibility with Affordability</em> — Federal Reserve Education</a></li>
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/managing-risk/insurance-infographic?q=insurance" target="_blank" rel="noopener">Insurance Infographic — Federal Reserve Education</a></li>
+</ul>
+<h2 style="margin: 32px 0 12px 0; color: var(--dark-green); font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Multimedia Credits</h2>
+<ul class="citations-list">
+<li><span class="cite-label">VIDEO</span> <a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/managing-risk/understanding-car-insurance-1-3-premiums-and-how-coverage-works?q=insurance" target="_blank" rel="noopener">Understanding Car Insurance (1/3) — Federal Reserve Education</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/managing-risk/understanding-car-insurance-2-3-losses-deductibles-and-types-of-coverage?q=insurance" target="_blank" rel="noopener">Understanding Car Insurance (2/3) — Federal Reserve Education</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/managing-risk/understanding-car-insurance-3-3-applying-for-insurance-coverage?q=insurance" target="_blank" rel="noopener">Understanding Car Insurance (3/3) — Federal Reserve Education</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.federalreserveeducation.org/teaching-resources/personal-finance/managing-risk/property-insurance?q=insurance" target="_blank" rel="noopener">Property Insurance — Federal Reserve Education</a></li>
+<li><span class="cite-label">IMAGES</span> Hero image and history page photograph — Unsplash.com (free license)</li>
+</ul>
+<div class="page-nav-row"><button class="btn-back" aria-label="Go back" onclick="goBack()">← BACK</button> <span class="btn-back-placeholder" aria-hidden="true"></span></div>
+</div>
+</main></div>
+<p><script>
+  const PAGES = [
+    { label: 'Introduction' },
+    { label: 'History of Insurance' },
+    { label: 'Types of Insurance' },
+    { label: 'Focus: Life, Health & Disability' },
+    { label: 'Focus: Car Insurance' },
+    { label: 'Focus: Property Insurance' },
+    { label: 'Knowledge Check' },
+    { label: 'Conclusion' },
+    { label: 'Credits' },
+  ];
+
+  let highestUnlocked = 0;
+  let currentPage = 0;
+  let sidebarOpen = false;
+
+  // ── DRAG & DROP ENGINE ──────────────────────────────────────────────────────
+
+  const DD_SETS = {
+    dd1: [
+      { term: 'Health Insurance' },
+      { term: 'Property Insurance' },
+      { term: 'Auto Insurance' },
+      { term: 'Life Insurance' },
+      { term: 'Protection Plan' }
+    ],
+    dd2: [
+      { term: 'Deductible' },
+      { term: 'Co-pay' },
+      { term: 'Beneficiary' },
+      { term: 'Term Insurance' }
+    ],
+    dd3: [
+      { term: 'Liability' },
+      { term: 'Comprehensive' },
+      { term: 'Collision' }
+    ],
+    dd4: [
+      { term: 'Covers the building structure' },
+      { term: 'Required by mortgage lender' },
+      { term: 'Covers personal belongings only' },
+      { term: 'Usually inexpensive' }
+    ]
+  };
+
+  let dragging = null;
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function buildDragDrop(id) {
+    const pool = document.getElementById(id + '-pool');
+    if (!pool) return;
+    pool.querySelectorAll('.dd-term').forEach(el => el.remove());
+    const terms = shuffle(DD_SETS[id]);
+    terms.forEach(({ term }) => {
+      const el = document.createElement('div');
+      el.className = 'dd-term';
+      el.draggable = true;
+      el.textContent = term;
+      el.dataset.term = term;
+      el.addEventListener('dragstart', onDragStart);
+      el.addEventListener('dragend', onDragEnd);
+      pool.appendChild(el);
+    });
+    const drops = document.querySelectorAll('#' + id + ' .dd-drop');
+    drops.forEach(drop => {
+      drop.addEventListener('dragover', onDragOver);
+      drop.addEventListener('dragleave', onDragLeave);
+      drop.addEventListener('drop', onDrop);
+    });
+  }
+
+  function onDragStart(e) {
+    if (this.classList.contains('used')) { e.preventDefault(); return; }
+    dragging = this;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', this.dataset.term);
+    setTimeout(() => this.classList.add('dragging'), 0);
+  }
+
+  function onDragEnd() {
+    if (dragging) dragging.classList.remove('dragging');
+    dragging = null;
+    document.querySelectorAll('.dd-drop.over').forEach(el => el.classList.remove('over'));
+  }
+
+  function onDragOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    this.classList.add('over');
+  }
+
+  function onDragLeave(e) {
+    if (!this.contains(e.relatedTarget)) this.classList.remove('over');
+  }
+
+  function onDrop(e) {
+    e.preventDefault();
+    this.classList.remove('over');
+    if (!dragging) return;
+    const prev = this.dataset.placed;
+    if (prev) {
+      const prevEl = document.querySelector('.dd-term[data-term="' + prev + '"]');
+      if (prevEl) { prevEl.classList.remove('used'); prevEl.style.pointerEvents = ''; }
+    }
+    this.textContent = dragging.dataset.term;
+    this.dataset.placed = dragging.dataset.term;
+    this.classList.remove('correct', 'wrong');
+    dragging.classList.add('used');
+    dragging = null;
+  }
+
+  function ddCheck(id) {
+    const drops = document.querySelectorAll('#' + id + ' .dd-drop');
+    let correct = 0;
+    drops.forEach(d => {
+      d.classList.remove('correct', 'wrong');
+      if (d.dataset.placed) {
+        if (d.dataset.placed === d.dataset.answer) { d.classList.add('correct'); correct++; }
+        else d.classList.add('wrong');
+      }
+    });
+    const total = drops.length;
+    const fb = document.getElementById(id + '-feedback');
+    if (correct === total) { fb.style.color = '#2e7d32'; fb.textContent = '✓ Perfect! All ' + total + ' correct.'; }
+    else { fb.style.color = '#c62828'; fb.textContent = correct + ' of ' + total + ' correct. Red boxes need fixing.'; }
+  }
+
+  function ddReset(id) {
+    document.querySelectorAll('#' + id + ' .dd-drop').forEach(d => {
+      d.classList.remove('correct', 'wrong');
+      d.textContent = 'Drop here';
+      delete d.dataset.placed;
+    });
+    document.getElementById(id + '-feedback').textContent = '';
+    buildDragDrop(id);
+  }
+
+  // ── QUIZ ENGINE ─────────────────────────────────────────────────────────────
+
+  function markOption(el, isCorrect) {
+    const c = el.closest('.quiz-container');
+    if (c.querySelector('.quiz-option.correct')) return;
+    c.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('wrong'));
+    c.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+    if (isCorrect) {
+      el.classList.add('correct');
+      c.querySelectorAll('.quiz-option').forEach(o => { o.disabled = true; });
+      const fb = c.querySelector('.quiz-feedback.correct-fb');
+      if (fb) fb.classList.add('show');
+    } else {
+      el.classList.add('wrong');
+      const fb = c.querySelector('.quiz-feedback.wrong-fb');
+      if (fb) fb.classList.add('show');
+    }
+  }
+
+  // ── SIDEBAR TOGGLE ──────────────────────────────────────────────────────────
+
+  function isEmbedded() {
+    try { return window.self !== window.top; } catch(e) { return true; }
+  }
+
+  function toggleSidebar() {
+    sidebarOpen = !sidebarOpen;
+    const sidebar = document.getElementById('course-sidebar');
+    const btn = document.getElementById('sidebar-toggle');
+    if (sidebarOpen) {
+      sidebar.classList.remove('collapsed');
+      btn.setAttribute('aria-expanded', 'true');
+      btn.title = 'Hide lesson navigation';
+    } else {
+      sidebar.classList.add('collapsed');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.title = 'Show lesson navigation';
+    }
+  }
+
+  // ── NAVIGATION ──────────────────────────────────────────────────────────────
+
+  function updateTopNavButtons() {
+    const backBtn = document.getElementById('top-back-btn');
+    const fwdBtn  = document.getElementById('top-forward-btn');
+    const counter = document.getElementById('top-nav-counter');
+    backBtn.disabled = currentPage === 0;
+    fwdBtn.disabled  = currentPage >= highestUnlocked;
+    counter.textContent = 'Page ' + (currentPage + 1) + ' of ' + PAGES.length;
+  }
+
+  function goBack() {
+    if (currentPage > 0) showPage(currentPage - 1);
+  }
+
+  function goForward() {
+    if (currentPage < highestUnlocked) showPage(currentPage + 1);
+  }
+
+  function buildTOC() {
+    const toc = document.getElementById('toc-list');
+    toc.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+      li.setAttribute('role', 'listitem');
+      const left = document.createElement('div');
+      left.className = 'toc-item-left';
+      const ico = document.createElement('span');
+      ico.className = 'toc-icon'; ico.setAttribute('aria-hidden', 'true'); ico.textContent = '≡';
+      const name = document.createElement('span'); name.textContent = p.label;
+      left.appendChild(ico); left.appendChild(name);
+      const right = document.createElement('div'); right.className = 'locked-tooltip';
+      const radio = document.createElement('div'); radio.className = 'toc-radio';
+      if (i < highestUnlocked) radio.classList.add('done');
+      else if (i === highestUnlocked) radio.classList.add('current');
+      right.appendChild(radio);
+      if (i > highestUnlocked) {
+        const badge = document.createElement('div');
+        badge.className = 'locked-badge';
+        badge.textContent = 'Lessons must be completed in order';
+        right.appendChild(badge);
+      }
+      li.appendChild(left); li.appendChild(right);
+      if (i <= highestUnlocked) {
+        li.onclick = () => { document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', 'Go to lesson: ' + p.label);
+        li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') li.click(); };
+      } else {
+        li.setAttribute('aria-disabled', 'true');
+        li.setAttribute('aria-label', p.label + ' — locked, complete previous lessons first');
+      }
+      toc.appendChild(li);
+    });
+  }
+
+  function buildSidebar(activeIdx) {
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item' + (i === activeIdx ? ' active' : '') + (i > highestUnlocked ? ' locked-nav' : '');
+      li.setAttribute('role', 'listitem');
+      const span = document.createElement('span'); span.textContent = '≡ ' + p.label;
+      const circle = document.createElement('div');
+      circle.className = 'circle' + (i < activeIdx ? ' done' : i === activeIdx ? ' current' : '');
+      li.appendChild(span); li.appendChild(circle);
+      if (i <= highestUnlocked) {
+        li.style.cursor = 'pointer';
+        li.onclick = () => showPage(i);
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', 'Go to: ' + p.label);
+        li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') showPage(i); };
+      } else {
+        li.style.cursor = 'not-allowed';
+        li.setAttribute('aria-disabled', 'true');
+        li.setAttribute('aria-label', p.label + ' (locked)');
+      }
+      nav.appendChild(li);
+    });
+  }
+
+  function showPage(idx) {
+    currentPage = idx;
+    document.querySelectorAll('.editable-block').forEach(b => b.classList.remove('active'));
+    document.getElementById('p' + idx).classList.add('active');
+    const progress = Math.round(((idx + 1) / PAGES.length) * 100);
+    document.getElementById('master-progress').style.width = progress + '%';
+    document.getElementById('progress-label').textContent = progress + '% COMPLETE';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow', progress);
+    buildSidebar(idx);
+    updateTopNavButtons();
+    document.getElementById('main-content').scrollTop = 0;
+    document.getElementById('main-content').focus();
+  }
+
+  function advancePage(currentIdx) {
+    const nextIdx = currentIdx + 1;
+    if (nextIdx >= PAGES.length) return;
+    if (nextIdx > highestUnlocked) highestUnlocked = nextIdx;
+    buildTOC();
+    showPage(nextIdx);
+  }
+
+  function startCourse() {
+    document.getElementById('landing-page').classList.add('hidden');
+    showPage(0);
+  }
+
+  // ── INIT ────────────────────────────────────────────────────────────────────
+  document.body.classList.add('student-mode');
+
+  ['dd1','dd2','dd3','dd4'].forEach(buildDragDrop);
+
+  buildTOC();
+  buildSidebar(0);
+  updateTopNavButtons();
+
+  if (!isEmbedded()) {
+    sidebarOpen = true;
+    document.getElementById('course-sidebar').classList.remove('collapsed');
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', 'true');
+  } else {
+    document.getElementById('course-sidebar').classList.add('collapsed');
+  }
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

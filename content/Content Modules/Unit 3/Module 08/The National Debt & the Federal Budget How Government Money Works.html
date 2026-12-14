@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The National Debt &amp; the Federal Budget</title>
+  <style>
+    :root {
+      --green-dark:    #1d4d2f;
+      --green-accent:  #2e7d32;
+      --green-light:   #e8f5e9;
+      --blue-dark:     #1a5276;
+      --amber-dark:    #7d6608;
+      --purple-dark:   #6c3483;
+      --red:           #c62828;
+      --red-light:     #ffcdd2;
+      --sidebar-w:     320px;
+      --border:        #e0e0e0;
+      --bg-light:      #f4f7f9;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    p, span, li { font-size: 18px !important; line-height: 1.7; }
+    .skip-link {
+      position: absolute; top: -40px; left: 0;
+      background: var(--green-dark); color: white;
+      padding: 8px 16px; z-index: 99999;
+      font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none;
+    }
+    .skip-link:focus { top: 0; }
+    #landing-page { background: white; display: flex; flex-direction: column; }
+    #landing-page.hidden { display: none !important; }
+    .hero-section { display: flex; min-height: 380px; }
+    .hero-left {
+      background: var(--green-dark); color: white;
+      width: 50%; padding: 60px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-left h1 { font-size: 36px; line-height: 1.15; margin: 0 0 10px 0; }
+    .hero-left p  { font-size: 13px; color: #ffffff; margin: 0 0 28px 0; }
+    .hero-right {
+      width: 50%; min-height: 200px;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/c/c4/US_National_Debt.jpg') center/cover;
+    }
+    .landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+    .landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #595959; margin-top: -20px; margin-bottom: 30px; }
+    .author-block { text-align: center; margin-bottom: 24px; }
+    .author-block p { font-size: 15px; line-height: 1.5; color: #333; margin: 2px 0; }
+    .author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #333; }
+    .toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .toc-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 22px; border-bottom: 1px solid var(--border);
+      font-size: 14px; color: #595959; background: white;
+      cursor: default; user-select: none;
+    }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-item.unlocked { cursor: pointer; color: #222; }
+    .toc-item.unlocked:hover { background: var(--green-light); }
+    .toc-item-left { display: flex; align-items: center; gap: 12px; }
+    .toc-icon { font-size: 16px; width: 20px; text-align: center; }
+    .toc-radio { width: 18px; height: 18px; border: 2px solid #767676; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .toc-radio.done  { background: var(--green-accent); border-color: var(--green-accent); }
+    .toc-radio.done::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; }
+    .toc-radio.current { border-color: var(--green-accent); }
+    .locked-tooltip { position: relative; display: inline-block; }
+    .locked-badge { background: #333; color: white; font-size: 11px; padding: 4px 10px; border-radius: 4px; white-space: nowrap; display: none; position: absolute; right: 30px; top: -30px; z-index: 10; }
+    .locked-badge::after { content: ''; position: absolute; bottom: -5px; right: 10px; border: 5px solid transparent; border-top-color: #333; }
+    .toc-item:not(.unlocked):hover .locked-badge { display: block; }
+    .start-btn { background: white; color: var(--green-dark); border: none; padding: 11px 28px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; text-transform: uppercase; width: fit-content; }
+    .start-btn:hover { background: #e8f5e9; }
+    .dashboard { display: flex; width: 100%; }
+    aside { width: var(--sidebar-w); min-width: var(--sidebar-w); background: #f9f9f9; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.3s ease, min-width 0.3s ease; overflow: hidden; }
+    aside.collapsed { width: 0 !important; min-width: 0 !important; }
+    .nav-header { background: var(--green-dark); color: white; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; }
+    .nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; }
+    .progress-area { background: var(--green-dark); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.15); flex-shrink: 0; white-space: nowrap; }
+    .pb-track { height: 4px; background: rgba(255,255,255,0.2); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+    .pb-fill  { height: 100%; background: white; width: 0%; transition: width 0.3s ease; border-radius: 2px; }
+    .pb-text  { color: white; font-size: 11px; font-weight: bold; }
+    .nav-list { list-style: none; padding: 0; margin: 0; overflow-y: auto; flex: 1; }
+    .nav-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #eee; cursor: pointer; color: #333; font-size: 13px; white-space: nowrap; }
+    .nav-item.active     { background: white; font-weight: bold; border-left: 5px solid var(--green-dark); }
+    .nav-item.locked-nav { color: #767676; cursor: not-allowed; }
+    .circle { width: 18px; height: 18px; border: 2px solid #767676; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .circle.done    { background: var(--green-accent); border-color: var(--green-accent); color: white; font-size: 10px; }
+    .circle.done::after { content: '✓'; }
+    .circle.current { border-color: var(--green-accent); border-right-color: transparent; }
+    main { flex-grow: 1; background: white; }
+    .top-nav-bar { padding: 10px 16px; margin-top: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #fff; position: sticky; top: 0; z-index: 100; }
+    .sidebar-toggle-btn { background: none; border: 1px solid #767676; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: #333; flex-shrink: 0; }
+    .sidebar-toggle-btn:hover { background: var(--green-light); border-color: var(--green-accent); color: var(--green-dark); }
+    .top-nav-page-title { font-size: 14px; font-weight: bold; color: #222; }
+    .editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #767676; }
+    .editable-block::before { content: attr(data-page-label); display: block; background: var(--green-dark); color: white; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content; }
+    body.student-mode, body.student-mode html { overflow: hidden; height: 100%; }
+    body.student-mode #landing-page  { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+    body.student-mode .dashboard     { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+    body.student-mode aside          { overflow: hidden; height: 100vh; }
+    body.student-mode main           { overflow-y: auto; height: 100vh; }
+    body.student-mode .editable-block         { display: none; border-bottom: none; }
+    body.student-mode .editable-block.active  { display: block; }
+    body.student-mode .editable-block::before { display: none; }
+    .green-divider { height: 4px; width: 70px; background: var(--green-dark); margin: 20px 0 28px 0; border-radius: 2px; }
+    .page-banner { width: 100%; height: 240px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+    .info-box { background: var(--green-light); border-left: 4px solid var(--green-dark); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .info-box h2 { margin: 0 0 8px 0; color: var(--green-dark); font-size: 17px; }
+    .info-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #222; }
+    .quote-block { border-left: 4px solid var(--green-dark); padding: 14px 22px; margin: 22px 0; background: #fafafa; font-style: italic; color: #222; font-size: 15px; }
+    .quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #333; }
+    .quote-block.formula { font-style: normal; font-size: 14px; }
+    .nav-btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; clear: both; }
+    .btn-back { background: white; color: var(--green-dark); border: 2px solid var(--green-dark); padding: 11px 36px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; }
+    .btn-back:hover { background: var(--green-light); }
+    .btn-back:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-back.hidden { visibility: hidden; pointer-events: none; }
+    .btn-continue { background: var(--green-dark); color: white; border: none; padding: 12px 45px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; }
+    .btn-continue:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-continue.hidden { visibility: hidden; pointer-events: none; }
+
+    /* ── Flashcards — key fix: -webkit-backface-visibility ── */
+    .flashcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .flashcard { width: 100%; height: 150px; perspective: 1000px; cursor: pointer; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .card-front, .card-back {
+      position: absolute; width: 100%; height: 100%;
+      -webkit-backface-visibility: hidden; backface-visibility: hidden;
+      display: flex; align-items: center; justify-content: center;
+      padding: 16px; border-radius: 10px; box-sizing: border-box; flex-direction: column;
+    }
+    .card-front { background: var(--green-dark); color: white; font-size: 17px; font-weight: bold; }
+    .card-back  { background: var(--green-light); color: var(--green-dark); transform: rotateY(180deg); border: 2px solid var(--green-dark); font-size: 12px; }
+    .card-hint  { font-size: 10px; color: #c8e6c9; margin-top: 6px; }
+
+    /* ── Quiz ── */
+    .quiz-container { background: #fdfdfd; border: 1px solid #eee; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #222; }
+    .quiz-option { display: block; width: 100%; padding: 13px 16px; border: 1px solid #767676; margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background 0.2s; font-size: 14px; text-align: left; background: white; color: #222; }
+    .quiz-option:hover  { background: #f0f0f0; }
+    .quiz-option:focus  { outline: 3px solid #4caf50; outline-offset: 1px; }
+    .quiz-option.correct { background: #c8e6c9 !important; border-color: #2e7d32; color: #1b5e20; }
+    .quiz-option.wrong   { background: var(--red-light) !important; border-color: var(--red); color: #7f0000; }
+    .quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+    .quiz-feedback.show        { display: block; }
+    .quiz-feedback.correct-fb  { background: #c8e6c9; color: #1b5e20; border-left: 4px solid #2e7d32; }
+    .quiz-feedback.wrong-fb    { background: var(--red-light); color: #7f0000; border-left: 4px solid var(--red); }
+
+    /* ── Drag & Drop ── */
+    .dragdrop-activity { background: #fafafa; border: 1px solid #767676; border-radius: 10px; padding: 28px; margin: 24px 0; }
+    .dragdrop-activity > h2 { margin: 0 0 6px 0; color: var(--green-dark); font-size: 16px; }
+    .dragdrop-activity p.instructions { font-size: 13px; color: #333; margin: 0 0 20px 0; }
+    .dd-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .dd-terms-pool { flex: 0 0 200px; }
+    .dd-terms-pool h3, .dd-definitions h3 { font-size: 12px; text-transform: uppercase; color: #595959; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-definitions { flex: 1; min-width: 280px; }
+    .dd-term { background: var(--green-dark); color: white; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none; transition: opacity 0.2s; }
+    .dd-term.dragging { opacity: 0.4; }
+    .dd-term.used     { opacity: 0.35; cursor: default; pointer-events: none; }
+    .dd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .dd-drop { min-height: 38px; min-width: 140px; border: 2px dashed #767676; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; color: #333; background: white; display: flex; align-items: center; transition: border-color 0.2s, background 0.2s; }
+    .dd-drop.over    { border-color: var(--green-dark); background: var(--green-light); }
+    .dd-drop.correct { border-color: #2e7d32; background: #c8e6c9; color: #1b5e20; }
+    .dd-drop.wrong   { border-color: var(--red); background: var(--red-light); color: #7f0000; }
+    .dd-def-text { font-size: 13px; color: #333; flex: 1; line-height: 1.45; }
+    .dd-check-btn { background: var(--green-dark); color: white; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; }
+    .dd-check-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .dd-reset-btn { background: white; color: var(--green-dark); border: 2px solid var(--green-dark); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; }
+    .dd-feedback { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+
+    /* ── Spending cards: 3-column grid, trend card spans all 3 ── */
+    .types-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0; }
+    .type-card { border-radius: 14px; padding: 24px 20px; color: white; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.1); }
+    .type-card.mandatory     { background: #1d4d2f; }
+    .type-card.discretionary { background: #1a5276; }
+    .type-card.interest      { background: #7d6608; }
+    .type-card.trend         { background: #2e5f3a; grid-column: 1 / -1; }
+    .type-card h2 { margin: 0; font-size: 18px; color: #fff; }
+    .type-card p  { margin: 0; font-size: 14px; line-height: 1.6; color: #fff; }
+    .type-icon { font-size: 30px; }
+    .risk-badge { display: inline-block; background: rgba(255,255,255,0.25); color: #fff; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 2px 9px; border-radius: 20px; width: fit-content; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin: 24px 0; }
+    .stat-card { background: var(--green-dark); color: white; border-radius: 12px; padding: 22px 18px; text-align: center; }
+    .stat-card.alt  { background: var(--blue-dark); }
+    .stat-card.warn { background: var(--amber-dark); }
+    .stat-card .stat-num   { font-size: 32px; font-weight: bold; line-height: 1.1; margin-bottom: 6px; }
+    .stat-card .stat-label { font-size: 12px; opacity: 0.9; line-height: 1.4; }
+    .compare-box { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin: 20px 0; }
+    .compare-side { padding: 22px; }
+    .compare-side.left  { background: #e8f5e9; border-right: 2px solid #a5d6a7; }
+    .compare-side.right { background: #ffebee; }
+    .compare-side h2 { margin: 0 0 12px 0; font-size: 15px; }
+    .compare-side ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.8; color: #222; }
+    .compare-side.left  h2 { color: #2e7d32; }
+    .compare-side.right h2 { color: var(--red); }
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .summary-card h2 { margin: 0 0 8px 0; color: var(--green-dark); font-size: 14px; }
+    .summary-card p  { margin: 0; font-size: 13px; color: #333; line-height: 1.55; }
+    .citations-list { list-style: none; padding: 0; margin: 0; }
+    .citations-list li { padding: 14px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.6; color: #333; }
+    .citations-list li:last-child { border-bottom: none; }
+    .citations-list a { color: #155724; text-decoration: underline; word-break: break-all; }
+    .citations-list a:hover { color: var(--green-dark); }
+    .cite-label { display: inline-block; background: var(--green-dark); color: white; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.5px; }
+  </style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<!-- LANDING PAGE -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>The National Debt &amp; the Federal Budget: How Government Money Works</h1>
+<p></p>
+<button class="start-btn" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Chart of U.S. national debt over time"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Federal Reserve Education resources by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,&nbsp;</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p class="module-desc">The module takes approximately 30 minutes to complete.</p>
+<p class="module-desc">In this module, you will explore how the U.S. federal government raises revenue, how it spends that money, and what happens when it spends more than it takes in. You will examine mandatory and discretionary spending, annual deficits, budget surpluses, the national debt, and the debt-to-GDP ratio — and connect these ideas to fiscal policy debates that affect every American.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- DASHBOARD -->
+<div class="dashboard" role="application" aria-label="Course dashboard">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>The National Debt &amp; the Federal Budget</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button> <span class="top-nav-page-title" id="top-nav-title">Introduction</span></div>
+<!-- PAGE 0: Introduction -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>Introduction</h1>
+<div class="green-divider"></div>
+<div class="quote-block">"The way I've always governed my life as far as fiscal policy goes is I'm smart enough to know that I'm dumb about it." <cite>— Dennis Miller</cite></div>
+<p>A trillion of anything is a lot — gallons, miles, or dollars. So it's easy to feel overwhelmed when reading about the U.S. federal government's budget and fiscal policy. The numbers quickly reach proportions that can feel impossible to comprehend.</p>
+<p>But here's the reassuring truth: the government's budget works on the same basic principles as a small business — or even your own personal finances. Money comes in. Money goes out. And when more goes out than comes in, debt accumulates.</p>
+<div class="info-box">
+<h2>Why Does This Matter to You?</h2>
+<p>The federal budget affects interest rates you pay on loans, the programs that support you and your family, the taxes taken from your paycheck, and the long-term health of the U.S. economy. Understanding fiscal policy is not just for economists — it's essential knowledge for every informed citizen.</p>
+</div>
+<div class="stat-row" role="list">
+<div class="stat-card" role="listitem">
+<div class="stat-num">$4.9T</div>
+<div class="stat-label">Federal revenue collected in 2024</div>
+</div>
+<div class="stat-card alt" role="listitem">
+<div class="stat-num">$6.8T</div>
+<div class="stat-label">Federal spending (outlays) in 2024</div>
+</div>
+<div class="stat-card warn" role="listitem">
+<div class="stat-num">$35T</div>
+<div class="stat-label">Total national debt as of early 2025</div>
+</div>
+</div>
+<p>This module explores how the federal government raises revenue, what it spends money on, what causes deficits and surpluses, and why the growing national debt is a subject of serious debate among economists and policymakers.</p>
+<div class="info-box">
+<h2>Learning Objectives</h2>
+<p>After completing this module, you will be able to</p>
+<p>•&nbsp;&nbsp;recognize how the government raises revenue from collecting taxes;<br>•&nbsp;&nbsp;identify various types of taxes (income, payroll, excise, corporate);<br>•&nbsp;&nbsp;identify how the government spends money;<br>•&nbsp;&nbsp;distinguish between mandatory and discretionary government spending;<br>•&nbsp;&nbsp;define budget deficit and budget surplus;<br>•&nbsp;&nbsp;explain how the government covers a budget deficit by selling U.S. Treasury bonds;<br>•&nbsp;&nbsp;define the national debt and the problems it can cause for society;<br>•&nbsp;&nbsp;define the debt-to-GDP ratio; and<br>•&nbsp;&nbsp;identify main policy responses to managing the national debt (raising taxes, cutting spending, promoting economic growth).</p>
+</div>
+<div class="nav-btn-row"><button class="btn-back hidden" aria-label="Go to previous page" onclick="goBack(0)">← BACK</button> <button class="btn-continue" onclick="advancePage(0)">CONTINUE</button></div>
+</div>
+<!-- PAGE 1: Government Revenue -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — GOVERNMENT REVENUE" role="region" aria-label="Government Revenue">
+<h1>How Does the Government Earn Income?</h1>
+<div class="green-divider"></div>
+<p>Just like a business or a household, the federal government needs income to operate. According to the Congressional Budget Office, in 2024 the federal government collected a total of $4.9 trillion in revenue — about 17.1% of U.S. GDP.</p>
+<p>The largest share — nearly half — comes from individual income taxes paid by American workers and filed each April 15. Payroll taxes, paid by both employers and employees to fund programs like Social Security and Medicare, represent another third. Corporate income taxes contribute about 10%. The remaining 5% comes from tariffs, fines, excise taxes, and estate taxes. This is the total annual income (revenue) for the government.</p>
+<p><strong>Click each card to reveal its definition:</strong></p>
+<div class="flashcard-grid" role="list">
+<div class="flashcard" role="button" aria-label="Income Tax flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Income Tax<span class="card-hint">Click to flip</span></div>
+<div class="card-back">A tax levied on individual earnings. The largest single source of federal revenue — nearly half of total collections in 2024.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Payroll Tax flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Payroll Tax<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Taxes paid by both employers and employees to fund Social Security and Medicare. About one-third of total federal revenue.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Excise Tax flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Excise Tax<span class="card-hint">Click to flip</span></div>
+<div class="card-back">A tax on specific goods or activities — such as gasoline, tobacco, or alcohol. Included in the "other revenue" category of the federal budget.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Corporate Tax flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Corporate Tax<span class="card-hint">Click to flip</span></div>
+<div class="card-back">A tax on business profits. Contributes about 10% of total federal revenue — the third-largest source after individual income and payroll taxes.</div>
+</div>
+</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" aria-label="Go to previous page" onclick="goBack(1)">← BACK</button> <button class="btn-continue" onclick="advancePage(1)">CONTINUE</button></div>
+</div>
+<!-- PAGE 2: Government Spending -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — GOVERNMENT SPENDING" role="region" aria-label="Government Spending">
+<h1>What Does the Government Spend Its Money On?</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&amp;w=1200" alt="Government spending and policy" class="page-banner" loading="lazy">
+<p>Clearly, the government collects an enormous amount of money. But it also spends an enormous amount, sometimes called expenditures or outlays. In 2024, the federal government spent $6.8 trillion — significantly more than the $4.9 trillion it collected. That spending falls into three broad categories.</p>
+<div class="types-grid" role="list">
+<div class="type-card mandatory" role="listitem">
+<div class="type-icon" aria-hidden="true">🏛</div>
+<div class="risk-badge">SPENDING CATEGORY</div>
+<h2>Mandatory Spending</h2>
+<p>The largest category — about 60% of total federal spending ($4.1 trillion in 2024) — funds programs such as Social Security, Medicare, Medicaid, unemployment benefits, and SNAP. These expenditures cannot be reduced without changing existing law and are outside the annual appropriations process.</p>
+</div>
+<div class="type-card discretionary" role="listitem">
+<div class="type-icon" aria-hidden="true">⚖</div>
+<div class="risk-badge">SPENDING CATEGORY</div>
+<h2>Discretionary Spending</h2>
+<p>The second-largest category — about 26% of total spending ($1.8 trillion in 2024) — is debated and set through the annual budget process each year before October 1. It is split between defense spending and non-defense spending, which covers education, transportation, and scientific research.</p>
+</div>
+<div class="type-card interest" role="listitem">
+<div class="type-icon" aria-hidden="true">💳</div>
+<div class="risk-badge">SPENDING CATEGORY</div>
+<h2>Interest Payments on Debt</h2>
+<p>The third-largest category — about 13% of total spending ($881 billion in 2024) — covers the cost of borrowing without reducing the underlying principal. Think of it as paying the minimum interest on a credit card. This amount grows as the total debt grows.</p>
+</div>
+<div class="type-card trend" role="listitem">
+<div class="type-icon" aria-hidden="true">📊</div>
+<div class="risk-badge">KEY TREND</div>
+<h2>A Growing Interest Burden</h2>
+<p>At $881 billion, interest payments already exceed many major programs. A nonpartisan analysis projects that by 2051, interest payments will become the single largest line item in the federal budget — surpassing Social Security and defense combined.</p>
+</div>
+</div>
+<div class="info-box">
+<h2>Mandatory vs. Discretionary: What's the Difference?</h2>
+<p>Mandatory spending is set by existing law — Congress cannot simply reduce it in an annual budget vote. Discretionary spending is negotiated and voted on each year. This distinction matters enormously in fiscal policy debates: the programs that drive the most spending are the hardest to cut.</p>
+</div>
+<p><strong>Click each card to reveal its definition:</strong></p>
+<div class="flashcard-grid" role="list">
+<div class="flashcard" role="button" aria-label="Mandatory Spending flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Mandatory Spending<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Spending set by existing law that runs automatically each year — like Social Security and Medicare — without requiring an annual budget vote.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Discretionary Spending flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Discretionary Spending<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Spending debated and approved annually through the budget process. Divided into defense and non-defense categories.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Interest Payments flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Interest Payments<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The cost of servicing accumulated national debt — $881 billion in 2024. Like paying interest on a credit card without reducing the principal balance.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Appropriations flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Appropriations<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The annual congressional process of authorizing government spending. Governs discretionary spending; mandatory programs are not subject to this process.</div>
+</div>
+</div>
+</div>
+<div class="dragdrop-activity" id="dd1">
+<h2>🖰 Practice Activity: Which Spending Category?</h2>
+<p class="instructions">Drag each program or item to its correct spending category.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool">
+<h3>Programs</h3>
+<div id="dd1-pool"></div>
+</div>
+<div class="dd-definitions">
+<h3>Categories</h3>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Social Security" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Mandatory Spending:</strong> Set by law; cannot be changed through the annual appropriations process without new legislation.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Medicare" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Mandatory Spending:</strong> A legislative program that runs automatically each year regardless of the annual budget vote.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="National defense budget" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Discretionary Spending:</strong> Debated and approved annually before October 1; one of two major segments (defense and non-defense).</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Interest on Treasury bonds" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Interest Payments:</strong> The cost of servicing existing debt — like paying the minimum on a credit card. $881 billion in 2024.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd1')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd1')">Reset</button>
+<div class="dd-feedback" id="dd1-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" aria-label="Go to previous page" onclick="goBack(2)">← BACK</button> <button class="btn-continue" onclick="advancePage(2)">CONTINUE</button></div>
+</div>
+<!-- PAGE 3: Deficits & Surpluses -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — DEFICITS &amp; SURPLUSES" role="region" aria-label="Deficits and Surpluses">
+<h1>Deficits &amp; Surpluses</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&amp;w=1200" alt="Budget deficit and surplus" class="page-banner" loading="lazy">
+<p>You don't have to be an economist to see that if the government spent $6.8 trillion but only collected $4.9 trillion, its budget was not in balance. The difference — $1.9 trillion — is called an annual deficit.</p>
+<div class="compare-box">
+<div class="compare-side left">
+<h2>✅ Budget Surplus</h2>
+<ul>
+<li>Revenue <em>exceeds</em> spending in a given year</li>
+<li>Government can pay down existing debt (not just interest)</li>
+<li>The last U.S. surplus was in <strong>2001</strong></li>
+<li>Formula: Revenue − Spending = <strong>positive</strong> number</li>
+</ul>
+</div>
+<div class="compare-side right">
+<h2>❌ Budget Deficit</h2>
+<ul>
+<li>Spending <em>exceeds</em> revenue in a given year</li>
+<li>Government must borrow to cover the gap</li>
+<li>The U.S. has run deficits in most years since 2001</li>
+<li>Formula: Revenue − Spending = <strong>negative</strong> number</li>
+</ul>
+</div>
+</div>
+<h2 style="color: var(--green-dark);">How Does the Government Borrow?</h2>
+<p>When the government runs a deficit, the U.S. Treasury issues bonds — essentially IOUs to investors. The government promises to repay the face value of the bond plus interest on a set schedule. Because the U.S. government is viewed as an extremely reliable borrower, investors at home and abroad are generally willing to purchase these bonds.</p>
+<div class="info-box">
+<h2>The COVID-19 Effect</h2>
+<p>In 2020, the federal deficit grew dramatically as the government sharply increased spending to respond to the pandemic — while tax revenues simultaneously fell due to reduced economic activity. This single-year spending spike was widely viewed as an understandable crisis response. However, the broader trend of habitual deficit spending predates and continues well beyond the pandemic.</p>
+</div>
+<p><strong>Click each card to reveal its definition:</strong></p>
+<div class="flashcard-grid" role="list">
+<div class="flashcard" role="button" aria-label="Annual Deficit flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Annual Deficit<span class="card-hint">Click to flip</span></div>
+<div class="card-back">When government spending exceeds revenue in a single fiscal year. The U.S. ran a $1.9 trillion deficit in 2024.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Annual Surplus flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Annual Surplus<span class="card-hint">Click to flip</span></div>
+<div class="card-back">When government revenue exceeds spending in a single fiscal year. The last U.S. surplus was in 2001.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Treasury Bond flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Treasury Bond<span class="card-hint">Click to flip</span></div>
+<div class="card-back">A debt instrument issued by the U.S. Treasury when the government needs to borrow money. Investors receive the face value plus interest when the bond matures.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Fiscal Year flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Fiscal Year<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The government's budget year, which runs October 1 through September 30. Annual deficit or surplus is measured over this period.</div>
+</div>
+</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" aria-label="Go to previous page" onclick="goBack(3)">← BACK</button> <button class="btn-continue" onclick="advancePage(3)">CONTINUE</button></div>
+</div>
+<!-- PAGE 4: The National Debt -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — THE NATIONAL DEBT" role="region" aria-label="The National Debt">
+<h1>The National Debt</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1580519542036-c47de6196ba5?q=80&amp;w=1200" alt="National debt and fiscal policy" class="page-banner" loading="lazy">
+<p>An annual deficit is a one-year shortfall. The national debt is the total accumulation of all those annual deficits over time — minus any surpluses used to pay down the balance. Every time the government runs a deficit, that amount is added to the national debt.</p>
+<div class="stat-row" role="list">
+<div class="stat-card" role="listitem">
+<div class="stat-num">$5T</div>
+<div class="stat-label">Total national debt in 1995</div>
+</div>
+<div class="stat-card warn" role="listitem">
+<div class="stat-num">$35T</div>
+<div class="stat-label">Total national debt in early 2025</div>
+</div>
+<div class="stat-card alt" role="listitem">
+<div class="stat-num">$881B</div>
+<div class="stat-label">Annual interest payments on that debt in 2024</div>
+</div>
+</div>
+<h2 style="color: var(--green-dark);">Why Is the National Debt Different from Personal Debt?</h2>
+<p>Unlike an individual managing personal debt, the government views its debt responsibilities in a different way. This is because it's assumed that the country — its government and economy — will always be there and honor its financial obligations. The problem enters when the debt becomes very large; an increasingly larger percentage of the budget must be allocated to interest payments — money that could be used to fund other programs such as schools, roads, defense, or social programs if the debt were smaller.</p>
+<p>In 2024, the federal government ran an annual deficit of $1.9 trillion. To account for that extra spending, the U.S. Treasury issued <strong>bonds</strong> to raise money from investors, with the promise that the government will pay the face value of that bond plus a little more in interest.</p>
+<p>If a national government runs annual deficits over multiple years, those deficits are added to the country's total national debt. The total government debt in the past 30 years has grown from $5 trillion to $35 trillion. As reported by the Congressional Budget Office, in 2024 the government paid $881 billion — about 13% of all federal spending — on interest payments alone. That number will continue to increase and is projected, in a nonpartisan budget analysis by the <a target="_blank" href="https://www.crfb.org/blogs/interest-costs-just-surpassed-defense-and-medicare" rel="noopener noreferrer">Committee for a Responsible Federal Budget</a>, to become the largest line item of government spending by 2051.</p>
+<p>Conversely, if a government collects more revenue than it spends, it runs what is known as an annual surplus and can elect to pay down the total debt — not just the minimum interest payments mentioned earlier. In the United States, the last annual government surplus was in 2001.</p>
+<div class="info-box">
+<h2>The Crowding Out Effect</h2>
+<p>A very large national debt can put upward pressure on interest rates across the economy — not just for Treasury bonds, but for mortgages, car loans, student loans, and business loans that ordinary Americans use every day. This is known as the crowding out effect: government borrowing competes with private borrowing for available funds, pushing up the cost of credit for everyone.</p>
+</div>
+<p><strong>Click each card to reveal its definition:</strong></p>
+<div class="flashcard-grid" role="list">
+<div class="flashcard" role="button" aria-label="National Debt flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">National Debt<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The total accumulation of all annual deficits over time, minus any surpluses. Currently approximately $35 trillion.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Crowding Out flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Crowding Out<span class="card-hint">Click to flip</span></div>
+<div class="card-back">When large government borrowing drives up interest rates economy-wide, making it more expensive for individuals and businesses to borrow — reducing private investment.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Public Debt flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Public Debt<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Debt held by the public — including individual investors, pension funds, foreign governments, and the Federal Reserve — as opposed to debt held within government accounts.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Interest Burden flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Interest Burden<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The share of the federal budget consumed by interest payments. At $881 billion (13% of spending) in 2024, it is projected to become the single largest budget item by 2051.</div>
+</div>
+</div>
+</div>
+<div class="dragdrop-activity" id="dd2">
+<h2>🖰 Practice Activity: Deficit or Debt?</h2>
+<p class="instructions">Drag each statement to the concept it best describes.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool">
+<h3>Statements</h3>
+<div id="dd2-pool"></div>
+</div>
+<div class="dd-definitions">
+<h3>Concepts</h3>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Government spent $1.9T more than it collected in 2024" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Annual Deficit:</strong> When spending exceeds revenue in a single fiscal year.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Government collected more than it spent in 2001" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Annual Surplus:</strong> When revenue exceeds spending — the last time this occurred in the U.S. was 2001.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Total borrowing accumulated over decades" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>National Debt:</strong> The running total of all annual deficits accumulated over many years, minus any surpluses used to pay it down.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="$35 trillion owed by the U.S. government" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>National Debt:</strong> The total amount the U.S. government owes to bondholders — about $35 trillion as of early 2025.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd2')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd2')">Reset</button>
+<div class="dd-feedback" id="dd2-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" aria-label="Go to previous page" onclick="goBack(4)">← BACK</button> <button class="btn-continue" onclick="advancePage(4)">CONTINUE</button></div>
+</div>
+<!-- PAGE 5: Debt-to-GDP -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — DEBT-TO-GDP RATIO" role="region" aria-label="Debt-to-GDP Ratio">
+<h1>The Debt-to-GDP Ratio</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&amp;w=1200" alt="Economic data and GDP" class="page-banner" loading="lazy">
+<p>The raw size of the national debt can be misleading. A $35 trillion debt sounds alarming — but is it manageable? To answer that, economists look at debt in relation to the size of the overall economy, using the <strong>debt-to-GDP ratio</strong>.</p>
+<div class="quote-block formula"><strong>Debt-to-GDP Ratio = (National Debt ÷ Gross Domestic Product) × 100</strong><br><br>If GDP grows as fast as — or faster than — the debt, the ratio stabilizes or falls. If debt grows faster than GDP, the ratio rises and the debt burden becomes increasingly heavy.</div>
+<h2 style="color: var(--green-dark);">What Has Happened in the U.S.?</h2>
+<p>Since 2010, the total public debt as a percentage of GDP has risen sharply, with a dramatic acceleration during the COVID-19 pandemic in 2020. After 2020, the ratio declined slightly and has remained relatively elevated but stable.</p>
+<div class="info-box">
+<h2>The Growth Solution — and Its Limits</h2>
+<p>Economic growth is one mechanism that can ease the debt burden without requiring tax increases or spending cuts. If GDP grows faster than the debt, the ratio automatically improves. However, sustained rapid growth is difficult to guarantee — especially when high debt itself can slow growth by crowding out private investment and raising borrowing costs.</p>
+</div>
+<h2 style="color: var(--green-dark);">Looking Ahead</h2>
+<p>A nonpartisan report by the U.S. Government Accountability Office (February 2025) estimates that by 2027 the national debt will reach historically high levels relative to GDP — and could roughly double again over the following 20 years if current spending and revenue trends continue.</p>
+<p><strong>Click each card to reveal its definition:</strong></p>
+<div class="flashcard-grid" role="list">
+<div class="flashcard" role="button" aria-label="Debt-to-GDP Ratio flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Debt-to-GDP Ratio<span class="card-hint">Click to flip</span></div>
+<div class="card-back">National debt divided by GDP, expressed as a percentage. Used to evaluate whether a country's debt level is manageable relative to its economic output.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="GDP flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">GDP<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Gross Domestic Product — the total value of all goods and services produced in a country in a year. Used to measure the size of an economy.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Fiscal Sustainability flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Fiscal Sustainability<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The ability to maintain current spending and revenue policies indefinitely without the debt growing faster than the economy. A key measure for long-term budget health.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Economic Growth flashcard — click to flip" onclick="this.classList.toggle('flipped')" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}">
+<div class="flashcard-inner">
+<div class="card-front">Economic Growth<span class="card-hint">Click to flip</span></div>
+<div class="card-back">An increase in GDP over time. If growth outpaces the growth of debt, the debt-to-GDP ratio falls — reducing the relative debt burden without cuts or tax hikes.</div>
+</div>
+</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" aria-label="Go to previous page" onclick="goBack(5)">← BACK</button> <button class="btn-continue" onclick="advancePage(5)">CONTINUE</button></div>
+</div>
+<!-- PAGE 6: Policy Responses -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — POLICY RESPONSES" role="region" aria-label="Policy Responses">
+<h1>Policy Responses to the National Debt</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1575505586569-646b2ca898fc?q=80&amp;w=1200" alt="Policy and decision making" class="page-banner" loading="lazy">
+<p>A wide range of economists and policy experts have raised concerns about the long-term trajectory of U.S. fiscal policy. The core challenge is this: if nothing changes, interest payments will consume an ever-larger share of the budget, crowding out spending on everything else.</p>
+<div class="info-box">
+<h2>The Three Main Policy Levers</h2>
+<p>Economists and policymakers generally discuss three approaches to managing the national debt: (1) increasing government revenue (e.g., raising taxes), (2) reducing spending (cutting discretionary and/or mandatory programs), and (3) promoting economic growth to raise GDP faster than the debt grows.</p>
+</div>
+<div class="compare-box">
+<div class="compare-side left">
+<h2>✅ Arguments for Addressing the Debt Now</h2>
+<ul>
+<li>Interest payments already consume 13% of the budget</li>
+<li>Projected to become the largest single expenditure by 2051</li>
+<li>High debt can raise borrowing costs for all Americans</li>
+<li>Future generations bear the cost of today's deficits</li>
+<li>Fiscal flexibility is reduced in future crises</li>
+</ul>
+</div>
+<div class="compare-side right">
+<h2>❌ Arguments for Caution on Rapid Cuts</h2>
+<ul>
+<li>Cutting mandatory programs affects Social Security &amp; Medicare recipients</li>
+<li>Deep spending cuts can slow economic growth</li>
+<li>Tax increases can reduce incentives to work and invest</li>
+<li>Government spending supports jobs and services</li>
+<li>The U.S. can borrow at relatively low rates due to its creditworthiness</li>
+</ul>
+</div>
+</div>
+<div class="dragdrop-activity" id="dd3">
+<h2>🖰 Practice Activity: Which Policy Lever?</h2>
+<p class="instructions">Drag each action to the policy approach it represents.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool">
+<h3>Actions</h3>
+<div id="dd3-pool"></div>
+</div>
+<div class="dd-definitions">
+<h3>Approaches</h3>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Raise the corporate income tax rate" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Increase Revenue:</strong> Raise more money for the government through higher taxes or new revenue sources.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Reduce discretionary program budgets" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Reduce Spending:</strong> Cut annual expenditures — the most accessible target is discretionary spending, set through the annual budget process.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Reform mandatory spending programs" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Reduce Spending:</strong> Modify Social Security, Medicare, or other mandatory programs — requires changing current law, which is politically difficult.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Invest in job training to boost worker productivity" ondragover="ddOver(event)" ondrop="ddDrop(event,this)">Drop here</div>
+<div class="dd-def-text"><strong>Promote Economic Growth:</strong> Grow GDP faster than the debt to stabilize or improve the debt-to-GDP ratio without direct cuts or tax hikes.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd3')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd3')">Reset</button>
+<div class="dd-feedback" id="dd3-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" aria-label="Go to previous page" onclick="goBack(6)">← BACK</button> <button class="btn-continue" onclick="advancePage(6)">CONTINUE</button></div>
+</div>
+<!-- PAGE 7: Knowledge Check -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="green-divider"></div>
+<p style="font-style: italic; color: #333; margin-bottom: 24px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. What was the largest single source of federal revenue in 2024?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Payroll taxes</button> <button class="quiz-option" onclick="markOption(this,true)">Individual income taxes</button> <button class="quiz-option" onclick="markOption(this,false)">Corporate income taxes</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Payroll taxes are the second largest source, and corporate taxes contribute about 10%. Individual income taxes — collected each April 15 — make up nearly half of total federal revenue.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Individual income taxes represent roughly 49% of total federal revenue — by far the largest single source. Payroll taxes come second at about 35%.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. What is mandatory spending?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Spending debated and set each year by Congress through the annual budget process</button> <button class="quiz-option" onclick="markOption(this,true)">Spending set by existing law that cannot be changed without new legislation</button> <button class="quiz-option" onclick="markOption(this,false)">Interest payments on the national debt</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Spending debated in the annual budget process is <em>discretionary</em> spending. Interest payments are their own category. Mandatory spending is specifically defined as spending set by existing law — like Social Security and Medicare — that runs automatically without annual appropriations votes.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Mandatory spending is governed by existing legislation. Programs like Social Security, Medicare, and SNAP cannot be reduced simply through the annual budget process — they require Congress to change the underlying law.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>3. What is the difference between the annual deficit and the national debt?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">They refer to the same thing — the total amount the government owes</button> <button class="quiz-option" onclick="markOption(this,true)">The deficit is a single year's shortfall; the national debt is the total accumulated over all years</button> <button class="quiz-option" onclick="markOption(this,false)">The national debt only includes money owed to foreign governments</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> These are related but distinct concepts. The annual deficit is the shortfall in a single fiscal year. The national debt is the running total of all deficits accumulated over many years, minus any surpluses that have been used to pay it down.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The annual deficit measures one year's gap between spending and revenue. The national debt is the total accumulation of all such deficits over the government's history. Each year's deficit adds to the total debt.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q4-label">
+<p id="q4-label"><strong>4. What is the "crowding out effect"?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">When government programs replace private charities</button> <button class="quiz-option" onclick="markOption(this,true)">When large government borrowing drives up interest rates, making it harder for individuals and businesses to borrow</button> <button class="quiz-option" onclick="markOption(this,false)">When mandatory spending leaves no room in the budget for discretionary programs</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The crowding out effect is specifically about <em>interest rates and borrowing costs</em>. When the government borrows heavily, it competes with private borrowers for available funds, pushing up rates for everyone.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The crowding out effect occurs when large-scale government borrowing puts upward pressure on interest rates — affecting mortgages, car loans, and business loans that ordinary Americans rely on.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>5. Why do economists use the debt-to-GDP ratio rather than just the raw dollar amount of debt?</strong></p>
+<button class="quiz-option" onclick="markOption(this,true)">Because it measures debt relative to the size of the economy, giving a better sense of whether debt is manageable</button> <button class="quiz-option" onclick="markOption(this,false)">Because GDP is always larger than the debt, making the number easier to understand</button> <button class="quiz-option" onclick="markOption(this,false)">Because the raw dollar amount of debt is classified and not publicly available</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The raw debt figure is publicly available — and GDP is not always larger than the debt (U.S. debt now exceeds 100% of GDP). The ratio is useful because it puts debt in context relative to economic output.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The debt-to-GDP ratio contextualizes the debt relative to economic output. A country with a large GDP can sustain more debt than a smaller economy. If GDP grows as fast as or faster than debt, the ratio stabilizes even without spending cuts.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q6-label">
+<p id="q6-label"><strong>6. When was the last time the U.S. federal government ran a budget surplus?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">2008</button> <button class="quiz-option" onclick="markOption(this,false)">2019</button> <button class="quiz-option" onclick="markOption(this,true)">2001</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The U.S. has run annual deficits in virtually every year since 2001. The deficit expanded significantly during the 2008 financial crisis and again during the 2020 COVID-19 pandemic.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The last U.S. budget surplus was in 2001. Since then, the federal government has run annual deficits in every year — adding to the national debt each time.</div>
+</div>
+<div class="nav-btn-row"><button class="btn-back" aria-label="Go to previous page" onclick="goBack(7)">← BACK</button> <button class="btn-continue" onclick="advancePage(7)">CONTINUE</button></div>
+</div>
+<!-- PAGE 8: Conclusion -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — CONCLUSION" role="region" aria-label="Conclusion">
+<h1>Conclusion</h1>
+<div class="green-divider"></div>
+<p>The federal budget and national debt are among the most consequential — and most debated — topics in American economic policy. Here is what the evidence shows:</p>
+<div class="summary-grid" role="list">
+<div class="summary-card" role="listitem">
+<h2>Revenue Comes from Four Sources</h2>
+<p>Individual income taxes (~49%), payroll taxes (~35%), corporate taxes (~10%), and other sources (~5%) make up the $4.9 trillion in federal revenue collected in 2024.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h2>Three Categories of Spending</h2>
+<p>Mandatory spending (60%) funds programs set by law. Discretionary spending (26%) is voted on each year. Interest payments (13%) cover the cost of servicing the national debt.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h2>Deficits Add to Debt</h2>
+<p>Each year the government spends more than it collects, it runs a deficit and borrows by issuing Treasury bonds. The cumulative total of all past deficits is the national debt — now approximately $35 trillion.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h2>Debt Has Real Costs</h2>
+<p>Interest payments now consume $881 billion per year — 13% of total federal spending. They are projected to become the single largest budget item by 2051, squeezing every other program.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h2>The Debt-to-GDP Ratio Is the Key Measure</h2>
+<p>Raw debt figures can mislead. Economists measure debt relative to GDP — the size of the economy. If GDP grows faster than debt, the burden becomes more manageable even without cuts.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h2>Three Policy Options Exist</h2>
+<p>Increase revenue, reduce spending (discretionary or mandatory), or promote economic growth. Each involves trade-offs — and genuine disagreement among economists and policymakers.</p>
+</div>
+</div>
+<div class="info-box">
+<h2>The Bottom Line</h2>
+<p>The government's budget works the same way as a business or household — money in, money out, and debt when you spend more than you earn. The mechanics are simple. The policy choices are hard. Every American citizen benefits from understanding the basic flows of federal revenue and spending — because those flows shape interest rates, services, and economic opportunity for everyone.</p>
+</div>
+<p>Congratulations on completing this module on the National Debt &amp; the Federal Budget!</p>
+<div class="nav-btn-row"><button class="btn-back" aria-label="Go to previous page" onclick="goBack(8)">← BACK</button> <button class="btn-continue" onclick="advancePage(8)">CONTINUE</button></div>
+</div>
+<!-- PAGE 9: Credits -->
+<div id="p9" class="editable-block" data-page-label="PAGE 10 — CREDITS" role="region" aria-label="Credits">
+<h1>Credits</h1>
+<div class="green-divider"></div>
+<p style="font-size: 14px; color: #333; line-height: 1.7;">This module is curated from Federal Reserve Education resources by Shelby Frost, Ph.D, Clinical Professor, Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D, Department of Economics, Georgia State University.</p>
+<ul class="citations-list">
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/economics/fiscal-policy/understanding-the-federal-budget" target="_blank" rel="noopener"> Kaiman, Mike. <em>Understanding the Federal Budget</em> — Federal Reserve Education </a></li>
+<li><a href="https://www.cbo.gov/publication/60039" target="_blank" rel="noopener"> Congressional Budget Office. <em>The Federal Budget in 2024</em>. Congressional Budget Office, 2024. </a></li>
+<li><a href="https://www.crfb.org/blogs/interest-costs-just-surpassed-defense-and-medicare" target="_blank" rel="noopener">&nbsp;Committee for a Responsible Federal Budget. <em>Interest Costs Just Surpassed Defense and Medicare</em>. 2024. </a></li>
+</ul>
+<h2 style="margin: 32px 0 12px; color: var(--green-dark); font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Data Sources</h2>
+<ul class="citations-list">
+<li><span class="cite-label">DATA</span> <a href="https://fred.stlouisfed.org/series/FYFSD" target="_blank" rel="noopener">Federal Surplus or Deficit — U.S. Department of the Treasury, Fiscal Service via FRED, Federal Reserve Bank of St. Louis</a></li>
+<li><span class="cite-label">DATA</span> <a href="https://fred.stlouisfed.org/series/GFDEBTN" target="_blank" rel="noopener">Federal Debt: Total Public Debt — U.S. Department of the Treasury, Fiscal Service via FRED, Federal Reserve Bank of St. Louis</a></li>
+<li><span class="cite-label">DATA</span> <a href="https://fred.stlouisfed.org/series/GFDGDPA188S" target="_blank" rel="noopener">Federal Debt as Percent of GDP — U.S. Office of Management and Budget via FRED, Federal Reserve Bank of St. Louis</a></li>
+<li><span class="cite-label">IMAGES</span> Section photographs — <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash.com</a> (free license)</li>
+</ul>
+<div class="nav-btn-row"><button class="btn-back" aria-label="Go to previous page" onclick="goBack(9)">← BACK</button> <button class="btn-continue hidden" onclick="advancePage(9)">CONTINUE</button></div>
+</div>
+</main></div>
+<p><script>
+  const PAGES = [
+    { label: 'Introduction' },
+    { label: 'Government Revenue' },
+    { label: 'Government Spending' },
+    { label: 'Deficits & Surpluses' },
+    { label: 'The National Debt' },
+    { label: 'Debt-to-GDP Ratio' },
+    { label: 'Policy Responses' },
+    { label: 'Knowledge Check' },
+    { label: 'Conclusion' },
+    { label: 'Credits' },
+  ];
+
+  const DD_TERMS = {
+    dd1: [
+      { term: 'Social Security',            label: 'Social Security' },
+      { term: 'National defense budget',    label: 'National defense' },
+      { term: 'Interest on Treasury bonds', label: 'Bond interest' },
+      { term: 'Medicare',                   label: 'Medicare' },
+    ],
+    dd2: [
+      { term: 'Government spent $1.9T more than it collected in 2024', label: 'Spent $1.9T more in 2024' },
+      { term: 'Total borrowing accumulated over decades',              label: 'Total borrowing over decades' },
+      { term: 'Government collected more than it spent in 2001',       label: 'Collected more in 2001' },
+      { term: '$35 trillion owed by the U.S. government',             label: '$35 trillion owed' },
+    ],
+    dd3: [
+      { term: 'Raise the corporate income tax rate',                 label: 'Raise corporate tax' },
+      { term: 'Reduce discretionary program budgets',                label: 'Cut discretionary spending' },
+      { term: 'Invest in job training to boost worker productivity',  label: 'Job training investment' },
+      { term: 'Reform mandatory spending programs',                  label: 'Reform mandatory programs' },
+    ],
+  };
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function buildPool(id) {
+    const pool = document.getElementById(id + '-pool');
+    if (!pool) return;
+    pool.innerHTML = '';
+    shuffle(DD_TERMS[id]).forEach(({ term, label }) => {
+      const div = document.createElement('div');
+      div.className = 'dd-term';
+      div.draggable = true;
+      div.dataset.term = term;
+      div.textContent = label;
+      pool.appendChild(div);
+    });
+  }
+
+  ['dd1','dd2','dd3'].forEach(buildPool);
+
+  let highestUnlocked = 0;
+  let sidebarOpen = false;
+  let currentPage = 0;
+
+  function isEmbedded() {
+    try { return window.self !== window.top; } catch(e) { return true; }
+  }
+
+  function toggleSidebar() {
+    sidebarOpen = !sidebarOpen;
+    document.getElementById('course-sidebar').classList.toggle('collapsed', !sidebarOpen);
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', String(sidebarOpen));
+  }
+
+  function buildTOC() {
+    const toc = document.getElementById('toc-list');
+    toc.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+      li.setAttribute('role', 'listitem');
+      const left = document.createElement('div');
+      left.className = 'toc-item-left';
+      const ico  = document.createElement('span'); ico.className = 'toc-icon'; ico.setAttribute('aria-hidden','true'); ico.textContent = '≡';
+      const name = document.createElement('span'); name.textContent = p.label;
+      left.append(ico, name);
+      const right = document.createElement('div');
+      right.className = 'locked-tooltip';
+      const radio = document.createElement('div');
+      radio.className = 'toc-radio' + (i < highestUnlocked ? ' done' : i === highestUnlocked ? ' current' : '');
+      right.appendChild(radio);
+      if (i > highestUnlocked) {
+        const badge = document.createElement('div');
+        badge.className = 'locked-badge';
+        badge.textContent = 'Complete previous lessons first';
+        right.appendChild(badge);
+      }
+      li.append(left, right);
+      if (i <= highestUnlocked) {
+        li.onclick = () => { document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+        li.setAttribute('tabindex', '0');
+        li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') li.click(); };
+      } else {
+        li.setAttribute('aria-disabled', 'true');
+      }
+      toc.appendChild(li);
+    });
+  }
+
+  function buildSidebar(activeIdx) {
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item' + (i === activeIdx ? ' active' : '') + (i > highestUnlocked ? ' locked-nav' : '');
+      li.setAttribute('role', 'listitem');
+      const label  = document.createElement('span'); label.textContent = '≡ ' + p.label;
+      const circle = document.createElement('div');
+      circle.className = 'circle' + (i < activeIdx ? ' done' : i === activeIdx ? ' current' : '');
+      li.append(label, circle);
+      if (i <= highestUnlocked) {
+        li.style.cursor = 'pointer';
+        li.onclick = () => showPage(i);
+        li.setAttribute('tabindex', '0');
+        li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') showPage(i); };
+      } else {
+        li.style.cursor = 'not-allowed';
+        li.setAttribute('aria-disabled', 'true');
+      }
+      nav.appendChild(li);
+    });
+  }
+
+  function showPage(idx) {
+    currentPage = idx;
+    document.querySelectorAll('.editable-block').forEach(b => b.classList.remove('active'));
+    document.getElementById('p' + idx).classList.add('active');
+    const progress = Math.round(((idx + 1) / PAGES.length) * 100);
+    document.getElementById('master-progress').style.width = progress + '%';
+    document.getElementById('progress-label').textContent  = progress + '% COMPLETE';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow', progress);
+    const title = document.getElementById('top-nav-title');
+    if (title) title.textContent = PAGES[idx].label;
+    buildSidebar(idx);
+    document.getElementById('main-content').scrollTop = 0;
+    document.getElementById('main-content').focus();
+  }
+
+  function advancePage(currentIdx) {
+    const nextIdx = currentIdx + 1;
+    if (nextIdx >= PAGES.length) return;
+    if (nextIdx > highestUnlocked) highestUnlocked = nextIdx;
+    buildTOC();
+    showPage(nextIdx);
+  }
+
+  function goBack(currentIdx) {
+    const prevIdx = currentIdx - 1;
+    if (prevIdx < 0) return;
+    showPage(prevIdx);
+  }
+
+  function startCourse() {
+    document.getElementById('landing-page').classList.add('hidden');
+    showPage(0);
+  }
+
+  function markOption(el, isCorrect) {
+    const container = el.closest('.quiz-container');
+    if (container.querySelector('.correct')) return;
+    container.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('wrong'));
+    container.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+    const fb = container.querySelector('.quiz-feedback[data-type="' + (isCorrect ? 'correct' : 'wrong') + '"]');
+    if (fb) fb.classList.add('show');
+  }
+
+  /* ── Drag & Drop ── */
+  let dragging = null;
+
+  document.addEventListener('dragstart', e => {
+    const term = e.target.closest('.dd-term');
+    if (!term || term.classList.contains('used')) { e.preventDefault(); return; }
+    dragging = term;
+    e.dataTransfer.effectAllowed = 'move';
+    e.dataTransfer.setData('text/plain', term.dataset.term);
+    setTimeout(() => term.classList.add('dragging'), 0);
+  });
+
+  document.addEventListener('dragend', () => {
+    document.querySelectorAll('.dd-term.dragging').forEach(t => t.classList.remove('dragging'));
+  });
+
+  function ddOver(e) {
+    e.preventDefault();
+    e.dataTransfer.dropEffect = 'move';
+    e.currentTarget.classList.add('over');
+  }
+
+  document.addEventListener('dragleave', e => {
+    if (e.target.classList && e.target.classList.contains('dd-drop')) {
+      e.target.classList.remove('over');
+    }
+  });
+
+  function ddDrop(e, dropEl) {
+    e.preventDefault();
+    e.stopPropagation();
+    dropEl.classList.remove('over');
+    if (!dragging) return;
+    const prev = dropEl.dataset.placed;
+    if (prev) {
+      const prevTerm = document.querySelector('.dd-term[data-term="' + CSS.escape(prev) + '"]');
+      if (prevTerm) prevTerm.classList.remove('used');
+    }
+    dropEl.textContent    = dragging.textContent;
+    dropEl.dataset.placed = dragging.dataset.term;
+    dropEl.classList.remove('correct', 'wrong');
+    dragging.classList.add('used');
+    dragging = null;
+  }
+
+  function ddCheck(id) {
+    const activity = document.getElementById(id);
+    const drops    = activity.querySelectorAll('.dd-drop');
+    let correct = 0;
+    drops.forEach(d => {
+      d.classList.remove('correct', 'wrong');
+      if (d.dataset.placed) {
+        const isCorrect = d.dataset.placed === d.dataset.answer;
+        d.classList.add(isCorrect ? 'correct' : 'wrong');
+        if (isCorrect) correct++;
+      }
+    });
+    const fb = document.getElementById(id + '-feedback');
+    if (correct === drops.length) {
+      fb.style.color = '#1b5e20';
+      fb.textContent = '✓ Perfect! All ' + drops.length + ' correct.';
+    } else {
+      fb.style.color = '#7f0000';
+      fb.textContent = correct + ' of ' + drops.length + ' correct. Red boxes need fixing.';
+    }
+  }
+
+  function ddReset(id) {
+    const activity = document.getElementById(id);
+    activity.querySelectorAll('.dd-drop').forEach(d => {
+      d.classList.remove('correct', 'wrong');
+      d.textContent = 'Drop here';
+      delete d.dataset.placed;
+    });
+    buildPool(id);
+    document.getElementById(id + '-feedback').textContent = '';
+  }
+
+  /* ── Init ── */
+  document.body.classList.add('student-mode');
+  buildTOC();
+  buildSidebar(0);
+
+  if (isEmbedded()) {
+    document.getElementById('course-sidebar').classList.add('collapsed');
+  } else {
+    sidebarOpen = true;
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', 'true');
+  }
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

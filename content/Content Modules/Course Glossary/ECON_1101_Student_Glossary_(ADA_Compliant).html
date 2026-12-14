@@ -1,0 +1,2877 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="handbook">
+  <title>ECON 1101 Student Glossary (v2) — Economics of Financial Literacy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,700;0,800;1,400&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Handbook) */
+      --background: #ffffff;
+      --surface-container-low: #f3f2f1;
+      --surface-container: #e8e7e5;
+      --surface-container-high: #dbdad9;
+
+      /* Ink */
+      --on-surface: #0b0c0c;
+      --on-surface-variant: #505a5f;
+
+      /* Rules */
+      --outline: #0b0c0c;
+      --outline-variant: #b1b4b6;
+
+      /* Accents */
+      --primary: #162e51;
+      --on-primary: #ffffff;
+      --primary-container: #d2e2f1;
+      --on-primary-container: #0c2d4a;
+      --secondary: #4c2c92;
+      --tertiary: #1a569e;
+      --error: #d4351c;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1a569e;
+      --data-2: #c75a0a;
+      --data-3: #28a197;
+      --data-4: #4c2c92;
+      --data-context: #b1b4b6;
+
+      /* Fonts */
+      --font-headline: 'Public Sans', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-label: 'Public Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --top-index-rule: 6px solid var(--primary);
+      --inset-rule: 5px solid var(--tertiary);
+      --button-ground: 0 2px 0 #091526;
+      --button-ground-secondary: 0 2px 0 #858686;
+      --focus-yellow: #ffdd00;
+      --focus-ring: 3px solid var(--focus-yellow);
+      --focus-bar: inset 0 0 0 2px var(--on-surface);
+      --focus-underline: 0 -2px var(--focus-yellow), 0 4px var(--on-surface);
+
+      /* Shared semantic tokens */
+      --positive: #00703c;
+      --warning: #b54708;
+      --focus: var(--focus-yellow);
+
+      /* Type scale */
+      --display-size: clamp(1.875rem, 1.45rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.375rem, 1.15rem + 0.65vw, 1.75rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.25rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Skip links (WCAG 2.4.1 Bypass Blocks) */
+    .skip-links {
+      position: relative;
+      z-index: 100;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      display: inline-block;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--body-size);
+      text-decoration: none;
+      border-bottom: 3px solid var(--on-surface);
+    }
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      position: static;
+      display: inline-block;
+      margin: var(--space-sm) var(--space-sm) 0 var(--space-lg);
+      outline: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Typography & Links */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: -0.01em;
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    p {
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    a {
+      color: var(--tertiary);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    a:hover {
+      text-decoration-thickness: 3px;
+    }
+    a:visited {
+      color: var(--secondary);
+    }
+    a:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      text-decoration: none;
+      box-shadow: var(--focus-underline);
+    }
+
+    /* Header & Handbook Index Rule */
+    .site-header {
+      border-top: var(--top-index-rule);
+      padding-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .index-header {
+      border-bottom: 1px solid var(--on-surface);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+    }
+    .header-meta-badge {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-sm);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      line-height: 1.5;
+    }
+
+    /* Summary Figures (Inset Blue Rule) */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xs);
+    }
+    .inset-figure {
+      border-left: var(--inset-rule);
+      background: var(--surface-container-low);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inset-figure__label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .inset-figure__value {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .inset-figure__caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    /* Disclosure / Unit Coverage Overview */
+    .unit-overview-details {
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-sm) 0;
+    }
+    .unit-overview-summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--tertiary);
+      padding: var(--space-sm) 0;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .unit-overview-summary:focus-visible {
+      outline: none;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      box-shadow: var(--focus-underline);
+    }
+    .unit-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-sm);
+    }
+    .handbook-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .table-caption {
+      text-align: left;
+      font-weight: 700;
+      padding-bottom: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .handbook-table th {
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 2px solid var(--on-surface);
+      color: var(--on-surface);
+    }
+    .handbook-table td {
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .handbook-table .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding-right: 0;
+      white-space: nowrap;
+    }
+
+    /* Filter & Search Panel */
+    .controls-section {
+      background: var(--surface-container-low);
+      border-left: var(--inset-rule);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .controls-form {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.2fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .field-hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .text-input,
+    .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 2px solid var(--outline);
+      border-radius: var(--rounded);
+      appearance: none;
+    }
+    .select-input {
+      padding-right: 2.5rem;
+      background-image: linear-gradient(45deg, transparent 50%, var(--on-surface) 50%),
+                        linear-gradient(135deg, var(--on-surface) 50%, transparent 50%);
+      background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%;
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+    .text-input:focus-visible,
+    .select-input:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Grounded Buttons */
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.2;
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 0;
+      border-radius: var(--rounded);
+      box-shadow: var(--button-ground);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .button:hover {
+      background: var(--on-primary-container);
+    }
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+    .button--secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border: 2px solid var(--outline);
+      box-shadow: var(--button-ground-secondary);
+    }
+    .button--secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .button--inline-filter {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+    .button:focus-visible,
+    button:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      box-shadow: var(--focus-bar);
+    }
+
+    /* Live Status Banner */
+    .results-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      font-size: 0.9375rem;
+    }
+    .results-count {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .active-filter-note {
+      color: var(--on-surface-variant);
+    }
+
+    /* Accessible A-Z Navigation */
+    .alpha-nav {
+      border-top: 2px solid var(--on-surface);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .alpha-nav__header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .alpha-nav__title {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .alpha-nav__hint {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .alpha-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .alpha-link,
+    .alpha-disabled {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      text-decoration: none;
+      border-radius: var(--rounded);
+    }
+    .alpha-link {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    .alpha-link:visited {
+      color: var(--primary);
+    }
+    .alpha-link:hover {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .alpha-link[aria-current="location"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--button-ground);
+    }
+    .alpha-link:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: 0;
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      border-color: var(--on-surface);
+      box-shadow: var(--focus-bar);
+    }
+    .alpha-disabled {
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: 1px dashed var(--outline-variant);
+      cursor: not-allowed;
+    }
+
+    /* Main Glossary Content */
+    .glossary-main {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .letter-section {
+      display: grid;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+    }
+    .letter-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 3px solid var(--primary);
+      padding-bottom: var(--space-sm);
+    }
+    .letter-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .letter-heading:focus {
+      outline: none;
+    }
+    .letter-heading:focus-visible {
+      outline: var(--focus-ring);
+      background: var(--focus-yellow);
+      color: var(--on-surface);
+      box-shadow: var(--focus-underline);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      height: 36px;
+      padding: 0 var(--space-sm);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 800;
+      font-size: 1.125rem;
+    }
+    .letter-count {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Accessible Definition List */
+    .glossary-dl {
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0;
+    }
+    .glossary-entry {
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-lg) 0;
+      display: grid;
+      grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+      gap: var(--space-md) var(--space-xl);
+      align-items: start;
+    }
+    .glossary-entry:last-child {
+      border-bottom: none;
+    }
+    .glossary-dt {
+      margin: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .glossary-dt:focus {
+      outline: none;
+    }
+    .glossary-dt:focus-visible {
+      outline: var(--focus-ring);
+      background: var(--focus-yellow);
+      box-shadow: var(--focus-bar);
+    }
+    .term-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .ref-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .ref-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+    }
+    .module-subtitle {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .glossary-dd {
+      margin: 0;
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 65ch;
+    }
+    .def-text {
+      color: var(--on-surface);
+      line-height: 1.6;
+    }
+    .def-sublist {
+      margin: var(--space-xs) 0 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .def-sublist li {
+      line-height: 1.55;
+    }
+    .def-subnote {
+      border-left: 3px solid var(--outline-variant);
+      padding-left: var(--space-md);
+      color: var(--on-surface);
+      font-size: 0.96875rem;
+    }
+    .xref-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-size: 0.9375rem;
+    }
+    .xref-label {
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .xref-link {
+      font-weight: 600;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .back-to-top-row {
+      display: flex;
+      justify-content: flex-start;
+      padding-top: var(--space-xs);
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-size: 0.9375rem;
+      font-weight: 700;
+    }
+
+    /* Empty State */
+    .empty-state {
+      border-left: 5px solid var(--error);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .empty-state__title {
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      color: var(--error);
+    }
+
+    /* Footer Attribution */
+    .site-footer {
+      border-top: 2px solid var(--on-surface);
+      padding: var(--space-lg) 0 var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+    .site-footer strong {
+      color: var(--on-surface);
+    }
+
+    /* Responsive layout */
+    @media (max-width: 900px) {
+      .controls-form {
+        grid-template-columns: 1fr 1fr;
+      }
+      .glossary-entry {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .controls-form {
+        grid-template-columns: 1fr;
+      }
+      .alpha-link,
+      .alpha-disabled {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    /* Print accessibility */
+    @media print {
+      .skip-links,
+      .controls-section,
+      .alpha-nav,
+      .back-to-top-row {
+        display: none;
+      }
+      .glossary-entry {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head><body><div class="skip-links"><a href="#main-content" class="skip-link">Skip to glossary definitions</a> <a href="#alpha-nav" class="skip-link">Skip to A–Z index</a></div>
+<div class="page-grid"><header class="site-header">
+<div class="index-header"><span>ECON 1101 · Economics of Financial Literacy</span> <span class="header-meta-badge">WCAG 2.1 AA · Glossary &amp; Index</span></div>
+<div>
+<h1>ECON 1101 Course Glossary &amp; Index</h1>
+<p class="lede">Plain-language economic and personal finance definitions across all seven course units, organized for screen readers, keyboard navigation, and quick unit or module lookup.</p>
+</div>
+<section aria-label="Glossary summary metrics" class="summary-grid">
+<div class="inset-figure"><span class="inset-figure__label">Total Terms</span> <span class="inset-figure__value" id="metric-total-terms">0</span> <span class="inset-figure__caption">Cross-referenced definitions</span></div>
+<div class="inset-figure"><span class="inset-figure__label">Course Scope</span> <span class="inset-figure__value" id="metric-units">7 Units</span> <span class="inset-figure__caption">21 glossary modules indexed</span></div>
+<div class="inset-figure"><span class="inset-figure__label">Active Index</span> <span class="inset-figure__value" id="metric-letters">0–9, A–W</span> <span class="inset-figure__caption">Full keyboard A–Z jump links</span></div>
+<div class="inset-figure"><span class="inset-figure__label">Showing Now</span> <span class="inset-figure__value" id="metric-visible-terms">0</span> <span class="inset-figure__caption" id="metric-visible-caption">All units and modules</span></div>
+</section>
+<details class="unit-overview-details">
+<summary class="unit-overview-summary">View unit &amp; module coverage table (7 units, 22 course modules)</summary>
+<div class="unit-table-wrap">
+<table class="handbook-table"><caption class="table-caption">Course Units and Glossary Term Distribution</caption>
+<thead>
+<tr>
+<th scope="col">Unit</th>
+<th scope="col">Course Focus</th>
+<th scope="col">Modules with Glossary Terms</th>
+<th scope="col" class="num-col">Terms</th>
+<th scope="col">Action</th>
+</tr>
+</thead>
+<tbody id="unit-overview-tbody"></tbody>
+</table>
+</div>
+</details>
+</header>
+<section class="controls-section" aria-labelledby="search-controls-heading">
+<h2 id="search-controls-heading">Search and filter glossary</h2>
+<form class="controls-form" role="search" aria-label="Filter glossary terms" onsubmit="return false;">
+<div class="field-group"><label for="glossary-search" class="field-label">Search terms or definitions</label> <span id="search-hint" class="field-hint">Type any keyword, acronym (such as FICA or GDP), or concept.</span> <input type="search" id="glossary-search" class="text-input" aria-describedby="search-hint" autocomplete="off" oninput="handleFilterChange()"></div>
+<div class="field-group"><label for="unit-filter" class="field-label">Filter by Unit</label> <span id="unit-hint" class="field-hint">Narrow to one of the 7 units.</span><select id="unit-filter" class="select-input" aria-describedby="unit-hint" onchange="handleUnitChange()">
+<option value="all">All Units (1–7)</option>
+</select></div>
+<div class="field-group"><label for="module-filter" class="field-label">Filter by Module</label> <span id="module-hint" class="field-hint">Select a specific module topic.</span><select id="module-filter" class="select-input" aria-describedby="module-hint" onchange="handleFilterChange()">
+<option value="all">All Modules</option>
+</select></div>
+<div><button type="button" id="clear-filters-btn" class="button button--secondary" onclick="resetAllFilters()"> Reset filters </button></div>
+</form>
+<div class="results-status-bar" aria-live="polite" aria-atomic="true"><span class="results-count" id="results-status" tabindex="-1">Loading glossary terms…</span> <span class="active-filter-note" id="active-filter-note"></span></div>
+</section>
+<nav id="alpha-nav" class="alpha-nav" aria-label="Alphabetical glossary index">
+<div class="alpha-nav__header"><span class="alpha-nav__title">A–Z &amp; 0–9 Jump Index</span> <span id="az-instructions" class="alpha-nav__hint"> Use Tab or Left/Right arrow keys to move across letters; press Enter to jump to a section. </span></div>
+<ul class="alpha-list" id="alpha-list" aria-describedby="az-instructions"></ul>
+</nav><main id="main-content" class="glossary-main" aria-label="Glossary definitions" tabindex="-1">
+<div id="glossary-sections"></div>
+</main><footer class="site-footer">
+<p><strong>Source attribution:</strong> Created by Gemini Notebook. Compiled from the ECON 1101: Economics of Financial Literacy open course curriculum (Georgia State University) and a Student Glossary file created by Christian Page and Marie Hien, Graduate Assistants in GSU Department of Economics.</p>
+</footer></div>
+<p><api-shim></api-shim> <script>
+    const COURSE_UNITS = [
+      { id: 1, title: `Introduction to Economics and Personal Finance` },
+      { id: 2, title: `Microeconomics and Personal Financial Planning Tools` },
+      { id: 3, title: `Macroeconomics: Navigating Economic Forces` },
+      { id: 4, title: `Managing Your Personal Income and Short-term Loans` },
+      { id: 5, title: `Borrowing: Strategic Approaches to Major Purchases` },
+      { id: 6, title: `Investments: Building Financial Security` },
+      { id: 7, title: `Protecting Your Future: Insurance, Retirement, and Preventing Fraud` }
+    ];
+
+    const COURSE_MODULES = [
+      { id: 1, unit: 1, title: `Introduction to Economics and Why it's Important` },
+      { id: 2, unit: 1, title: `Economic Principles and Key Concepts` },
+      { id: 3, unit: 1, title: `Your Journey to Financial Well-Being` },
+      { id: 4, unit: 2, title: `Basics of Demand, Supply, and Market Equilibrium` },
+      { id: 5, unit: 2, title: `Market Efficiency, Elasticity, and Government Intervention` },
+      { id: 6, unit: 2, title: `Budgeting and Saving` },
+      { id: 7, unit: 3, title: `Goals and Problems of the Macroeconomy: Employment, Prices, and Production` },
+      { id: 8, unit: 3, title: `The Role of Government in the Macroeconomy and International Trade` },
+      { id: 9, unit: 3, title: `How the Macroeconomy Shapes Your Financial Life` },
+      { id: 10, unit: 4, title: `Income and Personal Tax` },
+      { id: 11, unit: 4, title: `Checking Accounts and Saving Accounts` },
+      { id: 12, unit: 4, title: `Credit Scores and Credit Cards` },
+      { id: 13, unit: 4, title: `Short-term Loan Traps` },
+      { id: 14, unit: 5, title: `Student Loans` },
+      { id: 15, unit: 5, title: `The Car-Buying Journey` },
+      { id: 16, unit: 5, title: `Housing Decision` },
+      { id: 17, unit: 6, title: `Time Value of Money` },
+      { id: 18, unit: 6, title: `Risks and Returns` },
+      { id: 19, unit: 6, title: `Investments` },
+      { id: 20, unit: 7, title: `The Role of Insurance` },
+      { id: 21, unit: 7, title: `Planning for the Future: Retirement` },
+      { id: 22, unit: 7, title: `Protecting Your Financial Security` }
+    ];
+
+    const GLOSSARY_TERMS = [
+      // Numeric (0-9)
+      {
+        id: `100-percent-return`,
+        term: `100% return`,
+        unit: 2,
+        module: 6,
+        definition: `Doubling your money; for each dollar you put in, you get a dollar more.`,
+        seeAlso: [`Returns`, `Annual return`]
+      },
+      {
+        id: `1099-form`,
+        term: `1099 form`,
+        unit: 4,
+        module: 10,
+        definition: `A tax form that reports income from freelance or contract work, where no taxes were withheld.`,
+        seeAlso: [`Tax return`, `Withhold / withheld`]
+      },
+      {
+        id: `401k`,
+        term: `401(k)`,
+        unit: 2,
+        module: 6,
+        definition: `A retirement savings account offered through an employer.`,
+        seeAlso: [`Retirement savings`, `Traditional IRA (Individual Retirement Account)`, `Roth IRA`]
+      },
+      {
+        id: `529-college-savings-account`,
+        term: `529 college savings account`,
+        unit: 6,
+        module: 17,
+        definition: `A special investment account that helps families save for education, with tax benefits.`,
+        seeAlso: [`Tax-advantaged account`, `Federal unsubsidized loan`]
+      },
+
+      // A
+      {
+        id: `accrue`,
+        term: `Accrue`,
+        unit: 4,
+        module: 12,
+        definition: `To build up over time; interest accrues on unpaid balances.`,
+        seeAlso: [`Revolving credit`, `Penalty APR`]
+      },
+      {
+        id: `adjusted-gross-income-agi`,
+        term: `Adjusted gross income (AGI)`,
+        unit: 2,
+        module: 6,
+        definition: `Your gross income minus certain deductions; used on tax forms.`,
+        seeAlso: [`Deduction`, `Taxable income`]
+      },
+      {
+        id: `aggregate`,
+        term: `Aggregate`,
+        unit: 3,
+        module: 7,
+        definition: `Total, for the whole economy.`,
+        seeAlso: [`GDP (Gross Domestic Product)`, `Macroeconomics`]
+      },
+      {
+        id: `annual-return`,
+        term: `Annual return`,
+        unit: 2,
+        module: 6,
+        definition: `How much an investment grows in one year, as a percentage.`,
+        seeAlso: [`Returns`, `100% return`]
+      },
+      {
+        id: `audited`,
+        term: `Audited`,
+        unit: 3,
+        module: 9,
+        definition: `Officially checked to make sure its records and spending are correct.`
+      },
+      {
+        id: `automation`,
+        term: `Automation`,
+        unit: 2,
+        module: 6,
+        definition: `Setting up transfers to happen on their own, without having to remember.`,
+        seeAlso: [`Direct deposit`, `Budget`]
+      },
+
+      // B
+      {
+        id: `bankruptcy`,
+        term: `Bankruptcy`,
+        unit: 3,
+        module: 7,
+        definition: `A legal process for people or businesses who cannot pay their debts.`,
+        seeAlso: [`Credit score`, `Eviction`]
+      },
+      {
+        id: `binding`,
+        term: `Binding`,
+        unit: 2,
+        module: 5,
+        definition: `A price control that actually changes the market outcome: a ceiling set below equilibrium, or a floor set above it.`,
+        seeAlso: [`Non-binding`, `Price ceiling`, `Price floor`]
+      },
+      {
+        id: `bond`,
+        term: `Bond`,
+        unit: 2,
+        module: 6,
+        definition: `A loan you make to a government or company, which promises to pay you back with interest by a set date.`,
+        seeAlso: [`Bond rating`, `Face value`, `Matures`]
+      },
+      {
+        id: `bond-rating`,
+        term: `Bond rating`,
+        unit: 6,
+        module: 19,
+        definition: `A grade, like AAA or BB, that shows how likely a bond issuer is to pay you back.`,
+        seeAlso: [`Bond`, `Investors`]
+      },
+      {
+        id: `brokerage`,
+        term: `Brokerage`,
+        unit: 7,
+        module: 21,
+        definition: `A company that buys and sells investments for its customers.`,
+        seeAlso: [`Stock / Stocks`, `Mutual fund`]
+      },
+      {
+        id: `budget`,
+        term: `Budget`,
+        unit: 2,
+        module: 6,
+        definition: `A plan for managing income, spending, and saving.`,
+        seeAlso: [`Personal finance`, `Inflow / outflow`, `Discretionary spending`]
+      },
+      {
+        id: `bureau-of-labor-statistics-bls`,
+        term: `Bureau of Labor Statistics (BLS)`,
+        unit: 3,
+        module: 7,
+        definition: `The U.S. government agency that collects and publishes data on jobs, wages, and prices, including the unemployment rate.`,
+        seeAlso: [`Macroeconomic indicator`, `Labor market`]
+      },
+
+      // C
+      {
+        id: `cd-certificate-of-deposit`,
+        term: `CD (certificate of deposit)`,
+        unit: 2,
+        module: 6,
+        definition: `A bank account that pays a fixed interest rate if you leave the money in for a set period.`,
+        seeAlso: [`High-yield savings account`, `Money market account`, `Liquid`]
+      },
+      {
+        id: `circular-flow-model`,
+        term: `Circular Flow Model`,
+        unit: 1,
+        module: 2,
+        definition: `A visual representation of how money, goods, services, and resources continuously move between households and businesses in an economy. It shows how the product market (where goods and services are bought and sold) connects to the resource market (where factors of production are exchanged).`,
+        subItems: [
+          { label: `Households (Sector)`, text: `Households supply/sell resources (e.g., labor) in the resource market to businesses and earn income. They then use the income they earn to purchase goods and services in the product market.` },
+          { label: `Businesses (Sector)`, text: `Businesses purchase resources (e.g., labor) from households in the resource market to produce goods and services, then sell their products in the product market.` },
+          { label: `Product Market`, text: `The market where finished goods and services are bought by households and sold by businesses.` },
+          { label: `Resource Market`, text: `The market where factors of production are bought by businesses and supplied by households in exchange for income.` }
+        ],
+        seeAlso: [`Factors of Production`, `Goods and services`]
+      },
+      {
+        id: `cobra-continuation-coverage`,
+        term: `COBRA continuation coverage`,
+        unit: 3,
+        module: 7,
+        definition: `A law that lets you keep your job's health insurance after you leave, but you pay the full cost yourself.`,
+        seeAlso: [`Insurance premium`, `Medicare`]
+      },
+      {
+        id: `congressional-budget-office-cbo`,
+        term: `Congressional Budget Office (CBO)`,
+        unit: 3,
+        module: 8,
+        definition: `A nonpartisan federal agency that studies the budget and the economy for Congress.`,
+        seeAlso: [`Fiscal policy`, `U.S. Treasury`]
+      },
+      {
+        id: `consumption-investment-government-spending-net-exports`,
+        term: `Consumption, investment, government spending, net exports`,
+        unit: 3,
+        module: 7,
+        definition: `The four parts of GDP (GDP = C + I + G + NX). Net exports are exports minus imports.`,
+        seeAlso: [`GDP (Gross Domestic Product)`, `Trade balance`]
+      },
+      {
+        id: `contractionary-fiscal-policy`,
+        term: `Contractionary fiscal policy`,
+        unit: 3,
+        module: 8,
+        definition: `Raising taxes or cutting government spending to cool down an economy that is growing too fast.`,
+        seeAlso: [`Expansionary fiscal policy`, `Fiscal policy`, `Overheating`]
+      },
+      {
+        id: `cost-benefit-analysis`,
+        term: `Cost-benefit analysis`,
+        unit: 7,
+        module: 20,
+        definition: `Comparing what something costs with what you get from it before deciding.`,
+        seeAlso: [`Marginal Analysis`, `Opportunity Cost`]
+      },
+      {
+        id: `cost-push-inflation`,
+        term: `Cost-push inflation`,
+        unit: 3,
+        module: 7,
+        definition: `Inflation caused when production costs (wages, materials, energy) rise, and businesses pass them on as higher prices.`,
+        seeAlso: [`Inflation`, `Demand-pull inflation`, `Input costs`]
+      },
+      {
+        id: `credit-score`,
+        term: `Credit score`,
+        unit: 3,
+        module: 7,
+        definition: `A number that shows lenders how reliably you repay debt. A lower score makes borrowing more expensive.`,
+        seeAlso: [`Revolving credit`, `Penalty APR`]
+      },
+      {
+        id: `credit-union`,
+        term: `Credit union`,
+        unit: 4,
+        module: 11,
+        definition: `A nonprofit financial institution owned by its members that offers services like a bank, often with lower fees.`,
+        seeAlso: [`FDIC-insured`]
+      },
+      {
+        id: `crypto-assets-cryptocurrency`,
+        term: `Crypto assets (cryptocurrency)`,
+        unit: 6,
+        module: 18,
+        definition: `Digital money, like Bitcoin, that exists only online and is not backed by a government.`,
+        seeAlso: [`Volatile`, `Derivatives`]
+      },
+      {
+        id: `customs`,
+        term: `Customs`,
+        unit: 3,
+        module: 9,
+        definition: `The government office that checks goods coming into a country and collects tariffs.`,
+        seeAlso: [`Importer`, `Exporter`]
+      },
+      {
+        id: `cyclical-unemployment`,
+        term: `Cyclical unemployment`,
+        unit: 3,
+        module: 7,
+        definition: `Unemployment caused by recessions, when the economy slows down.`,
+        seeAlso: [`Frictional unemployment`, `Structural unemployment`, `Seasonal unemployment`]
+      },
+
+      // D
+      {
+        id: `deadweight-loss`,
+        term: `Deadweight loss`,
+        unit: 2,
+        module: 5,
+        definition: `Value that is lost when a market operates away from equilibrium; trades that would have benefited both sides never happen.`,
+        seeAlso: [`Distortion`, `Gains from trade`]
+      },
+      {
+        id: `deduction`,
+        term: `Deduction`,
+        unit: 2,
+        module: 6,
+        definition: `An amount subtracted from your gross pay.`,
+        seeAlso: [`Adjusted gross income (AGI)`, `Pay stub (earnings statement)`]
+      },
+      {
+        id: `deferment`,
+        term: `Deferment`,
+        unit: 5,
+        module: 14,
+        definition: `A pause on loan payments, allowed for reasons like going back to school.`,
+        seeAlso: [`Forbearance`, `Federal unsubsidized loan`]
+      },
+      {
+        id: `demand-pull-inflation`,
+        term: `Demand-pull inflation`,
+        unit: 3,
+        module: 7,
+        definition: `Inflation caused when total demand is greater than what the economy can supply; "too much money chasing too few goods."`,
+        seeAlso: [`Inflation`, `Cost-push inflation`, `Overheating`]
+      },
+      {
+        id: `derivatives`,
+        term: `Derivatives`,
+        unit: 6,
+        module: 18,
+        definition: `Complex investments whose value depends on the price of something else, like a stock or commodity.`,
+        seeAlso: [`Options`, `Stock / Stocks`]
+      },
+      {
+        id: `direct-deposit`,
+        term: `Direct deposit`,
+        unit: 2,
+        module: 6,
+        definition: `Pay sent electronically straight into a bank account.`,
+        seeAlso: [`Automation`, `Inflow / outflow`]
+      },
+      {
+        id: `disbursement`,
+        term: `Disbursement`,
+        unit: 5,
+        module: 14,
+        definition: `When the loan money is paid out to the school or to you.`,
+        seeAlso: [`Federal unsubsidized loan`, `Deferment`]
+      },
+      {
+        id: `discretionary-spending`,
+        term: `Discretionary spending`,
+        unit: 2,
+        module: 6,
+        definition: `Optional spending on wants rather than needs.`,
+        seeAlso: [`Budget`, `Wants`, `Needs`]
+      },
+      {
+        id: `distortion`,
+        term: `Distortion`,
+        unit: 2,
+        module: 5,
+        definition: `Anything that pushes a market away from its natural equilibrium, such as a tax or price control.`,
+        seeAlso: [`Deadweight loss`, `Price controls`]
+      },
+      {
+        id: `dividend`,
+        term: `Dividend`,
+        unit: 6,
+        module: 18,
+        definition: `A share of a company's profits paid to the people who own its stock.`,
+        seeAlso: [`Stock / Stocks`, `Profit`]
+      },
+      {
+        id: `down-payment`,
+        term: `Down payment`,
+        unit: 2,
+        module: 6,
+        definition: `The portion of a large purchase (a car or home) paid up front in cash.`,
+        seeAlso: [`Mortgage`, `Financing`]
+      },
+      {
+        id: `dual-mandate`,
+        term: `Dual mandate`,
+        unit: 3,
+        module: 7,
+        definition: `The two goals Congress gave the Federal Reserve: maximum employment and stable prices.`,
+        seeAlso: [`FOMC (Federal Open Market Committee)`, `Inflation`]
+      },
+
+      // E
+      {
+        id: `econometrics`,
+        term: `Econometrics`,
+        unit: 1,
+        module: 1,
+        definition: `The application of statistical methods to economic data to test theories and measure relationships.`,
+        seeAlso: [`Statistics`, `Economics`]
+      },
+      {
+        id: `economic-efficiency`,
+        term: `Economic efficiency`,
+        unit: 3,
+        module: 8,
+        definition: `Using resources in the way that produces the most value with the least waste.`,
+        seeAlso: [`Production Possibilities Frontier (PPF)`, `Scarcity`]
+      },
+      {
+        id: `economics`,
+        term: `Economics`,
+        unit: 1,
+        module: 1,
+        definition: `The study of how people, businesses, and governments make decisions about limited resources, and the consequences of those decisions for society. There are three dimensions to the definition of economics:`,
+        subItems: [
+          { label: `Dimension 1`, text: `The study of scarcity.` },
+          { label: `Dimension 2`, text: `The study of how people use resources.` },
+          { label: `Dimension 3`, text: `The study of decision making.` }
+        ],
+        seeAlso: [`Scarcity`, `Microeconomics`, `Macroeconomics`]
+      },
+      {
+        id: `elasticity`,
+        term: `Elasticity`,
+        unit: 2,
+        module: 4,
+        definition: `A measure of how much one thing responds when another thing changes.`,
+        seeAlso: [`Price elasticity of demand`, `Price elasticity of supply`]
+      },
+      {
+        id: `eviction`,
+        term: `Eviction`,
+        unit: 3,
+        module: 7,
+        definition: `Being legally forced to leave a home you rent, usually for not paying rent.`,
+        seeAlso: [`Security deposit`, `Fair housing laws`]
+      },
+      {
+        id: `expansionary-fiscal-policy`,
+        term: `Expansionary fiscal policy`,
+        unit: 3,
+        module: 8,
+        definition: `Cutting taxes or raising government spending to boost a slow economy.`,
+        seeAlso: [`Contractionary fiscal policy`, `Fiscal policy`]
+      },
+      {
+        id: `expenses`,
+        term: `Expenses`,
+        unit: 2,
+        module: 6,
+        definition: `Money you spend on goods, services, and bills.`,
+        seeAlso: [`Income`, `Inflow / outflow`, `Budget`]
+      },
+      {
+        id: `exporter`,
+        term: `Exporter`,
+        unit: 3,
+        module: 9,
+        definition: `A business that sells its goods to buyers in other countries.`,
+        seeAlso: [`Importer`, `Trade balance`, `Customs`]
+      },
+
+      // F
+      {
+        id: `face-value`,
+        term: `Face value`,
+        unit: 3,
+        module: 8,
+        definition: `The amount printed on a bond that will be paid back when it ends.`,
+        seeAlso: [`Bond`, `Matures`]
+      },
+      {
+        id: `factors-of-production`,
+        term: `Factors of Production`,
+        unit: 1,
+        module: 2,
+        definition: `The core resources used to produce goods and services in an economy:`,
+        subItems: [
+          { label: `Land`, text: `Natural resources used in production such as farmland, forests, minerals, or water.` },
+          { label: `Labor`, text: `The mental and physical human effort used in production by people such as factory workers, teachers, and software engineers.` },
+          { label: `Capital`, text: `Human-made tools and equipment used to produce goods such as machinery, computers, and office buildings.` },
+          { label: `Entrepreneurship`, text: `The ability to combine the factors of production to create new goods and services—like a founder who starts a new company.` }
+        ],
+        seeAlso: [`Circular Flow Model`, `Input costs`]
+      },
+      {
+        id: `fair-housing-laws`,
+        term: `Fair housing laws`,
+        unit: 5,
+        module: 16,
+        definition: `Laws that make it illegal to deny housing to someone because of their race, religion, sex, disability, family status, or national origin.`,
+        seeAlso: [`Ordinances`, `Eviction`]
+      },
+      {
+        id: `fallacy`,
+        term: `Fallacy`,
+        unit: 1,
+        module: 2,
+        definition: `A mistaken belief, false idea, or flawed reasoning that makes an argument invalid or misleading. A plausible argument using false or invalid conclusions.`,
+        seeAlso: [`Sunk Cost Fallacy`]
+      },
+      {
+        id: `fdic-insured`,
+        term: `FDIC-insured`,
+        unit: 6,
+        module: 17,
+        definition: `Protected by the Federal Deposit Insurance Corporation, so you get your money back (up to $250,000) if the bank fails.`,
+        seeAlso: [`High-yield savings account`, `Credit union`]
+      },
+      {
+        id: `federal-state-income-tax`,
+        term: `Federal / state income tax`,
+        unit: 2,
+        module: 6,
+        definition: `Taxes on your earnings paid to the national and state governments.`,
+        seeAlso: [`Payroll tax`, `Withhold / withheld`, `Tax return`]
+      },
+      {
+        id: `federal-unsubsidized-loan`,
+        term: `Federal unsubsidized loan`,
+        unit: 6,
+        module: 17,
+        definition: `A government student loan where interest builds up from the start, including while you are in school.`,
+        seeAlso: [`Deferment`, `Forbearance`, `Disbursement`]
+      },
+      {
+        id: `fica`,
+        term: `FICA`,
+        unit: 2,
+        module: 6,
+        definition: `Federal Insurance Contributions Act; the payroll tax that funds Social Security and Medicare.`,
+        seeAlso: [`Payroll tax`, `Social Security`, `Medicare`]
+      },
+      {
+        id: `filing-status`,
+        term: `Filing status`,
+        unit: 4,
+        module: 10,
+        definition: `The category you file taxes under, such as single, married filing jointly, or head of household. It affects your brackets and standard deduction.`,
+        seeAlso: [`Single filer`, `Married filing jointly`, `Head of household`]
+      },
+      {
+        id: `final-goods-and-services`,
+        term: `Final goods and services`,
+        unit: 3,
+        module: 7,
+        definition: `Products sold to the end user, not used to make something else.`,
+        seeAlso: [`Intermediate goods`, `GDP (Gross Domestic Product)`]
+      },
+      {
+        id: `financial-literacy`,
+        term: `Financial Literacy`,
+        unit: 1,
+        module: 3,
+        definition: `The ability to understand and use personal finance skills like budgeting, saving, investing, and managing debt to make smart, informed decisions with your money.`,
+        seeAlso: [`Personal finance`, `Budget`]
+      },
+      {
+        id: `financing`,
+        term: `Financing`,
+        unit: 4,
+        module: 13,
+        definition: `Getting money to pay for something now and paying it back later.`,
+        seeAlso: [`Overextend`, `Down payment`]
+      },
+      {
+        id: `fintech`,
+        term: `Fintech`,
+        unit: 4,
+        module: 13,
+        definition: `Short for "financial technology"; companies that use apps and the internet to offer financial services.`
+      },
+      {
+        id: `fiscal`,
+        term: `Fiscal`,
+        unit: 2,
+        module: 5,
+        definition: `Related to government taxing and spending.`,
+        seeAlso: [`Fiscal policy`]
+      },
+      {
+        id: `fiscal-policy`,
+        term: `Fiscal policy`,
+        unit: 3,
+        module: 7,
+        definition: `Government decisions about taxes and spending to influence the economy.`,
+        seeAlso: [`Expansionary fiscal policy`, `Contractionary fiscal policy`, `Fiscal`]
+      },
+      {
+        id: `fixed-rate-debt`,
+        term: `Fixed-rate debt`,
+        unit: 3,
+        module: 7,
+        definition: `A loan whose interest rate never changes, such as a fixed-rate mortgage.`,
+        seeAlso: [`Mortgage`, `Penalty APR`]
+      },
+      {
+        id: `flexible-spending-account-fsa`,
+        term: `Flexible spending account (FSA)`,
+        unit: 2,
+        module: 6,
+        definition: `An employer account that lets you set aside pre-tax money for certain health or childcare costs.`,
+        seeAlso: [`Tax-advantaged account`, `Deduction`]
+      },
+      {
+        id: `fomc-federal-open-market-committee`,
+        term: `FOMC (Federal Open Market Committee)`,
+        unit: 3,
+        module: 7,
+        definition: `The Federal Reserve group that votes on interest rate decisions.`,
+        seeAlso: [`Dual mandate`, `Tightening cycle`, `Rate normalization`]
+      },
+      {
+        id: `forbearance`,
+        term: `Forbearance`,
+        unit: 5,
+        module: 14,
+        definition: `A temporary pause or reduction in loan payments, during which interest usually keeps growing.`,
+        seeAlso: [`Deferment`, `Accrue`]
+      },
+      {
+        id: `form-i-9`,
+        term: `Form I-9`,
+        unit: 4,
+        module: 10,
+        definition: `A form new workers fill out to prove they are allowed to work in the U.S.`,
+        seeAlso: [`Social Security number`]
+      },
+      {
+        id: `frictional-unemployment`,
+        term: `Frictional unemployment`,
+        unit: 3,
+        module: 7,
+        definition: `Short-term unemployment while people move between jobs or look for their first job.`,
+        seeAlso: [`Structural unemployment`, `Cyclical unemployment`, `Seasonal unemployment`]
+      },
+
+      // G
+      {
+        id: `gains-from-trade`,
+        term: `Gains from trade`,
+        unit: 2,
+        module: 5,
+        definition: `The total benefit buyers and sellers receive from exchanging with each other.`,
+        seeAlso: [`Voluntary exchange`, `Surplus (Gains from Trade)`]
+      },
+      {
+        id: `gdp-gross-domestic-product`,
+        term: `GDP (Gross Domestic Product)`,
+        unit: 3,
+        module: 7,
+        definition: `The total value of all final goods and services produced in a country in a year.`,
+        seeAlso: [`Nominal GDP`, `Real GDP`, `GDP per capita`, `Consumption, investment, government spending, net exports`]
+      },
+      {
+        id: `gdp-per-capita`,
+        term: `GDP per capita`,
+        unit: 3,
+        module: 7,
+        definition: `GDP divided by the population; average output per person.`,
+        seeAlso: [`GDP (Gross Domestic Product)`, `Real GDP`]
+      },
+      {
+        id: `goods-and-services`,
+        term: `Goods and services`,
+        unit: 3,
+        module: 7,
+        definition: `Things you can touch and buy (goods) and work done for you (services).`,
+        seeAlso: [`Final goods and services`, `Intermediate goods`]
+      },
+      {
+        id: `great-depression`,
+        term: `Great Depression`,
+        unit: 3,
+        module: 7,
+        definition: `The severe worldwide economic downturn of the 1930s.`
+      },
+
+      // H
+      {
+        id: `head-of-household`,
+        term: `Head of household`,
+        unit: 4,
+        module: 10,
+        definition: `A filing status for unmarried people who pay most of the costs of a home for themselves and a dependent.`,
+        seeAlso: [`Filing status`, `Single filer`, `Married filing jointly`]
+      },
+      {
+        id: `high-yield-savings-account`,
+        term: `High-yield savings account`,
+        unit: 2,
+        module: 6,
+        definition: `A savings account that pays a higher interest rate than a standard one.`,
+        seeAlso: [`Money market account`, `CD (certificate of deposit)`, `FDIC-insured`]
+      },
+      {
+        id: `hyperinflation`,
+        term: `Hyperinflation`,
+        unit: 3,
+        module: 9,
+        definition: `Extremely fast inflation, where prices rise so quickly that money quickly loses its value.`,
+        seeAlso: [`Inflation`, `Purchasing power`]
+      },
+
+      // I
+      {
+        id: `importer`,
+        term: `Importer`,
+        unit: 3,
+        module: 9,
+        definition: `A business that buys goods from other countries to sell at home.`,
+        seeAlso: [`Exporter`, `Customs`, `Trade balance`]
+      },
+      {
+        id: `incentives`,
+        term: `Incentives`,
+        unit: 1,
+        module: 1,
+        definition: `Factors that motivate people to behave in certain ways.`,
+        seeAlso: [`Marginal Analysis`, `Economics`]
+      },
+      {
+        id: `income`,
+        term: `Income`,
+        unit: 2,
+        module: 6,
+        definition: `Money you receive, such as wages, tips, or gifts.`,
+        seeAlso: [`Expenses`, `Inflow / outflow`, `Taxable income`]
+      },
+      {
+        id: `index-fund`,
+        term: `Index fund`,
+        unit: 2,
+        module: 6,
+        definition: `An investment that holds many stocks to match a market index, such as the S&P 500.`,
+        seeAlso: [`Mutual fund`, `Stock / Stocks`]
+      },
+      {
+        id: `infant-industry`,
+        term: `Infant industry`,
+        unit: 3,
+        module: 8,
+        definition: `A new industry that may need protection from foreign competition until it can grow strong enough to compete.`,
+        seeAlso: [`Retaliation (retaliatory)`, `Trade balance`]
+      },
+      {
+        id: `inflation`,
+        term: `Inflation`,
+        unit: 3,
+        module: 7,
+        definition: `A general, sustained rise in prices of goods and services across the economy.`,
+        seeAlso: [`Purchasing power`, `Cost-push inflation`, `Demand-pull inflation`, `Hyperinflation`]
+      },
+      {
+        id: `inflow-outflow`,
+        term: `Inflow / outflow`,
+        unit: 2,
+        module: 6,
+        definition: `Money coming in (income) / money going out (spending and saving).`,
+        seeAlso: [`Income`, `Expenses`, `Budget`]
+      },
+      {
+        id: `input-costs`,
+        term: `Input costs`,
+        unit: 2,
+        module: 5,
+        definition: `The costs of resources used in production, such as wages, materials, and energy.`,
+        seeAlso: [`Factors of Production`, `Cost-push inflation`]
+      },
+      {
+        id: `insurance-premium`,
+        term: `Insurance premium`,
+        unit: 3,
+        module: 7,
+        definition: `The regular payment you make to keep an insurance policy.`,
+        seeAlso: [`Premium`, `COBRA continuation coverage`]
+      },
+      {
+        id: `intermediate-goods`,
+        term: `Intermediate goods`,
+        unit: 3,
+        module: 7,
+        definition: `Products used to make other products, like flour used to bake bread.`,
+        seeAlso: [`Final goods and services`, `GDP (Gross Domestic Product)`]
+      },
+      {
+        id: `investors`,
+        term: `Investors`,
+        unit: 3,
+        module: 8,
+        definition: `People or organizations that put money into something, like bonds, expecting to earn more back.`,
+        seeAlso: [`Bond`, `Returns`]
+      },
+      {
+        id: `iou`,
+        term: `IOU`,
+        unit: 3,
+        module: 8,
+        definition: `A written promise to pay back money that is owed ("I owe you").`,
+        seeAlso: [`Bond`, `U.S. Treasury`]
+      },
+
+      // L
+      {
+        id: `labor-market`,
+        term: `Labor market`,
+        unit: 3,
+        module: 7,
+        definition: `The "place" where workers offer their time and skills, and employers offer wages to hire them.`,
+        seeAlso: [`Bureau of Labor Statistics (BLS)`, `Frictional unemployment`]
+      },
+      {
+        id: `liquid`,
+        term: `Liquid`,
+        unit: 2,
+        module: 6,
+        definition: `Easy to turn into cash quickly without losing value.`,
+        seeAlso: [`High-yield savings account`, `CD (certificate of deposit)`]
+      },
+
+      // M
+      {
+        id: `macroeconomic-indicator`,
+        term: `Macroeconomic indicator`,
+        unit: 3,
+        module: 7,
+        definition: `A number that describes the health of the whole economy, such as the unemployment rate or GDP.`,
+        seeAlso: [`GDP (Gross Domestic Product)`, `Bureau of Labor Statistics (BLS)`]
+      },
+      {
+        id: `macroeconomics`,
+        term: `Macroeconomics`,
+        unit: 2,
+        module: 4,
+        definition: `The study of the economy as a whole: total output, unemployment, and overall price levels.`,
+        seeAlso: [`Microeconomics`, `Economics`]
+      },
+      {
+        id: `malware`,
+        term: `Malware`,
+        unit: 7,
+        module: 22,
+        definition: `Harmful software that can damage your device or steal your information.`
+      },
+      {
+        id: `marginal-analysis`,
+        term: `Marginal Analysis`,
+        unit: 1,
+        module: 1,
+        definition: `A way to make decisions based on comparing the additional (marginal) benefit of an action against its cost.`,
+        seeAlso: [`Cost-benefit analysis`, `Opportunity Cost`]
+      },
+      {
+        id: `market-basket`,
+        term: `Market basket`,
+        unit: 3,
+        module: 7,
+        definition: `A fixed set of goods and services whose prices are tracked over time.`,
+        seeAlso: [`Inflation`, `Purchasing power`]
+      },
+      {
+        id: `market-structure`,
+        term: `Market structure`,
+        unit: 2,
+        module: 5,
+        definition: `The features of a market, such as how many sellers there are and how similar their products are.`,
+        seeAlso: [`Patented`]
+      },
+      {
+        id: `markup`,
+        term: `Markup`,
+        unit: 3,
+        module: 9,
+        definition: `The amount added to the cost of a product to set its selling price.`,
+        seeAlso: [`Profit`]
+      },
+      {
+        id: `married-filing-jointly`,
+        term: `Married filing jointly`,
+        unit: 4,
+        module: 10,
+        definition: `When a married couple files one tax return together.`,
+        seeAlso: [`Filing status`, `Single filer`, `Head of household`]
+      },
+      {
+        id: `matures`,
+        term: `Matures`,
+        unit: 3,
+        module: 8,
+        definition: `Reaches the date when a bond or loan must be paid back.`,
+        seeAlso: [`Bond`, `Face value`]
+      },
+      {
+        id: `medicaid`,
+        term: `Medicaid`,
+        unit: 3,
+        module: 8,
+        definition: `A government health insurance program for people with low incomes.`,
+        seeAlso: [`Medicare`, `SNAP (Supplemental Nutrition Assistance Program)`]
+      },
+      {
+        id: `medicare`,
+        term: `Medicare`,
+        unit: 2,
+        module: 6,
+        definition: `A federal health insurance program, mainly for people 65 and older.`,
+        seeAlso: [`FICA`, `Social Security`, `Medicaid`]
+      },
+      {
+        id: `meme-stocks`,
+        term: `Meme stocks`,
+        unit: 6,
+        module: 18,
+        definition: `Stocks whose prices jump because they become popular on social media, not because the company is doing well.`,
+        seeAlso: [`Stock / Stocks`, `Volatile`]
+      },
+      {
+        id: `microeconomics`,
+        term: `Microeconomics`,
+        unit: 2,
+        module: 4,
+        definition: `The study of individual markets and the choices made by consumers, businesses, and governments.`,
+        seeAlso: [`Macroeconomics`, `Economics`]
+      },
+      {
+        id: `money-market-account`,
+        term: `Money market account`,
+        unit: 2,
+        module: 6,
+        definition: `A savings account that usually pays higher interest and may allow limited check-writing.`,
+        seeAlso: [`High-yield savings account`, `CD (certificate of deposit)`]
+      },
+      {
+        id: `mortgage`,
+        term: `Mortgage`,
+        unit: 3,
+        module: 7,
+        definition: `A loan used to buy a home.`,
+        seeAlso: [`Fixed-rate debt`, `Down payment`]
+      },
+      {
+        id: `mutual-fund`,
+        term: `Mutual fund`,
+        unit: 2,
+        module: 6,
+        definition: `An investment that pools money from many people to buy a mix of stocks or bonds.`,
+        seeAlso: [`Index fund`, `Open-end investment company`]
+      },
+
+      // N
+      {
+        id: `needs`,
+        term: `Needs`,
+        unit: 1,
+        module: 3,
+        definition: `What is essential for survival: food, shelter, clothing, healthcare.`,
+        seeAlso: [`Wants`, `Discretionary spending`]
+      },
+      {
+        id: `nominal-gdp`,
+        term: `Nominal GDP`,
+        unit: 3,
+        module: 7,
+        definition: `GDP measured in current prices, without adjusting for inflation.`,
+        seeAlso: [`Real GDP`, `GDP (Gross Domestic Product)`]
+      },
+      {
+        id: `non-binding`,
+        term: `Non-binding`,
+        unit: 2,
+        module: 5,
+        definition: `A price control with no effect because the market price never reaches it.`,
+        seeAlso: [`Binding`, `Price controls`]
+      },
+
+      // O
+      {
+        id: `open-end-investment-company`,
+        term: `Open-end investment company`,
+        unit: 6,
+        module: 19,
+        definition: `A fund that can sell new shares to investors at any time and buys shares back when investors sell.`,
+        seeAlso: [`Mutual fund`]
+      },
+      {
+        id: `opportunity-cost`,
+        term: `Opportunity Cost`,
+        unit: 1,
+        module: 1,
+        extraRefs: [{ unit: 2, module: 4 }],
+        definition: `The value of the next best foregone alternative (the other thing we could have chosen) when a choice is made.`,
+        extraNote: `Module 4 context: The value of the next best option you give up when you make a choice, such as the time Stan spends waiting in line.`,
+        seeAlso: [`Trade-off`, `Marginal Analysis`]
+      },
+      {
+        id: `options`,
+        term: `Options`,
+        unit: 6,
+        module: 18,
+        definition: `Contracts that give the right to buy or sell an investment at a set price by a certain date.`,
+        seeAlso: [`Derivatives`]
+      },
+      {
+        id: `ordinances`,
+        term: `Ordinances`,
+        unit: 5,
+        module: 16,
+        definition: `Local laws made by a city or town.`,
+        seeAlso: [`Fair housing laws`]
+      },
+      {
+        id: `overextend`,
+        term: `Overextend`,
+        unit: 4,
+        module: 13,
+        definition: `To borrow or spend more than you can comfortably repay.`,
+        seeAlso: [`Financing`, `Revolving credit`]
+      },
+      {
+        id: `overheating`,
+        term: `Overheating`,
+        unit: 3,
+        module: 7,
+        definition: `When the economy grows so fast that demand outruns supply and prices rise quickly.`,
+        seeAlso: [`Demand-pull inflation`, `Tightening cycle`]
+      },
+      {
+        id: `overtime`,
+        term: `Overtime`,
+        unit: 2,
+        module: 6,
+        definition: `Hours worked beyond a regular schedule, usually paid at a higher rate.`,
+        seeAlso: [`Pay period`, `Pay stub (earnings statement)`]
+      },
+
+      // P
+      {
+        id: `patented`,
+        term: `Patented`,
+        unit: 2,
+        module: 5,
+        definition: `Legally protected so that only the inventor can make or sell the product for a period of time.`,
+        seeAlso: [`Market structure`]
+      },
+      {
+        id: `pay-period`,
+        term: `Pay period`,
+        unit: 2,
+        module: 6,
+        definition: `The span of time a paycheck covers, such as two weeks.`,
+        seeAlso: [`Pay stub (earnings statement)`, `Overtime`]
+      },
+      {
+        id: `pay-stub-earnings-statement`,
+        term: `Pay stub (earnings statement)`,
+        unit: 2,
+        module: 6,
+        definition: `The document showing what you earned in a pay period and what was taken out.`,
+        seeAlso: [`Deduction`, `Withhold / withheld`, `Pay period`]
+      },
+      {
+        id: `payroll-tax`,
+        term: `Payroll tax`,
+        unit: 2,
+        module: 6,
+        definition: `A tax taken directly from wages.`,
+        seeAlso: [`FICA`, `Federal / state income tax`]
+      },
+      {
+        id: `penalty-apr`,
+        term: `Penalty APR`,
+        unit: 3,
+        module: 7,
+        definition: `A higher interest rate a lender charges after you miss or are late on payments.`,
+        seeAlso: [`Credit score`, `Accrue`]
+      },
+      {
+        id: `percentage-change`,
+        term: `Percentage change`,
+        unit: 2,
+        module: 5,
+        definition: `How much something changed, expressed as a share of its starting value.`,
+        seeAlso: [`Unit elastic`, `Elasticity`]
+      },
+      {
+        id: `perfectly-elastic`,
+        term: `Perfectly elastic`,
+        unit: 2,
+        module: 4,
+        definition: `Any price change at all causes quantity to change completely (buyers or sellers vanish).`,
+        seeAlso: [`Elasticity`, `Perfectly inelastic`, `Unit elastic`]
+      },
+      {
+        id: `perfectly-inelastic`,
+        term: `Perfectly inelastic`,
+        unit: 2,
+        module: 4,
+        definition: `Quantity does not change at all, no matter the price (for example, the supply of Van Gogh paintings).`,
+        seeAlso: [`Elasticity`, `Perfectly elastic`, `Unit elastic`]
+      },
+      {
+        id: `personal-finance`,
+        term: `Personal finance`,
+        unit: 2,
+        module: 6,
+        definition: `Managing your own money: earning, spending, saving, and investing.`,
+        seeAlso: [`Financial Literacy`, `Budget`]
+      },
+      {
+        id: `premium`,
+        term: `Premium`,
+        unit: 2,
+        module: 6,
+        definition: `The regular payment you make to keep insurance coverage.`,
+        seeAlso: [`Insurance premium`]
+      },
+      {
+        id: `present-bias`,
+        term: `Present Bias`,
+        unit: 1,
+        module: 3,
+        definition: `Overvaluing immediate rewards against future gains.`,
+        seeAlso: [`Values`, `Financial Literacy`]
+      },
+      {
+        id: `price-ceiling`,
+        term: `Price ceiling`,
+        unit: 2,
+        module: 4,
+        definition: `A legal maximum price; if set below equilibrium, it causes shortages.`,
+        seeAlso: [`Price floor`, `Price controls`, `Shortage`, `Binding`]
+      },
+      {
+        id: `price-controls`,
+        term: `Price controls`,
+        unit: 2,
+        module: 5,
+        definition: `Government rules that set a maximum or minimum price for a good.`,
+        seeAlso: [`Price ceiling`, `Price floor`, `Distortion`]
+      },
+      {
+        id: `price-elasticity-of-demand`,
+        term: `Price elasticity of demand`,
+        unit: 2,
+        module: 4,
+        definition: `How much the quantity people buy changes when the price changes.`,
+        seeAlso: [`Elasticity`, `Price elasticity of supply`]
+      },
+      {
+        id: `price-elasticity-of-supply`,
+        term: `Price elasticity of supply`,
+        unit: 2,
+        module: 4,
+        definition: `How much the quantity producers sell changes when the price changes.`,
+        seeAlso: [`Elasticity`, `Price elasticity of demand`]
+      },
+      {
+        id: `price-floor`,
+        term: `Price floor`,
+        unit: 2,
+        module: 4,
+        definition: `A legal minimum price; if set above equilibrium, it causes surpluses.`,
+        seeAlso: [`Price ceiling`, `Price controls`, `Surplus (Excess Supply)`, `Binding`]
+      },
+      {
+        id: `production-possibilities-frontier-ppf`,
+        term: `Production Possibilities Frontier (PPF)`,
+        unit: 1,
+        module: 2,
+        definition: `A graph showing the maximum combinations of two goods an economy can produce when all of its resources are fully and efficiently employed.`,
+        subItems: [
+          { label: `Efficient Production`, text: `All resources are fully and efficiently employed—the economy is producing at its maximum capacity given its current technology. This happens on the edge of the curve on our PPF graph.` },
+          { label: `Inefficient Production`, text: `The economy is wasting or underusing resources because it is not using all its available inputs. On the PPF graph, this would appear as a point inside the curve.` },
+          { label: `Currently Unattainable`, text: `A level of production that we can't reach given our current technology and resources. A point outside the curve of our PPF graph.` },
+          { label: `Economic Growth`, text: `The curve of the graph shifts outward away from the origin because we now have more resources or improved technology. These increases in resources or new technologies improve our ability to produce, making previously impossible production levels possible.` }
+        ],
+        seeAlso: [`Economic efficiency`, `Trade-off`]
+      },
+      {
+        id: `profit`,
+        term: `Profit`,
+        unit: 2,
+        module: 6,
+        definition: `Money a business keeps after paying its costs.`,
+        seeAlso: [`Dividend`, `Markup`]
+      },
+      {
+        id: `purchasing-power`,
+        term: `Purchasing power`,
+        unit: 3,
+        module: 7,
+        definition: `How much a unit of money (like $1) can buy.`,
+        seeAlso: [`Inflation`, `Hyperinflation`]
+      },
+
+      // R
+      {
+        id: `rate-normalization`,
+        term: `Rate normalization`,
+        unit: 3,
+        module: 7,
+        definition: `The Fed slowly moving interest rates back to normal levels after keeping them very low.`,
+        seeAlso: [`FOMC (Federal Open Market Committee)`, `Tightening cycle`]
+      },
+      {
+        id: `raw-materials`,
+        term: `Raw materials`,
+        unit: 3,
+        module: 7,
+        definition: `Basic materials used to make products, like oil, wood, or metal.`,
+        seeAlso: [`Input costs`, `Intermediate goods`]
+      },
+      {
+        id: `real-assets`,
+        term: `Real assets`,
+        unit: 3,
+        module: 7,
+        definition: `Physical things of value, like property.`
+      },
+      {
+        id: `real-gdp`,
+        term: `Real GDP`,
+        unit: 3,
+        module: 7,
+        definition: `GDP adjusted for inflation, so it shows changes in the amount actually produced.`,
+        seeAlso: [`Nominal GDP`, `GDP (Gross Domestic Product)`]
+      },
+      {
+        id: `retaliation-retaliatory`,
+        term: `Retaliation (retaliatory)`,
+        unit: 3,
+        module: 8,
+        definition: `Striking back; one country putting up trade barriers in response to another country's barriers.`,
+        seeAlso: [`Infant industry`, `Trade balance`]
+      },
+      {
+        id: `retirement-savings`,
+        term: `Retirement savings`,
+        unit: 2,
+        module: 6,
+        definition: `Money set aside to live on after you stop working.`,
+        seeAlso: [`401(k)`, `Traditional IRA (Individual Retirement Account)`, `Roth IRA`]
+      },
+      {
+        id: `returns`,
+        term: `Returns`,
+        unit: 2,
+        module: 6,
+        definition: `The money an account or investment earns.`,
+        seeAlso: [`Annual return`, `100% return`]
+      },
+      {
+        id: `revolving-credit`,
+        term: `Revolving credit`,
+        unit: 4,
+        module: 12,
+        definition: `A credit line you can use over and over, up to a limit, as you pay it back.`,
+        seeAlso: [`Accrue`, `Credit score`]
+      },
+      {
+        id: `risk-capacity`,
+        term: `Risk Capacity`,
+        unit: 1,
+        module: 3,
+        definition: `How much risk you can financially afford to take based on your financial situation.`,
+        seeAlso: [`Risk Tolerance`]
+      },
+      {
+        id: `risk-tolerance`,
+        term: `Risk Tolerance`,
+        unit: 1,
+        module: 3,
+        definition: `How much uncertainty or volatility you can emotionally handle when investing. A measure of how comfortable you feel when investment values rise and fall.`,
+        seeAlso: [`Risk Capacity`, `Volatile`]
+      },
+      {
+        id: `roth-ira`,
+        term: `Roth IRA`,
+        unit: 4,
+        module: 10,
+        definition: `A retirement account where you pay taxes on money now, and take it out tax-free in retirement.`,
+        seeAlso: [`Traditional IRA (Individual Retirement Account)`, `Tax-advantaged account`]
+      },
+
+      // S
+      {
+        id: `scarcity`,
+        term: `Scarcity`,
+        unit: 1,
+        module: 1,
+        definition: `The availability of something for society to use. The state of being in short supply so that something cannot be used by everyone—our wants exceed the resources available to satisfy them. When resources are scarce, we have to make choices about how to distribute it.`,
+        seeAlso: [`Economics`, `Trade-off`, `Opportunity Cost`]
+      },
+      {
+        id: `seasonal-unemployment`,
+        term: `Seasonal unemployment`,
+        unit: 3,
+        module: 7,
+        definition: `Unemployment that rises and falls with the seasons, like holiday retail or summer farm work.`,
+        seeAlso: [`Frictional unemployment`, `Structural unemployment`, `Cyclical unemployment`]
+      },
+      {
+        id: `security-deposit`,
+        term: `Security deposit`,
+        unit: 2,
+        module: 6,
+        definition: `Money paid up front to a landlord to cover possible damage.`,
+        seeAlso: [`Eviction`, `Down payment`]
+      },
+      {
+        id: `shortage`,
+        term: `Shortage`,
+        unit: 2,
+        module: 4,
+        definition: `Quantity demanded is greater than quantity supplied, usually because the price is too low.`,
+        seeAlso: [`Surplus (Excess Supply)`, `Price ceiling`]
+      },
+      {
+        id: `single-filer`,
+        term: `Single filer`,
+        unit: 4,
+        module: 10,
+        definition: `A person who files taxes as unmarried.`,
+        seeAlso: [`Filing status`, `Married filing jointly`, `Head of household`]
+      },
+      {
+        id: `snap-supplemental-nutrition-assistance-program`,
+        term: `SNAP (Supplemental Nutrition Assistance Program)`,
+        unit: 3,
+        module: 8,
+        definition: `A federal program, once called food stamps, that helps people with low incomes buy food.`,
+        seeAlso: [`Medicaid`]
+      },
+      {
+        id: `social-security`,
+        term: `Social Security`,
+        unit: 2,
+        module: 6,
+        definition: `A federal program that pays monthly income to retired workers, people with disabilities, and their families.`,
+        seeAlso: [`FICA`, `Medicare`, `Social Security number`]
+      },
+      {
+        id: `social-security-number`,
+        term: `Social Security number`,
+        unit: 4,
+        module: 10,
+        definition: `The nine-digit number the government gives you to track your earnings and taxes.`,
+        seeAlso: [`Social Security`, `Form I-9`]
+      },
+      {
+        id: `startup`,
+        term: `Startup`,
+        unit: 6,
+        module: 18,
+        definition: `A new, young company that is just getting started.`
+      },
+      {
+        id: `statistics`,
+        term: `Statistics`,
+        unit: 1,
+        module: 1,
+        definition: `A branch of math focused on collecting, analyzing, interpreting, presenting, and organizing data.`,
+        seeAlso: [`Econometrics`]
+      },
+      {
+        id: `stock-stocks`,
+        term: `Stock / Stocks`,
+        unit: 2,
+        module: 6,
+        definition: `A small share of ownership in a company; stocks are shares of ownership in a company.`,
+        seeAlso: [`Dividend`, `Index fund`, `Mutual fund`]
+      },
+      {
+        id: `structural-unemployment`,
+        term: `Structural unemployment`,
+        unit: 3,
+        module: 7,
+        definition: `Unemployment because workers' skills or locations don't match available jobs, often due to technology or industry changes.`,
+        seeAlso: [`Frictional unemployment`, `Cyclical unemployment`, `Seasonal unemployment`]
+      },
+      {
+        id: `subsidy`,
+        term: `Subsidy`,
+        unit: 2,
+        module: 4,
+        definition: `A payment from the government to producers that lowers their costs.`
+      },
+      {
+        id: `sunk-cost-fallacy`,
+        term: `Sunk Cost Fallacy`,
+        unit: 1,
+        module: 2,
+        definition: `Letting past costs ("sunk" spending/cost you can't recover) influence your current decisions. This is in contrast to rational decision-making, which looks only at future costs and benefits rather than what has already been spent (or "sunk").`,
+        seeAlso: [`Fallacy`, `Marginal Analysis`]
+      },
+      {
+        id: `supply-chain`,
+        term: `Supply chain`,
+        unit: 3,
+        module: 8,
+        definition: `All the steps and companies involved in making a product and getting it to the buyer.`
+      },
+      {
+        id: `surplus-excess-supply`,
+        term: `Surplus (Excess Supply)`,
+        unit: 2,
+        module: 4,
+        definition: `Quantity supplied is greater than quantity demanded, usually because the price is too high.`,
+        seeAlso: [`Shortage`, `Price floor`, `Surplus (Gains from Trade)`]
+      },
+      {
+        id: `surplus-gains-from-trade`,
+        term: `Surplus (Gains from Trade)`,
+        unit: 2,
+        module: 5,
+        definition: `The extra value a buyer or seller gains from a trade. This is different from a surplus of goods (too much supplied).`,
+        seeAlso: [`Gains from trade`, `Voluntary exchange`, `Surplus (Excess Supply)`]
+      },
+      {
+        id: `sustained`,
+        term: `Sustained`,
+        unit: 3,
+        module: 7,
+        definition: `Lasting over a period of time, not a one-time change.`,
+        seeAlso: [`Inflation`]
+      },
+
+      // T
+      {
+        id: `tax-burden`,
+        term: `Tax burden`,
+        unit: 2,
+        module: 5,
+        definition: `Who actually ends up paying a tax, buyers or sellers.`,
+        seeAlso: [`Distortion`]
+      },
+      {
+        id: `tax-liability`,
+        term: `Tax liability`,
+        unit: 2,
+        module: 6,
+        definition: `The total amount of tax you owe.`,
+        seeAlso: [`Tax return`, `Taxable income`]
+      },
+      {
+        id: `tax-return`,
+        term: `Tax return`,
+        unit: 2,
+        module: 6,
+        definition: `The yearly form you file to report income and settle what you owe or are owed in taxes.`,
+        seeAlso: [`Tax liability`, `Filing status`, `1099 form`]
+      },
+      {
+        id: `tax-advantaged-account`,
+        term: `Tax-advantaged account`,
+        unit: 2,
+        module: 6,
+        definition: `An account that lowers or delays the taxes you pay on savings.`,
+        seeAlso: [`401(k)`, `Flexible spending account (FSA)`, `Traditional IRA (Individual Retirement Account)`, `Roth IRA`, `529 college savings account`]
+      },
+      {
+        id: `taxable-income`,
+        term: `Taxable income`,
+        unit: 2,
+        module: 6,
+        definition: `The portion of your income that taxes are calculated on.`,
+        seeAlso: [`Adjusted gross income (AGI)`, `Tax liability`]
+      },
+      {
+        id: `tightening-cycle`,
+        term: `Tightening cycle`,
+        unit: 3,
+        module: 7,
+        definition: `A period when the Fed keeps raising interest rates to slow the economy and inflation.`,
+        seeAlso: [`FOMC (Federal Open Market Committee)`, `Rate normalization`, `Overheating`]
+      },
+      {
+        id: `trade-balance`,
+        term: `Trade balance`,
+        unit: 3,
+        module: 8,
+        definition: `The value of a country's exports minus the value of its imports.`,
+        seeAlso: [`Exporter`, `Importer`, `Consumption, investment, government spending, net exports`]
+      },
+      {
+        id: `trade-off`,
+        term: `Trade-off`,
+        unit: 1,
+        module: 2,
+        definition: `The exchange of one benefit for another. When resources are scarce, choosing more of one thing means accepting less of something else.`,
+        seeAlso: [`Opportunity Cost`, `Scarcity`]
+      },
+      {
+        id: `traditional-ira`,
+        term: `Traditional IRA (Individual Retirement Account)`,
+        unit: 4,
+        module: 10,
+        definition: `A retirement savings account where you may deduct what you put in now and pay taxes when you take the money out later.`,
+        seeAlso: [`Roth IRA`, `Tax-advantaged account`, `401(k)`]
+      },
+      {
+        id: `types-of-economies`,
+        term: `Types of Economies`,
+        unit: 1,
+        module: 2,
+        definition: `The major economic systems societies use to allocate scarce resources:`,
+        subItems: [
+          { label: `Centrally Planned / Command`, text: `An economy where the government makes most economic decisions—such as what gets produced, how much, where it goes, and what it costs.` },
+          { label: `Free Market`, text: `Individuals and businesses make economic decisions through voluntary exchange. Prices are determined by supply and demand, and the government has no role in determining what or how much businesses produce.` },
+          { label: `Mixed System`, text: `An economic system that combines elements of both a centrally planned and free market system, which is how modern economies today function.` }
+        ],
+        seeAlso: [`Voluntary exchange`, `Economics`]
+      },
+
+      // U
+      {
+        id: `underwriter`,
+        term: `Underwriter`,
+        unit: 7,
+        module: 20,
+        definition: `A person at an insurance company who studies risk and decides whether to offer coverage and at what price.`,
+        seeAlso: [`Insurance premium`, `Cost-benefit analysis`]
+      },
+      {
+        id: `unit-elastic`,
+        term: `Unit elastic`,
+        unit: 2,
+        module: 4,
+        definition: `The percentage change in quantity equals the percentage change in price.`,
+        seeAlso: [`Elasticity`, `Percentage change`]
+      },
+      {
+        id: `us-treasury`,
+        term: `U.S. Treasury`,
+        unit: 3,
+        module: 8,
+        definition: `The federal department that manages the government's money, collects taxes, and borrows by selling bonds.`,
+        seeAlso: [`Bond`, `IOU`]
+      },
+      {
+        id: `utility`,
+        term: `Utility`,
+        unit: 2,
+        module: 4,
+        definition: `The satisfaction or happiness a person gets from consuming something.`,
+        seeAlso: [`Utils`]
+      },
+      {
+        id: `utils`,
+        term: `Utils`,
+        unit: 2,
+        module: 4,
+        definition: `Imaginary unit economists used to talk about utility as if it could be counted.`,
+        seeAlso: [`Utility`]
+      },
+
+      // V
+      {
+        id: `values`,
+        term: `Values`,
+        unit: 1,
+        module: 3,
+        definition: `The principles and beliefs that guide how you live and spend your money. The deeper "why" behind your spending and saving habits. Common financial values include:`,
+        subItems: [
+          { label: `Security`, text: `Prioritizing savings, emergency funds, and stable income. Feeling best when you have a financial cushion.` },
+          { label: `Freedom`, text: `Valuing independence and flexibility, wanting your money to give you choices.` },
+          { label: `Family`, text: `Prioritizing the needs of loved ones—paying for education, family experiences, or leaving an inheritance. Relationships drive financial decisions.` },
+          { label: `Growth`, text: `Investing in education, skills, and experiences that improve yourself. Spending on learning is seen as a long-term wealth strategy.` }
+        ],
+        seeAlso: [`Financial Literacy`, `Wants`, `Needs`]
+      },
+      {
+        id: `volatile`,
+        term: `Volatile`,
+        unit: 3,
+        module: 7,
+        definition: `Changing quickly and unpredictably.`,
+        seeAlso: [`Risk Tolerance`, `Crypto assets (cryptocurrency)`]
+      },
+      {
+        id: `voluntary-exchange`,
+        term: `Voluntary exchange`,
+        unit: 2,
+        module: 5,
+        definition: `A trade both sides agree to freely because each expects to be better off.`,
+        seeAlso: [`Gains from trade`, `Surplus (Gains from Trade)`]
+      },
+
+      // W
+      {
+        id: `wants`,
+        term: `Wants`,
+        unit: 1,
+        module: 3,
+        definition: `Things that improve your quality of life but aren't essential, like an apartment with marble countertops or the newest iPhone.`,
+        seeAlso: [`Needs`, `Discretionary spending`, `Scarcity`]
+      },
+      {
+        id: `white-collar-workers`,
+        term: `White-collar workers`,
+        unit: 3,
+        module: 7,
+        definition: `Workers in office or professional jobs.`
+      },
+      {
+        id: `withhold-withheld`,
+        term: `Withhold / withheld`,
+        unit: 2,
+        module: 6,
+        definition: `Money your employer takes from your pay and sends to the government for taxes.`,
+        seeAlso: [`Pay stub (earnings statement)`, `Federal / state income tax`, `1099 form`]
+      }
+    ];
+
+    const INDEX_BUCKETS = [
+      `0-9`, `A`, `B`, `C`, `D`, `E`, `F`, `G`, `H`, `I`, `J`, `K`, `L`, `M`,
+      `N`, `O`, `P`, `Q`, `R`, `S`, `T`, `U`, `V`, `W`, `X`, `Y`, `Z`
+    ];
+
+    const appState = {
+      search: ``,
+      unit: `all`,
+      module: `all`,
+      activeLetter: `0-9`
+    };
+
+    function getBucketKey(termName) {
+      const first = termName.trim().charAt(0).toUpperCase();
+      if (first >= `0` && first <= `9`) return `0-9`;
+      if (first >= `A` && first <= `Z`) return first;
+      return `0-9`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function getUnitTitle(unitId) {
+      const found = COURSE_UNITS.find(function (u) { return u.id === unitId; });
+      return found ? found.title : `Unit ` + unitId;
+    }
+
+    function getModuleTitle(moduleId) {
+      const found = COURSE_MODULES.find(function (m) { return m.id === moduleId; });
+      return found ? found.title : `Module ` + moduleId;
+    }
+
+    function termMatchesUnit(item, unitVal) {
+      if (unitVal === `all`) return true;
+      const u = Number(unitVal);
+      if (item.unit === u) return true;
+      if (Array.isArray(item.extraRefs)) {
+        return item.extraRefs.some(function (r) { return r.unit === u; });
+      }
+      return false;
+    }
+
+    function termMatchesModule(item, moduleVal) {
+      if (moduleVal === `all`) return true;
+      const m = Number(moduleVal);
+      if (item.module === m) return true;
+      if (Array.isArray(item.extraRefs)) {
+        return item.extraRefs.some(function (r) { return r.module === m; });
+      }
+      return false;
+    }
+
+    function getFilteredTerms() {
+      const query = appState.search.trim().toLowerCase();
+      return GLOSSARY_TERMS.filter(function (item) {
+        if (!termMatchesUnit(item, appState.unit)) return false;
+        if (!termMatchesModule(item, appState.module)) return false;
+        if (!query) return true;
+        const inTerm = item.term.toLowerCase().includes(query);
+        const inDef = item.definition.toLowerCase().includes(query);
+        const inExtra = item.extraNote ? item.extraNote.toLowerCase().includes(query) : false;
+        const inSub = Array.isArray(item.subItems)
+          ? item.subItems.some(function (s) {
+              return s.label.toLowerCase().includes(query) || s.text.toLowerCase().includes(query);
+            })
+          : false;
+        const refLabel = (`unit ` + item.unit + ` module ` + item.module + ` ` + getModuleTitle(item.module)).toLowerCase();
+        return inTerm || inDef || inExtra || inSub || refLabel.includes(query);
+      });
+    }
+
+    function populateUnitOverviewTable() {
+      const tbody = document.getElementById(`unit-overview-tbody`);
+      if (!tbody) return;
+      const rows = COURSE_UNITS.map(function (unit) {
+        const mods = COURSE_MODULES.filter(function (m) { return m.unit === unit.id; });
+        const modsWithTerms = mods.filter(function (m) {
+          return GLOSSARY_TERMS.some(function (t) {
+            return t.module === m.id || (Array.isArray(t.extraRefs) && t.extraRefs.some(function (r) { return r.module === m.id; }));
+          });
+        });
+        const modLabels = modsWithTerms.map(function (m) { return `M` + m.id; }).join(`, `);
+        const count = GLOSSARY_TERMS.filter(function (t) { return termMatchesUnit(t, String(unit.id)); }).length;
+        return `<tr>` +
+          `<td><strong>Unit ` + unit.id + `</strong></td>` +
+          `<td>` + escapeHtml(unit.title) + `</td>` +
+          `<td>` + escapeHtml(modLabels) + `</td>` +
+          `<td class="num-col">` + count + `</td>` +
+          `<td><button type="button" class="button button--secondary button--inline-filter" onclick="filterByUnit(` + unit.id + `)">Filter Unit ` + unit.id + `</button></td>` +
+        `</tr>`;
+      }).join(``);
+      tbody.innerHTML = rows;
+    }
+
+    function populateUnitSelect() {
+      const unitSelect = document.getElementById(`unit-filter`);
+      if (!unitSelect) return;
+      const options = [`<option value="all">All Units (1–7)</option>`];
+      COURSE_UNITS.forEach(function (u) {
+        options.push(`<option value="` + u.id + `">Unit ` + u.id + `: ` + escapeHtml(u.title) + `</option>`);
+      });
+      unitSelect.innerHTML = options.join(``);
+    }
+
+    function populateModuleSelect() {
+      const modSelect = document.getElementById(`module-filter`);
+      if (!modSelect) return;
+      const selectedUnit = appState.unit;
+      const options = [`<option value="all">All Modules</option>`];
+      COURSE_MODULES.forEach(function (m) {
+        if (selectedUnit !== `all` && m.unit !== Number(selectedUnit)) return;
+        const count = GLOSSARY_TERMS.filter(function (t) { return termMatchesModule(t, String(m.id)); }).length;
+        if (count === 0) return;
+        options.push(
+          `<option value="` + m.id + `">Module ` + m.id + ` (Unit ` + m.unit + `): ` + escapeHtml(m.title) + ` (` + count + `)</option>`
+        );
+      });
+      modSelect.innerHTML = options.join(``);
+      modSelect.value = appState.module;
+      if (modSelect.value !== appState.module) {
+        appState.module = `all`;
+        modSelect.value = `all`;
+      }
+    }
+
+    function renderAlphaNav(groupedMap) {
+      const listEl = document.getElementById(`alpha-list`);
+      if (!listEl) return;
+
+      const itemsHtml = INDEX_BUCKETS.map(function (bucket) {
+        const list = groupedMap[bucket] || [];
+        const count = list.length;
+        const displayLabel = bucket === `0-9` ? `0–9` : bucket;
+        if (count > 0) {
+          const isCurrent = appState.activeLetter === bucket ? ` aria-current="location"` : ``;
+          return `<li>` +
+            `<a href="#section-` + bucket + `" class="alpha-link" data-bucket="` + bucket + `"` + isCurrent +
+            ` aria-label="` + displayLabel + `, ` + count + (count === 1 ? ` term` : ` terms`) + `"` +
+            ` onclick="jumpToSection(event, '` + bucket + `')" onkeydown="handleAlphaKeydown(event, '` + bucket + `')">` +
+            displayLabel +
+            `</a>` +
+          `</li>`;
+        }
+        return `<li>` +
+          `<button type="button" class="alpha-disabled" disabled aria-label="` +
+          displayLabel + `, 0 terms, unavailable">` +
+          displayLabel +
+          `</button>` +
+        `</li>`;
+      }).join(``);
+
+      listEl.innerHTML = itemsHtml;
+    }
+
+    function buildTermRefHtml(item) {
+      const refs = [{ unit: item.unit, module: item.module }];
+      if (Array.isArray(item.extraRefs)) {
+        item.extraRefs.forEach(function (r) { refs.push(r); });
+      }
+      const tagsHtml = refs.map(function (r) {
+        return `<span class="ref-tag">Unit ` + r.unit + ` · Module ` + r.module + `</span>`;
+      }).join(``);
+
+      const subtitleLines = refs.map(function (r) {
+        return `Unit ` + r.unit + `: ` + escapeHtml(getUnitTitle(r.unit)) + ` — Module ` + r.module + `: ` + escapeHtml(getModuleTitle(r.module));
+      }).join(`<br>`);
+
+      return `<div class="ref-tags">` + tagsHtml + `</div>` +
+        `<div class="module-subtitle">` + subtitleLines + `</div>`;
+    }
+
+    function buildSeeAlsoHtml(item) {
+      if (!Array.isArray(item.seeAlso) || item.seeAlso.length === 0) return ``;
+      const links = item.seeAlso.map(function (targetName) {
+        const targetObj = GLOSSARY_TERMS.find(function (t) {
+          return t.term.toLowerCase() === targetName.toLowerCase();
+        });
+        if (!targetObj) {
+          return `<span>` + escapeHtml(targetName) + `</span>`;
+        }
+        return `<a href="#term-` + targetObj.id + `" class="xref-link" onclick="jumpToTerm(event, '` + targetObj.id + `')">` +
+          escapeHtml(targetObj.term) +
+        `</a>`;
+      }).join(``);
+      return `<div class="xref-row">` +
+        `<span class="xref-label">See also:</span>` +
+        links +
+      `</div>`;
+    }
+
+    function renderGlossary() {
+      const filtered = getFilteredTerms();
+      const grouped = {};
+      INDEX_BUCKETS.forEach(function (b) { grouped[b] = []; });
+
+      filtered.forEach(function (item) {
+        const key = getBucketKey(item.term);
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(item);
+      });
+
+      Object.keys(grouped).forEach(function (key) {
+        grouped[key].sort(function (a, b) {
+          return a.term.localeCompare(b.term, `en`, { sensitivity: `base` });
+        });
+      });
+
+      const firstNonEmpty = INDEX_BUCKETS.find(function (b) { return grouped[b].length > 0; });
+      if (firstNonEmpty && (!grouped[appState.activeLetter] || grouped[appState.activeLetter].length === 0)) {
+        appState.activeLetter = firstNonEmpty;
+      }
+
+      renderAlphaNav(grouped);
+
+      const totalEl = document.getElementById(`metric-total-terms`);
+      const visibleEl = document.getElementById(`metric-visible-terms`);
+      const visibleCaptionEl = document.getElementById(`metric-visible-caption`);
+      const statusEl = document.getElementById(`results-status`);
+      const filterNoteEl = document.getElementById(`active-filter-note`);
+      const sectionsEl = document.getElementById(`glossary-sections`);
+
+      if (totalEl) totalEl.textContent = String(GLOSSARY_TERMS.length);
+      if (visibleEl) visibleEl.textContent = String(filtered.length);
+
+      const activeParts = [];
+      if (appState.unit !== `all`) activeParts.push(`Unit ` + appState.unit);
+      if (appState.module !== `all`) activeParts.push(`Module ` + appState.module);
+      if (appState.search.trim()) activeParts.push(`search "` + appState.search.trim() + `"`);
+
+      const filterSummary = activeParts.length > 0 ? activeParts.join(` · `) : `All units and modules`;
+      if (visibleCaptionEl) visibleCaptionEl.textContent = filterSummary;
+      if (statusEl) {
+        statusEl.textContent = `Showing ` + filtered.length + ` of ` + GLOSSARY_TERMS.length + ` glossary ` + (filtered.length === 1 ? `term` : `terms`) + `.`;
+      }
+      if (filterNoteEl) {
+        filterNoteEl.textContent = activeParts.length > 0 ? `Active filters: ` + filterSummary : `No filters applied.`;
+      }
+
+      if (!sectionsEl) return;
+
+      if (filtered.length === 0) {
+        sectionsEl.innerHTML =
+          `<div class="empty-state" role="region" aria-label="No matching terms">` +
+            `<p class="empty-state__title">No glossary terms match your current search or filter selection.</p>` +
+            `<p>Try clearing a keyword, switching to All Units, or resetting all filters to view all ` + GLOSSARY_TERMS.length + ` terms.</p>` +
+            `<div><button type="button" class="button" onclick="resetAllFilters()">Reset all filters</button></div>` +
+          `</div>`;
+        return;
+      }
+
+      const sectionsHtml = INDEX_BUCKETS.map(function (bucket) {
+        const list = grouped[bucket];
+        if (!list || list.length === 0) return ``;
+        const displayLabel = bucket === `0-9` ? `0–9` : bucket;
+        const countText = list.length + (list.length === 1 ? ` term` : ` terms`);
+
+        const entriesHtml = list.map(function (item) {
+          const subHtml = Array.isArray(item.subItems)
+            ? `<ul class="def-sublist">` +
+                item.subItems.map(function (s) {
+                  return `<li><strong>` + escapeHtml(s.label) + `:</strong> ` + escapeHtml(s.text) + `</li>`;
+                }).join(``) +
+              `</ul>`
+            : ``;
+
+          const extraHtml = item.extraNote
+            ? `<p class="def-subnote">` + escapeHtml(item.extraNote) + `</p>`
+            : ``;
+
+          return `<div class="glossary-entry">` +
+            `<dt id="term-` + item.id + `" class="glossary-dt" tabindex="-1">` +
+              `<span class="term-title">` + escapeHtml(item.term) + `</span>` +
+              buildTermRefHtml(item) +
+            `</dt>` +
+            `<dd class="glossary-dd">` +
+              `<p class="def-text">` + escapeHtml(item.definition) + `</p>` +
+              subHtml +
+              extraHtml +
+              buildSeeAlsoHtml(item) +
+            `</dd>` +
+          `</div>`;
+        }).join(``);
+
+        return `<section id="section-` + bucket + `" class="letter-section" aria-labelledby="heading-` + bucket + `">` +
+          `<div class="letter-heading-row">` +
+            `<h2 id="heading-` + bucket + `" class="letter-heading" tabindex="-1">` +
+              `<span class="step-badge" aria-hidden="true">` + displayLabel + `</span>` +
+              `<span>Section ` + displayLabel + `</span>` +
+            `</h2>` +
+            `<span class="letter-count">` + countText + `</span>` +
+          `</div>` +
+          `<dl class="glossary-dl">` +
+            entriesHtml +
+          `</dl>` +
+          `<div class="back-to-top-row">` +
+            `<a href="#alpha-nav" class="back-link" onclick="returnToAlphaNav(event, '` + bucket + `')">Back to A–Z index</a>` +
+          `</div>` +
+        `</section>`;
+      }).join(``);
+
+      sectionsEl.innerHTML = sectionsHtml;
+    }
+
+    function prefersReducedMotion() {
+      return window.matchMedia && window.matchMedia(`(prefers-reduced-motion: reduce)`).matches;
+    }
+
+    function jumpToSection(event, bucket) {
+      if (event) event.preventDefault();
+      appState.activeLetter = bucket;
+      const heading = document.getElementById(`heading-` + bucket);
+      const allLinks = document.querySelectorAll(`.alpha-link`);
+      allLinks.forEach(function (link) {
+        if (link.getAttribute(`data-bucket`) === bucket) {
+          link.setAttribute(`aria-current`, `location`);
+        } else {
+          link.removeAttribute(`aria-current`);
+        }
+      });
+      if (heading) {
+        heading.scrollIntoView({ behavior: prefersReducedMotion() ? `auto` : `smooth`, block: `start` });
+        heading.focus({ preventScroll: true });
+      }
+    }
+
+    function handleAlphaKeydown(event, bucket) {
+      const links = Array.prototype.slice.call(document.querySelectorAll(`#alpha-list .alpha-link`));
+      if (links.length === 0) return;
+      const idx = links.findIndex(function (el) { return el.getAttribute(`data-bucket`) === bucket; });
+      if (idx === -1) return;
+
+      let nextIdx = -1;
+      if (event.key === `ArrowRight` || event.key === `ArrowDown`) {
+        nextIdx = (idx + 1) % links.length;
+      } else if (event.key === `ArrowLeft` || event.key === `ArrowUp`) {
+        nextIdx = (idx - 1 + links.length) % links.length;
+      } else if (event.key === `Home`) {
+        nextIdx = 0;
+      } else if (event.key === `End`) {
+        nextIdx = links.length - 1;
+      }
+
+      if (nextIdx !== -1) {
+        event.preventDefault();
+        links[nextIdx].focus();
+      }
+    }
+
+    function returnToAlphaNav(event, bucket) {
+      if (event) event.preventDefault();
+      const targetLink = document.querySelector(`.alpha-link[data-bucket="` + bucket + `"]`) || document.querySelector(`.alpha-link`);
+      const nav = document.getElementById(`alpha-nav`);
+      if (nav) {
+        nav.scrollIntoView({ behavior: prefersReducedMotion() ? `auto` : `smooth`, block: `start` });
+      }
+      if (targetLink) {
+        targetLink.focus({ preventScroll: true });
+      }
+    }
+
+    function jumpToTerm(event, termId) {
+      if (event) event.preventDefault();
+      let target = document.getElementById(`term-` + termId);
+      if (!target) {
+        resetAllFilters();
+        target = document.getElementById(`term-` + termId);
+      }
+      if (target) {
+        target.scrollIntoView({ behavior: prefersReducedMotion() ? `auto` : `smooth`, block: `center` });
+        target.focus({ preventScroll: true });
+      }
+    }
+
+    function handleUnitChange() {
+      const unitSelect = document.getElementById(`unit-filter`);
+      if (!unitSelect) return;
+      appState.unit = unitSelect.value;
+      appState.module = `all`;
+      populateModuleSelect();
+      renderGlossary();
+    }
+
+    function handleFilterChange() {
+      const searchEl = document.getElementById(`glossary-search`);
+      const modEl = document.getElementById(`module-filter`);
+      if (searchEl) appState.search = searchEl.value;
+      if (modEl) appState.module = modEl.value;
+      renderGlossary();
+    }
+
+    function filterByUnit(unitId) {
+      const unitSelect = document.getElementById(`unit-filter`);
+      if (unitSelect) unitSelect.value = String(unitId);
+      appState.unit = String(unitId);
+      appState.module = `all`;
+      populateModuleSelect();
+      renderGlossary();
+      const statusEl = document.getElementById(`results-status`);
+      const controls = document.querySelector(`.controls-section`);
+      if (controls) {
+        controls.scrollIntoView({ behavior: prefersReducedMotion() ? `auto` : `smooth`, block: `start` });
+      }
+      if (statusEl) {
+        statusEl.focus && statusEl.focus();
+      }
+    }
+
+    function resetAllFilters() {
+      appState.search = ``;
+      appState.unit = `all`;
+      appState.module = `all`;
+      const searchEl = document.getElementById(`glossary-search`);
+      const unitEl = document.getElementById(`unit-filter`);
+      if (searchEl) searchEl.value = ``;
+      if (unitEl) unitEl.value = `all`;
+      populateModuleSelect();
+      renderGlossary();
+      if (searchEl) searchEl.focus();
+    }
+
+    function initGlossary() {
+      populateUnitOverviewTable();
+      populateUnitSelect();
+      populateModuleSelect();
+      renderGlossary();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initGlossary);
+  </script></p><script src="../../../assets/frame.js"></script></body></html>

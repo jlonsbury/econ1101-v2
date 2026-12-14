@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Markets, Surplus &amp; Elasticity: How Prices Work for Everyone</title>
+  <style>
+    :root {
+      --dark-green: #1d4d2f;
+      --accent-green: #2e7d32;
+      --sidebar-width: 320px;
+      --border: #e0e0e0;
+      --light-green: #e8f5e9;
+      --light-bg: #f4f7f9;
+      --navy: #1d4d2f;
+      --gold: #b8860b;
+      --purple: #4a235a;
+      --red: #c62828;
+      --light-red: #ffcdd2;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+    #landing-page { background: white; display: flex; flex-direction: column; }
+    #landing-page.hidden { display: none !important; }
+
+    .hero-section { display: flex; min-height: 380px; }
+    .hero-left {
+      background: var(--navy); color: white; width: 50%;
+      padding: 60px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-right {
+      width: 50%;
+      background: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop') center/cover;
+      min-height: 200px;
+    }
+    .hero-left h1 { font-size: 32px; line-height: 1.2; margin: 0 0 10px 0; }
+    .hero-left p  { font-size: 13px; color: #b8d0e8; margin: 0 0 28px 0; }
+
+    .landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+    .landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #666; margin-top: -20px; margin-bottom: 30px; }
+
+    .author-block { text-align: center; margin-bottom: 24px; }
+    .author-block p { font-size: 15px; line-height: 1.5; color: #333; margin: 2px 0; }
+    .author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #333; }
+
+    .toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .toc-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--border); font-size: 14px; color: #555; background: white; cursor: default; user-select: none; }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-item.unlocked { cursor: pointer; color: #222; }
+    .toc-item.unlocked:hover { background: var(--light-green); }
+    .toc-item-left { display: flex; align-items: center; gap: 12px; }
+    .toc-icon { font-size: 16px; width: 20px; text-align: center; }
+    .toc-radio { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .toc-radio.done { background: var(--accent-green); border-color: var(--accent-green); }
+    .toc-radio.done::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; }
+    .toc-radio.current { border-color: var(--accent-green); }
+    .locked-tooltip { position: relative; display: inline-block; }
+    .locked-badge { background: #333; color: white; font-size: 11px; padding: 4px 10px; border-radius: 4px; white-space: nowrap; display: none; position: absolute; right: 30px; top: -30px; z-index: 10; }
+    .locked-badge::after { content: ''; position: absolute; bottom: -5px; right: 10px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #333; }
+    .toc-item:not(.unlocked):hover .locked-badge { display: block; }
+
+    .start-btn { background: white; color: var(--navy); border: none; padding: 11px 28px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; text-transform: uppercase; }
+    .start-btn:hover { background: #dce8f5; }
+
+    .dashboard { display: flex; width: 100%; }
+    aside { width: var(--sidebar-width); background: #f9f9f9; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.3s ease; overflow: hidden; }
+    aside.collapsed { width: 0; min-width: 0; }
+    main { flex-grow: 1; background: white; min-width: 0; }
+
+    .editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #ccc; }
+    .editable-block::before { content: attr(data-page-label); display: block; background: var(--navy); color: white; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content; }
+
+    body.student-mode .dashboard { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+    body.student-mode #landing-page { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+    body.student-mode aside { overflow: hidden; height: 100vh; }
+    body.student-mode .nav-list { overflow-y: auto; flex: 1; }
+    body.student-mode main { overflow-y: auto; height: 100vh; }
+    body.student-mode .editable-block { display: none; border-bottom: none; }
+    body.student-mode .editable-block.active { display: block; }
+    body.student-mode .editable-block::before { display: none; }
+
+    .nav-header { background: var(--navy); color: white; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; }
+    .nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; }
+    .progress-area { background: var(--navy); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.15); flex-shrink: 0; white-space: nowrap; }
+    .pb-track { height: 4px; background: rgba(255,255,255,0.2); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+    .pb-fill { height: 100%; background: white; width: 0%; transition: width 0.3s; border-radius: 2px; }
+    .pb-text { color: white; font-size: 11px; font-weight: bold; }
+    .nav-list { list-style: none; padding: 0; margin: 0; }
+    .nav-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #eee; cursor: pointer; color: #333; font-size: 13px; white-space: nowrap; }
+    .nav-item.active { background: white; font-weight: bold; border-left: 5px solid var(--navy); }
+    .nav-item.locked-nav { color: #aaa; cursor: not-allowed; }
+    .circle { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .circle.done { background: var(--accent-green); border-color: var(--accent-green); color: white; font-size: 10px; }
+    .circle.done::after { content: '✓'; }
+    .circle.current { border-color: var(--navy); border-right-color: transparent; }
+
+    .top-nav-bar { padding: 10px 16px; margin-top: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #fff; position: sticky; top: 0; z-index: 10; }
+    .sidebar-toggle-btn { background: none; border: 1px solid #ccc; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: #444; flex-shrink: 0; transition: background 0.15s; }
+    .sidebar-toggle-btn:hover { background: #e8edf5; border-color: var(--navy); color: var(--navy); }
+
+    .nav-btn { background: none; border: 1px solid #ccc; border-radius: 6px; height: 36px; padding: 0 14px; cursor: pointer; font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 6px; color: #444; flex-shrink: 0; transition: background 0.15s; white-space: nowrap; }
+    .nav-btn:hover:not(:disabled) { background: #e8edf5; border-color: var(--navy); color: var(--navy); }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .nav-btn .arrow { font-size: 16px; line-height: 1; }
+
+    .top-nav-center { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+    .top-nav-label { font-size: 11px; color: #888; letter-spacing: 0.5px; text-transform: uppercase; }
+    .top-nav-page-title { font-size: 14px; font-weight: bold; color: #222; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+
+    .navy-divider { height: 4px; width: 70px; background: var(--navy); margin: 20px 0 28px 0; border-radius: 2px; }
+
+    .bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px; }
+    .btn-back { background: white; color: var(--navy); border: 2px solid var(--navy); padding: 12px 32px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: background 0.15s; }
+    .btn-back:hover:not(:disabled) { background: #e8edf5; }
+    .btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-continue { background: var(--navy); color: white; border: none; padding: 12px 45px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+
+    /* Content Components */
+    .split-view { display: flex; gap: 40px; align-items: flex-start; }
+    .text-side { flex: 1; min-width: 0; }
+    .img-side { flex: 1; min-width: 0; }
+    .img-side img { width: 100%; height: 340px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; }
+    .page-banner { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+
+    .info-box { background: #e8edf5; border-left: 4px solid var(--navy); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .info-box h3 { margin: 0 0 8px 0; color: var(--navy); font-size: 15px; }
+    .info-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #333; }
+
+    .green-box { background: var(--light-green); border-left: 4px solid var(--accent-green); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .green-box h3 { margin: 0 0 8px 0; color: var(--dark-green); font-size: 15px; }
+    .green-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #333; }
+
+    .quote-block { border-left: 4px solid var(--navy); padding: 14px 22px; margin: 22px 0; background: #fafafa; font-style: italic; color: #333; font-size: 15px; }
+    .quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #555; font-weight: bold; }
+
+    /* Concept Cards Grid */
+    .concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+    .concept-card { border-radius: 12px; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); color: white; }
+    .concept-card.demand { background: #1a3a5c; }
+    .concept-card.supply { background: #1d4d2f; }
+    .concept-card.surplus { background: #784212; }
+    .concept-card.elastic { background: #4a235a; }
+    .concept-card.inelastic { background: #922b21; }
+    .concept-card.govt { background: #0d4f3c; }
+    .concept-card h3 { margin: 0; font-size: 16px; color: white; }
+    .concept-card p  { margin: 0; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.9); }
+    .concept-icon { font-size: 26px; }
+    .concept-tag { display: inline-block; background: rgba(255,255,255,0.2); color: white; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 2px 9px; border-radius: 20px; width: fit-content; }
+
+    /* Video embed */
+    .video-embed-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .video-embed-header { background: var(--navy); color: white; padding: 14px 18px; display: flex; align-items: center; gap: 10px; }
+    .vid-num { background: rgba(255,255,255,0.2); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; flex-shrink: 0; }
+    .video-embed-header h3 { margin: 0; font-size: 14px; font-weight: normal; }
+    .video-embed-header .video-desc { font-size: 12px; color: #b8d0e8; margin: 4px 0 0 0; }
+    .video-embed-body iframe { display: block; width: 100%; height: 340px; border: none; }
+
+    /* Flashcards */
+    .flashcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .flashcard { width: 100%; height: 160px; perspective: 1000px; cursor: pointer; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 10px; flex-direction: column; pointer-events: none; }
+    .card-front { background: var(--navy); color: white; font-size: 16px; font-weight: bold; }
+    .card-back  { background: #e8edf5; color: var(--navy); transform: rotateY(180deg); border: 2px solid var(--navy); font-size: 12px; line-height: 1.55; }
+    .card-hint  { font-size: 10px; color: #a8c0d8; margin-top: 6px; }
+
+    /* Quiz */
+    .quiz-container { background: #fdfdfd; border: 1px solid #eee; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #222; }
+    .quiz-option { display: block; width: 100%; padding: 13px 16px; border: 1px solid #ddd; margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background 0.2s; font-size: 14px; text-align: left; background: white; color: #222; }
+    .quiz-option:hover { background: #f0f0f0; }
+    .quiz-option.correct { background: #c8e6c9 !important; border-color: #2e7d32; color: #1b5e20; }
+    .quiz-option.wrong   { background: #ffcdd2 !important; border-color: #c62828; color: #7f0000; }
+    .quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct-fb { background: #c8e6c9; color: #1b5e20; border-left: 4px solid #2e7d32; }
+    .quiz-feedback.wrong-fb   { background: #ffcdd2; color: #7f0000; border-left: 4px solid #c62828; }
+
+    /* Drag and Drop */
+    .dragdrop-activity { background: #fafafa; border: 1px solid #ddd; border-radius: 10px; padding: 28px; margin: 24px 0; }
+    .dragdrop-activity > h3 { margin: 0 0 6px 0; color: var(--navy); font-size: 16px; }
+    .dragdrop-activity p.instructions { font-size: 13px; color: #555; margin: 0 0 20px 0; }
+    .dd-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .dd-terms-pool { flex: 0 0 200px; }
+    .dd-terms-pool h4 { font-size: 12px; text-transform: uppercase; color: #666; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-term { background: var(--navy); color: white; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none; transition: opacity 0.2s; }
+    .dd-term:active { cursor: grabbing; }
+    .dd-term.dragging { opacity: 0.4; }
+    .dd-term.used { opacity: 0.25; cursor: default; pointer-events: none; }
+    .dd-definitions { flex: 1; min-width: 280px; }
+    .dd-definitions h4 { font-size: 12px; text-transform: uppercase; color: #666; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .dd-drop { min-height: 38px; min-width: 140px; border: 2px dashed #ccc; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; color: #555; background: white; display: flex; align-items: center; transition: border-color 0.2s, background 0.2s; }
+    .dd-drop.over { border-color: var(--navy); background: #e8edf5; }
+    .dd-drop.correct { border-color: #2e7d32; background: #c8e6c9; color: #1b5e20; }
+    .dd-drop.wrong { border-color: #c62828; background: #ffcdd2; color: #7f0000; }
+    .dd-def-text { font-size: 13px; color: #333; flex: 1; line-height: 1.45; }
+    .dd-check-btn { background: var(--navy); color: white; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; }
+    .dd-reset-btn { background: white; color: var(--navy); border: 2px solid var(--navy); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; }
+    .dd-feedback { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+
+    /* Two-col layout */
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0; }
+    .col-box { border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .col-box h3 { margin: 0 0 10px 0; color: var(--navy); font-size: 15px; }
+    .col-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: #333; line-height: 1.8; }
+
+    /* Summary grid */
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .summary-card h3 { margin: 0 0 8px 0; color: var(--navy); font-size: 14px; }
+    .summary-card p  { margin: 0; font-size: 13px; color: #444; line-height: 1.55; }
+
+    /* Styled table */
+    .styled-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+    .styled-table th { background: var(--navy); color: white; padding: 11px 14px; text-align: left; }
+    .styled-table td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #333; vertical-align: top; line-height: 1.55; }
+    .styled-table tr:nth-child(even) td { background: #f9f9f9; }
+
+    /* Formula box */
+    .formula-box { background: #1d4d2f; color: white; padding: 18px 24px; border-radius: 8px; margin: 18px 0; text-align: center; }
+    .formula-box .formula { font-size: 18px; font-weight: bold; letter-spacing: 0.5px; margin-bottom: 6px; font-family: 'Courier New', monospace; }
+    .formula-box p { margin: 0; font-size: 12px; color: rgba(255,255,255,0.75); }
+
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--navy); color: white; padding: 8px 16px; z-index: 99999; font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+    .citations-list { list-style: none; padding: 0; margin: 0; }
+    .citations-list li { padding: 14px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.6; color: #333; }
+    .citations-list li:last-child { border-bottom: none; }
+    .citations-list a { color: var(--navy); text-decoration: none; word-break: break-all; }
+    .citations-list a:hover { text-decoration: underline; }
+    .cite-label { display: inline-block; background: var(--navy); color: white; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.5px; }
+  </style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<!-- LANDING PAGE -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>Markets, Surplus &amp; Elasticity: How Prices Work for Everyone</h1>
+<p>From the gains buyers and sellers capture in every trade, to how price-sensitive consumers really are — and what happens when government steps in.</p>
+<button class="start-btn" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Market activity and economics"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module draws from Marginal Revolution University, the Federal Reserve Bank of St. Louis,</p>
+<p>and Jacob Clifford's AP Economics series, curated by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p class="module-desc">The module takes approximately 45 minutes to complete.</p>
+<p class="module-desc">In this module, you will build a complete picture of how markets create value — and who captures it. You'll learn what consumer and producer surplus are, how equilibrium maximizes gains from trade, what price elasticity of demand measures and why it matters, and how government intervention through price floors and ceilings changes market outcomes.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- DASHBOARD -->
+<div class="dashboard" role="application">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>Markets, Surplus &amp; Elasticity: How Prices Work for Everyone</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button> <button class="nav-btn" id="top-back-btn" disabled="disabled" onclick="goBack()"><span class="arrow">←</span> Back</button>
+<div class="top-nav-center"><span class="top-nav-label" id="top-nav-counter"><br></span> <span class="top-nav-page-title" id="top-nav-title">Introduction</span></div>
+<button class="nav-btn" id="top-forward-btn" disabled="disabled" onclick="goForward()">Next <span class="arrow">→</span></button></div>
+<!-- PAGE 0: INTRODUCTION -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region">
+<h1>Why Markets Matter — and Who Benefits</h1>
+<div class="navy-divider"></div>
+<div class="quote-block">"At equilibrium, gains from trade are maximized — the sum of producer surplus and consumer surplus. What an amazing little dot!" <cite>— Marginal Revolution University, Equilibrium in Economics</cite></div>
+<div class="split-view">
+<div class="text-side">
+<p>Every time you buy something — a concert ticket, a tank of gas, a cup of coffee — two things happen at once. You get a good or service you value. And the seller gets paid for something they produced. But here's what most people miss: both sides almost always come out ahead.</p>
+<p>The buyer usually would have been willing to pay more than they actually paid. The seller usually would have been willing to accept less. The difference — on both sides — is called <strong>surplus</strong>, and understanding it reveals the remarkable hidden wealth that voluntary exchange creates.</p>
+<p>This module builds that picture from the ground up. You'll start by understanding what consumer surplus and producer surplus are, then see how they combine at market equilibrium. You'll then explore price elasticity of demand — the measure of how sensitive buyers are to price changes — which turns out to be essential knowledge for businesses, policymakers, and anyone who wants to understand market behavior. Finally, you'll examine what happens when government intervenes with price controls, and how those interventions reshape the distribution of surplus.</p>
+<div class="info-box">
+<p><strong>Module Roadmap</strong></p>
+<p>This module follows a logical sequence: Consumer Surplus → Producer Surplus → Market Equilibrium → Price Elasticity of Demand (3 parts) → Government Intervention. Each concept builds on the last, so the order matters. By the end, you'll have a complete framework for analyzing any market.</p>
+</div>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&amp;w=1200" alt="Market economics" loading="lazy"></div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">Learning Objectives</h2>
+<ul style="line-height: 2; color: #333; font-size: 14px;">
+<li>define consumer surplus and calculate it as the area below the demand curve and above the price;</li>
+<li>define producer surplus and calculate it as the area above the supply curve and below the price;</li>
+<li>explain how market equilibrium maximizes total surplus — the sum of consumer and producer surplus;</li>
+<li>define price elasticity of demand and distinguish between elastic, inelastic, and unit elastic demand;</li>
+<li>identify the key factors that influence whether demand is elastic or inelastic; and</li>
+<li>analyze how price floors and price ceilings redistribute surplus and create deadweight loss.</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" disabled="disabled" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(0)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 1: CONSUMER SURPLUS -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — CONSUMER SURPLUS" role="region">
+<h1>📹 Consumer Surplus: Your Gain from Exchange</h1>
+<div class="navy-divider"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">This MRU lesson introduces consumer surplus — the buyer's gain from any market exchange. Pay attention to the concert ticket example and how individual surpluses add up to total market surplus on the demand curve.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">▶</div>
+<div>
+<h2>Consumer Surplus</h2>
+<p class="video-desc">Marginal Revolution University | Supply, Demand, and Equilibrium series</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/oL20S7c0ZJE?rel=0" title="Consumer Surplus — MRU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<h2 style="color: var(--navy);">Key Concepts from This Lesson</h2>
+<div class="two-col">
+<div class="col-box" style="border-color: var(--navy);">
+<h3>📐 What Is Consumer Surplus?</h3>
+<ul>
+<li>The consumer's <em>gain from exchange</em></li>
+<li>= Willingness to Pay (WTP) − Market Price</li>
+<li>Graphically: area <em>below</em> the demand curve and <em>above</em> the price line, up to the quantity exchanged</li>
+<li>Total consumer surplus (CS) = sum of all individual consumer surpluses</li>
+<li>Calculated as ½ × base × height (triangle formula)</li>
+</ul>
+</div>
+<div class="col-box" style="border-color: var(--accent-green);">
+<h3>🎟️ The Concert Ticket Example</h3>
+<ul>
+<li>Market price: $20 per ticket</li>
+<li>Your willingness to pay: $80 → your surplus = $60</li>
+<li>Your friend's WTP: $30 → her surplus = $10</li>
+<li>Marginal buyer: WTP = $20 → surplus = $0</li>
+<li>Total market CS: ½ × 90 × $60 = <strong>$2,700</strong></li>
+</ul>
+</div>
+</div>
+<div class="info-box">
+<h3>💡 Reading the Demand Curve Two Ways</h3>
+<p>The demand curve can be read <strong>horizontally</strong> (how many units are demanded at a given price) or <strong>vertically</strong> (the maximum willingness to pay for a given unit). The vertical reading is what gives us consumer surplus — it tells you what each buyer was willing to pay, versus what they actually paid.</p>
+</div>
+<p><strong>Click each card to reveal the definition:</strong></p>
+<div class="flashcard-grid">
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Consumer Surplus<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The buyer's gain from exchange: the difference between the maximum price they are willing to pay and the market price they actually pay. Graphically, the area below the demand curve and above the market price.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Willingness to Pay<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The maximum price a buyer would be willing to pay for a good. Equal to the height of the demand curve at a given quantity. A buyer whose WTP equals the market price is the "marginal buyer" — their consumer surplus is zero.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Marginal Buyer<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The buyer whose willingness to pay exactly equals the market price. This buyer earns zero consumer surplus — they are just barely willing to participate in the market at the current price.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Total Consumer Surplus<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The sum of all individual buyers' consumer surpluses in a market. Calculated graphically as the triangle area = ½ × base × height, where base is quantity and height is the difference between the maximum WTP and the market price.</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(1)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 2: PRODUCER SURPLUS -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — PRODUCER SURPLUS" role="region">
+<h1>📹 Producer Surplus: The Seller's Gain from Exchange</h1>
+<div class="navy-divider"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">This MRU lesson explores producer surplus — the mirror image of consumer surplus — and examines what shifts the supply curve. Notice how costs drive supply curve position, and how producer surplus is measured graphically.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">▶</div>
+<div>
+<h2>Understanding the Supply Curve: Shifts and Producer Surplus</h2>
+<p class="video-desc">Marginal Revolution University | Supply, Demand, and Equilibrium series</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/lyUQZZ75DpE?rel=0" title="Producer Surplus and Supply Curve — MRU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<h2 style="color: var(--navy);">Consumer vs. Producer Surplus: A Comparison</h2>
+<table class="styled-table">
+<thead>
+<tr>
+<th>Concept</th>
+<th>Consumer Surplus (CS)</th>
+<th>Producer Surplus (PS)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Definition</strong></td>
+<td>Buyer's gain from exchange</td>
+<td>Seller's gain from exchange</td>
+</tr>
+<tr>
+<td><strong>Formula</strong></td>
+<td>WTP − Market Price</td>
+<td>Market Price − Minimum Acceptable Price</td>
+</tr>
+<tr>
+<td><strong>Graph location</strong></td>
+<td>Below demand curve, above price line</td>
+<td>Above supply curve, below price line</td>
+</tr>
+<tr>
+<td><strong>Marginal participant</strong></td>
+<td>Marginal buyer: WTP = price, surplus = 0</td>
+<td>Marginal seller: cost = price, surplus = 0</td>
+</tr>
+<tr>
+<td><strong>Calculation</strong></td>
+<td>½ × base × height (triangle)</td>
+<td>½ × base × height (triangle)</td>
+</tr>
+<tr>
+<td><strong>Driven by</strong></td>
+<td>Demand curve (buyers' preferences)</td>
+<td>Supply curve (sellers' costs)</td>
+</tr>
+</tbody>
+</table>
+<div class="two-col">
+<div class="col-box" style="border-color: var(--dark-green);">
+<h3>📈 What Increases Supply (Shifts Right)</h3>
+<ul>
+<li>Reduction in input costs (e.g., lower wages)</li>
+<li>Technological innovation</li>
+<li>Entry of new producers</li>
+<li>Government subsidies to producers</li>
+<li>Change in opportunity costs (favorable)</li>
+</ul>
+</div>
+<div class="col-box" style="border-color: var(--red);">
+<h3>📉 What Decreases Supply (Shifts Left)</h3>
+<ul>
+<li>Rise in input costs (e.g., higher wages)</li>
+<li>Taxes on producers</li>
+<li>Exit of producers from the market</li>
+<li>Unfavorable change in opportunity costs</li>
+<li>Negative supply shock (e.g., natural disaster)</li>
+</ul>
+</div>
+</div>
+<div class="info-box">
+<h3>💡 Why Costs Drive the Supply Curve</h3>
+<p>The major factor determining how supply shifts is a change in costs. A decrease in costs increases supply (curve shifts right and down — sellers now willing to sell the same quantity at a lower price). An increase in costs decreases supply (curve shifts left and up — sellers require a higher price for the same quantity). Every supply shifter ultimately works through its effect on the cost of production.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(2)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 3: EQUILIBRIUM & TOTAL SURPLUS -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — EQUILIBRIUM &amp; TOTAL SURPLUS" role="region">
+<h1>📹 Equilibrium: Where Gains from Trade Are Maximized</h1>
+<div class="navy-divider"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">This MRU lesson shows why the equilibrium point on a supply and demand graph is not just where the curves cross — it's the point where society's gains from trade are maximized. Watch for the insight about what happens to total surplus when the market is at any other price.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">▶</div>
+<div>
+<h2>Equilibrium in Economics: How a Supply and Demand Graph Dot Explains Producer and Consumer Surplus</h2>
+<p class="video-desc">Marginal Revolution University | Supply, Demand, and Equilibrium series</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/ITgv6DQ7zHY?rel=0" title="Equilibrium and Total Surplus — MRU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="concept-grid">
+<div class="concept-card demand">
+<div class="concept-icon">⚖️</div>
+<div class="concept-tag">EQUILIBRIUM</div>
+<h3>What Equilibrium Means</h3>
+<p>The equilibrium is where quantity demanded equals quantity supplied. At this price, there is neither a shortage nor a surplus of goods. The market clears and is stable, absent an external force.</p>
+</div>
+<div class="concept-card supply">
+<div class="concept-icon">🏆</div>
+<div class="concept-tag">TOTAL SURPLUS</div>
+<h3>Maximum Gains from Trade</h3>
+<p>At equilibrium, the sum of consumer surplus and producer surplus is maximized. At any higher or lower price, total surplus decreases — and the difference is called deadweight loss.</p>
+</div>
+<div class="concept-card surplus">
+<div class="concept-icon">📊</div>
+<div class="concept-tag">BUYERS</div>
+<h3>Who Buys at Equilibrium?</h3>
+<p>The equilibrium price separates buyers (whose WTP ≥ equilibrium price) from non-buyers (whose WTP &lt; equilibrium price). Only buyers who value the good enough participate.</p>
+</div>
+<div class="concept-card elastic">
+<div class="concept-icon">🏭</div>
+<div class="concept-tag">SELLERS</div>
+<h3>Who Sells at Equilibrium?</h3>
+<p>The equilibrium price also separates sellers (whose costs ≤ equilibrium price) from non-sellers (whose costs exceed the price). Only efficient producers enter the market.</p>
+</div>
+</div>
+<div class="formula-box">
+<div class="formula">Total Surplus = Consumer Surplus + Producer Surplus</div>
+<p>At competitive equilibrium, this sum is maximized — no reallocation can make someone better off without making someone else worse off (Pareto efficiency).</p>
+</div>
+<div class="info-box">
+<h3>💡 The St. Louis Fed's Perspective on Market Efficiency</h3>
+<p>The Federal Reserve Bank of St. Louis emphasizes that understanding how markets create and distribute surplus is essential for evaluating policy. Price controls, taxes, and regulations all affect how surplus is divided between consumers and producers — and whether total surplus shrinks (creating deadweight loss) or is preserved. The concept of total surplus at equilibrium is the benchmark against which all such interventions are measured.</p>
+</div>
+<!-- DRAG AND DROP ACTIVITY -->
+<div class="dragdrop-activity" id="dd1">
+<h3>🖱️ Practice Activity: Identify the Surplus Area</h3>
+<p class="instructions">Drag each description to the correct area on a supply and demand graph.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd1-pool">
+<h4>Graph Areas</h4>
+</div>
+<div class="dd-definitions">
+<h4>What It Describes</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Consumer Surplus" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">The triangular area below the demand curve and above the market price, up to the quantity exchanged — represents the net gain to all buyers.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Producer Surplus" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">The triangular area above the supply curve and below the market price, up to the quantity exchanged — represents the net gain to all sellers.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Total Surplus" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">The combined area of both CS and PS — maximized at market equilibrium. Any deviation from equilibrium shrinks this area.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Deadweight Loss" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">The area of surplus lost when a market operates away from equilibrium — due to price controls, taxes, or other distortions.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd1')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd1')">Reset</button>
+<div class="dd-feedback" id="dd1-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(3)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 4: ELASTICITY PART 1 -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — ELASTICITY: WHAT IS IT?" role="region">
+<h1>📹 Price Elasticity of Demand: What Is Elasticity? (Part 1 of 3)</h1>
+<div class="navy-divider"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">This St. Louis Fed video introduces the concept of price elasticity of demand — the measure of how responsive consumers are to price changes. As you watch, listen for the definitions of elastic, inelastic, and unit elastic demand, and how each is interpreted.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">▶</div>
+<div>
+<h2>Price Elasticity of Demand: What Is Elasticity?</h2>
+<p class="video-desc">Federal Reserve Bank of St. Louis | Economic Education Series — Part 1 of 3</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/Fc4KIRKM-tQ?rel=0" title="Price Elasticity of Demand Part 1 — St. Louis Fed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="formula-box">
+<div class="formula">Price Elasticity of Demand = % Change in Quantity Demanded ÷ % Change in Price</div>
+<p>The result (ignoring the negative sign) tells you how "stretchy" demand is — how much quantity responds to a given price change.</p>
+</div>
+<div class="concept-grid">
+<div class="concept-card elastic">
+<div class="concept-icon">🪢</div>
+<div class="concept-tag">ELASTIC</div>
+<h3>Elastic Demand (|E| &gt; 1)</h3>
+<p>A 10% price increase causes a more than 10% drop in quantity demanded. Demand is "stretchy." Consumers are very sensitive to price changes — they readily switch to alternatives or go without when price increases.</p>
+</div>
+<div class="concept-card inelastic">
+<div class="concept-icon">🪨</div>
+<div class="concept-tag">INELASTIC</div>
+<h3>Inelastic Demand (|E| &lt; 1)</h3>
+<p>A 10% price increase causes less than a 10% drop in quantity demanded. Demand is "stiff." Consumers buy almost the same amount regardless of price — typical of necessities with few substitutes.</p>
+</div>
+<div class="concept-card supply">
+<div class="concept-icon">⚖️</div>
+<div class="concept-tag">UNIT ELASTIC</div>
+<h3>Unit Elastic (|E| = 1)</h3>
+<p>A 10% price increase causes exactly a 10% drop in quantity demanded. The percentage changes are equal — total revenue stays constant when prices change.</p>
+</div>
+<div class="concept-card demand">
+<div class="concept-icon">📏</div>
+<div class="concept-tag">EXTREMES</div>
+<h3>Perfectly Elastic / Inelastic</h3>
+<p><strong>Perfectly elastic:</strong> any price increase → demand falls to zero. <strong>Perfectly inelastic:</strong> no matter what the price, quantity demanded never changes. Both are theoretical extremes.</p>
+</div>
+</div>
+<div class="info-box">
+<h3>📊 A Quick Test: Basketball Shoes vs. Natural Gas</h3>
+<p><strong>Black high-top basketball shoes:</strong> Price +10%, Quantity demanded −20% → <strong>Elastic</strong> (|E| = 2). Many substitutes exist — other shoe brands or styles — so demand is sensitive to price.<br><br><strong>Natural gas for heating:</strong> Price +10%, Quantity demanded −5% → <strong>Inelastic</strong> (|E| = 0.5). In the short run, there are few alternatives for heating your home, so consumers barely change their usage even when prices rise.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(4)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 5: ELASTICITY PART 2 — FACTORS -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — ELASTICITY: KEY FACTORS" role="region">
+<h1>📹 Price Elasticity of Demand: Key Influencing Factors (Part 2 of 3)</h1>
+<div class="navy-divider"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">What makes some goods elastic and others inelastic? This St. Louis Fed video walks through the four main factors that determine how sensitive consumers are to price changes. These factors explain everything from why insulin prices barely affect usage to why fashion brand demand collapses when prices rise.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">▶</div>
+<div>
+<h2>Price Elasticity of Demand: Key Influencing Factors</h2>
+<p class="video-desc">Federal Reserve Bank of St. Louis | Economic Education Series — Part 2 of 3</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/l0guJuwiaIs?rel=0" title="Price Elasticity of Demand Part 2 — St. Louis Fed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">The Four Factors That Determine Elasticity</h2>
+<table class="styled-table">
+<thead>
+<tr>
+<th>Factor</th>
+<th>Makes Demand MORE Elastic</th>
+<th>Makes Demand MORE Inelastic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Availability of substitutes</strong></td>
+<td>Many substitutes available (e.g., 10 lipstick brands)</td>
+<td>Few or no substitutes (e.g., a specific life-saving drug)</td>
+</tr>
+<tr>
+<td><strong>Necessity vs. luxury</strong></td>
+<td>Luxury good — people can skip it</td>
+<td>Necessity — people must have it</td>
+</tr>
+<tr>
+<td><strong>% of income spent</strong></td>
+<td>Large share of income (e.g., a car)</td>
+<td>Small share of income (e.g., a candy bar)</td>
+</tr>
+<tr>
+<td><strong>Time horizon</strong></td>
+<td>Long run — consumers have time to adapt and find alternatives</td>
+<td>Short run — consumers are locked in by habits or contracts</td>
+</tr>
+</tbody>
+</table>
+<div class="green-box">
+<h3>🌟 Real-World Application: Celebrity Brand Loyalty</h3>
+<p>The Federal Reserve Bank of St. Louis used products like Kylie Cosmetics, MrBeast's Feastables, and Prime (KSI/Logan Paul) as case studies. These products compete in markets with many substitutes and are non-essential — factors that would typically make demand elastic. Yet their strong influencer brand loyalty appears to reduce price sensitivity, making demand more inelastic than the typical market structure would predict. Brand identity can substitute for product uniqueness.</p>
+</div>
+<p><strong>Click each card to test your understanding of elasticity factors:</strong></p>
+<div class="flashcard-grid">
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Substitute Goods<span class="card-hint">Click to flip</span></div>
+<div class="card-back">When many substitutes exist, demand is more elastic — buyers easily switch to alternatives when the price of one good rises. When substitutes are scarce (like for insulin), demand is inelastic.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Necessity vs. Luxury<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Necessities (insulin, electricity) tend to be inelastic — people buy them regardless of price. Luxuries (jewelry, vacations) tend to be elastic — people skip them when prices rise.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">% of Income<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The larger the share of income a purchase takes, the more elastic demand tends to be. A 10% rise in car prices matters more than a 10% rise in gum prices — and buyers respond accordingly.</div>
+</div>
+</div>
+<div class="flashcard" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front">Time Horizon<span class="card-hint">Click to flip</span></div>
+<div class="card-back">In the short run, consumers are often stuck — demand is inelastic. Over time, they find substitutes, change habits, or switch technologies — making demand more elastic in the long run.</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(5)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 6: ELASTICITY PART 3 — APPLICATIONS -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — ELASTICITY: APPLICATIONS" role="region">
+<h1>📹 Applications of Elasticity: Supply and Demand (Part 3 of 3)</h1>
+<div class="navy-divider"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">Elasticity isn't just a theoretical measure — it has real consequences for business revenue and government tax policy. This final St. Louis Fed video shows how elasticity determines whether a price increase raises or lowers total revenue, and how policymakers use elasticity when designing taxes.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">▶</div>
+<div>
+<h2>Applications of Elasticity: Supply and Demand</h2>
+<p class="video-desc">Federal Reserve Bank of St. Louis | Economic Education Series — Part 3 of 3</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/aifyacElgmE?rel=0" title="Applications of Elasticity Part 3 — St. Louis Fed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">Elasticity and Business Revenue</h2>
+<div class="two-col">
+<div class="col-box" style="border-color: var(--accent-green);">
+<h3>✅ Elastic Demand: Raise Price → Revenue Falls</h3>
+<ul>
+<li>If demand is elastic (|E| &gt; 1) and you raise price 10%...</li>
+<li>...quantity demanded falls by more than 10%</li>
+<li>The quantity loss outweighs the price gain</li>
+<li>Total revenue = Price × Quantity → <strong>Revenue decreases</strong></li>
+<li>Example: a fashion brand with many competitors</li>
+</ul>
+</div>
+<div class="col-box" style="border-color: var(--red);">
+<h3>✅ Inelastic Demand: Raise Price → Revenue Rises</h3>
+<ul>
+<li>If demand is inelastic (|E| &lt; 1) and you raise price 10%...</li>
+<li>...quantity demanded falls by less than 10%</li>
+<li>The price gain outweighs the quantity loss</li>
+<li>Total revenue = Price × Quantity → <strong>Revenue increases</strong></li>
+<li>Example: a drug company with a patented medication</li>
+</ul>
+</div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">Elasticity and Tax Policy</h2>
+<div class="info-box">
+<h3>🏛️ Why Governments Tax Inelastic Goods</h3>
+<p><strong>Goal: Raise Revenue.</strong> Taxing a good with inelastic demand (like cigarettes or gasoline) raises prices, but consumers barely reduce their purchases. Tax revenue increases substantially because the quantity sold barely falls.<br><br><strong>Goal: Change Behavior.</strong> If the goal is to discourage consumption (e.g., reducing smoking), taxing a good with more elastic demand is more effective — a smaller price increase causes a larger reduction in quantity demanded.</p>
+</div>
+<div class="green-box">
+<h3>🚬 The Cigarette Tax Example</h3>
+<p>Demand for cigarettes is price inelastic — nicotine addiction and habit make consumers relatively insensitive to price changes. When state and local governments tax cigarettes, the tax-driven price increase is greater than the percentage decrease in quantity sold. Tax revenues increase. This is a classic example of using elasticity analysis to predict fiscal outcomes of a tax policy.</p>
+</div>
+<!-- DRAG AND DROP ACTIVITY 2 -->
+<div class="dragdrop-activity" id="dd2">
+<h3>🖱️ Practice Activity: Elastic or Inelastic?</h3>
+<p class="instructions">Drag each good to whether its demand is most likely elastic or inelastic.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd2-pool">
+<h4>Goods</h4>
+</div>
+<div class="dd-definitions">
+<h4>Likely Demand Type</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Insulin" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text"><strong>Inelastic:</strong> A life-saving medication with no close substitutes — diabetics must purchase it regardless of price changes.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Designer handbag" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text"><strong>Elastic:</strong> A luxury good with many substitutes — consumers will skip it or buy a different brand if prices rise significantly.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Gasoline" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text"><strong>Inelastic (short run):</strong> In the short run, most drivers cannot easily reduce their gas use — they must commute regardless of price. Long-run elasticity is higher as people switch vehicles or routes.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Vacation cruise" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text"><strong>Elastic:</strong> A discretionary luxury with many alternatives — consumers will simply choose a different vacation type or skip the trip when prices rise.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd2')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd2')">Reset</button>
+<div class="dd-feedback" id="dd2-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(6)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 7: GOVERNMENT INTERVENTION -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — GOVERNMENT INTERVENTION" role="region">
+<h1>📹 Government Intervention: Price Floors and Price Ceilings</h1>
+<div class="navy-divider"></div>
+<p style="color: #555; font-size: 14px; margin-bottom: 20px;">When markets produce outcomes that governments consider unfair or harmful, they sometimes impose price controls. Jacob Clifford's video explains the mechanics and consequences of the two main types — price ceilings (maximum prices) and price floors (minimum prices) — and how each affects consumer surplus, producer surplus, and deadweight loss.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num">▶</div>
+<div>
+<h2>Government Intervention — Micro Topic 2.8</h2>
+<p class="video-desc">Jacob Clifford | AP Microeconomics Review Series</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/eE_FYK2FlnQ?rel=0" title="Government Intervention — Jacob Clifford" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="two-col">
+<div class="col-box" style="border-color: var(--navy);">
+<h3>🚫 Price Ceiling (Maximum Price)</h3>
+<ul>
+<li>A legally imposed <em>maximum</em> price below equilibrium</li>
+<li>Intended to help consumers afford essential goods</li>
+<li>Creates a <strong>shortage</strong> (Qd &gt; Qs)</li>
+<li>Consumer surplus: may rise or fall</li>
+<li>Producer surplus: decreases</li>
+<li>Deadweight loss: created</li>
+<li>Examples: rent control, gas price caps</li>
+</ul>
+</div>
+<div class="col-box" style="border-color: var(--accent-green);">
+<h3>🚦 Price Floor (Minimum Price)</h3>
+<ul>
+<li>A legally imposed <em>minimum</em> price above equilibrium</li>
+<li>Intended to help producers earn a living wage or profit</li>
+<li>Creates a <strong>surplus</strong> (Qs &gt; Qd)</li>
+<li>Consumer surplus: decreases</li>
+<li>Producer surplus: may rise or fall</li>
+<li>Deadweight loss: created</li>
+<li>Examples: minimum wage, agricultural price supports</li>
+</ul>
+</div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">How Price Controls Redistribute Surplus</h2>
+<table class="styled-table">
+<thead>
+<tr>
+<th>Control Type</th>
+<th>Consumer Surplus</th>
+<th>Producer Surplus</th>
+<th>Total Surplus</th>
+<th>Deadweight Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>No intervention</strong> (equilibrium)</td>
+<td>Maximized</td>
+<td>Maximized</td>
+<td>Maximized</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Binding price ceiling</strong> (below eq.)</td>
+<td>Ambiguous (may ↑ or ↓)</td>
+<td>Decreases</td>
+<td>Decreases</td>
+<td>Created</td>
+</tr>
+<tr>
+<td><strong>Binding price floor</strong> (above eq.)</td>
+<td>Decreases</td>
+<td>Ambiguous (may ↑ or ↓)</td>
+<td>Decreases</td>
+<td>Created</td>
+</tr>
+</tbody>
+</table>
+<div class="info-box">
+<h3>💡 Non-Binding vs. Binding Controls</h3>
+<p>A price control only affects the market if it is <strong>binding</strong>. A price ceiling is binding only if it is set <em>below</em> the equilibrium price. A price floor is binding only if it is set <em>above</em> the equilibrium price. If a ceiling is set above equilibrium (e.g., a $15 maximum price on an item with a $10 equilibrium price), it has no effect — the market price never reaches the ceiling. Non-binding controls are ineffective by design.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(7)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 8: KNOWLEDGE CHECK -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — KNOWLEDGE CHECK" role="region">
+<h1>Knowledge Check</h1>
+<div class="navy-divider"></div>
+<p style="font-style: italic; color: #555; margin-bottom: 20px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. What is consumer surplus?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The total revenue earned by sellers in a market</button> <button class="quiz-option" onclick="markOption(this,true)">The difference between a buyer's willingness to pay and the market price they actually pay</button> <button class="quiz-option" onclick="markOption(this,false)">The government subsidy paid to consumers to make goods more affordable</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ Not quite. Consumer surplus is the buyer's personal gain from exchange — the difference between what they would have been willing to pay and what they actually paid. It has nothing to do with government subsidies or seller revenue.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ Correct! Consumer surplus = Willingness to Pay − Market Price. It is the buyer's gain from exchange. Graphically, it's the area below the demand curve and above the market price line.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. On a supply and demand graph, producer surplus is represented by which area?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The area below the demand curve and above the price line</button> <button class="quiz-option" onclick="markOption(this,false)">The area above the demand curve and below the price line</button> <button class="quiz-option" onclick="markOption(this,true)">The area above the supply curve and below the price line</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ Not quite. The area below the demand curve and above the price is consumer surplus. Producer surplus is the mirror image — above the supply curve and below the price — representing the seller's gain from the difference between the market price and their minimum acceptable price.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ Correct! Producer surplus is the triangular area above the supply curve and below the market price line. It represents the seller's gain — the difference between the price they receive and the minimum price they would have accepted.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>3. At market equilibrium, what is true about total surplus?</strong></p>
+<button class="quiz-option" onclick="markOption(this,true)">Total surplus (consumer surplus + producer surplus) is maximized — any deviation creates deadweight loss</button> <button class="quiz-option" onclick="markOption(this,false)">Consumer surplus equals producer surplus — the gains are split equally between buyers and sellers</button> <button class="quiz-option" onclick="markOption(this,false)">Total surplus is zero — buyers and sellers break exactly even at equilibrium</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ Not quite. Consumer and producer surplus are not required to be equal — they depend on the slopes of the curves. And total surplus is definitely not zero at equilibrium. It is actually at its maximum value.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ Correct! At market equilibrium, the sum of consumer and producer surplus is maximized. Any price above or below equilibrium reduces total surplus — the area lost is called deadweight loss. As MRU puts it: "What an amazing little dot!"</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q4-label">
+<p id="q4-label"><strong>4. If the price of a good rises by 10% and quantity demanded falls by 20%, what type of demand does this describe?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Inelastic demand</button> <button class="quiz-option" onclick="markOption(this,false)">Unit elastic demand</button> <button class="quiz-option" onclick="markOption(this,true)">Elastic demand</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ Not quite. With inelastic demand, the percentage change in quantity is less than the percentage change in price (e.g., 5% fall in quantity for a 10% price rise). Here, quantity falls by 20% — twice the price increase — which means demand is elastic.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ Correct! Elastic demand means the percentage change in quantity demanded exceeds the percentage change in price. Here, |E| = 20%/10% = 2. Demand is elastic. A business raising prices with elastic demand would see revenue fall, because the quantity loss outweighs the price gain.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>5. A government sets a price ceiling on apartment rents below the market equilibrium. What is the most likely immediate market outcome?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">A surplus of apartments — more units will be available than demanded</button> <button class="quiz-option" onclick="markOption(this,true)">A shortage of apartments — quantity demanded exceeds quantity supplied at the controlled price</button> <button class="quiz-option" onclick="markOption(this,false)">No change — the market will continue to function at the equilibrium price regardless</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ Not quite. A surplus occurs with a price floor (minimum price) set above equilibrium — more is supplied than demanded. A price ceiling (maximum price) set below equilibrium creates the opposite: a shortage, because the lower price stimulates demand while discouraging supply.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ Correct! A binding price ceiling (set below equilibrium) creates a shortage. At the lower price, consumers demand more apartments than they did at the equilibrium price — but suppliers supply fewer. Quantity demanded exceeds quantity supplied, creating a housing shortage. This is the central economic critique of rent control.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q6-label">
+<p id="q6-label"><strong>6. Why do governments typically prefer to tax goods with inelastic demand when the goal is to raise revenue?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Because inelastic goods are always luxury items, which wealthy people should pay more for</button> <button class="quiz-option" onclick="markOption(this,true)">Because a tax-driven price increase causes only a small reduction in quantity sold — so tax revenue collected is high relative to the economic distortion caused</button> <button class="quiz-option" onclick="markOption(this,false)">Because the tax on inelastic goods is passed entirely to producers, not consumers</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ Not quite. Inelastic goods are not always luxuries — gasoline and cigarettes are inelastic because of necessity and addiction, not wealth. And taxes on inelastic goods are typically passed largely to consumers through higher prices, not absorbed by producers.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ Correct! With inelastic demand, consumers are relatively unresponsive to price changes. A tax raises prices, but quantity demanded falls only slightly — so the tax base (units sold × tax) remains large. Government collects significant revenue with minimal reduction in market activity. This is why cigarette taxes are a reliable revenue source even at high tax rates.</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(8)">CONTINUE →</button></div>
+</div>
+<!-- PAGE 9: CONCLUSION -->
+<div id="p9" class="editable-block" data-page-label="PAGE 10 — CONCLUSION" role="region">
+<h1>Conclusion: Markets, Surplus &amp; Elasticity — Putting It All Together</h1>
+<div class="navy-divider"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Markets are extraordinarily efficient at creating value — but understanding <em>who captures that value</em>, <em>how much</em>, and <em>what happens when that process is disturbed</em> requires the concepts in this module. Here is the complete framework:</p>
+<div class="summary-grid">
+<div class="summary-card">
+<p>🛒 <strong>Consumer Surplus (CS)</strong></p>
+<p>Buyers gain whenever they pay less than their maximum willingness to pay. Total CS is the triangular area below the demand curve and above the price line, up to the quantity exchanged — a measure of how much buyers collectively "win" in a market.</p>
+</div>
+<div class="summary-card">
+<p>🏭 <strong>Producer Surplus (PS)</strong></p>
+<p>Sellers gain whenever they receive more than their minimum acceptable price. Total PS is the triangular area above the supply curve and below the price line, up to the quantity exchanged.&nbsp;</p>
+</div>
+<div class="summary-card">
+<p>⚖️ <strong>Market Equilibrium</strong></p>
+<p>The equilibrium point maximizes total surplus. At any other price, some gains from trade go unrealized — creating deadweight loss. This is the economic case for competitive markets free from binding price controls. Both CS and PS grow when markets become more competitive and prices approach the true equilibrium.</p>
+</div>
+<div class="summary-card">
+<p>🪢 <strong>Price Elasticity of Demand</strong></p>
+<p>Measures consumer responsiveness to price changes. Elastic demand (&gt;1): consumers are sensitive to price changes. Inelastic demand (&lt;1): consumers are not sensitive to price changes. The elasticity of a good determines how a price change affects revenue, tax burden, and market behavior.</p>
+</div>
+<div class="summary-card">
+<p>📊 <strong>Four Elasticity Factors</strong></p>
+<p>Availability of substitutes, necessity vs. luxury, share of income, and time horizon all influence how elastic demand is. Understanding these factors helps you predict consumer behavior before setting prices or designing policy.</p>
+</div>
+<div class="summary-card">
+<p>🏛️ <strong>Government Intervention</strong></p>
+<p>Binding price ceilings (maximum prices) create shortages and deadweight loss. Binding price floors (minimum prices) create surpluses and deadweight loss. In both cases, total surplus falls below the competitive equilibrium maximum — though the policy may achieve social goals beyond efficiency.</p>
+</div>
+</div>
+<div class="quote-block">"Price elasticity of demand is not just a cool concept. It has important implications for people in your community — for businesspeople, policymakers, and consumers alike." <cite>— Federal Reserve Bank of St. Louis, Open Vault Blog</cite></div>
+<div class="info-box">
+<h2>🔗 Continue Exploring</h2>
+<p><strong>Marginal Revolution University:</strong> <a href="https://mru.org/courses/principles-economics-microeconomics/" target="_blank" rel="noopener" style="color: var(--navy);">Full Microeconomics course</a> — free video lessons on every topic in this module and beyond.<br><br><strong>St. Louis Fed Education:</strong> <a href="https://www.stlouisfed.org/education/elasticity-of-demand-videos" target="_blank" rel="noopener" style="color: var(--navy);">Price Elasticity of Demand video series</a> — all three parts with classroom resources.<br><br><strong>Jacob Clifford (ACDCEcon):</strong> <a href="https://www.youtube.com/channel/UCCQEbqDL8i40d83Au55lYMQ" target="_blank" rel="noopener" style="color: var(--navy);">YouTube channel</a> — AP Microeconomics and Macroeconomics review videos.</p>
+</div>
+<h2 style="margin: 40px 0 12px 0; color: var(--navy); font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Credits</h2>
+<ul class="citations-list">
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=oL20S7c0ZJE" target="_blank" rel="noopener">Consumer Surplus — Marginal Revolution University</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=lyUQZZ75DpE" target="_blank" rel="noopener">Understanding the Supply Curve: Shifts and Producer Surplus — Marginal Revolution University</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=ITgv6DQ7zHY" target="_blank" rel="noopener">Equilibrium in Economics: How a Supply and Demand Graph Dot Explains Producer and Consumer Surplus — Marginal Revolution University</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=Fc4KIRKM-tQ" target="_blank" rel="noopener">Price Elasticity of Demand: What Is Elasticity? (Part 1) — Federal Reserve Bank of St. Louis</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=l0guJuwiaIs" target="_blank" rel="noopener">Price Elasticity of Demand: Key Influencing Factors (Part 2) — Federal Reserve Bank of St. Louis</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=aifyacElgmE" target="_blank" rel="noopener">Applications of Elasticity: Supply and Demand (Part 3) — Federal Reserve Bank of St. Louis</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=eE_FYK2FlnQ" target="_blank" rel="noopener">Government Intervention — Micro Topic 2.8 — Jacob Clifford (ACDCEcon)</a></li>
+<li><a href="https://www.stlouisfed.org/education/elasticity-of-demand-videos" target="_blank" rel="noopener"><em>Price Elasticity of Demand Video Explainers</em> — Federal Reserve Bank of St. Louis Economic Education</a></li>
+<li><a href="https://www.stlouisfed.org/open-vault/2024/june/price-elasticity-demand-explained" target="_blank" rel="noopener"><em>Price Elasticity of Demand Explained</em> — St. Louis Fed Open Vault Blog, June 2024</a></li>
+<li><a href="https://mru.org/courses/principles-economics-microeconomics/consumer-surplus" target="_blank" rel="noopener"><em>Consumer Surplus</em> — Marginal Revolution University, Principles of Microeconomics</a></li>
+<li><span class="cite-label">IMAGES</span> All photographs — Unsplash.com (free license)</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" disabled="disabled" style="opacity: 0.3; cursor: default;">END OF MODULE</button></div>
+</div>
+</main></div>
+<p><script>
+  const PAGES = [
+    { label: 'Introduction' },
+    { label: '📹 Consumer Surplus' },
+    { label: '📹 Producer Surplus' },
+    { label: '📹 Equilibrium & Total Surplus' },
+    { label: '📹 Elasticity: What Is It? (1/3)' },
+    { label: '📹 Elasticity: Key Factors (2/3)' },
+    { label: '📹 Elasticity: Applications (3/3)' },
+    { label: '📹 Government Intervention' },
+    { label: 'Knowledge Check' },
+    { label: 'Conclusion & Credits' },
+  ];
+
+  let highestUnlocked = 0, currentPage = 0, sidebarOpen = false;
+
+  function isEmbedded() { try { return window.self !== window.top; } catch(e) { return true; } }
+
+  function toggleSidebar() {
+    sidebarOpen = !sidebarOpen;
+    const sidebar = document.getElementById('course-sidebar');
+    const btn = document.getElementById('sidebar-toggle');
+    sidebar.classList.toggle('collapsed', !sidebarOpen);
+    btn.setAttribute('aria-expanded', String(sidebarOpen));
+    btn.title = sidebarOpen ? 'Hide lesson navigation' : 'Show lesson navigation';
+  }
+
+  function updateTopNavButtons() {
+    document.getElementById('top-back-btn').disabled = currentPage === 0;
+    document.getElementById('top-forward-btn').disabled = currentPage >= highestUnlocked;
+    document.getElementById('top-nav-counter').textContent = 'Page ' + (currentPage + 1) + ' of ' + PAGES.length;
+  }
+
+  function goBack() { if (currentPage > 0) showPage(currentPage - 1); }
+  function goForward() { if (currentPage < highestUnlocked) showPage(currentPage + 1); }
+
+  function buildTOC() {
+    const toc = document.getElementById('toc-list');
+    toc.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+      li.setAttribute('role', 'listitem');
+      const left = document.createElement('div'); left.className = 'toc-item-left';
+      const ico = document.createElement('span'); ico.className = 'toc-icon'; ico.textContent = '≡';
+      const name = document.createElement('span'); name.textContent = p.label;
+      left.appendChild(ico); left.appendChild(name);
+      const right = document.createElement('div'); right.className = 'locked-tooltip';
+      const radio = document.createElement('div'); radio.className = 'toc-radio';
+      if (i < highestUnlocked) radio.classList.add('done');
+      else if (i === highestUnlocked) radio.classList.add('current');
+      right.appendChild(radio);
+      if (i > highestUnlocked) {
+        const badge = document.createElement('div'); badge.className = 'locked-badge';
+        badge.textContent = 'Lessons must be completed in order';
+        right.appendChild(badge);
+      }
+      li.appendChild(left); li.appendChild(right);
+      if (i <= highestUnlocked) {
+        li.onclick = () => { document.body.classList.add('student-mode'); document.querySelector('.dashboard').style.display = 'flex'; document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', 'Go to lesson: ' + p.label);
+        li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') li.click(); };
+      } else {
+        li.setAttribute('aria-disabled', 'true');
+        li.setAttribute('aria-label', p.label + ' — locked');
+      }
+      toc.appendChild(li);
+    });
+  }
+
+  function buildSidebar(activeIdx) {
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item' + (i === activeIdx ? ' active' : '') + (i > highestUnlocked ? ' locked-nav' : '');
+      li.setAttribute('role', 'listitem');
+      const span = document.createElement('span'); span.textContent = '≡ ' + p.label;
+      const circle = document.createElement('div');
+      circle.className = 'circle' + (i < activeIdx ? ' done' : i === activeIdx ? ' current' : '');
+      li.appendChild(span); li.appendChild(circle);
+      if (i <= highestUnlocked) {
+        li.style.cursor = 'pointer';
+        li.onclick = () => showPage(i);
+        li.setAttribute('tabindex', '0');
+        li.setAttribute('aria-label', 'Go to: ' + p.label);
+        li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') showPage(i); };
+      } else {
+        li.style.cursor = 'not-allowed';
+        li.setAttribute('aria-disabled', 'true');
+        li.setAttribute('aria-label', p.label + ' (locked)');
+      }
+      nav.appendChild(li);
+    });
+  }
+
+  function showPage(idx) {
+    currentPage = idx;
+    document.querySelectorAll('.editable-block').forEach(b => b.classList.remove('active'));
+    document.getElementById('p' + idx).classList.add('active');
+    const pct = Math.round(((idx + 1) / PAGES.length) * 100);
+    document.getElementById('master-progress').style.width = pct + '%';
+    document.getElementById('progress-label').textContent = pct + '% COMPLETE';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow', pct);
+    const titleEl = document.getElementById('top-nav-title');
+    if (titleEl) titleEl.textContent = PAGES[idx].label;
+    buildSidebar(idx);
+    updateTopNavButtons();
+    document.getElementById('main-content').scrollTop = 0;
+    document.getElementById('main-content').focus();
+  }
+
+  function startCourse() {
+    document.body.classList.add('student-mode');
+    document.querySelector('.dashboard').style.display = 'flex';
+    document.getElementById('landing-page').classList.add('hidden');
+    showPage(0);
+  }
+
+  function advancePage(idx) {
+    const next = idx + 1;
+    if (next >= PAGES.length) return;
+    if (next > highestUnlocked) highestUnlocked = next;
+    buildTOC();
+    showPage(next);
+  }
+
+  function markOption(el, isCorrect) {
+    const c = el.closest('.quiz-container');
+    if (c.querySelector('.correct')) return;
+    c.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('wrong'));
+    c.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+    const fb = c.querySelector('.quiz-feedback[data-type="' + (isCorrect ? 'correct' : 'wrong') + '"]');
+    if (fb) fb.classList.add('show');
+  }
+
+  // ── DRAG AND DROP ──
+  let dragging = null;
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function buildTermPool(poolId, terms) {
+    const pool = document.getElementById(poolId);
+    const header = pool.querySelector('h4');
+    pool.innerHTML = '';
+    pool.appendChild(header);
+    shuffle(terms).forEach(t => {
+      const div = document.createElement('div');
+      div.className = 'dd-term';
+      div.draggable = true;
+      div.dataset.term = t.value;
+      div.textContent = t.label;
+      div.addEventListener('dragstart', e => {
+        if (div.classList.contains('used')) { e.preventDefault(); return; }
+        dragging = div;
+        setTimeout(() => div.classList.add('dragging'), 0);
+      });
+      div.addEventListener('dragend', () => div.classList.remove('dragging'));
+      pool.appendChild(div);
+    });
+  }
+
+  function ddOver(e) { e.preventDefault(); e.currentTarget.classList.add('over'); }
+
+  function ddDrop(e, dropEl) {
+    e.preventDefault();
+    dropEl.classList.remove('over');
+    if (!dragging) return;
+    const prev = dropEl.dataset.placed;
+    if (prev) {
+      const prevEl = document.querySelector('.dd-term[data-term="' + prev + '"]');
+      if (prevEl) prevEl.classList.remove('used');
+    }
+    dropEl.textContent = dragging.dataset.term;
+    dropEl.dataset.placed = dragging.dataset.term;
+    dropEl.classList.remove('correct', 'wrong');
+    dragging.classList.add('used');
+    dragging = null;
+  }
+
+  document.addEventListener('dragleave', e => {
+    if (e.target.classList && e.target.classList.contains('dd-drop')) e.target.classList.remove('over');
+  });
+
+  function ddCheck(id) {
+    const activity = document.getElementById(id);
+    const drops = activity.querySelectorAll('.dd-drop');
+    let correct = 0;
+    drops.forEach(d => {
+      d.classList.remove('correct', 'wrong');
+      if (d.dataset.placed) {
+        if (d.dataset.placed === d.dataset.answer) { d.classList.add('correct'); correct++; }
+        else d.classList.add('wrong');
+      }
+    });
+    const fb = document.getElementById(id + '-feedback');
+    if (correct === drops.length) { fb.style.color = '#2e7d32'; fb.textContent = '✓ Perfect! All ' + drops.length + ' correct.'; }
+    else { fb.style.color = '#c62828'; fb.textContent = correct + ' of ' + drops.length + ' correct. Red boxes need fixing.'; }
+  }
+
+  function ddReset(id) {
+    const activity = document.getElementById(id);
+    activity.querySelectorAll('.dd-drop').forEach(d => {
+      d.classList.remove('correct', 'wrong');
+      d.textContent = 'Drop here';
+      delete d.dataset.placed;
+    });
+    activity.querySelectorAll('.dd-term').forEach(t => t.classList.remove('used'));
+    document.getElementById(id + '-feedback').textContent = '';
+  }
+
+  // ── INIT ──
+  document.querySelector('.dashboard').style.display = 'none';
+
+  buildTermPool('dd1-pool', [
+    { value: 'Consumer Surplus', label: 'Consumer Surplus' },
+    { value: 'Producer Surplus', label: 'Producer Surplus' },
+    { value: 'Total Surplus',    label: 'Total Surplus' },
+    { value: 'Deadweight Loss',  label: 'Deadweight Loss' },
+  ]);
+
+  buildTermPool('dd2-pool', [
+    { value: 'Insulin',          label: 'Insulin' },
+    { value: 'Designer handbag', label: 'Designer handbag' },
+    { value: 'Gasoline',         label: 'Gasoline' },
+    { value: 'Vacation cruise',  label: 'Vacation cruise' },
+  ]);
+
+  buildTOC();
+  buildSidebar(0);
+  updateTopNavButtons();
+
+  if (!isEmbedded()) {
+    sidebarOpen = true;
+    document.getElementById('course-sidebar').classList.remove('collapsed');
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', 'true');
+  } else {
+    document.getElementById('course-sidebar').classList.add('collapsed');
+  }
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

@@ -1,0 +1,21 @@
+/* Added to every FKV interactive lesson by the site builder so the lessons use
+   the same layout as the Federal Reserve Education (FRE) modules: the lesson
+   menu stays open on the left, the title sits in a bold header block with the
+   progress bar, and the reading column is centered. */
+aside#course-sidebar .nav-header,
+aside#course-sidebar .nav-hdr,
+aside#course-sidebar .side-header { white-space: normal !important; padding: 26px 20px 18px !important; }
+aside#course-sidebar .nav-header h2,
+aside#course-sidebar .nav-hdr h2,
+aside#course-sidebar .side-header h2 {
+  font-size: 21px !important; font-weight: 700 !important; line-height: 1.25 !important; margin: 0 !important;
+  white-space: normal !important; overflow-wrap: anywhere;
+}
+aside#course-sidebar .nav-list li { font-size: 14px !important; line-height: 1.35; }
+aside#course-sidebar .nav-list li.active { font-weight: 700; }
+aside#course-sidebar { transition: width .18s ease; }
+main#main-content > .editable-block, main#main-content > .page { margin-left: auto !important; margin-right: auto !important; }
+.econ-lesson-of { font-style: italic; }
+@media (max-width: 899px) {
+  aside#course-sidebar:not(.collapsed) { position: absolute; z-index: 50; top: 0; bottom: 0; left: 0; box-shadow: 4px 0 18px rgba(0,0,0,.25); }
+}

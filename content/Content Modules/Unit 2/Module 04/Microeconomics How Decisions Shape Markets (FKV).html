@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microeconomics: How Decisions Shape Markets</title>
+  <style>
+    :root {
+      --dark-green: #1d4d2f;
+      --accent-green: #2e7d32;
+      --teal: #006064;
+      --teal-bg: #e0f7fa;
+      --purple: #4a148c;
+      --purple-bg: #f3e5f5;
+      --orange: #bf360c;
+      --orange-bg: #fff3e0;
+      --sidebar-width: 320px;
+      --border: #c8c8c8;
+      --light-green: #d7eedb;
+      --light-bg: #f4f7f9;
+      --red: #b71c1c;
+      --light-red: #ffcdd2;
+    }
+
+    aside.collapsed { width: 0 !important; min-width: 0 !important; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+    /* ── LANDING ── */
+    #landing-page { background: white; display: flex; flex-direction: column; }
+    #landing-page.hidden { display: none !important; }
+    .hero-section { display: flex; min-height: 380px; }
+    .hero-left { background: var(--dark-green); color: white; width: 50%; padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-right { width: 50%; background: url('https://images.unsplash.com/photo-1611532736597-de2d4265fba3?q=80&w=1000') center/cover; min-height: 200px; }
+    .hero-left h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px 0; color: #ffffff; }
+    .hero-left p  { font-size: 14px; color: #c8e6c9; margin: 0 0 28px 0; }
+    .landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+    .landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #444; margin-top: -20px; margin-bottom: 30px; }
+    .author-block { text-align: center; margin-bottom: 24px; }
+    .author-block p { font-size: 15px; line-height: 1.5; color: #222; margin: 2px 0; }
+    .author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #222; }
+    .toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .toc-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--border); font-size: 14px; color: #444; background: white; cursor: default; user-select: none; }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-item.unlocked { cursor: pointer; color: #111; }
+    .toc-item.unlocked:hover { background: var(--light-green); }
+    .toc-item-left { display: flex; align-items: center; gap: 12px; }
+    .toc-icon { font-size: 16px; width: 20px; text-align: center; }
+    .toc-radio { width: 18px; height: 18px; border: 2px solid #888; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .toc-radio.done { background: var(--accent-green); border-color: var(--accent-green); }
+    .toc-radio.done::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; }
+    .toc-radio.current { border-color: var(--accent-green); }
+    .locked-tooltip { position: relative; display: inline-block; }
+    .locked-badge { background: #222; color: #fff; font-size: 11px; padding: 4px 10px; border-radius: 4px; white-space: nowrap; display: none; position: absolute; right: 30px; top: -30px; z-index: 10; }
+    .locked-badge::after { content: ''; position: absolute; bottom: -5px; right: 10px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #222; }
+    .toc-item:not(.unlocked):hover .locked-badge { display: block; }
+    .start-btn { background: white; color: var(--dark-green); border: 2px solid white; padding: 11px 28px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; text-transform: uppercase; width: fit-content; }
+    .start-btn:hover { background: #e8f5e9; }
+    .start-btn:focus { outline: 3px solid #ffff00; outline-offset: 2px; }
+
+    /* ── DASHBOARD ── */
+    .dashboard { display: flex; width: 100%; }
+    aside { width: var(--sidebar-width); background: #f9f9f9; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.3s ease; overflow: hidden; }
+    main { flex-grow: 1; background: white; }
+    .editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #ccc; }
+    .editable-block::before { content: attr(data-page-label); display: block; background: var(--dark-green); color: white; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content; }
+    body.student-mode, body.student-mode html { overflow: hidden; height: 100%; }
+    body.student-mode #landing-page { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+    body.student-mode .dashboard { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+    body.student-mode aside { overflow: hidden; height: 100vh; }
+    body.student-mode .nav-list { overflow-y: auto; flex: 1; }
+    body.student-mode main { overflow-y: auto; height: 100vh; }
+    body.student-mode .editable-block { display: none; border-bottom: none; }
+    body.student-mode .editable-block.active { display: block; }
+    body.student-mode .editable-block::before { display: none; }
+
+    .nav-header { background: var(--dark-green); color: white; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; }
+    .nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; color: #ffffff; }
+    .progress-area { background: var(--dark-green); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.25); flex-shrink: 0; white-space: nowrap; }
+    .pb-track { height: 4px; background: rgba(255,255,255,0.3); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+    .pb-fill { height: 100%; background: white; width: 0%; transition: width 0.3s ease; border-radius: 2px; }
+    .pb-text { color: #ffffff; font-size: 11px; font-weight: bold; }
+    .nav-list { list-style: none; padding: 0; margin: 0; }
+    .nav-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #ddd; cursor: pointer; color: #222; font-size: 13px; white-space: nowrap; }
+    .nav-item.active { background: white; font-weight: bold; border-left: 5px solid var(--dark-green); color: #111; }
+    .nav-item.locked-nav { color: #767676; cursor: not-allowed; }
+    .circle { width: 18px; height: 18px; border: 2px solid #888; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .circle.done { background: var(--accent-green); border-color: var(--accent-green); color: white; font-size: 10px; }
+    .circle.done::after { content: '✓'; }
+    .circle.current { border-color: var(--accent-green); border-right-color: transparent; }
+
+    .green-divider { height: 4px; width: 70px; background: var(--dark-green); margin: 20px 0 28px 0; border-radius: 2px; }
+
+    /* ── NAV BUTTONS ── */
+    .page-nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; gap: 12px; }
+    .btn-back { background: white; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 12px 36px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; }
+    .btn-back:hover { background: var(--light-green); }
+    .btn-back:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-continue { background: var(--dark-green); color: white; border: none; padding: 12px 45px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; }
+    .btn-continue:hover { background: #145a28; }
+    .btn-continue:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .btn-spacer { width: 120px; }
+
+    /* ── LAYOUT ── */
+    .split-view { display: flex; gap: 40px; align-items: flex-start; }
+    .text-side { flex: 1; min-width: 0; }
+    .img-side { flex: 1; min-width: 0; }
+    .img-side img { width: 100%; height: 420px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; }
+    .page-banner { width: 100%; height: 240px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+
+    /* ── INFO BOXES ── */
+    .info-box { background: var(--light-green); border-left: 4px solid var(--dark-green); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .info-box h3 { margin: 0 0 8px 0; color: #14391f; font-size: 15px; }
+    .info-box p  { margin: 0; font-size: 14px; line-height: 1.7; color: #1a1a1a; }
+    .info-box.purple { background: var(--purple-bg); border-left-color: var(--purple); }
+    .info-box.purple h3 { color: #2d0066; }
+    .info-box.teal { background: var(--teal-bg); border-left-color: var(--teal); }
+    .info-box.teal h3 { color: #004952; }
+    .info-box.orange { background: var(--orange-bg); border-left-color: var(--orange); }
+    .info-box.orange h3 { color: #7f2200; }
+
+    .quote-block { border-left: 4px solid var(--dark-green); padding: 14px 22px; margin: 22px 0; background: #f5f5f5; font-style: italic; color: #1a1a1a; font-size: 15px; }
+    .quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #333; }
+
+    /* ── CARDS ── */
+    .types-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+    .type-card { border-radius: 14px; padding: 24px 20px; color: white; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 12px rgba(0,0,0,0.15); }
+    .type-card.green  { background: #1d4d2f; }
+    .type-card.teal   { background: #006064; }
+    .type-card.purple { background: #4a148c; }
+    .type-card.orange { background: #bf360c; }
+    .type-card.blue   { background: #1a3d6b; }
+    .type-card.brown  { background: #4e342e; }
+    .type-card.full   { grid-column: span 2; background: #3d1a52; }
+    .type-card h3 { margin: 0; font-size: 18px; color: #ffffff; }
+    .type-card p  { margin: 0; font-size: 14px; line-height: 1.5; color: #f0f0f0; }
+    .type-icon { font-size: 30px; }
+    .risk-badge { display: inline-block; background: rgba(255,255,255,0.1); color: #ffffff; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 2px 9px; border-radius: 20px; width: fit-content; }
+
+    /* ── FLASHCARDS ── */
+    .flashcard-grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .flashcard-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .flashcard { width: 100%; min-width: 0; height: 160px; perspective: 1000px; cursor: pointer; flex-shrink: 0; }
+    .flashcard.tall { height: 190px; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 10px; box-sizing: border-box; flex-direction: column; }
+    .card-front { background: var(--dark-green); color: #ffffff; font-size: 16px; font-weight: bold; }
+    .card-back  { background: var(--light-green); color: #14391f; transform: rotateY(180deg); border: 2px solid var(--dark-green); font-size: 13px; line-height: 1.5; }
+    .card-hint  { font-size: 11px; color: #c8e6c9; margin-top: 6px; }
+
+    /* ── QUIZ ── */
+    .quiz-container { background: #fdfdfd; border: 1px solid #ccc; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #111; }
+    .quiz-option { display: block; width: 100%; padding: 13px 16px; border: 2px solid #bbb; margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background 0.2s; font-size: 14px; text-align: left; background: white; color: #111; }
+    .quiz-option:hover { background: #ececec; }
+    .quiz-option:focus { outline: 3px solid #1d4d2f; outline-offset: 2px; }
+    .quiz-option.correct { background: #c8e6c9 !important; border-color: #1b5e20; color: #0a3a10; }
+    .quiz-option.wrong   { background: var(--light-red) !important; border-color: var(--red); color: #5d0000; }
+    .quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct-fb { background: #c8e6c9; color: #0a3a10; border-left: 4px solid #1b5e20; }
+    .quiz-feedback.wrong-fb   { background: var(--light-red); color: #5d0000; border-left: 4px solid var(--red); }
+
+    /* ── DRAG & DROP ── */
+    .dragdrop-activity { background: #fafafa; border: 1px solid #ccc; border-radius: 10px; padding: 28px; margin: 24px 0; }
+    .dragdrop-activity > h3 { margin: 0 0 6px 0; color: var(--dark-green); font-size: 16px; }
+    .dragdrop-activity p.instructions { font-size: 13px; color: #333; margin: 0 0 20px 0; }
+    .dd-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .dd-terms-pool { flex: 0 0 200px; }
+    .dd-terms-pool h4 { font-size: 12px; text-transform: uppercase; color: #444; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-term { background: var(--dark-green); color: #ffffff; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none; transition: opacity 0.2s; }
+    .dd-term:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .dd-term.dragging { opacity: 0.4; }
+    .dd-term.used     { opacity: 0.3; cursor: default; }
+    .dd-definitions { flex: 1; min-width: 280px; }
+    .dd-definitions h4 { font-size: 12px; text-transform: uppercase; color: #444; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .dd-drop { min-height: 38px; min-width: 140px; border: 2px dashed #999; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; color: #333; background: white; display: flex; align-items: center; transition: border-color 0.2s, background 0.2s; }
+    .dd-drop.over    { border-color: var(--dark-green); background: var(--light-green); }
+    .dd-drop.correct { border-color: #1b5e20; background: #c8e6c9; color: #0a3a10; }
+    .dd-drop.wrong   { border-color: var(--red); background: var(--light-red); color: #5d0000; }
+    .dd-def-text { font-size: 13px; color: #222; flex: 1; line-height: 1.45; }
+    .dd-check-btn { background: var(--dark-green); color: #ffffff; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; }
+    .dd-check-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; }
+    .dd-reset-btn { background: white; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; }
+    .dd-feedback { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+
+    /* ── VIDEO ── */
+    .video-embed-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .video-embed-header { background: var(--dark-green); color: #ffffff; padding: 12px 18px; display: flex; align-items: center; gap: 10px; }
+    .vid-num { background: rgba(255,255,255,0.25); border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; flex-shrink: 0; color: #ffffff; }
+    .video-embed-header h3 { margin: 0; font-size: 14px; font-weight: normal; color: #ffffff; }
+    .video-embed-body iframe { display: block; width: 100%; height: 380px; border: none; }
+    .video-caption-note { background: #f5f5f5; border: 1px solid #ccc; border-top: none; padding: 10px 18px; font-size: 12px; color: #333; display: flex; align-items: center; gap: 8px; }
+    .video-caption-note::before { content: 'CC'; background: #111; color: #fff; font-size: 10px; font-weight: bold; padding: 2px 5px; border-radius: 3px; flex-shrink: 0; }
+
+    /* ── STYLED TABLE ── */
+    .styled-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+    .styled-table th { background: var(--dark-green); color: #ffffff; padding: 11px 14px; text-align: left; }
+    .styled-table td { padding: 10px 14px; border-bottom: 1px solid #ddd; color: #111; }
+    .styled-table tr:nth-child(even) td { background: #f5f5f5; }
+
+    /* ── SUMMARY / REFLECTION ── */
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .summary-card h3 { margin: 0 0 8px 0; color: #14391f; font-size: 14px; }
+    .summary-card p  { margin: 0; font-size: 13px; color: #222; line-height: 1.55; }
+    .reflection-box { background: linear-gradient(135deg, #1d4d2f 0%, #006064 100%); color: #ffffff; border-radius: 12px; padding: 28px 32px; margin: 24px 0; }
+    .reflection-box h3 { margin: 0 0 16px 0; font-size: 18px; color: #ffffff; }
+    .reflection-box ul { margin: 0; padding-left: 20px; }
+    .reflection-box li { margin-bottom: 8px; font-size: 14px; line-height: 1.6; color: #f0f0f0; }
+
+    /* ── CREDITS ── */
+    .citations-list { list-style: none; padding: 0; margin: 0; }
+    .citations-list li { padding: 14px 0; border-bottom: 1px solid #ddd; font-size: 14px; line-height: 1.6; color: #222; }
+    .citations-list li:last-child { border-bottom: none; }
+    .citations-list a { color: #1a5f27; text-decoration: underline; word-break: break-all; }
+    .citations-list a:hover { color: #0d3a17; }
+    .cite-label { display: inline-block; background: var(--dark-green); color: #ffffff; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; }
+
+    /* ── TOP NAV ── */
+    .top-nav-bar { padding: 10px 16px; margin-top: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #fff; position: sticky; top: 0; z-index: 100; }
+    .sidebar-toggle-btn { background: none; border: 2px solid #888; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: #222; flex-shrink: 0; }
+    .sidebar-toggle-btn:hover { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); }
+    .sidebar-toggle-btn:focus { outline: 3px solid #1d4d2f; outline-offset: 2px; }
+    .top-nav-page-title { font-size: 14px; font-weight: bold; color: #111; }
+
+    /* ── SKIP LINK ── */
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--dark-green); color: #ffffff; padding: 8px 16px; z-index: 99999; font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+
+    /* ── MARGINAL ANALYSIS TABLE ── */
+    .marginal-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+    .marginal-table th { background: var(--dark-green); color: #fff; padding: 12px 16px; text-align: center; }
+    .marginal-table td { padding: 11px 16px; border-bottom: 1px solid #ddd; text-align: center; color: #111; }
+    .marginal-table tr:nth-child(even) td { background: #f5f5f5; }
+    .marginal-table td.highlight { background: #c8e6c9; font-weight: bold; color: #0a3a10; }
+    .marginal-table td.fade { background: #ffcdd2; color: #7f0000; }
+    .marginal-table td.label { text-align: left; font-weight: bold; }
+
+    /* ── ELASTICITY SPECTRUM ── */
+    .elasticity-bar { display: flex; height: 48px; border-radius: 8px; overflow: hidden; margin: 16px 0; }
+    .e-seg { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: bold; color: #fff; text-align: center; line-height: 1.3; padding: 4px; }
+    .e-seg.pe { background: #1565c0; }
+    .e-seg.re { background: #2e7d32; }
+    .e-seg.u  { background: #f57f17; }
+    .e-seg.ri { background: #bf360c; }
+    .e-seg.pi { background: #4a148c; }
+
+    /* ── NEXT STEPS BOX ── */
+    .next-steps-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin: 24px 0; }
+    .next-card { border-radius: 10px; padding: 20px 16px; border: 2px solid; text-align: center; }
+    .next-card.demand { border-color: #1565c0; background: #e3f2fd; }
+    .next-card.supply { border-color: #2e7d32; background: #e8f5e9; }
+    .next-card.equil  { border-color: #bf360c; background: #fff3e0; }
+    .next-card h3 { margin: 0 0 8px 0; font-size: 15px; }
+    .next-card.demand h3 { color: #0d47a1; }
+    .next-card.supply h3 { color: #1b5e20; }
+    .next-card.equil  h3 { color: #7f2200; }
+    .next-card p { margin: 0 0 12px 0; font-size: 13px; color: #333; line-height: 1.5; }
+    .next-card .icon { font-size: 32px; margin-bottom: 8px; }
+    .next-card a { display: inline-block; font-size: 12px; font-weight: bold; padding: 6px 14px; border-radius: 4px; text-decoration: none; color: white; }
+    .next-card.demand a { background: #1565c0; }
+    .next-card.supply a { background: #2e7d32; }
+    .next-card.equil  a { background: #bf360c; }
+    .next-card a:hover { opacity: 0.85; }
+
+    /* ── TF ── */
+    .tf-container { background: #fdfdfd; border: 1px solid #ccc; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .tf-question { font-size: 16px; font-weight: bold; color: #111; margin-bottom: 16px; text-align: center; }
+    .tf-btn-row { display: flex; gap: 16px; justify-content: center; margin-bottom: 14px; }
+    .tf-btn { padding: 12px 40px; border: none; border-radius: 6px; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .tf-btn.true-btn  { background: #2e7d32; color: #fff; }
+    .tf-btn.true-btn:hover  { background: #1b5e20; }
+    .tf-btn.false-btn { background: #bf360c; color: #fff; }
+    .tf-btn.false-btn:hover { background: #8a2400; }
+    .tf-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .tf-btn:focus { outline: 3px solid #111; outline-offset: 2px; }
+    .tf-feedback { display: none; padding: 14px 18px; border-radius: 6px; font-size: 14px; line-height: 1.6; }
+    .tf-feedback.show { display: block; }
+    .tf-feedback.correct-tf { background: #c8e6c9; color: #0a3a10; border-left: 4px solid #1b5e20; }
+    .tf-feedback.wrong-tf   { background: var(--light-red); color: #5d0000; border-left: 4px solid var(--red); }
+
+    /* ── GLOBAL TEXT ── */
+    p, span, li { font-size: 16px; line-height: 1.7; }
+    h1 { color: #111; font-size: 28px; }
+    h2 { color: #111; font-size: 22px; }
+    h3 { color: #111; }
+  </style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<!-- ══════════ LANDING PAGE ══════════ -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>Microeconomics: How Decisions Shape Markets</h1>
+<p>Marginal thinking, elasticity, and the forces of supply and demand — the building blocks of economic reasoning.</p>
+<button class="start-btn" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Roller coaster representing economic decision-making and tradeoffs"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Crash Course Economics and Federal Reserve Education resources by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p class="module-desc">The module takes approximately 30 minutes to complete.</p>
+<p class="module-desc">This lead-in module introduces the core tools of microeconomics: marginal analysis, elasticity, and the foundations of supply, demand, and equilibrium. You will explore these ideas in depth — then continue to dedicated Federal Reserve Education modules on each topic.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="dashboard" role="application">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>Microeconomics: How Decisions Shape Markets</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button> <span class="top-nav-page-title" id="top-nav-title">Introduction</span></div>
+<!-- ══ PAGE 0: INTRODUCTION ══ -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>Introduction</h1>
+<div class="green-divider"></div>
+<div class="quote-block">"We hope the additional benefit of watching this video is greater than the additional cost." <cite>— Jacob Clifford &amp; Adriene Hill, Crash Course Economics #18</cite></div>
+<p>You already use economics every day — you just don't realize it. Every time you decide whether to ride a roller coaster again, buy another slice of pizza, or check if gas prices are worth a detour, you are doing <em>marginal analysis</em>. Every time you notice that strawberry prices jumped and you choose not to buy them, but you still fill up your tank despite rising gas costs, you are experiencing <em>elasticity</em>.</p>
+<div class="info-box">
+<h2>What Is Microeconomics?</h2>
+<p>While macroeconomics examines the big picture — GDP, unemployment, inflation — microeconomics zooms in on individual markets and the decision-making of consumers, businesses, and governments. It asks questions like: How many workers should a firm hire? Why is healthcare so expensive? Why does a Van Gogh painting sell for millions while a poster costs $20? The tools you will learn in this module are the foundation of all those answers.</p>
+</div>
+<p>In this module, you will go deep on marginal analysis and elasticity&nbsp; — two concepts at the heart of how economists think. You will also get a clear first look at supply, demand, and market equilibrium. Then, dedicated Federal Reserve Education modules will take each of those market concepts further.</p>
+<p>After completing this module, you will be able to</p>
+<ul>
+<li>define marginal analysis and explain how individuals, businesses, and governments use it;</li>
+<li>apply the Law of Diminishing Marginal Utility to real decisions;</li>
+<li>explain price elasticity of demand and supply, and identify elastic vs. inelastic goods with examples;</li>
+<li>describe the Law of Demand and the Law of Supply;</li>
+<li>explain how supply and demand interact to create market equilibrium; and</li>
+<li>identify where to go next for deeper study of demand, supply, and equilibrium.</li>
+</ul>
+<div class="page-nav-row">
+<div class="btn-spacer"></div>
+<button class="btn-continue" onclick="advancePage(0)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 1: CRASH COURSE VIDEO ══ -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — CRASH COURSE VIDEO" role="region" aria-label="Crash Course Video">
+<h1>📹 Watch: Marginal Analysis, Roller Coasters, Elasticity, and Van Gogh</h1>
+<div class="green-divider"></div>
+<p>This Crash Course Economics episode introduces the two big ideas you will study in this module: marginal analysis and elasticity. Jacob and Adriene connect these ideas to everyday decisions — amusement parks, strawberries, gas stations, and the art market — showing how economists think about choices and prices.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<h3>Marginal Analysis, Roller Coasters, Elasticity, and Van Gogh — Crash Course Economics #18</h3>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/3midaQqm7NM?cc_load_policy=1&amp;cc_lang_pref=en" title="Crash Course Economics #18: Marginal Analysis, Elasticity, and Van Gogh" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="allowfullscreen"></iframe></div>
+<div class="video-caption-note">Closed captions are available. Click the CC button in the video player to enable them.</div>
+</div>
+<div class="info-box purple">
+<h2><strong>As You Watch, Consider These Questions</strong></h2>
+<p>1. What does the word "marginal" mean to an economist — and how is Stan's roller coaster day an example of it?<br><br>2. Why would a city stop building parks even though more parks mean more total happiness?<br><br>3. Why doesn't the price of gas change how much gas you buy by very much — but the price of strawberries changes how many you buy by a lot?<br><br>4. Why is a Van Gogh painting worth so much more than an OBEY poster? What does supply have to do with it?</p>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(1)">← BACK</button> <button class="btn-continue" onclick="advancePage(1)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 2: MARGINAL ANALYSIS ══ -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — MARGINAL ANALYSIS" role="region" aria-label="Marginal Analysis">
+<h1>Marginal Analysis: Thinking at the Edges</h1>
+<div class="green-divider"></div>
+<p>In economics, the word marginal means "additional." Marginal analysis is the process of comparing the <em>additional benefit</em> of doing one more unit of something against the <em>additional cost</em> of doing it. It is the engine behind almost every economic decision — from hiring one more worker to building one more park.</p>
+<div class="info-box teal">
+<h3>The Golden Rule of Marginal Analysis</h3>
+<p>Do more of something as long as the<strong> </strong>marginal benefit ≥ marginal cost. Stop when marginal cost exceeds marginal benefit. This rule guides consumers, firms, and governments alike — even when they don't realize they're using it.</p>
+</div>
+<h2>Three Levels of Decision-Making</h2>
+<div class="types-grid" role="list">
+<div class="type-card green" role="listitem">
+<div class="type-icon" aria-hidden="true">🎢</div>
+<div class="risk-badge">CONSUMERS</div>
+<h3>Stan at the Amusement Park</h3>
+<p>Stan loves roller coasters — but even if re-riding is free, he eventually stops. Each additional ride gives him less satisfaction than the last. The wait in line (cost) stays the same, but his enjoyment (benefit) falls. Marginal analysis explains when he switches to a shorter-line ride instead.</p>
+</div>
+<div class="type-card teal" role="listitem">
+<div class="type-icon" aria-hidden="true">🏭</div>
+<div class="risk-badge">BUSINESSES</div>
+<h3>Hiring the Next Worker</h3>
+<p>A company asks: will one more employee generate more revenue than they cost in wages and benefits? If yes — hire them. If the extra revenue they bring in would be less than their salary, don't. Businesses repeat this calculation for every position they consider filling.</p>
+</div>
+<div class="type-card purple" role="listitem">
+<div class="type-icon" aria-hidden="true">🌳</div>
+<div class="risk-badge">GOVERNMENTS</div>
+<h3>Building City Parks</h3>
+<p>A city doesn't ask "do people want more parks?" — they obviously do. It asks: does the benefit of <em>one more</em> park (citizen satisfaction) exceed the cost (land + tax money)? When the answer flips to "no," the city stops building. The 201st park adds almost nothing over the 200th.</p>
+</div>
+<div class="type-card orange" role="listitem">
+<div class="type-icon" aria-hidden="true">🍕</div>
+<div class="risk-badge">EVERYDAY LIFE</div>
+<h3>The Pizza Principle</h3>
+<p>The first slice of pizza: amazing. The second: great. The fifth: you barely want it. Each additional slice gives you less additional satisfaction — you are experiencing diminishing marginal utility in real time, every day, without a single economics class.</p>
+</div>
+</div>
+<h2>The Law of Diminishing Marginal Utility</h2>
+<p>As you consume additional amounts of <em>anything</em>, the additional satisfaction you get from each unit eventually falls. Economists call this satisfaction utility. Imagine you are at a pizza buffet and have already paid the price, so the marginal cost of each additional slice of pizza you eat is $0. The table below shows how marginal utility changes as you consume more pizza:</p>
+<table class="marginal-table" aria-label="Marginal utility table showing how satisfaction decreases with each additional slice of pizza consumed">
+<thead>
+<tr>
+<th>Slices Eaten</th>
+<th>Total Utility (utils)</th>
+<th>Marginal Utility (additional utils)</th>
+<th>Worth Another Slice?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>1</td>
+<td>100</td>
+<td>+100</td>
+<td>✅ Yes — amazing!</td>
+</tr>
+<tr>
+<td>2</td>
+<td>185</td>
+<td>+85</td>
+<td>✅ Yes — still great</td>
+</tr>
+<tr>
+<td>3</td>
+<td>250</td>
+<td>+65</td>
+<td>✅ Yes — pretty good</td>
+</tr>
+<tr>
+<td>4</td>
+<td>290</td>
+<td>+40</td>
+<td>✅ Yes — okay</td>
+</tr>
+<tr>
+<td>5</td>
+<td>310</td>
+<td class="fade"><span style="color: #000000; font-size: 14px;">+20</span></td>
+<td class="fade">✅ <span style="color: #000000; font-size: 14px;">Yes — still okay</span></td>
+</tr>
+<tr>
+<td>6</td>
+<td>305</td>
+<td><span style="color: #000000; font-size: 14px;">-5</span></td>
+<td>❌ <span style="color: #000000; font-size: 14px;">No — you're full</span></td>
+</tr>
+</tbody>
+</table>
+<div class="info-box">
+<h3>Utils — A Useful Fiction</h3>
+<p>Economists invented the word utils to talk about satisfaction as if it were measurable. You don't actually track your utils — but you do feel them. One person might get 100 utils from the first slice; another might get only 10. Utils are completely subjective. What matters is the <em>direction</em>: each additional unit of a good gives you less additional satisfaction than the one before it.</p>
+</div>
+<h2>Marginal Analysis in Action: The Roller Coaster Decision</h2>
+<p>Stan faces a real marginal decision at the park. Use the table to see how his thinking works — even without writing anything down:</p>
+<table class="marginal-table" aria-label="Stan's roller coaster marginal benefit and cost analysis">
+<thead>
+<tr>
+<th>Ride #</th>
+<th>Marginal Benefit (enjoyment)</th>
+<th>Marginal Cost (wait time / opportunity cost)</th>
+<th>Stan's Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1st ride</td>
+<td>Very High</td>
+<td>(4-hour line) Extremely High</td>
+<td>❌ Too costly — skip for now</td>
+</tr>
+<tr>
+<td>1st ride&nbsp;</td>
+<td>Very High</td>
+<td>(no line) Very Low</td>
+<td>✅ Ride it!</td>
+</tr>
+<tr>
+<td>2nd ride</td>
+<td>High</td>
+<td>(short line) Low</td>
+<td>✅ Ride again!</td>
+</tr>
+<tr>
+<td>3rd ride</td>
+<td>Moderate</td>
+<td>(short line) Low</td>
+<td>✅ Ride again!</td>
+</tr>
+<tr>
+<td>4th ride</td>
+<td><span style="color: #000000; font-size: 14px;">Very Low — it's getting old</span></td>
+<td>(short line) Low</td>
+<td>❌ <span style="color: #000000; font-size: 14px;">Try another ride</span></td>
+</tr>
+</tbody>
+</table>
+<div class="info-box orange">
+<h3>The Pricing Insight: "Buy Two, Get the Third Half Off"</h3>
+<p>Because sellers understand diminishing marginal utility, they design deals around it. The third ride (or the third pizza) is worth less to you — so the seller charges less for it. You might not pay full price for a third ride, but you'll pay half price. Both you and the seller are using marginal analysis, even if neither says the words out loud.</p>
+</div>
+<!-- TF ACTIVITY -->
+<h2>Check Your Understanding</h2>
+<div class="tf-container" role="group" aria-labelledby="tf1-q">
+<p class="tf-question" id="tf1-q">A city should keep building parks as long as citizens want more parks — regardless of cost.</p>
+<div class="tf-btn-row"><button class="tf-btn true-btn" aria-describedby="tf1-q" onclick="tfAnswer(this,'false')">True</button> <button class="tf-btn false-btn" aria-describedby="tf1-q" onclick="tfAnswer(this,'false')">False</button></div>
+<div class="tf-feedback wrong-tf" role="alert" aria-live="polite"><strong>False.</strong> Marginal analysis says a city should build another park only when the <em>additional</em> benefit exceeds the <em>additional</em> cost. Total satisfaction rising doesn't mean the next one is worth it — the 201st park adds very little over the 200th.</div>
+</div>
+<div class="tf-container" role="group" aria-labelledby="tf2-q">
+<p class="tf-question" id="tf2-q">A business should hire an additional worker if that worker will generate more additional revenue than their wages cost.</p>
+<div class="tf-btn-row"><button class="tf-btn true-btn" aria-describedby="tf2-q" onclick="tfAnswer(this,'true')">True</button> <button class="tf-btn false-btn" aria-describedby="tf2-q" onclick="tfAnswer(this,'true')">False</button></div>
+<div class="tf-feedback correct-tf" role="alert" aria-live="polite"><strong>True.</strong> This is exactly the marginal analysis a firm applies: if marginal revenue from hiring exceeds marginal cost (wages + benefits), hire the worker. If not, don't.</div>
+</div>
+<div class="tf-container" role="group" aria-labelledby="tf3-q">
+<p class="tf-question" id="tf3-q">According to the Law of Diminishing Marginal Utility, the first unit of a good always gives you less satisfaction than the second.</p>
+<div class="tf-btn-row"><button class="tf-btn true-btn" aria-describedby="tf3-q" onclick="tfAnswer(this,'false')">True</button> <button class="tf-btn false-btn" aria-describedby="tf3-q" onclick="tfAnswer(this,'false')">False</button></div>
+<div class="tf-feedback wrong-tf" role="alert" aria-live="polite"><strong>False.</strong> It's the opposite: the <em>first</em> unit typically gives the <em>most</em> satisfaction. Each <em>additional</em> unit after that gives you less additional satisfaction than the one before it — that's exactly what "diminishing" means.</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(2)">← BACK</button> <button class="btn-continue" onclick="advancePage(2)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 3: ELASTICITY ══ -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — ELASTICITY" role="region" aria-label="Elasticity">
+<h1>Elasticity: How Sensitive Are You to Price Changes?</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&amp;w=1200" alt="Gas station pumps illustrating inelastic demand for fuel" class="page-banner">
+<p>Elasticity of demand measures how sensitive the quantity consumers buy is to a change in price. Some goods are easy to replace or skip — their demand is <em>elastic</em> (very responsive). Others are necessities or have no substitutes — their demand is <em>inelastic</em> (barely responsive). Understanding elasticity tells you why gas stations don't have sales, and why a Van Gogh sells for millions.</p>
+<div class="info-box">
+<h3>The Gas Station Question</h3>
+<p>Why don't gas stations have sales? Because demand for gas is inelastic: when the price rises, you don't buy much less — you still need gas in your tank to drive your car. And if gas had a sale, you wouldn't buy much more either — your tank is only so big, and you can't easily stockpile fuel. Contrast this with strawberries: cherries, blueberries, and raspberries are all close substitutes. When strawberry prices rise, you are likely to just buy something else — elastic demand.</p>
+</div>
+<h2>The Elasticity Spectrum</h2>
+<div role="img" aria-label="Elasticity spectrum from perfectly elastic through unit elastic to perfectly inelastic">
+<div class="elasticity-bar">
+<div class="e-seg pe">Perfectly<br>Elastic</div>
+<div class="e-seg re">Relatively<br>Elastic</div>
+<div class="e-seg u">Unit<br>Elastic</div>
+<div class="e-seg ri">Relatively<br>Inelastic</div>
+<div class="e-seg pi">Perfectly<br>Inelastic</div>
+</div>
+<p style="text-align: center; font-size: 12px; color: #333; margin-top: 4px;">← Very Responsive to Price Changes &nbsp;&nbsp;&nbsp; Not Responsive at All →</p>
+</div>
+<h2>Demand Elasticity: Real Examples</h2>
+<table class="styled-table" aria-label="Examples of elastic and inelastic demand">
+<thead>
+<tr>
+<th>Good</th>
+<th>Elastic or Inelastic?</th>
+<th>Why?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Gasoline</strong></td>
+<td>Inelastic</td>
+<td>Few substitutes; you need it; can't easily stockpile</td>
+</tr>
+<tr>
+<td><strong>Strawberries</strong></td>
+<td>Elastic</td>
+<td>Many substitutes (other fruits); not a necessity</td>
+</tr>
+<tr>
+<td><strong>Insulin</strong></td>
+<td>Perfectly inelastic</td>
+<td>Life-sustaining; no substitute exists for diabetics</td>
+</tr>
+<tr>
+<td><strong>Luxury handbags</strong></td>
+<td>Elastic</td>
+<td>Not a necessity; many alternatives; discretionary spending</td>
+</tr>
+<tr>
+<td><strong>Table salt</strong></td>
+<td>Inelastic</td>
+<td>Very cheap; no substitute; used in tiny amounts</td>
+</tr>
+<tr>
+<td><strong>A specific restaurant's lunch special</strong></td>
+<td>Elastic</td>
+<td>Dozens of other restaurants nearby; not a necessity</td>
+</tr>
+</tbody>
+</table>
+<h2>Supply Elasticity: Van Gogh vs. T-Shirts</h2>
+<p>Elasticity applies to supply too. Relatively elastic supply means that when prices rise, producers can easily produce more — think T-shirts or strawberries. Perfectly inelastic supply means quantity supplied cannot change no matter how high the price rises.</p>
+<div class="split-view" style="gap: 32px; margin-top: 20px;">
+<div class="text-side">
+<div class="info-box orange">
+<h3>🎨 Why Is a Van Gogh Worth Millions?</h3>
+<p>Vincent van Gogh is not going to be painting any more pictures. The supply of authentic Van Gogh paintings is <strong>perfectly inelastic</strong> — fixed forever at whatever number exists. No matter how much demand rises (and it has risen enormously), the quantity supplied cannot increase. When supply is perfectly inelastic and demand is high, prices can be astronomical.</p>
+</div>
+<div class="info-box teal">
+<h3>👕 Why Does an OBEY Poster Cost $20?</h3>
+<p>OBEY posters are still being printed. Their supply is <strong>relatively elastic</strong> — when demand rises, producers simply print more. Quantity supplied increases to meet the higher demand, keeping the price accessible. The difference between a Van Gogh and a poster is not just fame — it is the price elasticity of supply.</p>
+</div>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&amp;w=600" alt="Art gallery representing the economics of rare versus mass-produced art" style="height: 380px;"></div>
+</div>
+<h2>Key Factors That Determine Elasticity</h2>
+<div class="types-grid" role="list">
+<div class="type-card blue" role="listitem">
+<div class="type-icon" aria-hidden="true">🔄</div>
+<div class="risk-badge">FACTOR 1</div>
+<h3>Availability of Substitutes</h3>
+<p>The more substitutes a good has, the more elastic its demand. If strawberries get expensive, you switch to blueberries. If gasoline gets expensive, you still need gasoline to drive your car.</p>
+</div>
+<div class="type-card teal" role="listitem">
+<div class="type-icon" aria-hidden="true">🛒</div>
+<div class="risk-badge">FACTOR 2</div>
+<h3>Necessity vs. Luxury</h3>
+<p>Necessities (insulin, basic food, housing) tend to be inelastic — you buy them regardless of price. Luxuries tend to be elastic — you can skip them when prices rise.</p>
+</div>
+<div class="type-card green" role="listitem">
+<div class="type-icon" aria-hidden="true">⏱️</div>
+<div class="risk-badge">FACTOR 3</div>
+<h3>Time Horizon</h3>
+<p>Demand becomes more elastic over time. When gas prices spike today, you still buy it. But over months and years, you might buy a more fuel-efficient car or change your commute.</p>
+</div>
+<div class="type-card orange" role="listitem">
+<div class="type-icon" aria-hidden="true">💰</div>
+<div class="risk-badge">FACTOR 4</div>
+<h3>Share of Income</h3>
+<p>Goods that take up a large share of your budget tend to be more elastic — you pay closer attention and search for alternatives. Cheap goods (like salt) are more inelastic because the price change barely matters to your wallet.</p>
+</div>
+</div>
+<!-- DRAG AND DROP -->
+<div class="dragdrop-activity" id="dd-elastic">
+<h3>🖱️ Practice: Elastic or Inelastic?</h3>
+<p class="instructions">Drag each good to its correct demand category. Think about substitutes, necessity, and time horizon.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool">
+<h4>Goods</h4>
+<div id="dd-elastic-pool"></div>
+</div>
+<div class="dd-definitions">
+<h4>Categories</h4>
+<div id="dd-elastic-defs"></div>
+<button class="dd-check-btn" onclick="ddCheck('dd-elastic')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd-elastic')">Reset</button>
+<div class="dd-feedback" id="dd-elastic-feedback" aria-live="polite" role="status"></div>
+</div>
+</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(3)">← BACK</button> <button class="btn-continue" onclick="advancePage(3)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 4: SUPPLY & DEMAND FOUNDATIONS ══ -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — SUPPLY &amp; DEMAND" role="region" aria-label="Supply and Demand">
+<h1>Supply &amp; Demand: The Foundation of Markets</h1>
+<div class="green-divider"></div>
+<p>Marginal analysis and elasticity give us the <em>logic</em> behind individual decisions. Supply and demand is the model that shows how those individual decisions add up across an entire market. This page gives you a clear foundation — you will explore each side in depth in the dedicated Federal Reserve Education modules that follow.</p>
+<h2>Demand: The Buyer's Side</h2>
+<div class="split-view">
+<div class="text-side">
+<div class="info-box">
+<h3>The Law of Demand</h3>
+<p>When the price of a good rises, consumers buy less of it. When the price falls, they buy more. This inverse relationship between price and quantity demanded — holding everything else equal — is called the <strong>Law of Demand</strong>. It holds because of two forces: the <em>substitution effect</em> (people switch to cheaper alternatives) and <em>diminishing marginal utility</em> (each extra unit is worth less to you).</p>
+</div>
+<p>The demand curve slopes downward: as price falls along the vertical axis, quantity demanded rises along the horizontal axis. Marginal analysis explains exactly why: you keep buying more units as long as the marginal benefit exceeds the price — and as you buy more, the marginal benefit falls, so eventually you stop.</p>
+<div class="info-box teal">
+<h3>What Shifts the Demand Curve?</h3>
+<p>The curve itself shifts (not just moves along it) when something <em>other</em> than price changes — such as consumer income, the price of related goods, consumer tastes, expectations about future prices, or the number of buyers in the market. Deeper exploration of these shifters is in the dedicated <strong>Demand</strong> module.</p>
+</div>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?q=80&amp;w=600" alt="Market scene representing consumer demand and purchasing decisions" style="height: 380px;"></div>
+</div>
+<h2>Supply: The Seller's Side</h2>
+<div class="split-view" style="margin-top: 28px;">
+<div class="img-side"><img src="https://images.unsplash.com/photo-1560472355-536de3962603?q=80&amp;w=600" alt="Factory production line representing supply and producer decisions" style="height: 360px;"></div>
+<div class="text-side">
+<div class="info-box orange">
+<h3>The Law of Supply</h3>
+<p>When the price of a good rises, producers are willing to supply <em>more</em> of it. When the price falls, they supply less. This direct relationship between price and quantity supplied — holding everything else equal — is the Law of Supply. Higher prices mean more revenue per unit, which makes production more attractive.</p>
+</div>
+<p>The supply curve slopes upward: as price rises, the quantity producers are willing to bring to market also rises. Think of the Van Gogh example: no matter how high the price goes, supply of authentic Van Goghs cannot rise at all — that is perfectly inelastic supply at the extreme end.</p>
+<div class="info-box purple">
+<h3>What Shifts the Supply Curve?</h3>
+<p>Supply shifts when something other than price changes — such as input costs, technology, government taxes or subsidies, producer expectations, or the number of sellers. The dedicated<strong> </strong>Supply module covers all of these shifters in detail.</p>
+</div>
+</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(4)">← BACK</button> <button class="btn-continue" onclick="advancePage(4)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 5: EQUILIBRIUM ══ -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — MARKET EQUILIBRIUM" role="region" aria-label="Market Equilibrium">
+<h1>Market Equilibrium: Where Supply Meets Demand</h1>
+<div class="green-divider"></div>
+<p>Supply and demand are two forces pulling in different directions. The market reaches equilibrium at the price and quantity where the amount consumers want to buy exactly equals the amount producers want to sell. At this point, the market clears — no surplus and no shortage.</p>
+<div class="info-box">
+<h3>What Equilibrium Means</h3>
+<p>At the equilibrium price, every buyer willing to pay that price finds a seller, and every seller willing to accept that price finds a buyer. The market is in balance. If the price is above equilibrium, there is a surplus (quantity supplied exceeds quantity demanded) and there is pressure for prices to fall. If the price is below equilibrium, there is a shortage (quantity demanded exceeds quantity supplied), and there is pressure for prices to rise. Markets naturally tend toward equilibrium.</p>
+</div>
+<h2>Equilibrium in the Strawberry Market</h2>
+<p>The Crash Course video uses the strawberry market to show how supply and demand interact. Here is a simplified look at what that equilibrium means in practice:</p>
+<div class="types-grid" role="list">
+<div class="type-card green" role="listitem">
+<div class="type-icon" aria-hidden="true">📉</div>
+<div class="risk-badge">SURPLUS</div>
+<h3>Price Too High</h3>
+<p>If strawberry prices are above equilibrium, farmers bring more to market than buyers want. Unsold berries pile up. Sellers lower prices to clear inventory. Price falls back toward equilibrium.</p>
+</div>
+<div class="type-card teal" role="listitem">
+<div class="type-icon" aria-hidden="true">⚖️</div>
+<div class="risk-badge">EQUILIBRIUM</div>
+<h3>Just Right</h3>
+<p>At the equilibrium price, quantity supplied equals quantity demanded. Every strawberry brought to market finds a buyer. Every buyer willing to pay the price finds a seller. The market clears.</p>
+</div>
+<div class="type-card orange" role="listitem">
+<div class="type-icon" aria-hidden="true">📈</div>
+<div class="risk-badge">SHORTAGE</div>
+<h3>Price Too Low</h3>
+<p>If prices fall below equilibrium, buyers want more than sellers supply. Strawberry shelves empty out. Competition among buyers pushes the price back up. Price rises back toward equilibrium.</p>
+</div>
+<div class="type-card purple" role="listitem">
+<div class="type-icon" aria-hidden="true">🔁</div>
+<div class="risk-badge">KEY INSIGHT</div>
+<h3>Markets Self-Correct</h3>
+<p>In competitive markets, price movements serve as signals. Surpluses signal "lower the price." Shortages signal "raise the price." The market reaches equilibrium without any central authority directing it — prices do the coordinating.</p>
+</div>
+</div>
+<div class="info-box teal">
+<h3>How This Connects to Marginal Analysis</h3>
+<p>The equilibrium price is the point where the marginal benefit to the last buyer just equals the marginal cost to the last seller. Every trade that happened at the equilibrium price created mutual gain because the marginal benefit to each buyer who purchased was greater than or equal to the marginal cost to each seller who sold. Every trade that didn't happen was because marginal benefit to the last buyer was less than the marginal cost to the last seller, so there would be no gains from trade. Markets work because prices align marginal benefits and marginal costs across millions of buyers and sellers simultaneously.</p>
+</div>
+<h2>Explore Further: FRE Video Introductions</h2>
+<p>The three Federal Reserve Education videos below give you a concise, clear introduction to each of these market forces.&nbsp;</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<h3>Demand — Federal Reserve Bank of St. Louis Economic Lowdown</h3>
+</div>
+<div class="video-embed-body"><iframe width="560" height="315" src="https://www.youtube.com/embed/LqOzRAVOV9o?si=KSnDLW5WbpBijGSz" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="allowfullscreen"></iframe></div>
+<div class="video-caption-note">Covers the law of demand, the demand curve, and what shifts demand. The full Demand module goes deeper — explore it next.</div>
+</div>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<h3>Supply — Federal Reserve Bank of St. Louis Economic Lowdown</h3>
+</div>
+<div class="video-embed-body"><iframe width="560" height="315" src="https://www.youtube.com/embed/6Q_XxwqtwxY?si=c4q89wVNy02DB4Xi" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="allowfullscreen"></iframe></div>
+<div class="video-caption-note">Covers the law of supply, the supply curve, and what shifts supply. Continue to the full Supply module for a deeper dive.</div>
+</div>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<h3>Market Equilibrium — Federal Reserve Bank of St. Louis Economic Lowdown</h3>
+</div>
+<div class="video-embed-body"><iframe width="560" height="315" src="https://www.youtube.com/embed/Zl4fmEoyyw4?si=zgf5mcsDBWsbEQtK" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen="allowfullscreen"></iframe></div>
+<div class="video-caption-note">Covers how markets clear, what happens at disequilibrium, and how prices signal information. The full Equilibrium module goes deeper.</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(5)">← BACK</button> <button class="btn-continue" onclick="advancePage(5)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 6: KNOWLEDGE CHECK ══ -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="green-divider"></div>
+<p style="font-style: italic; color: #333; margin-bottom: 24px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. In economics, what does the word "marginal" mean?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Unimportant or peripheral — a minor factor in decision-making</button> <button class="quiz-option" onclick="markOption(this,true)">Additional — referring to the extra benefit or cost of one more unit</button> <button class="quiz-option" onclick="markOption(this,false)">The average cost across all units produced</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> In everyday English "marginal" often means unimportant — but in economics it means <em>additional</em>. Marginal analysis is all about the extra benefit and extra cost of doing one more unit of something.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> For economists, marginal = additional. Marginal analysis compares the additional benefit of doing one more unit of something against its additional cost. It's the foundation of how consumers, firms, and governments make decisions.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. According to the Law of Diminishing Marginal Utility, what happens as you consume more of a good?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Each additional unit gives you more satisfaction than the one before</button> <button class="quiz-option" onclick="markOption(this,false)">Total satisfaction decreases with each additional unit consumed</button> <button class="quiz-option" onclick="markOption(this,true)">Each additional unit gives you less additional satisfaction than the one before — even as total satisfaction rises</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> Total satisfaction usually keeps rising — you still enjoy the fifth slice of pizza more than nothing. But each additional unit adds <em>less</em> to your total satisfaction than the previous one. The key is marginal (additional) satisfaction falling — not total satisfaction falling.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> The Law of Diminishing Marginal Utility says your additional satisfaction from each successive unit falls — even while your total satisfaction continues to rise. The 5th slice of pizza adds some happiness, just much less than the 1st slice did.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>3. Why is the demand for gasoline considered inelastic?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Because gasoline is cheap and takes up very little of consumers' budgets</button> <button class="quiz-option" onclick="markOption(this,true)">Because there are few close substitutes and most consumers need it regardless of price changes</button> <button class="quiz-option" onclick="markOption(this,false)">Because gasoline companies can easily produce more when prices rise</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> Gasoline is not particularly cheap as a share of income. The reason demand is inelastic is that consumers have very few substitutes for it in the short run — they still need to fill their tanks even when prices rise.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> Gasoline demand is inelastic because there are few close substitutes — you can walk or ride a bike, but you cannot put anything else in a gas-powered car. When the price rises, quantity demanded barely changes. This is why gas stations don't bother with sales.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q4-label">
+<p id="q4-label"><strong>4. Why is the supply of Van Gogh paintings described as "perfectly inelastic"?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Because art dealers artificially limit the number of Van Goghs available to keep prices high</button> <button class="quiz-option" onclick="markOption(this,false)">Because the cost of producing paintings rises rapidly as output increases</button> <button class="quiz-option" onclick="markOption(this,true)">Because Van Gogh is dead — no matter how high the price rises, the number of authentic paintings cannot increase</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> The supply constraint is not about dealers — it is about the artist. Van Gogh is no longer painting. The supply is physically fixed forever, which is the definition of perfectly inelastic supply.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> Perfectly inelastic supply means the quantity supplied cannot change regardless of price. Since Van Gogh passed away in 1890, the number of authentic Van Gogh paintings is fixed forever. As demand has grown over time, high demand meeting perfectly fixed supply produces extraordinarily high prices.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>5. A business should hire one more worker when:</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The business has more applicants than current employees</button> <button class="quiz-option" onclick="markOption(this,true)">The additional revenue that worker will generate is greater than the additional cost of hiring them</button> <button class="quiz-option" onclick="markOption(this,false)">The government requires a minimum staffing level for firms of that size</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> The number of applicants or government requirements are not what drives the marginal hiring decision. The firm compares the additional revenue a worker brings in against their additional cost in wages and benefits.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> This is marginal analysis applied to hiring: if marginal revenue &gt; marginal cost, hire. The firm compares what one additional worker will likely generate in revenue to what they will cost in wages and benefits. Hiring stops when marginal cost exceeds marginal revenue.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q6-label">
+<p id="q6-label"><strong>6. At market equilibrium, which of the following is true?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Quantity demanded exceeds quantity supplied, creating upward pressure on price</button> <button class="quiz-option" onclick="markOption(this,false)">The government has set a price that balances producer and consumer interests</button> <button class="quiz-option" onclick="markOption(this,true)">Quantity supplied equals quantity demanded — the market clears with no surplus or shortage</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> If quantity demanded exceeds quantity supplied, the market is in shortage — not equilibrium. At equilibrium, the two quantities are equal. Equilibrium is also a market outcome, not a government-set price.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> Market equilibrium is the price at which quantity supplied equals quantity demanded. Every buyer willing to pay the price finds a seller, and every seller willing to accept the price finds a buyer. There is no surplus and no shortage — the market clears.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q7-label">
+<p id="q7-label"><strong>7. Which good is MOST likely to have elastic demand?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Insulin for a diabetic patient</button> <button class="quiz-option" onclick="markOption(this,false)">Table salt</button> <button class="quiz-option" onclick="markOption(this,true)">A brand-name luxury handbag</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong" role="alert">❌ <strong>Not quite.</strong> Both insulin and table salt are classic examples of inelastic demand — insulin because it is life-sustaining with no substitute, and salt because it is cheap and used in tiny quantities. Luxury goods with many alternatives have elastic demand.</div>
+<div class="quiz-feedback correct-fb" data-type="correct" role="alert">✅ <strong>Correct!</strong> Luxury goods are typically elastic: they are not necessities, they have many alternatives (other bags, other brands), and consumers can easily skip or substitute when the price rises. Insulin has no substitute and is life-sustaining — perfectly inelastic. Salt is too cheap to bother substituting — also inelastic.</div>
+</div>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(6)">← BACK</button> <button class="btn-continue" onclick="advancePage(6)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 7: CONCLUSION ══ -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — CONCLUSION" role="region" aria-label="Conclusion">
+<h1>Conclusion</h1>
+<div class="green-divider"></div>
+<p>You have built the core toolkit of microeconomic thinking. Every economic decision — from buying a roller coaster ticket to setting government spending — runs on the logic of marginal analysis and elasticity. And every market, from strawberries to Impressionist paintings, is shaped by the forces of supply and demand finding their equilibrium.</p>
+<div class="reflection-box">
+<h3>🪞 Self-Assessment: Can You Explain These?</h3>
+<ul>
+<li>What does "marginal" mean — and what is the decision rule for any marginal choice?</li>
+<li>Why does the Law of Diminishing Marginal Utility cause the demand curve to slope downward?</li>
+<li>Why don't gas stations run sales — and why do strawberry prices significantly affect how many you buy?</li>
+<li>Why is a Van Gogh worth millions while an OBEY poster costs $20? What economic concept explains it?</li>
+<li>What happens in a market when the price is above equilibrium? Below equilibrium?</li>
+<li>How does marginal analysis connect to where the market's equilibrium price ends up?</li>
+</ul>
+</div>
+<div class="summary-grid" role="list">
+<div class="summary-card" role="listitem">
+<h3>Marginal = Additional</h3>
+<p>Every economic decision compares one more unit's additional benefit to its additional cost. Do it if MB ≥ MC. Stop when MC exceeds MB. This applies to individuals, firms, and governments.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Diminishing Marginal Utility</h3>
+<p>As you consume more of anything, each additional unit gives you less additional satisfaction. This is why demand curves slope downward and why bulk deals offer discounts on later units.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Elasticity Measures Responsiveness</h3>
+<p>Elastic goods (strawberries) see large changes in quantity when price changes. Inelastic goods (gasoline, insulin) see small changes. Substitutes, necessity, and time horizon all determine elasticity.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Van Gogh vs. OBEY</h3>
+<p>Supply elasticity explains why scarcity commands high prices. Fixed supply + rising demand = soaring price. Elastic supply + rising demand = more production, stable prices.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Laws of Supply &amp; Demand</h3>
+<p>Demand slopes down (higher price → less bought). Supply slopes up (higher price → more produced). These two forces reflect millions of individual marginal decisions aggregated into a market.</p>
+</div>
+<div class="summary-card" role="listitem">
+<h3>Equilibrium = Market Balance</h3>
+<p>Markets tend toward the price where quantity supplied equals quantity demanded. Surpluses push prices down; shortages push them up. Prices serve as the market's information system.</p>
+</div>
+</div>
+<h2>Continue to the FRE Modules</h2>
+<p>This module was your introduction. The Federal Reserve Education modules below go deeper into each market concept — with more analysis, more examples, and more interactive activities. Continue when you're ready.</p>
+<div class="next-steps-grid" role="list">
+<div class="next-card demand" role="listitem">
+<div class="icon">📉</div>
+<h3>Demand</h3>
+<p>Deep dive into demand curves, all the shifters, consumer behavior, and real-world applications — including interactive graphing activities.</p>
+<a href="../../../../course/demand-fre.html" target="_blank" rel="noopener">Go to Demand Module →</a></div>
+<div class="next-card supply" role="listitem">
+<div class="icon">📈</div>
+<h3>Supply</h3>
+<p>Explore the supply curve, all the supply shifters, production costs, and how producers respond to price signals in real markets.</p>
+<a href="../../../../course/supply-fre.html" target="_blank" rel="noopener">Go to Supply Module →</a></div>
+<div class="next-card equil" role="listitem">
+<div class="icon">⚖️</div>
+<h3>Market Equilibrium</h3>
+<p>Learn how markets clear, what happens when they don't, how price ceilings and floors affect outcomes, and real-world policy implications.</p>
+<a href="../../../../course/market-equilibrium-fre.html" target="_blank" rel="noopener">Go to Equilibrium Module →</a></div>
+</div>
+<div class="info-box">
+<h3>The Bottom Line</h3>
+<p>Microeconomics is not abstract theory — it is the logic behind every decision you make, every price you pay, and every market you participate in. The marginal way of thinking, once you have it, changes how you see everything from amusement parks to art auctions. That is the power of economics at the individual level.</p>
+</div>
+<p>Congratulations on completing this lead-in module on microeconomics!</p>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(7)">← BACK</button> <button class="btn-continue" onclick="advancePage(7)">CONTINUE</button></div>
+</div>
+<!-- ══ PAGE 8: CREDITS ══ -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — CREDITS" role="region" aria-label="Credits">
+<h1>Credits</h1>
+<div class="green-divider"></div>
+<p style="font-size: 14px; color: #222; line-height: 1.7;">This module is curated from Crash Course Economics and Federal Reserve Education resources by Shelby Frost, Ph.D, Clinical Professor, Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D, Department of Economics, Georgia State University.</p>
+<ul class="citations-list">
+<li><a href="https://www.youtube.com/watch?v=3midaQqm7NM" target="_blank" rel="noopener">Clifford, Jacob and Adriene Hill. <em>Marginal Analysis, Roller Coasters, Elasticity, and Van Gogh: Crash Course Economics #18.</em> CrashCourse, YouTube, December 12, 2015.</a><br><span style="font-size: 12px; color: #444;">Primary source for marginal analysis, Law of Diminishing Marginal Utility, elasticity of demand and supply, and the Van Gogh/OBEY poster comparison.</span></li>
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/economics/markets/demand-video" target="_blank" rel="noopener"><em>Demand — Economic Lowdown Video Series</em> — Federal Reserve Bank of St. Louis / Federal Reserve Education</a></li>
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/economics/markets/supply-video" target="_blank" rel="noopener"><em>Supply — Economic Lowdown Video Series</em> — Federal Reserve Bank of St. Louis / Federal Reserve Education</a></li>
+<li><a href="https://www.federalreserveeducation.org/teaching-resources/economics/markets/market-equilibrium" target="_blank" rel="noopener"><em>Market Equilibrium — Economic Lowdown Video Series</em> — Federal Reserve Bank of St. Louis / Federal Reserve Education</a></li>
+<li><a href="https://www.federalreserveeducation.org" target="_blank" rel="noopener"><em>Federal Reserve Education</em> — federalreserveeducation.org</a></li>
+</ul>
+<h2 style="margin: 32px 0 12px 0; font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Multimedia Credits</h2>
+<ul class="citations-list">
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=3midaQqm7NM" target="_blank" rel="noopener">Marginal Analysis, Roller Coasters, Elasticity, and Van Gogh — Crash Course Economics #18, CrashCourse</a></li>
+<li><span class="cite-label">VIDEO</span> Demand — Economic Lowdown, Federal Reserve Bank of St. Louis</li>
+<li><span class="cite-label">VIDEO</span> Supply — Economic Lowdown, Federal Reserve Bank of St. Louis</li>
+<li><span class="cite-label">VIDEO</span> Market Equilibrium — Economic Lowdown, Federal Reserve Bank of St. Louis</li>
+<li><span class="cite-label">IMAGES</span> All photographs — Unsplash.com (free license)</li>
+</ul>
+<div class="page-nav-row"><button class="btn-back" onclick="goBack(8)">← BACK</button>
+<div class="btn-spacer"></div>
+</div>
+</div>
+</main></div>
+<p><script>
+  const PAGES = [
+    { label: 'Introduction' },
+    { label: '📹 Crash Course Video' },
+    { label: 'Marginal Analysis' },
+    { label: 'Elasticity' },
+    { label: 'Supply & Demand' },
+    { label: 'Market Equilibrium' },
+    { label: 'Knowledge Check' },
+    { label: 'Conclusion' },
+    { label: 'Credits' },
+  ];
+
+  let highestUnlocked = 0;
+  let sidebarOpen = false;
+
+  function isEmbedded() { try { return window.self !== window.top; } catch(e) { return true; } }
+
+  function toggleSidebar() {
+    sidebarOpen = !sidebarOpen;
+    document.getElementById('course-sidebar').classList.toggle('collapsed', !sidebarOpen);
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebarOpen ? 'true' : 'false');
+  }
+
+  function buildTOC() {
+    const toc = document.getElementById('toc-list');
+    toc.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+      li.setAttribute('role','listitem');
+      const left = document.createElement('div');
+      left.className = 'toc-item-left';
+      const ico = document.createElement('span');
+      ico.className = 'toc-icon'; ico.setAttribute('aria-hidden','true'); ico.textContent = '≡';
+      const name = document.createElement('span'); name.textContent = p.label;
+      left.appendChild(ico); left.appendChild(name);
+      const right = document.createElement('div'); right.className = 'locked-tooltip';
+      const radio = document.createElement('div'); radio.className = 'toc-radio';
+      if (i < highestUnlocked) radio.classList.add('done');
+      else if (i === highestUnlocked) radio.classList.add('current');
+      right.appendChild(radio);
+      if (i > highestUnlocked) {
+        const badge = document.createElement('div');
+        badge.className = 'locked-badge';
+        badge.textContent = 'Complete previous lessons first';
+        right.appendChild(badge);
+        li.setAttribute('aria-disabled','true');
+      } else {
+        li.setAttribute('tabindex','0');
+        li.onclick = () => { document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+        li.onkeydown = e => { if (e.key==='Enter'||e.key===' ') li.click(); };
+      }
+      li.appendChild(left); li.appendChild(right);
+      toc.appendChild(li);
+    });
+  }
+
+  function buildSidebar(activeIdx) {
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item' + (i===activeIdx?' active':'') + (i>highestUnlocked?' locked-nav':'');
+      li.setAttribute('role','listitem');
+      const span = document.createElement('span'); span.textContent = '≡ ' + p.label;
+      const circle = document.createElement('div');
+      circle.className = 'circle' + (i<activeIdx?' done':i===activeIdx?' current':'');
+      li.appendChild(span); li.appendChild(circle);
+      if (i <= highestUnlocked) {
+        li.style.cursor = 'pointer';
+        li.onclick = () => showPage(i);
+        li.setAttribute('tabindex','0');
+        li.onkeydown = e => { if (e.key==='Enter'||e.key===' ') showPage(i); };
+      } else { li.setAttribute('aria-disabled','true'); }
+      nav.appendChild(li);
+    });
+  }
+
+  function showPage(idx) {
+    document.querySelectorAll('.editable-block').forEach(b => b.classList.remove('active'));
+    document.getElementById('p'+idx).classList.add('active');
+    const progress = Math.round(((idx+1)/PAGES.length)*100);
+    document.getElementById('master-progress').style.width = progress+'%';
+    document.getElementById('progress-label').textContent = progress+'% COMPLETE';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow', progress);
+    const t = document.getElementById('top-nav-title');
+    if (t) t.textContent = PAGES[idx].label;
+    buildSidebar(idx);
+    document.getElementById('main-content').scrollTop = 0;
+    document.getElementById('main-content').focus();
+  }
+
+  function advancePage(currentIdx) {
+    const nextIdx = currentIdx + 1;
+    if (nextIdx >= PAGES.length) return;
+    if (nextIdx > highestUnlocked) highestUnlocked = nextIdx;
+    buildTOC();
+    showPage(nextIdx);
+  }
+
+  function goBack(currentIdx) {
+    const prevIdx = currentIdx - 1;
+    if (prevIdx < 0) return;
+    showPage(prevIdx);
+  }
+
+  function startCourse() {
+    document.getElementById('landing-page').classList.add('hidden');
+    showPage(0);
+  }
+
+  /* ── QUIZ ── */
+  function markOption(el, isCorrect) {
+    const c = el.closest('.quiz-container');
+    if (c.querySelector('.correct')) return;
+    c.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('wrong'));
+    c.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+    const fb = c.querySelector('.quiz-feedback[data-type="'+(isCorrect?'correct':'wrong')+'"]');
+    if (fb) fb.classList.add('show');
+  }
+
+  /* ── TRUE/FALSE ── */
+  function tfAnswer(btn, correctAnswer) {
+    const c = btn.closest('.tf-container');
+    if (c.querySelector('[disabled]')) return;
+    c.querySelectorAll('.tf-btn').forEach(b => b.disabled = true);
+    const userAnswer = btn.classList.contains('true-btn') ? 'true' : 'false';
+    const isCorrect = (userAnswer === correctAnswer);
+    const fb = c.querySelector('.tf-feedback');
+    fb.classList.remove('correct-tf','wrong-tf');
+    fb.classList.add('show', isCorrect ? 'correct-tf' : 'wrong-tf');
+    btn.style.outline = isCorrect ? '3px solid #1b5e20' : '3px solid #b71c1c';
+  }
+
+  /* ── DRAG & DROP — ELASTICITY ── */
+  const ELASTIC_DATA = [
+    { term: 'Gasoline',         def: 'INELASTIC — few substitutes; you need it to run your car no matter the price',   answer: 'Inelastic' },
+    { term: 'Strawberries',     def: 'ELASTIC — many fruit substitutes; when price rises, you buy blueberries instead', answer: 'Elastic'   },
+    { term: 'Insulin',          def: 'INELASTIC — life-sustaining medication with no substitute for diabetics',          answer: 'Inelastic' },
+    { term: 'Luxury handbag',   def: 'ELASTIC — not a necessity; many alternatives; easy to skip when price rises',      answer: 'Elastic'   },
+  ];
+
+  const DD_CONFIGS = {
+    'dd-elastic': {
+      data: ELASTIC_DATA,
+      categories: ['Elastic','Inelastic'],
+    }
+  };
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length-1; i>0; i--) {
+      const j = Math.floor(Math.random()*(i+1));
+      [a[i],a[j]] = [a[j],a[i]];
+    }
+    return a;
+  }
+
+  function buildDDActivity(id) {
+    const cfg = DD_CONFIGS[id];
+    if (!cfg) return;
+    const pool = document.getElementById(id+'-pool');
+    const defs = document.getElementById(id+'-defs');
+    if (!pool || !defs) return;
+
+    const shuffledTerms = shuffle(cfg.data);
+    const shuffledDefs  = shuffle(cfg.data);
+
+    pool.innerHTML = '';
+    shuffledTerms.forEach(item => {
+      const d = document.createElement('div');
+      d.className = 'dd-term';
+      d.draggable = true;
+      d.dataset.term = item.term;
+      d.textContent = item.term;
+      d.setAttribute('tabindex','0');
+      d.setAttribute('role','button');
+      d.setAttribute('aria-label','Drag: '+item.term);
+      pool.appendChild(d);
+    });
+
+    defs.innerHTML = '';
+    shuffledDefs.forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'dd-row';
+      const drop = document.createElement('div');
+      drop.className = 'dd-drop';
+      drop.dataset.answer = item.term;
+      drop.textContent = 'Drop here';
+      drop.setAttribute('role','region');
+      drop.setAttribute('aria-label','Drop zone for: '+item.def);
+      drop.addEventListener('dragover', ddOver);
+      drop.addEventListener('drop', e => ddDrop(e, drop));
+      const defText = document.createElement('div');
+      defText.className = 'dd-def-text';
+      defText.textContent = item.def;
+      row.appendChild(drop);
+      row.appendChild(defText);
+      defs.appendChild(row);
+    });
+  }
+
+  let dragging = null;
+  document.addEventListener('dragstart', e => {
+    const t = e.target.closest('.dd-term');
+    if (!t || t.classList.contains('used')) { e.preventDefault(); return; }
+    dragging = t;
+    setTimeout(() => t.classList.add('dragging'), 0);
+  });
+  document.addEventListener('dragend', () => {
+    if (dragging) dragging.classList.remove('dragging');
+  });
+  function ddOver(e) { e.preventDefault(); e.currentTarget.classList.add('over'); }
+  function ddDrop(e, dropEl) {
+    e.preventDefault();
+    dropEl.classList.remove('over');
+    if (!dragging) return;
+    const prev = dropEl.dataset.placed;
+    if (prev) {
+      const prevEl = document.querySelector('.dd-term[data-term="'+prev+'"]');
+      if (prevEl) prevEl.classList.remove('used');
+    }
+    dropEl.textContent = dragging.dataset.term;
+    dropEl.dataset.placed = dragging.dataset.term;
+    dropEl.classList.remove('correct','wrong');
+    dragging.classList.add('used');
+    dragging = null;
+  }
+  function ddCheck(id) {
+    const activity = document.getElementById(id);
+    const drops = activity.querySelectorAll('.dd-drop');
+    let correct = 0, total = drops.length;
+    drops.forEach(d => {
+      d.classList.remove('correct','wrong');
+      if (d.dataset.placed) {
+        if (d.dataset.placed === d.dataset.answer) { d.classList.add('correct'); correct++; }
+        else d.classList.add('wrong');
+      }
+    });
+    const fb = document.getElementById(id+'-feedback');
+    if (correct === total) {
+      fb.style.color='#1b5e20';
+      fb.textContent='✓ Perfect! All '+total+' correct.';
+    } else {
+      fb.style.color='#b71c1c';
+      fb.textContent=correct+' of '+total+' correct. Red boxes need fixing.';
+    }
+  }
+  function ddReset(id) {
+    buildDDActivity(id);
+    const fb = document.getElementById(id+'-feedback');
+    if (fb) fb.textContent = '';
+  }
+
+  /* ── INIT ── */
+  document.body.classList.add('student-mode');
+  buildTOC();
+  buildSidebar(0);
+  buildDDActivity('dd-elastic');
+  if (isEmbedded()) {
+    document.getElementById('course-sidebar').classList.add('collapsed');
+  } else {
+    sidebarOpen = true;
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded','true');
+  }
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

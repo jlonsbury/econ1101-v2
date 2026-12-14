@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Security: Your Benefits, Your Choices</title>
+<style> :root { --dark-green: #1d4d2f; --accent-green: #2e7d32; --sidebar-width: 320px; --border: #e0e0e0; --light-green: #e8f5e9; --light-bg: #f4f7f9; --red: #c62828; --light-red: #ffcdd2; --blue: #1565c0; --light-blue: #e3f2fd; --gold: #e65100; --light-gold: #fff8e1; } *, *::before, *::after { box-sizing: border-box; } body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; } #landing-page { background: white; display: flex; flex-direction: column; } #landing-page.hidden { display: none !important; } .hero-section { display: flex; min-height: 380px; } .hero-left { background: var(--dark-green); color: white; width: 50%; padding: 60px; display: flex; flex-direction: column; justify-content: center; } .hero-right { width: 50%; background: url('https://images.unsplash.com/photo-1586227740560-8cf2732c1531?q=80&w=2070&auto=format&fit=crop') center/cover; min-height: 200px; } .hero-left h1 { font-size: 36px; line-height: 1.15; margin: 0 0 10px 0; } .hero-left p { font-size: 13px; color: #b8dfc2; margin: 0 0 28px 0; } .start-btn { background: white; color: var(--dark-green); border: none; padding: 11px 28px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; text-transform: uppercase; width: fit-content; } .start-btn:hover { background: #e8f5e9; } .landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; } .landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #555555; margin-top: -20px; margin-bottom: 30px; } .author-block { text-align: center; margin-bottom: 24px; } .author-block p { font-size: 15px; line-height: 1.5; color: #333; margin: 2px 0; } .author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #333; } .toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; } .toc-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--border); font-size: 14px; color: #555555; background: white; cursor: default; user-select: none; } .toc-item:last-child { border-bottom: none; } .toc-item.unlocked { cursor: pointer; color: #222; } .toc-item.unlocked:hover { background: var(--light-green); } .toc-item-left { display: flex; align-items: center; gap: 12px; } .toc-icon { font-size: 16px; width: 20px; text-align: center; } .toc-radio { width: 18px; height: 18px; border: 2px solid #767676; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; } .toc-radio.done { background: var(--accent-green); border-color: var(--accent-green); } .toc-radio.done::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; } .toc-radio.current { border-color: var(--accent-green); } .locked-tooltip { position: relative; display: inline-block; } .locked-badge { background: #333; color: white; font-size: 11px; padding: 4px 10px; border-radius: 4px; white-space: nowrap; display: none; position: absolute; right: 30px; top: -30px; z-index: 10; } .locked-badge::after { content: ''; position: absolute; bottom: -5px; right: 10px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #333; } .toc-item:not(.unlocked):hover .locked-badge { display: block; } .dashboard { display: flex; width: 100%; } aside { width: var(--sidebar-width); background: #f9f9f9; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.3s ease, min-width 0.3s ease; overflow: hidden; } aside.collapsed { width: 0; min-width: 0; } main { flex-grow: 1; background: white; min-width: 0; } .editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #ccc; } .editable-block::before { content: attr(data-page-label); display: block; background: var(--dark-green); color: white; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content; } body.student-mode, body.student-mode html { overflow: hidden; height: 100%; } body.student-mode #landing-page { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; } body.student-mode .dashboard { position: fixed; inset: 0; height: 100vh; width: 100vw; } body.student-mode aside { overflow: hidden; height: 100vh; } body.student-mode aside.collapsed { overflow: hidden; } body.student-mode .nav-list { overflow-y: auto; flex: 1; } body.student-mode main { overflow-y: auto; height: 100vh; } body.student-mode .editable-block { display: none; border-bottom: none; } body.student-mode .editable-block.active { display: block; } body.student-mode .editable-block::before { display: none; } .nav-header { background: var(--dark-green); color: white; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; } .nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; } .progress-area { background: var(--dark-green); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.15); flex-shrink: 0; white-space: nowrap; } .pb-track { height: 4px; background: rgba(255,255,255,0.2); width: 100%; margin-bottom: 8px; border-radius: 2px; } .pb-fill { height: 100%; background: white; width: 0%; transition: width 0.3s ease; border-radius: 2px; } .pb-text { color: white; font-size: 11px; font-weight: bold; } .nav-list { list-style: none; padding: 0; margin: 0; } .nav-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #eee; cursor: pointer; color: #222222; font-size: 13px; white-space: nowrap; } .nav-item.active { background: white; font-weight: bold; border-left: 5px solid var(--dark-green); } .nav-item.locked-nav { color: #767676; cursor: not-allowed; } .circle { width: 18px; height: 18px; border: 2px solid #767676; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; } .circle.done { background: var(--accent-green); border-color: var(--accent-green); color: white; font-size: 10px; } .circle.done::after { content: '✓'; } .circle.current { border-color: var(--accent-green); border-right-color: transparent; } .top-nav-bar { padding: 10px 16px; margin-top: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #fff; position: sticky; top: 0; z-index: 100; } .sidebar-toggle-btn { background: none; border: 1px solid #767676; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: #222222; flex-shrink: 0; transition: background 0.15s, border-color 0.15s; } .sidebar-toggle-btn:hover { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); } .sidebar-toggle-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; } .nav-btn { background: none; border: 1px solid #767676; border-radius: 6px; height: 36px; padding: 0 14px; cursor: pointer; font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 6px; color: #222222; flex-shrink: 0; transition: background 0.15s, border-color 0.15s, color 0.15s; white-space: nowrap; } .nav-btn:hover:not(:disabled) { background: var(--light-green); border-color: var(--accent-green); color: var(--dark-green); } .nav-btn:focus { outline: 3px solid #4caf50; outline-offset: 2px; } .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; } .nav-btn .arrow { font-size: 16px; line-height: 1; } .top-nav-center { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; } .top-nav-label { font-size: 11px; color: #555555; letter-spacing: 0.5px; text-transform: uppercase; } .top-nav-page-title { font-size: 14px; font-weight: bold; color: #222; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; } .green-divider { height: 4px; width: 70px; background: var(--dark-green); margin: 20px 0 28px 0; border-radius: 2px; } .bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px; } .btn-back { background: white; color: var(--dark-green); border: 2px solid var(--dark-green); padding: 12px 32px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: background 0.15s; } .btn-back:hover:not(:disabled) { background: var(--light-green); } .btn-back:focus { outline: 3px solid #4caf50; outline-offset: 2px; } .btn-back:disabled { opacity: 0.3; cursor: not-allowed; } .btn-continue { background: var(--dark-green); color: white; border: none; padding: 12px 45px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; } .btn-continue:focus { outline: 3px solid #4caf50; outline-offset: 2px; } .btn-continue:disabled { opacity: 0.3; cursor: not-allowed; } .split-view { display: flex; gap: 40px; align-items: flex-start; } .text-side { flex: 1; min-width: 0; } .img-side { flex: 1; min-width: 0; } .img-side img { width: 100%; height: 420px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; } .page-banner { width: 100%; height: 240px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); } .info-box { background: var(--light-green); border-left: 4px solid var(--dark-green); padding: 18px 22px; border-radius: 4px; margin: 18px 0; } .info-box h3 { margin: 0 0 8px 0; color: #1a3d26; font-size: 15px; } .info-box p { margin: 0; font-size: 13px; line-height: 1.7; color: #1a3d26; } .warning-box { background: var(--light-gold); border-left: 4px solid #f9a825; padding: 18px 22px; border-radius: 4px; margin: 18px 0; } .warning-box h3 { margin: 0 0 8px 0; color: #7a3800; font-size: 15px; } .warning-box p { margin: 0; font-size: 13px; line-height: 1.7; color: #4a2200; } .blue-box { background: var(--light-blue); border-left: 4px solid var(--blue); padding: 18px 22px; border-radius: 4px; margin: 18px 0; } .blue-box h3 { margin: 0 0 8px 0; color: #0d3d7a; font-size: 15px; } .blue-box p { margin: 0; font-size: 13px; line-height: 1.7; color: #0d3d7a; } .quote-block { border-left: 4px solid var(--dark-green); padding: 14px 22px; margin: 22px 0; background: #fafafa; font-style: italic; color: #333; font-size: 15px; } .quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #555555; } .tips-list { list-style: none; padding: 0; margin: 20px 0; } .tips-list li { display: flex; align-items: flex-start; gap: 16px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: #fafafa; } .tip-num { background: var(--dark-green); color: white; font-size: 11px; font-weight: bold; min-width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; text-align: center; line-height: 1.2; padding: 4px; } .tip-text strong { display: block; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; } .tip-text span { font-size: 13px; color: #333333; line-height: 1.6; } .styled-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; } .styled-table th { background: var(--dark-green); color: white; padding: 11px 14px; text-align: left; } .styled-table td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #222222; vertical-align: top; } .styled-table tr:nth-child(even) td { background: #f9f9f9; } .flashcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; } .flashcard { width: 100%; min-width: 0; height: 160px; perspective: 1000px; cursor: pointer; } .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; } .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); } .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 10px; box-sizing: border-box; flex-direction: column; pointer-events: none; } .card-front { background: var(--dark-green); color: white; font-size: 17px; font-weight: bold; } .card-back { background: var(--light-green); color: #1a3d26; transform: rotateY(180deg); border: 2px solid var(--dark-green); font-size: 12px; line-height: 1.5; } .card-hint { font-size: 10px; color: #1a3d26; margin-top: 6px; } .quiz-container { background: #fdfdfd; border: 1px solid #eee; padding: 24px 28px; border-radius: 8px; margin: 16px 0; } .quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #222; } .quiz-option { display: block; width: 100%; padding: 13px 16px; border: 1px solid #767676; margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background 0.2s; font-size: 14px; text-align: left; background: white; color: #222; } .quiz-option:hover { background: #f0f0f0; } .quiz-option:focus { outline: 3px solid #4caf50; outline-offset: 1px; } .quiz-option.correct { background: #c8e6c9 !important; border-color: #2e7d32; color: #1b3d20; } .quiz-option.wrong { background: var(--light-red) !important; border-color: var(--red); color: #6b0000; } .quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; } .quiz-feedback.show { display: block; } .quiz-feedback.correct-fb { background: #c8e6c9; color: #1b3d20; border-left: 4px solid #2e7d32; } .quiz-feedback.wrong-fb { background: var(--light-red); color: #6b0000; border-left: 4px solid var(--red); } .scenario-box { background: var(--light-bg); padding: 25px; border-radius: 8px; margin: 24px 0; border: 1px solid var(--border); } .scenario-flex { display: flex; gap: 25px; align-items: flex-start; } .scenario-img { width: 160px; height: 160px; border-radius: 8px; object-fit: cover; flex-shrink: 0; } .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; } .summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; } .summary-card h3 { margin: 0 0 8px 0; color: #1a3d26; font-size: 14px; } .summary-card p { margin: 0; font-size: 13px; color: #333333; line-height: 1.55; } .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0; } .col-box { border: 1px solid var(--border); border-radius: 10px; padding: 20px; } .col-box h3 { margin: 0 0 10px 0; color: #1a3d26; font-size: 15px; } .col-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: #222222; line-height: 1.8; } .citations-list { list-style: none; padding: 0; margin: 0; } .citations-list li { padding: 14px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.6; color: #222222; } .citations-list li:last-child { border-bottom: none; } .citations-list a { color: #185a22; text-decoration: none; word-break: break-all; } .citations-list a:hover { text-decoration: underline; } .cite-label { display: inline-block; background: var(--dark-green); color: white; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.5px; } .skip-link { position: absolute; top: -40px; left: 0; background: var(--dark-green); color: white; padding: 8px 16px; z-index: 99999; font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none; } .skip-link:focus { top: 0; } /* ── AGE COMPARISON CARDS ── */ .age-card.early { background: #fff3e0; border-color: #8c2d00; } .age-card.early .age-label, .age-card.early .age-big, .age-card.early .age-pct { color: #7a2900; } .age-card.full { background: #e8f5e9; border-color: #1b5e20; } .age-card.full .age-label, .age-card.full .age-big, .age-card.full .age-pct { color: #1b3d20; } .age-card.max { background: #e8eaf6; border-color: #1a237e; } .age-card.max .age-label, .age-card.max .age-big, .age-card.max .age-pct { color: #1a237e; } .age-card p { color: #222222; } /* ── BREAKEVEN VISUAL ── */ .breakeven-chart { background: #fafafa; border: 1px solid var(--border); border-radius: 10px; padding: 24px; margin: 24px 0; overflow-x: auto; } .breakeven-chart h3 { margin: 0 0 4px 0; color: #1a3d26; font-size: 16px; } .breakeven-chart p { margin: 0 0 18px 0; font-size: 13px; color: #444444; } .be-bar-group { display: flex; flex-direction: column; gap: 14px; } .be-row { display: flex; align-items: center; gap: 12px; } .be-label { width: 80px; font-size: 12px; font-weight: bold; color: #222222; flex-shrink: 0; text-align: right; } .be-bar-wrap { flex: 1; position: relative; height: 32px; background: #cccccc; border-radius: 4px; overflow: hidden; } .be-bar { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 10px; font-size: 12px; font-weight: bold; color: white; transition: width 1s ease; } .be-bar.early-bar { background: #b84a00; } .be-bar.fra-bar { background: var(--dark-green); } .be-bar.late-bar { background: #2d3a8c; } .be-amount { width: 75px; font-size: 12px; font-weight: bold; color: #222222; flex-shrink: 0; } .be-age-axis { display: flex; justify-content: space-between; font-size: 11px; color: #555555; padding: 6px 0 0 92px; } /* ── CALCULATOR ── */ .calc-wrapper { background: linear-gradient(135deg, #1d4d2f 0%, #2e7d32 100%); border-radius: 16px; padding: 32px; margin: 28px 0; color: white; } .calc-wrapper h2 { margin: 0 0 6px 0; font-size: 20px; } .calc-wrapper > p { margin: 0 0 24px 0; font-size: 13px; color: #b8dfc2; } .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .calc-field { display: flex; flex-direction: column; gap: 6px; } .calc-field label { font-size: 12px; font-weight: bold; color: #b8dfc2; letter-spacing: 0.5px; text-transform: uppercase; } .calc-field input, .calc-field select { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); color: white; padding: 10px 14px; border-radius: 6px; font-size: 14px; width: 100%; } .calc-field input::placeholder { color: rgba(255,255,255,0.65); } .calc-field input:focus, .calc-field select:focus { outline: 2px solid #a5d6a7; background: rgba(255,255,255,0.18); } .calc-field select option { background: #1d4d2f; color: white; } .calc-btn { background: white; color: var(--dark-green); border: none; padding: 13px 32px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 15px; margin-top: 20px; width: 100%; } .calc-btn:hover { background: #e8f5e9; } .calc-results { margin-top: 24px; display: none; } .calc-results.show { display: block; } .result-cards { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 20px; } .result-card { background: rgba(255,255,255,0.12); border-radius: 10px; padding: 16px; text-align: center; border: 1px solid rgba(255,255,255,0.2); } .result-card .r-age { font-size: 11px; font-weight: bold; color: #a5d6a7; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; } .result-card .r-monthly { font-size: 24px; font-weight: 900; } .result-card .r-sub { font-size: 11px; color: #b8dfc2; margin-top: 4px; } .verdict-box { background: rgba(255,255,255,0.15); border-radius: 10px; padding: 20px; border: 1px solid rgba(255,255,255,0.25); } .verdict-box h3 { margin: 0 0 10px 0; font-size: 15px; color: #a5d6a7; } .verdict-box p { margin: 0; font-size: 14px; line-height: 1.7; color: white; } .breakeven-line { margin-top: 16px; background: rgba(0,0,0,0.2); border-radius: 8px; padding: 14px 18px; font-size: 13px; } .breakeven-line strong { color: #ffcc80; } /* ── BENEFIT BAR CHART ── */ .benefit-timeline { display: flex; align-items: flex-end; gap: 12px; padding: 24px 0 8px 0; margin: 16px 0; } .ben-bar-wrap { display: flex; flex-direction: column; align-items: center; flex: 1; } .ben-bar { width: 100%; border-radius: 6px 6px 0 0; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; } /* Accessible dark bar colors */ .ben-bar.early { background: #1e3a8a; /* navy blue */ } .ben-bar.full { background: #14532d; /* dark green */ } .ben-bar.max { background: #4c1d95; /* deep purple */ } .ben-bar span { color: #ffffff; font-size: 12px; font-weight: 700; } .ben-label { font-size: 12px; color: #222222; margin-top: 6px; text-align: center; line-height: 1.4; font-weight: 600; } .ben-amount { font-size: 13px; font-weight: 700; color: #14532d; margin-top: 3px; } /* ── MATH EXERCISE ── */ .math-exercise { background: #fffde7; border: 2px solid #f9a825; border-radius: 12px; padding: 28px; margin: 24px 0; } .math-exercise h3 { margin: 0 0 6px 0; color: #7a3800; font-size: 17px; } .math-exercise p.lead { margin: 0 0 18px 0; font-size: 14px; color: #222222; line-height: 1.7; } .math-step { background: white; border: 1px solid #f9a825; border-radius: 8px; padding: 16px 18px; margin-bottom: 12px; } .math-step .step-num { font-size: 11px; font-weight: bold; color: #7a3800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; } .math-step p { margin: 0; font-size: 13px; color: #222222; line-height: 1.65; } .math-step .formula { background: #fff8e1; border-radius: 4px; padding: 10px 14px; margin-top: 8px; font-family: monospace; font-size: 13px; color: #222222; } .math-step .student-input { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; } .math-step .student-input input { border: 2px solid #f9a825; border-radius: 6px; padding: 8px 12px; font-size: 14px; width: 140px; } .math-step .student-input button { background: #7a3800; color: white; border: none; padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 13px; font-weight: bold; } .math-step .student-input button:hover { background: #5c2900; } .math-answer { margin-top: 10px; font-size: 13px; padding: 8px 12px; border-radius: 5px; display: none; font-weight: bold; } .math-answer.correct { background: #c8e6c9; color: #1b3d20; display: block; } .math-answer.wrong { background: var(--light-red); color: #6b0000; display: block; } .math-answer.reveal { background: #e3f2fd; color: #0d3d7a; display: block; } /* ── DECISION FRAMEWORK ── */ .decision-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 20px 0; } .decision-card { border-radius: 10px; padding: 20px; } .decision-card.take-early { background: #fff3e0; border: 2px solid #b84a00; } .decision-card.wait-longer { background: #e8f5e9; border: 2px solid var(--dark-green); } .decision-card h3 { margin: 0 0 10px 0; font-size: 15px; } .decision-card.take-early h3 { color: #7a3800; } .decision-card.wait-longer h3 { color: #1a3d26; } .decision-card ul { margin: 0; padding-left: 18px; font-size: 13px; color: #222222; line-height: 2; } /* ── COMPARE TABLE ── */ .compare-highlight { background: #c8e6c9; font-weight: bold; }
+    .source-accordion { border: 2px solid var(--gold); border-left: 6px solid var(--gold); border-radius: 8px; margin: 18px 0; overflow: hidden; box-shadow: 0 2px 8px rgba(230,81,0,0.08); }
+    .source-accordion summary { list-style: none; cursor: pointer; padding: 14px 18px; background: var(--light-gold); font-size: 14px; font-weight: bold; color: var(--gold); display: flex; align-items: center; gap: 10px; }
+    .source-accordion summary::-webkit-details-marker { display: none; }
+    .source-accordion summary::before { content: '▾'; font-size: 14px; transition: transform 0.15s; }
+    .source-accordion:not([open]) summary::before { transform: rotate(-90deg); }
+    .source-accordion summary:hover { background: #ffe9b3; }
+    .source-accordion summary:focus-visible { outline: 3px solid var(--dark-green); outline-offset: -3px; }
+    .source-accordion .source-body { padding: 16px 18px; border-top: 2px solid var(--gold); font-size: 13px; color: #333; background: #fffdf7; }
+    .source-accordion .source-body table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    .source-accordion .source-body th { background: #f5e0c2; color: var(--gold); padding: 6px 8px; text-align: right; border-bottom: 2px solid var(--gold); }
+    .source-accordion .source-body th:first-child { text-align: left; }
+    .source-accordion .source-body td { padding: 5px 8px; text-align: right; border-bottom: 1px solid #eee; }
+    .source-accordion .source-body td:first-child { text-align: left; }
+    .source-accordion .source-body tr.total-row td { font-weight: bold; background: #fff3d6; border-top: 2px solid var(--gold); }
+    .source-accordion .source-body tr.be-zone td { background: #fdeecb; }
+</style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<!-- ══════════ LANDING PAGE ══════════ -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>Social Security:<br>Your Benefits, Your Choices</h1>
+<p>Understand how Social Security works — and make the decision that's right for you.</p>
+<button class="start-btn" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Senior couple reviewing retirement plans"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Federal Reserve Education and Social Security Administration resources by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p class="module-desc">The module takes approximately 35 minutes to complete.</p>
+<p class="module-desc">In this module you will learn how Social Security benefits are calculated, what happens when you claim at different ages, and how to use the break-even framework to decide whether claiming early or waiting is right for your situation. You will work through real math examples and use an interactive calculator.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="dashboard" role="application" aria-label="Course dashboard">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>Social Security: Your Benefits, Your Choices</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar" aria-label="Module navigation bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" onclick="toggleSidebar()">☰</button> <button class="nav-btn" id="top-back-btn" aria-label="Go to previous lesson" disabled="disabled" onclick="goBack()"><span class="arrow">←</span> Back</button>
+<div class="top-nav-center"><span class="top-nav-label" id="top-nav-counter"><br></span> <span class="top-nav-page-title" id="top-nav-title">Introduction</span></div>
+<button class="nav-btn" id="top-forward-btn" aria-label="Go to next lesson" disabled="disabled" onclick="goForward()">Next <span class="arrow">→</span></button></div>
+<!-- ══ PAGE 0: INTRODUCTION ══ -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>Social Security: More Than Just a Check</h1>
+<div class="green-divider"></div>
+<div class="quote-block">"Social Security is not just a safety net — for most Americans, it is the largest single source of retirement income they will ever receive." <cite>— Social Security Administration</cite></div>
+<div class="split-view">
+<div class="text-side">
+<p>You've probably seen Social Security taxes deducted from every paycheck you've ever earned. That money doesn't disappear — it builds toward a monthly benefit you'll receive in retirement. But how much you receive, and when you receive it, depends on choices you make.</p>
+<p>This module answers the questions most people ask too late:</p>
+<ul style="font-size: 14px; line-height: 2; color: #333;">
+<li>How is my Social Security benefit actually calculated?</li>
+<li>What's the difference between claiming at 62 vs. 67 vs. 70?</li>
+<li>What is the "break-even age" — and why does it matter?</li>
+<li>Should <em>I</em> take Social Security early, or wait?</li>
+</ul>
+<div class="info-box">
+<h2>Social Security Replaces Only ~40% of Pre-Retirement Income</h2>
+<p>According to the Social Security Administration, Social Security benefits replace, on average, about 40% of pre-retirement earnings. Financial advisors suggest you'll need 70–80% of pre-retirement income to maintain your lifestyle. The gap must come from personal savings, IRAs, and 401(k) plans — which is why Social Security is a <em>foundation</em>, not a complete retirement plan.</p>
+</div>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&amp;w=1200" alt="Planning retirement finances" loading="lazy"></div>
+</div>
+<h3 style="color: var(--dark-green); margin-top: 28px;">Learning Objectives</h3>
+<ul style="line-height: 2; color: #333; font-size: 14px;">
+<li>Explain how Social Security benefits are calculated from your earnings history.</li>
+<li>Describe how claiming age (62, 67, or 70) affects monthly benefit amounts.</li>
+<li>Calculate the break-even age for different claiming scenarios.</li>
+<li>Apply the break-even framework to make a personalized claiming decision.</li>
+<li>Identify key factors — health, income needs, spousal benefits — that influence timing.</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" disabled="disabled" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(0)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 1: HOW SS WORKS ══ -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — HOW SOCIAL SECURITY WORKS" role="region" aria-label="How Social Security Works">
+<h1>How Social Security Works: The Basics</h1>
+<div class="green-divider"></div>
+<img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&amp;w=1200" alt="Financial documents and planning" class="page-banner" loading="lazy">
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Social Security is a federal program funded by payroll taxes (FICA). Both you and your employer each pay <strong>6.2%</strong> of your wages — 12.4% total — into Social Security on every paycheck. Self-employed workers pay the full 12.4% themselves. These taxes flow into the Social Security Trust Fund, which pays out monthly benefits to retirees, disabled workers, and survivors.</p>
+<div class="info-box">
+<h2>Your FICA Taxes Go to Current Retirees</h2>
+<p>Social Security is a pay-as-you-go system. The taxes workers pay today fund the benefits retirees receive today — it is not a personal savings account. Your future benefit is determined by a formula based on your own earnings history, not by how much you personally paid in.</p>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 28px;">How Your Benefit Is Calculated: Three Steps</h2>
+<ul class="tips-list">
+<li>
+<div class="tip-num">Step<br>1</div>
+<div class="tip-text"><strong>Your 35 Highest-Earning Years</strong><span>The SSA looks at your entire earnings history and selects the 35 years in which you earned the most. If you worked fewer than 35 years, zeros are averaged in — reducing your benefit. Earnings from earlier years are adjusted for inflation.<strong><br></strong></span></div>
+</li>
+<li>
+<div class="tip-num">Step<br>2</div>
+<div class="tip-text"><strong>Average Indexed Monthly Earnings (AIME)</strong><span>The SSA adds up your 35 highest years of inflation-adjusted earnings and divides by 420 months (35 years × 12 months) to get your AIME — your average monthly earnings over your career.<strong><br></strong></span></div>
+</li>
+<li>
+<div class="tip-num">Step<br>3</div>
+<div class="tip-text"><strong>Primary Insurance Amount (PIA)</strong><span>The SSA applies a formula to your AIME to calculate your PIA&nbsp;— the monthly benefit you'd receive if you claim exactly at your Full Retirement Age (FRA). The formula is progressive: lower earners receive a higher percentage of their earnings than higher earners, by design.<strong><br></strong></span></div>
+</li>
+</ul>
+<div class="blue-box">
+<h3>📋 The PIA Formula (2024)</h3>
+<p>The SSA calculates your PIA by applying these "bend points" to your AIME:<br><br>• <strong>90%</strong> of the first $1,174 of AIME<br>• <strong>32%</strong> of AIME between $1,174 and $7,078<br>• <strong>15%</strong> of AIME above $7,078<br><br>This progressive formula means lower earners receive a larger <em>percentage</em> of their career earnings as benefits — Social Security is designed to provide a stronger safety net for those who earned less.</p>
+</div>
+<div class="info-box">
+<h3>💡 Check Your Estimated Benefit at SSA.gov</h3>
+<p>The Social Security Administration provides a free "My Social Security" online account at <strong>ssa.gov</strong>. Log in to see your full earnings history, verify accuracy, and view estimated monthly benefits at ages 62, 67, and 70. This is the most important number to know before making any claiming decision.</p>
+</div>
+<p><strong>Click each card to review key terms:</strong></p>
+<div class="flashcard-grid" role="list">
+<div class="flashcard" role="button" aria-label="Flashcard: FICA Tax — click to flip" aria-expanded="false" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front">FICA Tax<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Federal Insurance Contributions Act tax. You pay 6.2% of wages; your employer matches it. Funds Social Security (and Medicare separately). Self-employed workers pay the full 12.4%.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: AIME — click to flip" aria-expanded="false" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front">AIME<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Average Indexed Monthly Earnings. The SSA averages your 35 highest inflation-adjusted earning years, then divides by 420 months. Your AIME is the starting point for calculating your benefit.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: PIA — click to flip" aria-expanded="false" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front">PIA<span class="card-hint">Click to flip</span></div>
+<div class="card-back">Primary Insurance Amount. Your monthly Social Security benefit if you claim at exactly your Full Retirement Age. Claiming earlier reduces it permanently; claiming later increases it.</div>
+</div>
+</div>
+<div class="flashcard" role="button" aria-label="Flashcard: Full Retirement Age — click to flip" aria-expanded="false" tabindex="0">
+<div class="flashcard-inner">
+<div class="card-front">Full Retirement Age<span class="card-hint">Click to flip</span></div>
+<div class="card-back">The age at which you receive 100% of your PIA. For anyone born in 1960 or later, FRA is age 67. For those born 1955–1959, FRA phases up from 66 years and 2 months to 66 years and 10 months.</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(1)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 2: CLAIMING AGE ══ -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — WHEN CAN YOU CLAIM?" role="region" aria-label="When Can You Claim?">
+<h1>When Can You Claim? Ages 62, 67, and 70 Explained</h1>
+<div class="green-divider"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">You can begin receiving Social Security retirement benefits at any time between age <strong>62</strong> and age <strong>70</strong>. But claiming at different ages produces permanently different monthly amounts. The earlier you claim, the smaller your check — for life. The longer you wait, the bigger your check — also for life.</p>
+<div class="age-cards" role="list">
+<div class="age-card early" role="listitem">
+<div class="age-label">Earliest Possible</div>
+<div class="age-big">62</div>
+<div class="age-pct" style="color: #e65100;">70% of PIA</div>
+<p>You receive only 70% of your full benefit — a permanent 30% reduction. You collect more years of checks, but each one is significantly smaller. Best if you need income immediately or have health concerns.</p>
+</div>
+<div class="age-card full" role="listitem">
+<div class="age-label">Full Retirement Age</div>
+<div class="age-big">67</div>
+<div class="age-pct" style="color: var(--dark-green);">100% of PIA</div>
+<p>You receive your full calculated benefit with no reduction or bonus. This is the baseline the SSA designs around. For anyone born 1960 or later, FRA is 67.</p>
+</div>
+<div class="age-card max" role="listitem">
+<div class="age-label">Maximum Benefit</div>
+<div class="age-big">70</div>
+<div class="age-pct" style="color: #3949ab;">124% of PIA</div>
+<p>Every year you delay past FRA, your benefit grows by 8%. Waiting from 67 to 70 adds 24% permanently. No additional increases after age 70, so there is no reason to wait past 70.</p>
+</div>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 28px;">Visualizing the Difference: Example Benefits Over Time</h2>
+<p style="font-size: 14px; color: #555; margin-bottom: 8px;">Assume your PIA (full benefit at 67) is <strong>$2,000/month</strong>. See how monthly checks compare by claiming age:</p>
+<div class="benefit-timeline" role="img" aria-label="Monthly benefit amounts by claiming age">
+<div class="ben-bar-wrap">
+<div class="ben-bar" style="height: 140px; background: #a63a00;"><span>$1,400</span></div>
+<div class="ben-label">Age 62<br>70% of PIA</div>
+<div class="ben-amount" style="color: #a63a00;">$1,400/mo</div>
+</div>
+<div class="ben-bar-wrap">
+<div class="ben-bar" style="height: 150px; background: #bf360c;"><span>$1,500</span></div>
+<div class="ben-label">Age 63<br>75% of PIA</div>
+<div class="ben-amount" style="color: #bf360c;">$1,500/mo</div>
+</div>
+<div class="ben-bar-wrap">
+<div class="ben-bar" style="height: 180px; background: #c0392b;"><span>$1,734</span></div>
+<div class="ben-label">Age 64<br>86.7% of PIA</div>
+<div class="ben-amount">$1,734/mo</div>
+</div>
+<div class="ben-bar-wrap">
+<div class="ben-bar" style="height: 200px; background: #795548;"><span>$1,866</span></div>
+<div class="ben-label">Age 65<br>93.3% of PIA</div>
+<div class="ben-amount">$1,866/mo</div>
+</div>
+<div class="ben-bar-wrap">
+<div class="ben-bar" style="height: 220px; background: #546e7a;"><span>$1,934</span></div>
+<div class="ben-label">Age 66<br>96.7% of PIA</div>
+<div class="ben-amount">$1,934/mo</div>
+</div>
+<div class="ben-bar-wrap">
+<div class="ben-bar" style="height: 260px; background: var(--dark-green);"><span>$2,000</span></div>
+<div class="ben-label">Age 67<br>100% — FRA</div>
+<div class="ben-amount" style="color: var(--dark-green); font-size: 14px;"><strong>$2,000/mo</strong></div>
+</div>
+<div class="ben-bar-wrap">
+<div class="ben-bar" style="height: 290px; background: #1565c0;"><span>$2,160</span></div>
+<div class="ben-label">Age 68<br>108% of PIA</div>
+<div class="ben-amount" style="color: #1565c0;">$2,160/mo</div>
+</div>
+<div class="ben-bar-wrap">
+<div class="ben-bar" style="height: 316px; background: #283593;"><span>$2,320</span></div>
+<div class="ben-label">Age 69<br>116% of PIA</div>
+<div class="ben-amount" style="color: #283593;">$2,320/mo</div>
+</div>
+<div class="ben-bar-wrap">
+<div class="ben-bar" style="height: 340px; background: #1a237e;"><span>$2,480</span></div>
+<div class="ben-label">Age 70<br>124% of PIA</div>
+<div class="ben-amount" style="color: #1a237e; font-size: 14px;"><strong>$2,480/mo</strong></div>
+</div>
+</div>
+<p style="font-size: 11px; color: #888; font-style: italic;">*Based on PIA of $2,000/month. Approximate — actual amounts depend on your earnings history.</p>
+<div class="warning-box">
+<h3>⚠️ Early Claiming Is Permanent</h3>
+<p>If you claim at 62 and your benefit is reduced to $1,400/month, that reduction is <strong>permanent</strong>. You cannot "undo" it when you turn 67. The only exceptions are: withdrawing your application within 12 months (and repaying all benefits received), or suspending benefits at FRA to earn delayed credits going forward.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(2)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 3: BREAK-EVEN ══ -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — THE BREAK-EVEN AGE" role="region" aria-label="The Break-Even Age">
+<h1>The Break-Even Age: The Central Question</h1>
+<div class="green-divider"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">The most important concept in timing Social Security is the <strong>break-even age</strong>: the age at which your total lifetime benefits from waiting eventually surpass what you would have received by claiming early. Before the break-even age, early claimers are ahead. After it, later claimers come out ahead.</p>
+<div class="blue-box">
+<h2>📐 The Core Tradeoff</h2>
+<p>Claiming early means: more years of payments, but smaller ones. Claiming late means: fewer years of payments, but larger ones. The break-even age is the point where those two paths cross. Whether you live past that point determines which strategy "wins" financially — which is why your health and family history matter so much.</p>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 28px;">A Concrete Example: Maria, Age 62</h2>
+<div class="scenario-box">
+<div class="scenario-flex"><img src="https://images.unsplash.com/photo-1612116144183-d1ba477239f9?q=80&amp;w=400" alt="Maria" class="scenario-img">
+<div>
+<h3 style="margin: 0 0 10px 0; color: var(--dark-green);">Maria (born 1962, FRA = age 67)</h3>
+<p style="font-size: 14px; line-height: 1.7; color: #333;">Maria's PIA (full benefit at age 67) is <strong>$2,000/month</strong>. She is considering whether to claim at 62, 67, or 70. Here are her three options:</p>
+<table class="styled-table" style="margin-top: 10px;">
+<thead>
+<tr>
+<th>Claim Age</th>
+<th>Monthly Benefit</th>
+<th>% of PIA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>62</strong></td>
+<td>$1,400/mo</td>
+<td>70%</td>
+</tr>
+<tr>
+<td><strong>67 (FRA)</strong></td>
+<td>$2,000/mo</td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>70</strong></td>
+<td>$2,480/mo</td>
+<td>124%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 28px;">Comparing Total Lifetime Benefits</h2>
+<div class="breakeven-chart">
+<h3>Total Cumulative Benefits by Age — Maria's Example</h3>
+<p>Each row shows total benefits received by each birthday, comparing the three claiming strategies. Rows 78–83 are shown in full since that's where the break-even crossovers happen.</p>
+<table class="styled-table">
+<thead>
+<tr>
+<th>Age</th>
+<th>Claim at 62 Total</th>
+<th>Claim at 67 Total</th>
+<th>Claim at 70 Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>65</td>
+<td>$50,400</td>
+<td>$0</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>67</td>
+<td>$84,000</td>
+<td>$0</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>70</td>
+<td>$134,400</td>
+<td>$72,000</td>
+<td>$0</td>
+</tr>
+<tr>
+<td>75</td>
+<td>$218,400</td>
+<td>$192,000</td>
+<td>$148,800</td>
+</tr>
+<tr class="compare-highlight">
+<td><strong>78</strong></td>
+<td>$268,800</td>
+<td>$264,000</td>
+<td>$238,080</td>
+</tr>
+<tr class="compare-highlight">
+<td><strong>79</strong></td>
+<td>$285,600</td>
+<td><strong>$288,000</strong></td>
+<td>$267,840</td>
+</tr>
+<tr class="compare-highlight">
+<td><strong>80</strong></td>
+<td><strong>$302,400</strong></td>
+<td>$312,000</td>
+<td>$297,600</td>
+</tr>
+<tr class="compare-highlight">
+<td><strong>81</strong></td>
+<td>$319,200</td>
+<td>$336,000</td>
+<td><strong>$327,360</strong></td>
+</tr>
+<tr class="compare-highlight">
+<td><strong>82</strong></td>
+<td>$336,000</td>
+<td><strong>$360,000</strong></td>
+<td>$357,120</td>
+</tr>
+<tr class="compare-highlight">
+<td><strong>83</strong></td>
+<td>$352,800</td>
+<td>$384,000</td>
+<td>$386,880</td>
+</tr>
+<tr>
+<td>85</td>
+<td>$386,400</td>
+<td>$432,000</td>
+<td>$446,400</td>
+</tr>
+<tr>
+<td>90</td>
+<td>$470,400</td>
+<td>$552,000</td>
+<td>$595,200</td>
+</tr>
+</tbody>
+</table>
+<p style="font-size: 12px; color: #888; font-style: italic; margin-top: 8px;">*Highlighted rows (78–83) are where the three break-even crossovers occur. Does not account for cost-of-living adjustments or investment returns.</p>
+</div>
+<details class="source-accordion" open="">
+<summary>📊 Official Source Spreadsheet — Maria's Full Break-Even Table (Ages 65–90)</summary>
+<div class="source-body">
+<p>This is the professor's original spreadsheet calculation (tab M21), showing every age from 65 to 90 and the exact dollar gap between each pair of claiming strategies.</p>
+<table>
+<thead>
+<tr>
+<th>Age</th>
+<th>Claim 62 Total</th>
+<th>Claim 67 Total</th>
+<th>Claim 70 Total</th>
+<th>62 vs 67</th>
+<th>67 vs 70</th>
+<th>62 vs 70</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>65</td>
+<td>$50,400</td>
+<td>—</td>
+<td>—</td>
+<td>$50,400</td>
+<td>$0</td>
+<td>$50,400</td>
+</tr>
+<tr>
+<td>66</td>
+<td>$67,200</td>
+<td>—</td>
+<td>—</td>
+<td>$67,200</td>
+<td>$0</td>
+<td>$67,200</td>
+</tr>
+<tr>
+<td>67</td>
+<td>$84,000</td>
+<td>—</td>
+<td>—</td>
+<td>$84,000</td>
+<td>$0</td>
+<td>$84,000</td>
+</tr>
+<tr>
+<td>68</td>
+<td>$100,800</td>
+<td>$24,000</td>
+<td>—</td>
+<td>$76,800</td>
+<td>$24,000</td>
+<td>$100,800</td>
+</tr>
+<tr>
+<td>69</td>
+<td>$117,600</td>
+<td>$48,000</td>
+<td>—</td>
+<td>$69,600</td>
+<td>$48,000</td>
+<td>$117,600</td>
+</tr>
+<tr>
+<td>70</td>
+<td>$134,400</td>
+<td>$72,000</td>
+<td>—</td>
+<td>$62,400</td>
+<td>$72,000</td>
+<td>$134,400</td>
+</tr>
+<tr>
+<td>71</td>
+<td>$151,200</td>
+<td>$96,000</td>
+<td>$29,760</td>
+<td>$55,200</td>
+<td>$66,240</td>
+<td>$121,440</td>
+</tr>
+<tr>
+<td>72</td>
+<td>$168,000</td>
+<td>$120,000</td>
+<td>$59,520</td>
+<td>$48,000</td>
+<td>$60,480</td>
+<td>$108,480</td>
+</tr>
+<tr>
+<td>73</td>
+<td>$184,800</td>
+<td>$144,000</td>
+<td>$89,280</td>
+<td>$40,800</td>
+<td>$54,720</td>
+<td>$95,520</td>
+</tr>
+<tr>
+<td>74</td>
+<td>$201,600</td>
+<td>$168,000</td>
+<td>$119,040</td>
+<td>$33,600</td>
+<td>$48,960</td>
+<td>$82,560</td>
+</tr>
+<tr>
+<td>75</td>
+<td>$218,400</td>
+<td>$192,000</td>
+<td>$148,800</td>
+<td>$26,400</td>
+<td>$43,200</td>
+<td>$69,600</td>
+</tr>
+<tr>
+<td>76</td>
+<td>$235,200</td>
+<td>$216,000</td>
+<td>$178,560</td>
+<td>$19,200</td>
+<td>$37,440</td>
+<td>$56,640</td>
+</tr>
+<tr>
+<td>77</td>
+<td>$252,000</td>
+<td>$240,000</td>
+<td>$208,320</td>
+<td>$12,000</td>
+<td>$31,680</td>
+<td>$43,680</td>
+</tr>
+<tr class="be-zone">
+<td>78</td>
+<td>$268,800</td>
+<td>$264,000</td>
+<td>$238,080</td>
+<td>$4,800</td>
+<td>$25,920</td>
+<td>$30,720</td>
+</tr>
+<tr class="be-zone">
+<td>79</td>
+<td>$285,600</td>
+<td>$288,000</td>
+<td>$267,840</td>
+<td>$(2,400)</td>
+<td>$20,160</td>
+<td>$17,760</td>
+</tr>
+<tr class="be-zone">
+<td>80</td>
+<td>$302,400</td>
+<td>$312,000</td>
+<td>$297,600</td>
+<td>$(9,600)</td>
+<td>$14,400</td>
+<td>$4,800</td>
+</tr>
+<tr class="be-zone">
+<td>81</td>
+<td>$319,200</td>
+<td>$336,000</td>
+<td>$327,360</td>
+<td>$(16,800)</td>
+<td>$8,640</td>
+<td>$(8,160)</td>
+</tr>
+<tr class="be-zone">
+<td>82</td>
+<td>$336,000</td>
+<td>$360,000</td>
+<td>$357,120</td>
+<td>$(24,000)</td>
+<td>$2,880</td>
+<td>$(21,120)</td>
+</tr>
+<tr class="be-zone">
+<td>83</td>
+<td>$352,800</td>
+<td>$384,000</td>
+<td>$386,880</td>
+<td>$(31,200)</td>
+<td>$(2,880)</td>
+<td>$(34,080)</td>
+</tr>
+<tr>
+<td>84</td>
+<td>$369,600</td>
+<td>$408,000</td>
+<td>$416,640</td>
+<td>$(38,400)</td>
+<td>$(8,640)</td>
+<td>$(47,040)</td>
+</tr>
+<tr>
+<td>85</td>
+<td>$386,400</td>
+<td>$432,000</td>
+<td>$446,400</td>
+<td>$(45,600)</td>
+<td>$(14,400)</td>
+<td>$(60,000)</td>
+</tr>
+<tr>
+<td>86</td>
+<td>$403,200</td>
+<td>$456,000</td>
+<td>$476,160</td>
+<td>$(52,800)</td>
+<td>$(20,160)</td>
+<td>$(72,960)</td>
+</tr>
+<tr>
+<td>87</td>
+<td>$420,000</td>
+<td>$480,000</td>
+<td>$505,920</td>
+<td>$(60,000)</td>
+<td>$(25,920)</td>
+<td>$(85,920)</td>
+</tr>
+<tr>
+<td>88</td>
+<td>$436,800</td>
+<td>$504,000</td>
+<td>$535,680</td>
+<td>$(67,200)</td>
+<td>$(31,680)</td>
+<td>$(98,880)</td>
+</tr>
+<tr>
+<td>89</td>
+<td>$453,600</td>
+<td>$528,000</td>
+<td>$565,440</td>
+<td>$(74,400)</td>
+<td>$(37,440)</td>
+<td>$(111,840)</td>
+</tr>
+<tr class="total-row">
+<td>90</td>
+<td>$470,400</td>
+<td>$552,000</td>
+<td>$595,200</td>
+<td>$(81,600)</td>
+<td>$(43,200)</td>
+<td>$(124,800)</td>
+</tr>
+</tbody>
+</table>
+<p style="margin-top: 10px;">The "break-even zone" rows (78–83, shaded) are exactly where each crossover happens: 62 vs. 67 flips negative between 78 and 79; 62 vs. 70 flips between 80 and 81; 67 vs. 70 flips between 82 and 83.</p>
+</div>
+</details>
+<div class="info-box">
+<h3>Break-Even Summary for Maria</h3>
+<p>• <strong>Claiming 62 vs. 67:</strong> Break-even age is between 78 and 79. If Maria lives past 79, claiming at 67 pays more in total.<br>• <strong>Claiming 67 vs. 70:</strong> Break-even age is between 82 and 83. If Maria lives past 83, claiming at 70 pays more in total.<br>• <strong>Claiming 62 vs. 70:</strong> Break-even age is between 80 and 81. If Maria lives past 81, claiming at 70 pays more in total.<br><br>Key takeaway: If Maria expects to live into her <strong>mid-80s or longer</strong>, waiting to claim produces more total lifetime income. If she has serious health concerns or a shorter life expectancy, claiming earlier may make more financial sense.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(3)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 4: MATH EXERCISE ══ -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — MATH EXERCISE: CALCULATE YOUR BREAK-EVEN" role="region" aria-label="Math Exercise">
+<h1>✏️ Math Exercise: Calculate the Break-Even Age</h1>
+<div class="green-divider"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Now it's your turn. Walk through the break-even calculation step by step using a specific example. You'll see exactly why the numbers matter — and develop intuition you can apply to your own situation.</p>
+<div class="math-exercise">
+<h2>📋 The Scenario: Carlos, Age 62</h2>
+<p class="lead">Carlos was born in 1963 (FRA = age 67). He's considering whether to claim Social Security at <strong>age 62</strong> or wait until his <strong>full retirement age of 67</strong>. His estimated benefits are:<br>&nbsp;&nbsp;• At age 62: <strong>$1,260/month</strong><br>&nbsp;&nbsp;• At age 67: <strong>$1,800/month</strong><br><br>Work through the four steps below to find his break-even age.</p>
+<div class="math-step">
+<div class="step-num">Step 1 — Total received by claiming early</div>
+<p>If Carlos claims at 62 and lives to 67, how much total money does he receive before age 67? (He collects $1,260/month for 5 years = 60 months.)</p>
+<div class="formula">$1,260 × 60 months = ?</div>
+<div class="student-input"><input type="number" id="m1" placeholder="Your answer ($)"> <button onclick="checkMath('m1',75600,'$1,260 × 60 = $75,600. Carlos collects $75,600 before age 67 by claiming early.')">Check</button> <button onclick="revealMath('m1','$75,600','$1,260 × 60 months = $75,600')">Show Answer</button></div>
+<div class="math-answer" id="m1-fb"></div>
+</div>
+<div class="math-step">
+<div class="step-num">Step 2 — Monthly difference between the two options</div>
+<p>Starting at age 67, the FRA benefit pays more each month. How much more per month does the age-67 benefit pay compared to the age-62 benefit?</p>
+<div class="formula">$1,800 − $1,260 = ?</div>
+<div class="student-input"><input type="number" id="m2" placeholder="Your answer ($)"> <button onclick="checkMath('m2',540,'$1,800 − $1,260 = $540/month. The FRA benefit pays $540 more every single month.')">Check</button> <button onclick="revealMath('m2','$540/month','$1,800 − $1,260 = $540 per month extra')">Show Answer</button></div>
+<div class="math-answer" id="m2-fb"></div>
+</div>
+<div class="math-step">
+<div class="step-num">Step 3 — How many months to recover the head start?</div>
+<p>Carlos had a $75,600 head start from claiming at 62. At $540/month extra from the FRA option, how many months does it take to make up the difference?</p>
+<div class="formula">$75,600 ÷ $540/month = ? months</div>
+<div class="student-input"><input type="number" id="m3" placeholder="Your answer (months)"> <button onclick="checkMath('m3',140,'$75,600 ÷ $540 = 140 months (rounding to nearest whole month). That is 11 years and 8 months of catching up.')">Check</button> <button onclick="revealMath('m3','140 months','$75,600 ÷ $540 = 140 months')">Show Answer</button></div>
+<div class="math-answer" id="m3-fb"></div>
+</div>
+<div class="math-step">
+<div class="step-num">Step 4 — The Break-Even Age</div>
+<p>The FRA option starts catching up at age 67. Add the 140 months (11 years, 8 months) to age 67 to find Carlos's break-even age.</p>
+<div class="formula">67 years + 11 years 8 months = ? years old</div>
+<div class="student-input"><input type="number" id="m4" placeholder="Break-even age"> <button onclick="checkMathRange('m4',78,79,&quot;Carlos's break-even age is approximately 78 years and 8 months. If he lives past ~79, waiting until 67 produces more total lifetime income. If he has reason to expect a shorter life, claiming at 62 preserves more dollars.&quot;)">Check</button> <button onclick="revealMath('m4','~78 years 8 months','67 + 11 years 8 months = 78 years 8 months')">Show Answer</button></div>
+<div class="math-answer" id="m4-fb"></div>
+</div>
+</div>
+<div class="info-box">
+<h3>💡 What This Tells Us About Carlos</h3>
+<p>If Carlos lives past age 78–79, claiming at 67 will have paid him more in total dollars. If he doesn't expect to live that long — due to health conditions, family history, or other factors — claiming at 62 may make sense. The math doesn't make the decision for him, but it gives him a clear target to think about: <strong>how long do I expect to live?</strong></p>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(4)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 5: INTERACTIVE CALCULATOR ══ -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — YOUR PERSONAL BREAK-EVEN CALCULATOR" role="region" aria-label="Break-Even Calculator">
+<h1>🧮 Your Personal Break-Even Calculator</h1>
+<div class="green-divider"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Use this calculator to explore your own Social Security timing decision. Enter your estimated benefits (find them at ssa.gov → My Social Security) and see how the numbers play out for your situation.</p>
+<div class="blue-box">
+<h2>📌 Before You Start: Find Your Numbers</h2>
+<p>Log into your Social Security account at <strong>ssa.gov</strong> and look up your estimated monthly benefit at ages 62, 67, and 70. If you don't have an account yet, you can use the example numbers pre-filled below to practice. The SSA updates these estimates annually based on your actual earnings record.</p>
+</div>
+<div class="calc-wrapper">
+<h2>🧮 Social Security Break-Even Calculator</h2>
+<p>Enter your estimated monthly benefits and current age to see when waiting pays off.</p>
+<div class="calc-grid">
+<div class="calc-field"><label>Your current age</label> <input type="number" id="c-age" min="40" max="70" value="55" placeholder="e.g., 55"></div>
+<div class="calc-field"><label>Estimated benefit at age 62 ($/month)</label> <input type="number" id="c-62" value="1400" placeholder="e.g., 1400"></div>
+<div class="calc-field"><label>Estimated benefit at age 67 ($/month)</label> <input type="number" id="c-67" value="2000" placeholder="e.g., 2000"></div>
+<div class="calc-field"><label>Estimated benefit at age 70 ($/month)</label> <input type="number" id="c-70" value="2480" placeholder="e.g., 2480"></div>
+<div class="calc-field"><label>Expected lifespan (years)</label> <input type="number" id="c-life" value="85" min="62" max="105" placeholder="e.g., 85"></div>
+<div class="calc-field"><label>Your health / financial situation</label><select id="c-health">
+<option value="poor">Poor health / need income now</option>
+<option value="average" selected="selected">Average health / some savings</option>
+<option value="good">Good health / comfortable savings</option>
+<option value="excellent">Excellent health / strong savings</option>
+</select></div>
+</div>
+<button class="calc-btn" onclick="runCalculator()">Calculate My Break-Even →</button>
+<div class="calc-results" id="calc-results">
+<div class="result-cards">
+<div class="result-card">
+<div class="r-age">Claim at 62</div>
+<div class="r-monthly" id="r-62">—</div>
+<div class="r-sub">per month (permanent)</div>
+</div>
+<div class="result-card">
+<div class="r-age">Claim at 67 (FRA)</div>
+<div class="r-monthly" id="r-67">—</div>
+<div class="r-sub">per month (permanent)</div>
+</div>
+<div class="result-card">
+<div class="r-age">Claim at 70</div>
+<div class="r-monthly" id="r-70">—</div>
+<div class="r-sub">per month (permanent)</div>
+</div>
+</div>
+<div class="breakeven-line"><strong>Break-Even Age (62 vs 67):</strong> <span id="be-6267">—</span><br><strong>Break-Even Age (67 vs 70):</strong> <span id="be-6770">—</span><br><strong>Total Lifetime Benefit to Age <span id="life-age-label">85</span>:</strong><br>&nbsp;&nbsp;Claiming at 62: <span id="total-62">—</span> &nbsp;|&nbsp; Claiming at 67: <span id="total-67">—</span> &nbsp;|&nbsp; Claiming at 70: <span id="total-70">—</span></div>
+<div class="verdict-box">
+<h3>💡 What This Means for You</h3>
+<p id="verdict-text">—</p>
+</div>
+</div>
+</div>
+<div class="warning-box">
+<h3>⚠️ Important Limitations of This Calculator</h3>
+<p>This calculator provides a simplified estimate for educational purposes. It does not account for: annual cost-of-living adjustments (COLA), taxes on Social Security benefits (which apply if your total income exceeds certain thresholds), spousal or survivor benefits, earnings limits if you work while collecting before FRA, or the time value of money. Always consult a financial advisor or the SSA directly before making claiming decisions.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(5)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 6: WHEN TO CLAIM EARLY VS WAIT ══ -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — SHOULD YOU CLAIM EARLY OR WAIT?" role="region" aria-label="Should You Claim Early or Wait?">
+<h1>Should You Claim Early — or Wait? A Framework</h1>
+<div class="green-divider"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">The break-even math gives you a target age, but the right claiming decision also depends on personal circumstances. Here's how to think through both sides.</p>
+<div class="decision-grid">
+<div class="decision-card take-early">
+<h2>🟠 Consider Claiming Early (62–64) If…</h2>
+<ul>
+<li>You have serious health issues or a shorter family life expectancy</li>
+<li>You've lost a job and have no other income</li>
+<li>Your Social Security benefit is small — the math favors locking it in</li>
+<li>You are a lower earner and need the money now to cover basic expenses</li>
+<li>Your spouse has a strong benefit and plans to delay — you can claim yours early</li>
+<li>You are single with no dependents who rely on your survivor benefit</li>
+</ul>
+</div>
+<div class="decision-card wait-longer">
+<h2>🟢 Consider Waiting (67–70) If…</h2>
+<ul>
+<li>You are in good health and have a family history of longevity</li>
+<li>You have other income sources (IRA, 401(k), pension) to live on while you wait</li>
+<li>Your Social Security benefit is large — the 8%/year delayed credit adds up significantly</li>
+<li>You are the higher earner in a married couple (maximizes survivor benefit)</li>
+<li>You are still working and would owe taxes on early Social Security benefits</li>
+<li>You want to maximize the inflation-adjusted income you receive for life</li>
+</ul>
+</div>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 28px;">The "Small Benefit" Insight</h2>
+<div class="info-box">
+<h3>💡 When Early Claiming Makes Especially Good Sense</h3>
+<p>If your Social Security benefit is modest — say, under $1,000/month at FRA — the difference between claiming at 62 vs. 70 may be only a few hundred dollars per month. In that case, the break-even age may still be around 79–82, but the dollar gap is small. If you need the money now or have health concerns, a small benefit is often worth taking early. The calculus is different for someone with a $3,000/month FRA benefit — waiting adds $720/month at age 70, and the break-even matters much more.</p>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 28px;">The "8% Guarantee" — An Unusual Return</h2>
+<div class="blue-box">
+<h3>Delayed Credits = 8% Per Year, Guaranteed</h3>
+<p>For every year you delay claiming past FRA (up to age 70), your benefit grows by <strong>8%</strong> — permanently, for life. This is a guaranteed, risk-free return that no savings account or bond can reliably match in today's environment. For someone with other income sources, using savings to bridge the gap from 67 to 70 in exchange for 24% more monthly income for life can be an excellent financial strategy — especially for those who expect to live into their late 80s or 90s.</p>
+</div>
+<h2 style="color: var(--dark-green); margin-top: 28px;">Married Couples: A Special Consideration</h2>
+<div class="warning-box">
+<h3>⚠️ For Married Couples, Coordination Is Critical</h3>
+<p>When one spouse dies, the surviving spouse can claim the <em>higher</em> of the two benefit amounts — for life. This means the higher earner in a couple has an especially strong reason to delay until 70: doing so maximizes the survivor benefit that protects the remaining spouse. For many couples, the optimal strategy is for the lower earner to claim early (providing income now) while the higher earner waits as long as possible.</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(6)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 7: REAL-WORLD SCENARIOS ══ -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — REAL-WORLD SCENARIOS" role="region" aria-label="Real-World Scenarios">
+<h1>Real-World Scenarios: What Would You Do?</h1>
+<div class="green-divider"></div>
+<p style="font-size: 14px; color: #555; font-style: italic; margin-bottom: 20px;">Read each scenario carefully. Consider the break-even framework and other factors before selecting the best answer.</p>
+<div class="scenario-box">
+<div class="scenario-flex"><img src="https://plus.unsplash.com/premium_photo-1664441073672-2f7d749d4cb6?q=80&amp;w=400" alt="Linda" class="scenario-img">
+<div>
+<h2 style="margin: 0 0 10px 0; color: var(--dark-green);">Linda (62, Retired Teacher with Small Benefit)</h2>
+<p style="font-size: 14px; line-height: 1.7; color: #333;">Linda retired early from teaching. Her Social Security benefit at FRA (67) is only $900/month because she worked part-time for many years. She has a modest pension of $1,400/month that covers her basic expenses. She has diabetes but is otherwise stable. Her family history shows most relatives living to their mid-70s. Should she claim Social Security now at 62 or wait?</p>
+<div class="quiz-container" style="background: transparent; border: none; padding: 0; margin: 0;"><button class="quiz-option" onclick="markOption(this,true)">Claim at 62 — her benefit is small, her life expectancy is shorter, and her pension already covers basics</button> <button class="quiz-option" onclick="markOption(this,false)">Wait until 70 — always maximize the benefit by waiting as long as possible</button> <button class="quiz-option" onclick="markOption(this,false)">Claim at 67 — always take the exact FRA amount to avoid any reduction</button>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> With a small benefit, shorter family life expectancy, and a pension already in place, the financial case for waiting is weak. The difference between $630 (at 62) and $900 (at 67) is $270/month — with a break-even around age 79. Given her health, claiming early is a reasonable choice.</div>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> "Always maximize" or "always claim at FRA" ignores personal circumstances. Linda's small benefit, shorter expected lifespan, and existing pension income all point toward claiming early making sense for her.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="scenario-box">
+<div class="scenario-flex"><img src="https://images.unsplash.com/photo-1631400175304-8de55149500b?q=80&amp;w=400" alt="Robert" class="scenario-img">
+<div>
+<h2 style="margin: 0 0 10px 0; color: var(--dark-green);">Robert (62, High Earner, Married)</h2>
+<p style="font-size: 14px; line-height: 1.7; color: #333;">Robert is the higher earner in his marriage. His FRA benefit is $3,200/month; at 70 it would be $3,968/month. He has a 401(k) with $600,000 and is in excellent health — his father lived to 91. His wife Maria, who earns much less, plans to claim her own smaller benefit at 62. What should Robert do?</p>
+<div class="quiz-container" style="background: transparent; border: none; padding: 0; margin: 0;"><button class="quiz-option" onclick="markOption(this,false)">Claim at 62 with Maria — maximize household income now</button> <button class="quiz-option" onclick="markOption(this,false)">Claim at 67 — take the FRA amount since it's the "standard" age</button> <button class="quiz-option" onclick="markOption(this,true)">Wait until 70 — his 401(k) bridges the gap; larger benefit protects Maria as survivor</button>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Robert has excellent health, a long family history, savings to live on, and a large benefit. Waiting to 70 adds $768/month permanently — and if he dies first, Maria inherits that higher $3,968/month survivor benefit, a powerful protection for her later years.</div>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> With strong health, longevity history, savings to bridge the gap, and a large benefit, the math strongly favors waiting. And critically, the larger benefit protects his wife as a survivor — a key consideration for married couples.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="scenario-box">
+<div class="scenario-flex"><img src="https://images.unsplash.com/photo-1747848214256-34a8cd21abac?q=80&amp;w=400" alt="Elena" class="scenario-img">
+<div>
+<h2 style="margin: 0 0 10px 0; color: var(--dark-green);">Elena (64, Self-Employed, Average Health)</h2>
+<p style="font-size: 14px; line-height: 1.7; color: #333;">Elena is self-employed with a moderate Social Security benefit — $1,800/month at FRA 67, or $1,260/month at 62. She's still earning $40,000/year from freelance work and is in average health. She is single. If she claims at 62 while still working, some benefits could be temporarily withheld due to the earnings limit. What should she consider?</p>
+<div class="quiz-container" style="background: transparent; border: none; padding: 0; margin: 0;"><button class="quiz-option" onclick="markOption(this,false)">Claim at 62 now — get the money as soon as possible</button> <button class="quiz-option" onclick="markOption(this,true)">Wait until she stops working, at least until FRA — avoid the earnings penalty and get a higher benefit</button> <button class="quiz-option" onclick="markOption(this,false)">Claim at 70 — always the right choice if you're self-employed</button>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> If Elena earns over $24,480/year (the 2026 earnings limit) before FRA, the SSA withholds $1 for every $2 over the limit — meaning her early benefit is largely eaten up. Waiting until she stops working, or at least until FRA, avoids this penalty and gives her a higher benefit for the rest of her life.</div>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Claiming early while still working significantly over the earnings limit means benefits get withheld — and you lose the advantage of early claiming without gaining the advantage of delaying. Waiting is usually better for those still working.</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(7)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 8: KNOWLEDGE CHECK ══ -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="green-divider"></div>
+<p style="font-style: italic; color: #555; margin-bottom: 24px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. On average, Social Security replaces approximately what percentage of a worker's pre-retirement income?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">70–80%</button> <button class="quiz-option" onclick="markOption(this,true)">About 40%</button> <button class="quiz-option" onclick="markOption(this,false)">60%</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The SSA estimates Social Security replaces about 40% of pre-retirement income. The 70–80% target must be filled with savings, pensions, and investments.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Social Security replaces roughly 40% of pre-retirement income on average. It is a foundation, not a complete retirement plan.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. What happens to your Social Security benefit if you claim at age 62 (for someone born in 1960 or later)?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">It is increased by 8% per year</button> <button class="quiz-option" onclick="markOption(this,true)">It is permanently reduced by 30% compared to your full benefit at 67</button> <button class="quiz-option" onclick="markOption(this,false)">It is temporarily reduced but returns to full at age 67</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Claiming at 62 produces a permanent 30% reduction — it does not increase or reset at any later age.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Claiming at 62 results in a permanent 30% reduction (receiving 70% of PIA) for someone with FRA of 67. This reduction never reverses.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>3. By how much does your monthly Social Security benefit increase for each year you delay claiming past your Full Retirement Age (up to age 70)?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">3% per year</button> <button class="quiz-option" onclick="markOption(this,false)">5% per year</button> <button class="quiz-option" onclick="markOption(this,true)">8% per year</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The delayed retirement credit is 8% per year — a significant guaranteed increase that adds up to 24% more if you delay from 67 to 70.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Delaying past FRA earns an 8% annual credit, for up to 3 years (age 67–70), adding up to a 24% permanent increase over the FRA benefit.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q4-label">
+<p id="q4-label"><strong>4. What does the "break-even age" represent in Social Security planning?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The age at which you must start taking Social Security</button> <button class="quiz-option" onclick="markOption(this,true)">The age at which total benefits from waiting surpass total benefits from claiming early</button> <button class="quiz-option" onclick="markOption(this,false)">The age at which your benefit stops increasing</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The break-even age is the crossover point — after which the later-claiming strategy has paid more in total lifetime dollars.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The break-even age is when the cumulative total from waiting surpasses the total from claiming early. If you live past it, waiting was the better financial choice.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>5. Social Security benefits are calculated based on how many of your highest-earning years?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">25 years</button> <button class="quiz-option" onclick="markOption(this,true)">35 years</button> <button class="quiz-option" onclick="markOption(this,false)">40 years</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The SSA uses your 35 highest-earning years. Fewer than 35 working years means zeros are averaged in, reducing your benefit.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The SSA uses your 35 highest inflation-adjusted earning years. This is why gaps in employment (zeros) can reduce your benefit.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q6-label">
+<p id="q6-label"><strong>6. Why is waiting until age 70 especially important for the higher-earning spouse in a married couple?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Because Medicare coverage begins at 70</button> <button class="quiz-option" onclick="markOption(this,false)">Because the IRS requires it</button> <button class="quiz-option" onclick="markOption(this,true)">Because the surviving spouse inherits the higher benefit amount after the other dies</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Medicare begins at 65. The reason to delay as the higher earner is to maximize the survivor benefit — which the surviving spouse collects for the rest of their life.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> When one spouse dies, the survivor collects the higher of the two benefit amounts. Maximizing the higher earner's benefit at 70 provides the largest possible lifetime protection for the surviving spouse.</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" onclick="advancePage(8)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 9: CONCLUSION ══ -->
+<div id="p9" class="editable-block" data-page-label="PAGE 10 — CONCLUSION &amp; CREDITS" role="region" aria-label="Conclusion and Credits">
+<h1>Conclusion: Your Social Security Decision</h1>
+<div class="green-divider"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Social Security is one of the most important financial decisions of your life — yet most people spend more time planning a vacation than thinking about it. The good news: you now have the framework to make a thoughtful, informed choice.</p>
+<div class="summary-grid" role="list">
+<div class="summary-card" role="listitem">
+<p>📐 <strong>40% Foundation</strong></p>
+<p>Social Security replaces only ~40% of pre-retirement income. It is a crucial foundation, but personal savings, IRAs, and 401(k)s must fill the remaining gap.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>📅 <strong>Three Key Ages</strong></p>
+<p>Age 62 = 70% of PIA (reduced forever). Age 67 = 100% of PIA (FRA). Age 70 = 124% of PIA (maximum). Each is permanent — choose carefully.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>📊 <strong>Break-Even Matters</strong></p>
+<p>The break-even age between claiming at 62 vs. 67 is between 78 and 79. Between 67 and 70 it is between 82 and 83. Live past your break-even, and waiting paid off.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>🏥 <strong>Health Is the Variable</strong></p>
+<p>The math depends on longevity. If your health or family history suggests a shorter life, claiming early is rational. Strong health and longevity favor waiting.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>💑 <strong>Married? Coordinate</strong></p>
+<p>The higher earner should usually wait as long as possible. The lower earner may claim early. The survivor benefit — the higher of two amounts — is the goal to protect.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>🔗 <strong>Check SSA.gov</strong></p>
+<p>Create a free My Social Security account to see your actual estimated benefits at 62, 67, and 70 — based on your real earnings history. This is your most important planning tool.</p>
+</div>
+</div>
+<div class="info-box">
+<h2>The Bottom Line</h2>
+<p>There is no universally "right" age to claim Social Security. The right answer depends on your health, other income sources, marital status, and how long you expect to live. What matters is that you make this decision with clear eyes — armed with the break-even framework, your actual benefit estimates, and a realistic picture of your retirement income needs. Don't let this decision happen by default. Make it on purpose.</p>
+</div>
+<h2 style="margin: 40px 0 12px 0; color: var(--dark-green); font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Credits</h2>
+<ul class="citations-list">
+<li><a href="https://www.ssa.gov/benefits/retirement/" target="_blank" rel="noopener"><em>Retirement Benefits</em> — Social Security Administration (ssa.gov)</a></li>
+<li><a href="https://www.ssa.gov/oact/cola/Benefits.html" target="_blank" rel="noopener"><em>How Social Security Benefits Are Computed</em> — SSA Office of the Chief Actuary</a></li>
+<li><a href="https://www.ssa.gov/benefits/retirement/planner/agereduction.html" target="_blank" rel="noopener"><em>Effect of Early or Delayed Retirement on Retirement Benefits</em> — Social Security Administration</a></li>
+<li><a href="https://www.stlouisfed.org/open-vault/2018/august/ready-retirement-question-nags-america" target="_blank" rel="noopener"><em>Are Americans Ready for Retirement?</em> — Federal Reserve Bank of St. Louis, Open Vault</a></li>
+<li><a href="https://www.federalreserveeducation.org/" target="_blank" rel="noopener">Federal Reserve Education — Personal Finance Teaching Resources</a></li>
+<li><a href="https://www.aarp.org/social-security/faq/break-even-age/" target="_blank" rel="noopener"><em>How to Calculate Your Social Security Break-Even Age</em> — AARP</a></li>
+<li><a href="https://www.schwab.com/learn/story/guide-on-taking-social-security" target="_blank" rel="noopener"><em>Guide on Taking Social Security: 62 vs. 67 vs. 70</em> — Charles Schwab</a></li>
+<li><a href="https://www.dol.gov/sites/dolgov/files/ebsa/about-ebsa/our-activities/resource-center/publications/top-10-ways-to-prepare-for-retirement.pdf" target="_blank" rel="noopener"><em>Top 10 Ways to Prepare for Retirement</em> — U.S. Department of Labor</a></li>
+</ul>
+<h2 style="margin: 32px 0 12px 0; color: var(--dark-green); font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Multimedia Credits</h2>
+<ul class="citations-list">
+<li><span class="cite-label">IMAGES</span> All photographs — Unsplash.com (free license)</li>
+<li><span class="cite-label">DATA</span> Benefit estimates and break-even calculations based on SSA published reduction/credit rates and example PIA values. Not personalized financial advice.</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" onclick="goBack()">← Back</button> <button class="btn-continue" disabled="disabled" style="opacity: 0.3; cursor: default;">END OF MODULE</button></div>
+</div>
+</main></div>
+<p><script>
+const PAGES = [
+  { label: 'Introduction' },
+  { label: 'How Social Security Works' },
+  { label: 'Claiming at 62, 67, or 70' },
+  { label: 'The Break-Even Age' },
+  { label: '✏️ Math Exercise' },
+  { label: '🧮 Break-Even Calculator' },
+  { label: 'Claim Early or Wait?' },
+  { label: 'Real-World Scenarios' },
+  { label: 'Knowledge Check' },
+  { label: 'Conclusion & Credits' },
+];
+
+let highestUnlocked = 0, currentPage = 0, sidebarOpen = false;
+
+function isEmbedded() { try { return window.self !== window.top; } catch(e) { return true; } }
+
+function toggleSidebar() {
+  sidebarOpen = !sidebarOpen;
+  const sb = document.getElementById('course-sidebar');
+  const btn = document.getElementById('sidebar-toggle');
+  if (sidebarOpen) { sb.classList.remove('collapsed'); btn.setAttribute('aria-expanded','true'); }
+  else { sb.classList.add('collapsed'); btn.setAttribute('aria-expanded','false'); }
+}
+
+function updateTopNavButtons() {
+  document.getElementById('top-back-btn').disabled = currentPage === 0;
+  document.getElementById('top-forward-btn').disabled = currentPage >= highestUnlocked;
+  document.getElementById('top-nav-counter').textContent = 'Page ' + (currentPage+1) + ' of ' + PAGES.length;
+}
+function goBack() { if (currentPage > 0) showPage(currentPage - 1); }
+function goForward() { if (currentPage < highestUnlocked) showPage(currentPage + 1); }
+
+function buildTOC() {
+  const toc = document.getElementById('toc-list');
+  toc.innerHTML = '';
+  PAGES.forEach((p, i) => {
+    const li = document.createElement('li');
+    li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+    li.setAttribute('role','listitem');
+    const left = document.createElement('div'); left.className = 'toc-item-left';
+    const ico = document.createElement('span'); ico.className = 'toc-icon'; ico.setAttribute('aria-hidden','true'); ico.textContent = '≡';
+    const name = document.createElement('span'); name.textContent = p.label;
+    left.appendChild(ico); left.appendChild(name);
+    const right = document.createElement('div'); right.className = 'locked-tooltip';
+    const radio = document.createElement('div'); radio.className = 'toc-radio';
+    if (i < highestUnlocked) radio.classList.add('done');
+    else if (i === highestUnlocked) radio.classList.add('current');
+    right.appendChild(radio);
+    if (i > highestUnlocked) {
+      const badge = document.createElement('div'); badge.className = 'locked-badge';
+      badge.textContent = 'Lessons must be completed in order'; right.appendChild(badge);
+    }
+    li.appendChild(left); li.appendChild(right);
+    if (i <= highestUnlocked) {
+      li.onclick = () => { document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+      li.setAttribute('tabindex','0');
+      li.onkeydown = e => { if (e.key==='Enter'||e.key===' ') li.click(); };
+    } else {
+      li.setAttribute('aria-disabled','true');
+    }
+    toc.appendChild(li);
+  });
+}
+
+function buildSidebar(activeIdx) {
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = '';
+  PAGES.forEach((p, i) => {
+    const li = document.createElement('li');
+    li.className = 'nav-item' + (i===activeIdx?' active':'') + (i>highestUnlocked?' locked-nav':'');
+    const span = document.createElement('span'); span.textContent = '≡ ' + p.label;
+    const circle = document.createElement('div');
+    circle.className = 'circle' + (i<activeIdx?' done':i===activeIdx?' current':'');
+    li.appendChild(span); li.appendChild(circle);
+    if (i <= highestUnlocked) {
+      li.style.cursor = 'pointer'; li.onclick = () => showPage(i);
+      li.setAttribute('tabindex','0');
+      li.onkeydown = e => { if (e.key==='Enter'||e.key===' ') showPage(i); };
+    } else { li.style.cursor='not-allowed'; li.setAttribute('aria-disabled','true'); }
+    nav.appendChild(li);
+  });
+}
+
+function showPage(idx) {
+  currentPage = idx;
+  document.querySelectorAll('.editable-block').forEach(b => b.classList.remove('active'));
+  document.getElementById('p'+idx).classList.add('active');
+  const pct = Math.round(((idx+1)/PAGES.length)*100);
+  document.getElementById('master-progress').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = pct + '% COMPLETE';
+  document.getElementById('progress-bar').setAttribute('aria-valuenow', pct);
+  document.getElementById('top-nav-title').textContent = PAGES[idx].label;
+  buildSidebar(idx);
+  updateTopNavButtons();
+  document.getElementById('main-content').scrollTop = 0;
+  document.getElementById('main-content').focus();
+}
+
+function advancePage(currentIdx) {
+  const nextIdx = currentIdx + 1;
+  if (nextIdx >= PAGES.length) return;
+  if (nextIdx > highestUnlocked) highestUnlocked = nextIdx;
+  buildTOC();
+  showPage(nextIdx);
+}
+
+function startCourse() {
+  document.getElementById('landing-page').classList.add('hidden');
+  showPage(0);
+}
+
+function markOption(el, isCorrect) {
+  const c = el.closest('.quiz-container');
+  if (c.querySelector('.correct')) return;
+  c.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('wrong'));
+  c.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+  el.classList.add(isCorrect ? 'correct' : 'wrong');
+  const fb = c.querySelector('.quiz-feedback[data-type="'+(isCorrect?'correct':'wrong')+'"]');
+  if (fb) fb.classList.add('show');
+}
+
+// ── FLASHCARDS ──
+function toggleFlashcard(card) {
+  const flipped = card.classList.toggle('flipped');
+  card.setAttribute('aria-expanded', flipped ? 'true' : 'false');
+}
+function initFlashcards() {
+  document.querySelectorAll('.flashcard').forEach(card => {
+    card.addEventListener('click', () => toggleFlashcard(card));
+    card.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFlashcard(this);
+      }
+    });
+  });
+}
+
+// ── MATH EXERCISE HELPERS ──
+function checkMath(id, correct, msg) {
+  const val = parseFloat(document.getElementById(id).value);
+  const fb = document.getElementById(id+'-fb');
+  fb.className = 'math-answer';
+  if (Math.abs(val - correct) < 1) {
+    fb.className = 'math-answer correct';
+    fb.textContent = '✅ Correct! ' + msg;
+  } else {
+    fb.className = 'math-answer wrong';
+    fb.textContent = '❌ Not quite — try again. Hint: ' + msg.split('.')[0] + '.';
+  }
+}
+function checkMathRange(id, low, high, msg) {
+  const val = parseFloat(document.getElementById(id).value);
+  const fb = document.getElementById(id+'-fb');
+  fb.className = 'math-answer';
+  if (val >= low && val <= high) {
+    fb.className = 'math-answer correct';
+    fb.textContent = '✅ Correct! ' + msg;
+  } else {
+    fb.className = 'math-answer wrong';
+    fb.textContent = '❌ Not quite. Add your months from Step 3 to age 67. The answer is between 78 and 79.';
+  }
+}
+function revealMath(id, answer, formula) {
+  const fb = document.getElementById(id+'-fb');
+  fb.className = 'math-answer reveal';
+  fb.textContent = '📖 Answer: ' + answer + '  |  ' + formula;
+}
+
+// ── CALCULATOR ──
+function runCalculator() {
+  const age = parseFloat(document.getElementById('c-age').value) || 55;
+  const b62 = parseFloat(document.getElementById('c-62').value) || 1400;
+  const b67 = parseFloat(document.getElementById('c-67').value) || 2000;
+  const b70 = parseFloat(document.getElementById('c-70').value) || 2480;
+  const lifeAge = parseFloat(document.getElementById('c-life').value) || 85;
+  const health = document.getElementById('c-health').value;
+
+  document.getElementById('r-62').textContent = '$' + b62.toLocaleString() + '/mo';
+  document.getElementById('r-67').textContent = '$' + b67.toLocaleString() + '/mo';
+  document.getElementById('r-70').textContent = '$' + b70.toLocaleString() + '/mo';
+  document.getElementById('life-age-label').textContent = lifeAge;
+
+  // Break-even: 62 vs 67
+  // Early start: collect b62/mo from age 62 to 67 = 60 months head start
+  const headStart_6267 = b62 * 60; // total before 67
+  const monthlyDiff_6267 = b67 - b62;
+  const beMonths_6267 = monthlyDiff_6267 > 0 ? headStart_6267 / monthlyDiff_6267 : Infinity;
+  const beAge_6267 = 67 + beMonths_6267 / 12;
+
+  // Break-even: 67 vs 70
+  const headStart_6770 = b67 * 36;
+  const monthlyDiff_6770 = b70 - b67;
+  const beMonths_6770 = monthlyDiff_6770 > 0 ? headStart_6770 / monthlyDiff_6770 : Infinity;
+  const beAge_6770 = 70 + beMonths_6770 / 12;
+
+  document.getElementById('be-6267').textContent = isFinite(beAge_6267) ? 'Age ~' + beAge_6267.toFixed(1) : 'N/A';
+  document.getElementById('be-6770').textContent = isFinite(beAge_6770) ? 'Age ~' + beAge_6770.toFixed(1) : 'N/A';
+
+  // Totals at life expectancy
+  const months62 = Math.max(0, (lifeAge - 62) * 12);
+  const months67 = Math.max(0, (lifeAge - 67) * 12);
+  const months70 = Math.max(0, (lifeAge - 70) * 12);
+  const total62 = b62 * months62;
+  const total67 = b67 * months67;
+  const total70 = b70 * months70;
+
+  document.getElementById('total-62').textContent = '$' + Math.round(total62).toLocaleString();
+  document.getElementById('total-67').textContent = '$' + Math.round(total67).toLocaleString();
+  document.getElementById('total-70').textContent = '$' + Math.round(total70).toLocaleString();
+
+  // Verdict
+  const best = Math.max(total62, total67, total70);
+  let bestAge = 67;
+  if (total62 === best) bestAge = 62;
+  else if (total70 === best) bestAge = 70;
+
+  let verdict = '';
+  const livePast_6267 = lifeAge > beAge_6267;
+  const livePast_6770 = lifeAge > beAge_6770;
+
+  if (health === 'poor') {
+    verdict = `Based on your inputs and health situation, <strong>claiming early (around age 62–63)</strong> may make the most sense. With health concerns and potential for a shorter lifespan, collecting smaller checks sooner preserves more total income given your circumstances. The break-even age of ~${beAge_6267.toFixed(0)} may be difficult to reach.`;
+  } else if (health === 'excellent' && livePast_6770) {
+    verdict = `Based on your inputs, <strong>waiting until age 70</strong> produces the highest total lifetime income by age ${lifeAge}. With excellent health and a long life expectancy, the 8%/year delayed credit compounds powerfully. The break-even for waiting until 70 (age ~${beAge_6770.toFixed(1)}) is well within your expected lifespan.`;
+  } else if (livePast_6267 && !livePast_6770) {
+    verdict = `Based on your inputs, <strong>claiming at your Full Retirement Age (67)</strong> appears to be the sweet spot for your situation. You expect to live past the 62 vs. 67 break-even (~${beAge_6267.toFixed(1)}), so waiting until 67 pays more than claiming at 62. However, you may not reach the 67 vs. 70 break-even (~${beAge_6770.toFixed(1)}), so waiting until 70 may not add up for you.`;
+  } else if (livePast_6770) {
+    verdict = `Based on your inputs, <strong>waiting until age 70</strong> maximizes your total lifetime benefit. You expect to live well past both break-even ages (~${beAge_6267.toFixed(1)} and ~${beAge_6770.toFixed(1)}), meaning the larger monthly check from waiting pays off over your lifetime. If you have savings or other income to cover ages 67–70, this strategy is financially optimal.`;
+  } else {
+    verdict = `Based on your inputs, <strong>claiming around age 62</strong> may make sense. If you don't expect to reach the break-even age of ~${beAge_6267.toFixed(1)}, the head start from early claiming produces more total income. However, review your health, other income sources, and spousal considerations before deciding.`;
+  }
+
+  document.getElementById('verdict-text').innerHTML = verdict;
+  document.getElementById('calc-results').classList.add('show');
+}
+
+// ── INIT ──
+document.body.classList.add('student-mode');
+buildTOC();
+buildSidebar(0);
+updateTopNavButtons();
+initFlashcards();
+if (!isEmbedded()) {
+  sidebarOpen = true;
+  document.getElementById('course-sidebar').classList.remove('collapsed');
+  document.getElementById('sidebar-toggle').setAttribute('aria-expanded','true');
+} else {
+  document.getElementById('course-sidebar').classList.add('collapsed');
+}
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>

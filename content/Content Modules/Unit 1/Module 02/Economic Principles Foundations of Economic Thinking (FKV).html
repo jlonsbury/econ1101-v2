@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foundations of Economics: Scarcity, Choice, and Economic Thinking</title>
+  <style>
+    :root {
+      --dark-green: #1d4d2f;
+      --accent-green: #2e7d32;
+      --sidebar-width: 320px;
+      --border: #e0e0e0;
+      --light-green: #e8f5e9;
+      --light-bg: #f4f7f9;
+      --red: #c62828;
+      --light-red: #ffcdd2;
+      --navy: #1d4d2f;
+      --gold: #b8860b;
+      --purple: #4a235a;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body, html { margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+    .skip-link { position: absolute; top: -40px; left: 0; background: var(--navy); color: white; padding: 8px 16px; z-index: 99999; font-size: 14px; border-radius: 0 0 4px 0; text-decoration: none; }
+    .skip-link:focus { top: 0; }
+
+    #landing-page { background: white; display: flex; flex-direction: column; }
+    #landing-page.hidden { display: none !important; }
+
+    .hero-section { display: flex; min-height: 380px; }
+    .hero-left { background: var(--navy); color: white; width: 50%; padding: 60px; display: flex; flex-direction: column; justify-content: center; }
+    .hero-right { width: 50%; background: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=2070&auto=format&fit=crop') center/cover; min-height: 200px; }
+    .hero-left h1 { font-size: 34px; line-height: 1.2; margin: 0 0 10px 0; }
+    .hero-left p  { font-size: 13px; color: #b8d0e8; margin: 0 0 28px 0; }
+
+    .landing-toc-area { padding: 50px 60px; max-width: 780px; margin: 0 auto; width: 100%; }
+    .landing-toc-area > em { display: block; text-align: center; font-size: 13px; color: #666; margin-top: -20px; margin-bottom: 30px; }
+
+    .author-block { text-align: center; margin-bottom: 24px; }
+    .author-block p { font-size: 15px; line-height: 1.5; color: #333; margin: 2px 0; }
+    .author-block .module-desc { margin-top: 12px; font-size: 15px; line-height: 1.7; color: #333; }
+
+    .toc-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .toc-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 22px; border-bottom: 1px solid var(--border); font-size: 14px; color: #555; background: white; cursor: default; user-select: none; }
+    .toc-item:last-child { border-bottom: none; }
+    .toc-item.unlocked { cursor: pointer; color: #222; }
+    .toc-item.unlocked:hover { background: var(--light-green); }
+    .toc-item-left { display: flex; align-items: center; gap: 12px; }
+    .toc-icon { font-size: 16px; width: 20px; text-align: center; }
+    .toc-radio { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .toc-radio.done { background: var(--accent-green); border-color: var(--accent-green); }
+    .toc-radio.done::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; }
+    .toc-radio.current { border-color: var(--accent-green); }
+    .locked-tooltip { position: relative; display: inline-block; }
+    .locked-badge { background: #333; color: white; font-size: 11px; padding: 4px 10px; border-radius: 4px; white-space: nowrap; display: none; position: absolute; right: 30px; top: -30px; z-index: 10; }
+    .locked-badge::after { content: ''; position: absolute; bottom: -5px; right: 10px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 5px solid #333; }
+    .toc-item:not(.unlocked):hover .locked-badge { display: block; }
+
+    .start-btn { background: white; color: var(--navy); border: none; padding: 11px 28px; border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; text-transform: uppercase; width: fit-content; }
+    .start-btn:hover { background: #dce8f5; }
+
+    .dashboard { display: flex; width: 100%; }
+    aside { width: var(--sidebar-width); background: #f9f9f9; border-right: 1px solid var(--border); display: flex; flex-direction: column; flex-shrink: 0; transition: width 0.3s ease, min-width 0.3s ease; overflow: hidden; }
+    aside.collapsed { width: 0; min-width: 0; }
+    main { flex-grow: 1; background: white; min-width: 0; }
+
+    .editable-block { display: block; max-width: 1000px; margin: 0 auto; padding: 60px 40px; border-bottom: 3px dashed #ccc; }
+    .editable-block::before { content: attr(data-page-label); display: block; background: var(--navy); color: white; font-size: 11px; font-weight: bold; letter-spacing: 1px; padding: 4px 12px; border-radius: 3px; margin-bottom: 18px; width: fit-content; }
+
+    body.student-mode, body.student-mode html { overflow: hidden; height: 100%; }
+    body.student-mode #landing-page { position: fixed; inset: 0; z-index: 9999; overflow-y: auto; }
+    body.student-mode .dashboard { position: fixed; inset: 0; height: 100vh; width: 100vw; }
+    body.student-mode aside { overflow: hidden; height: 100vh; }
+    body.student-mode aside.collapsed { overflow: hidden; }
+    body.student-mode .nav-list { overflow-y: auto; flex: 1; }
+    body.student-mode main { overflow-y: auto; height: 100vh; }
+    body.student-mode .editable-block { display: none; border-bottom: none; }
+    body.student-mode .editable-block.active { display: block; }
+    body.student-mode .editable-block::before { display: none; }
+
+    .nav-header { background: var(--navy); color: white; padding: 28px 20px; flex-shrink: 0; white-space: nowrap; }
+    .nav-header h2 { font-size: 15px; margin: 0; font-weight: normal; line-height: 1.4; }
+    .progress-area { background: var(--navy); padding: 14px 20px; border-top: 1px solid rgba(255,255,255,0.15); flex-shrink: 0; white-space: nowrap; }
+    .pb-track { height: 4px; background: rgba(255,255,255,0.2); width: 100%; margin-bottom: 8px; border-radius: 2px; }
+    .pb-fill { height: 100%; background: white; width: 0%; transition: width 0.3s ease; border-radius: 2px; }
+    .pb-text { color: white; font-size: 11px; font-weight: bold; }
+    .nav-list { list-style: none; padding: 0; margin: 0; }
+    .nav-item { display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; border-bottom: 1px solid #eee; cursor: pointer; color: #333; font-size: 13px; white-space: nowrap; }
+    .nav-item.active { background: white; font-weight: bold; border-left: 5px solid var(--navy); }
+    .nav-item.locked-nav { color: #aaa; cursor: not-allowed; }
+    .circle { width: 18px; height: 18px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .circle.done { background: var(--accent-green); border-color: var(--accent-green); color: white; font-size: 10px; }
+    .circle.done::after { content: '✓'; }
+    .circle.current { border-color: var(--navy); border-right-color: transparent; }
+
+    .top-nav-bar { padding: 10px 16px; margin-top: 48px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 12px; background: #fff; position: sticky; top: 0; z-index: 100; }
+    .sidebar-toggle-btn { background: none; border: 1px solid #ccc; border-radius: 6px; width: 36px; height: 36px; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center; color: #444; flex-shrink: 0; transition: background 0.15s, border-color 0.15s; }
+    .sidebar-toggle-btn:hover { background: #e8edf5; border-color: var(--navy); color: var(--navy); }
+    .sidebar-toggle-btn:focus { outline: 3px solid #1a3a5c; outline-offset: 2px; }
+
+    .nav-btn { background: none; border: 1px solid #ccc; border-radius: 6px; height: 36px; padding: 0 14px; cursor: pointer; font-size: 13px; font-weight: bold; display: flex; align-items: center; gap: 6px; color: #444; flex-shrink: 0; transition: background 0.15s, border-color 0.15s, color 0.15s; white-space: nowrap; }
+    .nav-btn:hover:not(:disabled) { background: #e8edf5; border-color: var(--navy); color: var(--navy); }
+    .nav-btn:focus { outline: 3px solid #1a3a5c; outline-offset: 2px; }
+    .nav-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .nav-btn .arrow { font-size: 16px; line-height: 1; }
+
+    .top-nav-center { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+    .top-nav-label { font-size: 11px; color: #888; letter-spacing: 0.5px; text-transform: uppercase; }
+    .top-nav-page-title { font-size: 14px; font-weight: bold; color: #222; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 300px; }
+
+    .navy-divider { height: 4px; width: 70px; background: var(--navy); margin: 20px 0 28px 0; border-radius: 2px; }
+
+    .info-box { background: #e8edf5; border-left: 4px solid var(--navy); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .info-box h2, .info-box h3 { margin: 0 0 8px 0; color: var(--navy); font-size: 15px; }
+    .info-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #333; }
+
+    .green-box { background: var(--light-green); border-left: 4px solid var(--accent-green); padding: 18px 22px; border-radius: 4px; margin: 18px 0; }
+    .green-box h3 { margin: 0 0 8px 0; color: var(--dark-green); font-size: 15px; }
+    .green-box p  { margin: 0; font-size: 13px; line-height: 1.7; color: #333; }
+
+    .quote-block { border-left: 4px solid var(--navy); padding: 14px 22px; margin: 22px 0; background: #fafafa; font-style: italic; color: #333; font-size: 15px; }
+    .quote-block cite { display: block; margin-top: 8px; font-style: normal; font-size: 12px; color: #555; font-weight: bold; }
+
+    .page-banner { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; margin-bottom: 28px; display: block; box-shadow: 0 4px 14px rgba(0,0,0,0.1); }
+
+    .sector-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 24px 0; }
+    .sector-card { border-radius: 12px; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 3px 10px rgba(0,0,0,0.08); color: white; }
+    .sector-card.c1 { background: #1a3a5c; }
+    .sector-card.c2 { background: #1d4d2f; }
+    .sector-card.c3 { background: #4a235a; }
+    .sector-card.c4 { background: #784212; }
+    .sector-card.c5 { background: #0d4f3c; }
+    .sector-card.c6 { background: #922b21; }
+    .sector-card h3 { margin: 0; font-size: 16px; color: white; }
+    .sector-card p  { margin: 0; font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.9); }
+    .sector-icon { font-size: 26px; }
+    .sector-tag { display: inline-block; background: rgba(255,255,255,0.2); color: white; font-size: 10px; font-weight: bold; letter-spacing: 1px; padding: 2px 9px; border-radius: 20px; width: fit-content; }
+
+    .tips-list { list-style: none; padding: 0; margin: 20px 0; }
+    .tips-list li { display: flex; align-items: flex-start; gap: 16px; padding: 16px 18px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; background: #fafafa; }
+    .tip-num { background: var(--navy); color: white; font-size: 12px; font-weight: bold; min-width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; text-align: center; line-height: 1.2; padding: 4px; }
+    .tip-text strong { display: block; font-size: 14px; color: #1a1a1a; margin-bottom: 4px; }
+    .tip-text span { font-size: 13px; color: #444; line-height: 1.6; }
+
+    .styled-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+    .styled-table th { background: var(--navy); color: white; padding: 11px 14px; text-align: left; }
+    .styled-table td { padding: 10px 14px; border-bottom: 1px solid #eee; color: #333; vertical-align: top; line-height: 1.55; }
+    .styled-table tr:nth-child(even) td { background: #f9f9f9; }
+
+    /* ── FLASHCARDS ── */
+    .flashcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    .flashcard { width: 100%; min-width: 0; height: 160px; perspective: 1000px; cursor: pointer; }
+    .flashcard-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+    .flashcard.flipped .flashcard-inner { transform: rotateY(180deg); }
+    .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; padding: 16px; border-radius: 10px; box-sizing: border-box; flex-direction: column; pointer-events: none; }
+    .card-front { background: var(--navy); color: white; font-size: 16px; font-weight: bold; }
+    .card-back  { background: #e8edf5; color: var(--navy); transform: rotateY(180deg); border: 2px solid var(--navy); font-size: 12px; line-height: 1.55; }
+    .card-hint  { font-size: 10px; color: #a8c0d8; margin-top: 6px; }
+
+    /* ── QUIZ ── */
+    .quiz-container { background: #fdfdfd; border: 1px solid #eee; padding: 24px 28px; border-radius: 8px; margin: 16px 0; }
+    .quiz-container > p { margin: 0 0 14px 0; font-size: 15px; font-weight: bold; color: #222; }
+    .quiz-option { display: block; width: 100%; padding: 13px 16px; border: 1px solid #ddd; margin-bottom: 9px; border-radius: 5px; cursor: pointer; transition: background 0.2s; font-size: 14px; text-align: left; background: white; color: #222; }
+    .quiz-option:hover { background: #f0f0f0; }
+    .quiz-option:focus { outline: 3px solid #1a3a5c; outline-offset: 1px; }
+    .quiz-option.correct { background: #c8e6c9 !important; border-color: #2e7d32; color: #1b5e20; }
+    .quiz-option.wrong   { background: #ffcdd2 !important; border-color: #c62828; color: #7f0000; }
+    .quiz-feedback { margin-top: 10px; font-size: 13px; line-height: 1.55; padding: 10px 14px; border-radius: 5px; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct-fb { background: #c8e6c9; color: #1b5e20; border-left: 4px solid #2e7d32; }
+    .quiz-feedback.wrong-fb   { background: #ffcdd2; color: #7f0000; border-left: 4px solid #c62828; }
+
+    /* ── DRAG AND DROP ── */
+    .dragdrop-activity { background: #fafafa; border: 1px solid #ddd; border-radius: 10px; padding: 28px; margin: 24px 0; }
+    .dragdrop-activity > h3 { margin: 0 0 6px 0; color: var(--navy); font-size: 16px; }
+    .dragdrop-activity p.instructions { font-size: 13px; color: #555; margin: 0 0 20px 0; }
+    .dd-layout { display: flex; gap: 24px; align-items: flex-start; flex-wrap: wrap; }
+    .dd-terms-pool { flex: 0 0 200px; }
+    .dd-terms-pool h4 { font-size: 12px; text-transform: uppercase; color: #666; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-term { background: var(--navy); color: white; padding: 9px 14px; border-radius: 6px; margin-bottom: 8px; cursor: grab; font-size: 13px; font-weight: bold; user-select: none; transition: opacity 0.2s; }
+    .dd-term:active { cursor: grabbing; }
+    .dd-term.dragging { opacity: 0.4; }
+    .dd-term.used { opacity: 0.25; cursor: default; pointer-events: none; }
+    .dd-definitions { flex: 1; min-width: 280px; }
+    .dd-definitions h4 { font-size: 12px; text-transform: uppercase; color: #666; margin: 0 0 10px 0; letter-spacing: 1px; }
+    .dd-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .dd-drop { min-height: 38px; min-width: 140px; border: 2px dashed #ccc; border-radius: 6px; padding: 6px 10px; font-size: 13px; font-weight: bold; color: #555; background: white; display: flex; align-items: center; transition: border-color 0.2s, background 0.2s; }
+    .dd-drop.over { border-color: var(--navy); background: #e8edf5; }
+    .dd-drop.correct { border-color: #2e7d32; background: #c8e6c9; color: #1b5e20; }
+    .dd-drop.wrong { border-color: #c62828; background: #ffcdd2; color: #7f0000; }
+    .dd-def-text { font-size: 13px; color: #333; flex: 1; line-height: 1.45; }
+    .dd-check-btn { background: var(--navy); color: white; border: none; padding: 9px 24px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; }
+    .dd-reset-btn { background: white; color: var(--navy); border: 2px solid var(--navy); padding: 9px 20px; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: bold; margin-top: 12px; margin-left: 10px; }
+    .dd-feedback { margin-top: 12px; font-size: 13px; font-weight: bold; min-height: 20px; }
+
+    .video-embed-card { border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 28px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    .video-embed-header { background: var(--navy); color: white; padding: 14px 18px; display: flex; align-items: center; gap: 10px; }
+    .vid-num { background: rgba(255,255,255,0.2); border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: bold; flex-shrink: 0; }
+    .video-embed-header h3 { margin: 0; font-size: 14px; font-weight: normal; }
+    .video-embed-header .video-desc { font-size: 12px; color: #b8d0e8; margin: 4px 0 0 0; }
+    .video-embed-body iframe { display: block; width: 100%; height: 340px; border: none; }
+
+    .ppf-group { background: var(--light-green); border: 1px solid #a5d6a7; border-radius: 10px; padding: 20px; margin: 24px 0; }
+    .ppf-group > h3 { margin: 0 0 6px 0; color: var(--navy); font-size: 16px; font-weight: bold; }
+    .ppf-group > p { font-size: 13px; color: #555; margin: 0 0 20px 0; }
+    .ppf-group .video-embed-card { margin-bottom: 16px; }
+    .ppf-group .video-embed-card:last-child { margin-bottom: 0; }
+
+    .split-view { display: flex; gap: 40px; align-items: flex-start; }
+    .text-side { flex: 1; min-width: 0; }
+    .img-side { flex: 1; min-width: 0; }
+    .img-side img { width: 100%; height: 380px; object-fit: cover; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); display: block; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0; }
+    .col-box { border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .col-box h3 { margin: 0 0 10px 0; color: var(--navy); font-size: 15px; }
+    .col-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: #333; line-height: 1.8; }
+
+    .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0; }
+    .summary-card { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+    .summary-card h3 { margin: 0 0 8px 0; color: var(--navy); font-size: 14px; }
+    .summary-card p  { margin: 0; font-size: 13px; color: #444; line-height: 1.55; }
+
+    .citations-list { list-style: none; padding: 0; margin: 0; }
+    .citations-list li { padding: 14px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.6; color: #333; }
+    .citations-list li:last-child { border-bottom: none; }
+    .citations-list a { color: var(--navy); text-decoration: none; word-break: break-all; }
+    .citations-list a:hover { text-decoration: underline; }
+    .cite-label { display: inline-block; background: var(--navy); color: white; font-size: 10px; font-weight: bold; padding: 2px 8px; border-radius: 3px; margin-right: 8px; vertical-align: middle; letter-spacing: 0.5px; }
+
+    .bottom-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px; }
+    .btn-back { background: white; color: var(--navy); border: 2px solid var(--navy); padding: 12px 32px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; transition: background 0.15s; }
+    .btn-back:hover:not(:disabled) { background: #e8edf5; }
+    .btn-back:focus { outline: 3px solid #1a3a5c; outline-offset: 2px; }
+    .btn-back:disabled { opacity: 0.3; cursor: not-allowed; }
+    .btn-continue { background: var(--navy); color: white; border: none; padding: 12px 45px; font-weight: bold; cursor: pointer; border-radius: 4px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .btn-continue:focus { outline: 3px solid #1a3a5c; outline-offset: 2px; }
+    .btn-continue:disabled { opacity: 0.3; cursor: not-allowed; }
+  </style>
+</head><body><p><a href="#main-content" class="skip-link">Skip to main content</a></p>
+<!-- ══════════ LANDING PAGE ══════════ -->
+<div id="landing-page" role="main">
+<div class="hero-section">
+<div class="hero-left">
+<h1>Economic Principles: Foundations of Economic Thinking</h1>
+<p>The core concepts that drive all economic reasoning — from the individual to the nation.</p>
+<button class="start-btn" aria-label="Start the course" onclick="startCourse()">START COURSE</button></div>
+<div class="hero-right" role="img" aria-label="Stock market data representing economic activity"></div>
+</div>
+<div class="landing-toc-area">
+<div class="author-block">
+<p>This module is curated from Federal Reserve Education, Crash Course Economics,</p>
+<p>Economics Explained, and Marginal Revolution University resources by</p>
+<p>Shelby Frost, Ph.D, Clinical Professor,</p>
+<p>Sam Kim, Ph.D, Clinical Assistant Professor, and Ngoc Vo, Ph.D,</p>
+<p>Department of Economics, Georgia State University</p>
+<p class="module-desc">The module takes approximately 45 minutes to complete.</p>
+<p class="module-desc">In this module, you will explore the foundational concepts that drive all economic thinking: scarcity, opportunity cost, factors of production, economic systems, the production possibilities frontier (PPF), and the circular flow model. Each concept builds on the last to give you a complete picture of how economies work.</p>
+</div>
+<em>Due to the interactivity in this module, for the best experience, we recommend using a tablet or a larger screen size.</em><nav aria-label="Course navigation">
+<ul class="toc-list" id="toc-list" role="list"></ul>
+</nav></div>
+</div>
+<!-- ══════════ DASHBOARD ══════════ -->
+<div class="dashboard" role="application" aria-label="Course dashboard">
+<aside id="course-sidebar" aria-label="Course sidebar navigation">
+<div class="nav-header">
+<h2>Foundations of Economics: Scarcity, Choice, and Economic Thinking</h2>
+</div>
+<div class="progress-area" aria-live="polite" aria-atomic="true">
+<div class="pb-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar">
+<div class="pb-fill" id="master-progress"></div>
+</div>
+<div class="pb-text" id="progress-label">0% COMPLETE</div>
+</div>
+<nav aria-label="Lesson navigation">
+<ul class="nav-list" id="sidebar-nav" role="list"></ul>
+</nav></aside>
+<main id="main-content" tabindex="-1">
+<div class="top-nav-bar" aria-label="Module navigation bar"><button class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Toggle navigation sidebar" aria-expanded="false" title="Show/hide lesson navigation" onclick="toggleSidebar()">☰</button> <button class="nav-btn" id="top-back-btn" aria-label="Go to previous lesson" disabled="disabled" onclick="goBack()"><span class="arrow">←</span> Back</button>
+<div class="top-nav-center"><span class="top-nav-page-title" id="top-nav-title">Introduction</span></div>
+<button class="nav-btn" id="top-forward-btn" aria-label="Go to next lesson" disabled="disabled" onclick="goForward()">Next <span class="arrow">→</span></button></div>
+<!-- ══ PAGE 0: INTRODUCTION ══ -->
+<div id="p0" class="editable-block active" data-page-label="PAGE 1 — INTRODUCTION" role="region" aria-label="Introduction">
+<h1>Introduction</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<div class="quote-block">"There is no such thing as a free lunch." <cite>— Milton Friedman, Nobel Laureate in Economics</cite></div>
+<div class="split-view">
+<div class="text-side">
+<p>Have you ever had to choose between two things you wanted — knowing you could only have one? That tension is at the heart of economics. Every day, individuals, businesses, and governments make decisions under conditions of scarcity. Understanding <em>why</em> we make those decisions — and how to make better ones — is what economics is all about.</p>
+<div class="info-box">
+<h2>What You Will Learn</h2>
+<p>In this module you will explore the foundational concepts that drive all economic thinking: scarcity, opportunity cost, factors of production, economic systems, the production possibilities frontier (PPF), and the circular flow model. Each concept builds on the last to give you a complete picture of how economies work.</p>
+</div>
+<p style="font-size: 14px; color: #555;">This module draws on videos from the Federal Reserve Bank of St. Louis's <em>Economic Lowdown</em> series, Crash Course Economics, Economics Explained, and Marginal Revolution University (MRU).</p>
+</div>
+<div class="img-side"><img src="https://images.unsplash.com/photo-1554224155-1696413565d3?q=80&amp;w=1200" alt="Person weighing economic choices" loading="lazy"></div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">Learning Objectives</h2>
+<p style="font-size: 14px;">After completing this module, you will be able to</p>
+<ul style="line-height: 2; color: #333; font-size: 14px;">
+<li>define scarcity and explain why it forces economic choice;</li>
+<li>calculate and apply the concept of opportunity cost to real decisions;</li>
+<li>compare market, command, and mixed economic systems;</li>
+<li>identify and describe the four factors of production;</li>
+<li>apply marginal thinking and avoid the sunk cost fallacy;</li>
+<li>interpret the production possibilities frontier (PPF); and</li>
+<li>trace the circular flow of money and resources between households and businesses.</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" disabled="disabled" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(0)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 1: SCARCITY, CHOICE, OPPORTUNITY COST ══ -->
+<div id="p1" class="editable-block" data-page-label="PAGE 2 — SCARCITY, CHOICE &amp; OPPORTUNITY COST" role="region" aria-label="Scarcity, Choice, and Opportunity Cost">
+<h1>Scarcity, Choice, and Opportunity Cost</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">The study of economics is built on three foundational ideas: <strong>scarcity</strong>, <strong>choice</strong>, and <strong>opportunity cost</strong>. Because the things we want require resources — and resources are limited — we are always forced to choose. And every choice comes with a cost: the value of the next best alternative you gave up.</p>
+<div class="sector-grid" role="list">
+<div class="sector-card c1" role="listitem">
+<div class="sector-icon">⚡</div>
+<div class="sector-tag">CORE CONCEPT</div>
+<h3>Scarcity</h3>
+<p>Our wants exceed the resources available to satisfy them — the fundamental economic problem that forces all choices.</p>
+</div>
+<div class="sector-card c2" role="listitem">
+<div class="sector-icon">🔀</div>
+<div class="sector-tag">CORE CONCEPT</div>
+<h3>Choice</h3>
+<p>Scarcity forces us to make decisions about how to allocate limited resources among competing wants and needs.</p>
+</div>
+<div class="sector-card c3" role="listitem">
+<div class="sector-icon">⚖️</div>
+<div class="sector-tag">CORE CONCEPT</div>
+<h3>Opportunity Cost</h3>
+<p>The value of the next best option you forgo when making a choice. Every economic decision involves giving something up.</p>
+</div>
+<div class="sector-card c4" role="listitem">
+<div class="sector-icon">↔️</div>
+<div class="sector-tag">CORE CONCEPT</div>
+<h3>Trade-offs</h3>
+<p>Getting more of one thing means giving up some of another. Resources devoted to one use cannot simultaneously serve another.</p>
+</div>
+</div>
+<p style="font-size: 14px; font-weight: bold; margin-top: 24px;">Click each card to test your understanding:</p>
+<div class="flashcard-grid" role="list" aria-label="Scarcity and choice vocabulary flashcards">
+<div class="flashcard" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Scarcity<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">The condition in which our wants exceed the resources available to satisfy them — the fundamental economic problem.</div>
+</div>
+</div>
+<div class="flashcard" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Opportunity Cost<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">The value of the next best alternative you give up when making a choice. Because of scarcity, every choice has an opportunity cost.</div>
+</div>
+</div>
+<div class="flashcard" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Trade-off<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">The exchange of one benefit for another. When resources are scarce, choosing more of one thing means accepting less of something else.</div>
+</div>
+</div>
+<div class="flashcard" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Marginal Thinking<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">Comparing the extra (marginal) benefit of an action to its extra (marginal) cost to decide whether to do it.</div>
+</div>
+</div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">Video: There Is No Such Thing as a Free Lunch</h2>
+<p style="color: #555; font-size: 14px; margin-bottom: 16px;">This <em>Economic Lowdown</em> episode from the Federal Reserve Bank of St. Louis introduces scarcity, choice, and opportunity cost through the classic idea that nothing is truly free.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<div>
+<h3>There Is No Such Thing as a Free Lunch — Economic Lowdown</h3>
+<p class="video-desc">Federal Reserve Bank of St. Louis | Economic Lowdown series</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/mA-UQW7yHO0?rel=0" title="There Is No Such Thing as a Free Lunch — Economic Lowdown" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(1)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 2: ECONOMIC SYSTEMS ══ -->
+<div id="p2" class="editable-block" data-page-label="PAGE 3 — ECONOMIC SYSTEMS" role="region" aria-label="Economic Systems">
+<h1>Economic Systems and Solving Society's Problems</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&amp;w=1200" alt="Aerial view of a city representing economic organization" class="page-banner" loading="lazy">
+<p style="font-size: 15px; line-height: 1.8; color: #333;">Every society must answer three fundamental economic questions: <strong>What</strong> goods and services should be produced? <strong>How</strong> should they be produced? <strong>For whom</strong> should they be produced? The way a society answers these questions defines its economic system.</p>
+<div class="sector-grid" role="list">
+<div class="sector-card c1" role="listitem">
+<div class="sector-icon">🏛️</div>
+<div class="sector-tag">COMMAND ECONOMY</div>
+<h3>Centrally Planned</h3>
+<p>The government makes most economic decisions. Production and distribution are controlled by central authority rather than market forces.</p>
+</div>
+<div class="sector-card c2" role="listitem">
+<div class="sector-icon">🛒</div>
+<div class="sector-tag">MARKET ECONOMY</div>
+<h3>Free Market</h3>
+<p>Individuals and businesses make economic decisions through voluntary exchange. Prices are determined by supply and demand.</p>
+</div>
+<div class="sector-card c3" role="listitem">
+<div class="sector-icon">⚖️</div>
+<div class="sector-tag">MIXED ECONOMY</div>
+<h3>Mixed System</h3>
+<p>Combines elements of both market and command economies. Most modern economies — including the United States — are mixed economies.</p>
+</div>
+<div class="sector-card c4" role="listitem">
+<div class="sector-icon">🌐</div>
+<div class="sector-tag">KEY QUESTION</div>
+<h3>Solving Society's Problems</h3>
+<p>Economic systems are society's approach to solving scarcity — allocating limited resources among unlimited competing wants.</p>
+</div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">Video: Economic Systems and Macroeconomics</h2>
+<p style="color: #555; font-size: 14px; margin-bottom: 16px;">Crash Course Economics examines how different economic systems tackle society's resource allocation challenges.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<div>
+<h3>Economic Systems and Macroeconomics — Crash Course Economics #3</h3>
+<p class="video-desc">Crash Course / PBS Digital Studios</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/B43YEW2FvDs?rel=0" title="Economic Systems and Macroeconomics — Crash Course Economics #3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="dragdrop-activity" id="dd1" role="region" aria-label="Practice: Match the Economic System">
+<h3>🖱️ Practice Activity: Match the Economic System</h3>
+<p class="instructions">Drag each term from the left and drop it onto its matching description on the right.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd1-pool">
+<h4>Systems</h4>
+</div>
+<div class="dd-definitions">
+<h4>Descriptions</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Market Economy" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">Prices and production determined by voluntary exchange between buyers and sellers.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Command Economy" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">Government controls production and distribution of goods and services.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Mixed Economy" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">Combines private markets with government intervention — the most common system today.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Scarcity" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">The fundamental economic problem — wants exceed available resources.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd1')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd1')">Reset</button>
+<div class="dd-feedback" id="dd1-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(2)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 3: FACTORS OF PRODUCTION ══ -->
+<div id="p3" class="editable-block" data-page-label="PAGE 4 — FACTORS OF PRODUCTION" role="region" aria-label="Factors of Production">
+<h1>Factors of Production</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">To produce any good or service, an economy needs inputs — called <strong>factors of production</strong>. Economists traditionally identify four factors: land, labor, capital, and entrepreneurship. Every item you use was created by combining some mix of these four inputs.</p>
+<table class="styled-table" aria-label="The four factors of production">
+<thead>
+<tr>
+<th scope="col">Factor</th>
+<th scope="col">What It Includes</th>
+<th scope="col">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Land</strong></td>
+<td>All natural resources used in production</td>
+<td>Farmland, forests, minerals, water</td>
+</tr>
+<tr>
+<td><strong>Labor</strong></td>
+<td>Human effort — physical and mental — used in production</td>
+<td>Factory workers, teachers, software engineers</td>
+</tr>
+<tr>
+<td><strong>Capital</strong></td>
+<td>Human-made tools and equipment used to produce goods</td>
+<td>Machinery, computers, buildings</td>
+</tr>
+<tr>
+<td><strong>Entrepreneurship</strong></td>
+<td>The ability to combine the other factors to create new goods and services</td>
+<td>A founder who starts a new company</td>
+</tr>
+</tbody>
+</table>
+<div class="info-box">
+<h3>Why Factors of Production Matter</h3>
+<p>Because factors of production are scarce, economies must decide how to allocate them among competing uses. These decisions determine what gets produced, how much of it, and at what cost — connecting directly to the opportunity cost concept from the previous page.</p>
+</div>
+<p style="font-size: 14px; font-weight: bold; margin-top: 24px;">Click each card to reveal the definition:</p>
+<div class="flashcard-grid" role="list" aria-label="Factors of production flashcards">
+<div class="flashcard" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Land<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">All natural resources used in production — not just ground, but also water, minerals, forests, and other gifts of nature.</div>
+</div>
+</div>
+<div class="flashcard" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Labor<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">All human effort — both physical and mental — used to produce goods and services. Includes skill, training, and time.</div>
+</div>
+</div>
+<div class="flashcard" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Capital<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">Human-made tools, equipment, and infrastructure used in production. Note: in economics, capital means physical capital, not money.</div>
+</div>
+</div>
+<div class="flashcard" role="button" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flipped')}" tabindex="0" onclick="this.classList.toggle('flipped')">
+<div class="flashcard-inner">
+<div class="card-front" aria-hidden="true">Entrepreneurship<span class="card-hint">Click to flip</span></div>
+<div class="card-back" aria-hidden="true">The ability and willingness to organize the other factors of production, take risks, and innovate to create new goods and services.</div>
+</div>
+</div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">Video: Factors of Production</h2>
+<p style="color: #555; font-size: 14px; margin-bottom: 16px;">Economics Explained walks through each of the four factors — land, labor, capital, and entrepreneurship — with clear real-world examples.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<div>
+<h3>Factors of Production — Economics Explained</h3>
+<p class="video-desc">Economics Explained | Foundations of Economics series</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/8Xg9rRmskHg?rel=0" title="Factors of Production — Economics Explained" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(3)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 4: MARGINAL THINKING ══ -->
+<div id="p4" class="editable-block" data-page-label="PAGE 5 — MARGINAL THINKING &amp; SUNK COST FALLACY" role="region" aria-label="Marginal Thinking and the Sunk Cost Fallacy">
+<h1>Marginal Thinking and the Sunk Cost Fallacy</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&amp;w=1200" alt="Person making a deliberate decision at a desk" class="page-banner" loading="lazy">
+<p style="font-size: 15px; line-height: 1.8; color: #333;">One of the most powerful — and practical — ideas in economics is <strong>thinking on the margin</strong>. When you face a decision, compare the <em>marginal benefit</em> of the next unit or action to its <em>marginal cost</em>. If the marginal benefit exceeds the marginal cost, do it. If it doesn't, stop.</p>
+<div class="info-box">
+<h3>The Sunk Cost Fallacy</h3>
+<p>A sunk cost is a cost that has already been incurred and cannot be recovered. The <strong>sunk cost fallacy</strong> is the mistake of letting past, unrecoverable costs influence your current decisions. Rational decision-making looks only at future marginal costs and benefits — not at what's already been spent. Staying in a bad movie because you paid for the ticket is the classic example.</p>
+</div>
+<ul class="tips-list" aria-label="Key principles of marginal thinking">
+<li>
+<div class="tip-num" aria-hidden="true">1</div>
+<div class="tip-text"><strong>Compare marginal benefit to marginal cost</strong> <span>Every decision should weigh the additional gain against the additional cost of the next unit or action. This applies to studying, pricing, eating, and business investment alike.</span></div>
+</li>
+<li>
+<div class="tip-num" aria-hidden="true">2</div>
+<div class="tip-text"><strong>Ignore sunk costs</strong> <span>Money, time, or effort already spent cannot be recovered. Rational choices focus only on what lies ahead, not on what's already gone. Don't finish the bad meal just because you ordered it.</span></div>
+</li>
+<li>
+<div class="tip-num" aria-hidden="true">3</div>
+<div class="tip-text"><strong>Apply marginal thinking everywhere</strong> <span>Should you study one more hour? Stay one more year at a job? Hire one more employee? The marginal cost–benefit framework helps answer all of these.</span></div>
+</li>
+</ul>
+<h2 style="color: var(--navy); margin-top: 28px;">Video: Marginal Thinking and the Sunk Cost Fallacy</h2>
+<p style="color: #555; font-size: 14px; margin-bottom: 16px;">Marginal Revolution University's Alex Tabarrok explains marginal thinking and the sunk cost fallacy with clear everyday examples.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<div>
+<h3>Marginal Thinking and the Sunk Cost Fallacy — Marginal Revolution University</h3>
+<p class="video-desc">Marginal Revolution University (MRU) | Principles of Microeconomics</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/B9MPklfyRHI?rel=0" title="Marginal Thinking and the Sunk Cost Fallacy — Marginal Revolution University" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(4)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 5: PPF ══ -->
+<div id="p5" class="editable-block" data-page-label="PAGE 6 — PRODUCTION POSSIBILITIES FRONTIER" role="region" aria-label="The Production Possibilities Frontier">
+<h1>The Production Possibilities Frontier (PPF)</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">The <strong>Production Possibilities Frontier</strong> is a graph that shows the maximum combinations of two goods an economy can produce when all its resources are fully and efficiently employed. It is one of the most important models in economics because it illustrates scarcity, trade-offs, opportunity cost, efficiency, and economic growth — all in a single diagram.</p>
+<div class="sector-grid" role="list">
+<div class="sector-card c2" role="listitem">
+<div class="sector-icon">📍</div>
+<div class="sector-tag">ON THE CURVE</div>
+<h3>Efficient Production</h3>
+<p>All resources are fully and efficiently employed — the economy is producing at its maximum capacity given current technology.</p>
+</div>
+<div class="sector-card c6" role="listitem">
+<div class="sector-icon">📉</div>
+<div class="sector-tag">INSIDE THE CURVE</div>
+<h3>Inefficient Production</h3>
+<p>Resources are underemployed or wasted — the economy is not using all available inputs. This might reflect unemployment or poor resource allocation.</p>
+</div>
+<div class="sector-card c3" role="listitem">
+<div class="sector-icon">🚫</div>
+<div class="sector-tag">OUTSIDE THE CURVE</div>
+<h3>Currently Unattainable</h3>
+<p>Beyond the economy's current productive capacity given existing resources and technology. Not possible without growth.</p>
+</div>
+<div class="sector-card c5" role="listitem">
+<div class="sector-icon">📈</div>
+<div class="sector-tag">OUTWARD SHIFT</div>
+<h3>Economic Growth</h3>
+<p>More resources or improved technology expand productive capacity — the frontier shifts outward, making previously unattainable output possible.</p>
+</div>
+</div>
+<div class="ppf-group" role="region" aria-label="Production Possibilities Frontier three-part video series">
+<h3>📹 Video Series: The Production Possibilities Frontier (Parts 1, 2, and 3)</h3>
+<p>This three-part <em>Economic Lowdown</em> series from the Federal Reserve Bank of St. Louis builds the PPF model step by step — from scarcity to underemployment to increasing opportunity cost.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">1</div>
+<div>
+<h3>The Production Possibilities Frontier — Part 1 of 3</h3>
+<p class="video-desc">Economic Lowdown, Federal Reserve Bank of St. Louis</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/nsQi2ipSP2c?rel=0" title="The Production Possibilities Frontier, Part 1 of 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">2</div>
+<div>
+<h3>The Production Possibilities Frontier — Part 2 of 3</h3>
+<p class="video-desc">Economic Lowdown, Federal Reserve Bank of St. Louis</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/8C9y_5-rshE?rel=0" title="The Production Possibilities Frontier, Part 2 of 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">3</div>
+<div>
+<h3>The Production Possibilities Frontier — Part 3 of 3</h3>
+<p class="video-desc">Economic Lowdown, Federal Reserve Bank of St. Louis</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/Nw0ugthoc8o?rel=0" title="The Production Possibilities Frontier, Part 3 of 3" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+</div>
+<div class="dragdrop-activity" id="dd2" role="region" aria-label="Practice: Match the PPF Concept">
+<h3>🖱️ Practice Activity: Match the PPF Concept</h3>
+<p class="instructions">Drag each PPF term to its correct description.</p>
+<div class="dd-layout">
+<div class="dd-terms-pool" id="dd2-pool">
+<h4>Concepts</h4>
+</div>
+<div class="dd-definitions">
+<h4>Meanings</h4>
+<div class="dd-row">
+<div class="dd-drop" data-answer="On the PPF" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">All resources are fully and efficiently employed — the economy is producing at maximum capacity.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Inside the PPF" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">Resources are underemployed or wasted — the economy is operating inefficiently.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="Outside the PPF" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">Currently unattainable given the economy's existing resources and technology.</div>
+</div>
+<div class="dd-row">
+<div class="dd-drop" data-answer="PPF Shifts Out" ondrop="ddDrop(event,this)" ondragover="ddOver(event)">Drop here</div>
+<div class="dd-def-text">Represents economic growth — more resources or improved technology expand productive capacity.</div>
+</div>
+<button class="dd-check-btn" onclick="ddCheck('dd2')">Check Answers</button> <button class="dd-reset-btn" onclick="ddReset('dd2')">Reset</button>
+<div class="dd-feedback" id="dd2-feedback" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(5)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 6: CIRCULAR FLOW ══ -->
+<div id="p6" class="editable-block" data-page-label="PAGE 7 — THE CIRCULAR FLOW MODEL" role="region" aria-label="The Circular Flow Model">
+<h1>The Circular Flow Model</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">The <strong>circular flow model</strong> is a visual representation of how money, goods, services, and resources continuously move between households and businesses in an economy. It shows the two key markets that connect them: the <em>product market</em> (where goods and services are bought and sold) and the <em>resource market</em> (where factors of production are exchanged).</p>
+<div class="sector-grid" role="list">
+<div class="sector-card c1" role="listitem">
+<div class="sector-icon">🏠</div>
+<div class="sector-tag">SECTOR</div>
+<h3>Households</h3>
+<p>Households supply resources (labor, land, capital) to businesses and use the income they earn to buy goods and services in the product market.</p>
+</div>
+<div class="sector-card c2" role="listitem">
+<div class="sector-icon">🏭</div>
+<div class="sector-tag">SECTOR</div>
+<h3>Businesses</h3>
+<p>Businesses use resources from households to produce goods and services, then sell those products and pay households for their inputs.</p>
+</div>
+<div class="sector-card c5" role="listitem">
+<div class="sector-icon">🛍️</div>
+<div class="sector-tag">MARKET</div>
+<h3>Product Market</h3>
+<p>The market where finished goods and services are bought (by households) and sold (by businesses). Prices are set by supply and demand.</p>
+</div>
+<div class="sector-card c4" role="listitem">
+<div class="sector-icon">🔄</div>
+<div class="sector-tag">MARKET</div>
+<h3>Resource Market</h3>
+<p>The market where factors of production (land, labor, capital) are bought by businesses and supplied by households in exchange for income.</p>
+</div>
+</div>
+<h2 style="color: var(--navy); margin-top: 28px;">Video: Circular Flow Model</h2>
+<p style="color: #555; font-size: 14px; margin-bottom: 16px;">This <em>Economic Lowdown</em> episode explains how households and businesses interact in both markets, and how money keeps the whole process flowing.</p>
+<div class="video-embed-card">
+<div class="video-embed-header">
+<div class="vid-num" aria-hidden="true">▶</div>
+<div>
+<h3>Circular Flow Model — Economic Lowdown</h3>
+<p class="video-desc">Federal Reserve Bank of St. Louis | Economic Lowdown series</p>
+</div>
+</div>
+<div class="video-embed-body"><iframe src="https://www.youtube.com/embed/2wM0jHL6TQs?rel=0" title="Circular Flow Model — Economic Lowdown, Federal Reserve Bank of St. Louis" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen="allowfullscreen"></iframe></div>
+</div>
+<div class="green-box">
+<h3>🤔 As You Watch, Consider These Questions</h3>
+<p>1. What role do households play in both the product market and the resource market?<br><br>2. How does the circular flow model connect to the concept of scarcity from earlier in this module?<br><br>3. What happens to the circular flow when a business closes or unemployment rises?<br><br>4. How might the government fit into the circular flow model?</p>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to next lesson" onclick="advancePage(6)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 7: KNOWLEDGE CHECK ══ -->
+<div id="p7" class="editable-block" data-page-label="PAGE 8 — KNOWLEDGE CHECK" role="region" aria-label="Knowledge Check">
+<h1>Knowledge Check</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="font-style: italic; color: #555; margin-bottom: 20px;">Click the best answer for each question.</p>
+<div class="quiz-container" role="group" aria-labelledby="q1-label">
+<p id="q1-label"><strong>1. What does the concept of scarcity mean in economics?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">There is not enough money in the economy</button> <button class="quiz-option" onclick="markOption(this,true)">Our wants exceed the resources available to satisfy them</button> <button class="quiz-option" onclick="markOption(this,false)">Only rare luxury items are scarce</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Scarcity is not about money — it is about the fundamental mismatch between unlimited wants and limited resources. This applies to everything, not just luxuries.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Scarcity is the foundational problem of economics: our wants are unlimited, but the resources needed to satisfy them are limited. This forces choices — and every choice carries an opportunity cost.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q2-label">
+<p id="q2-label"><strong>2. What is opportunity cost?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The dollar price you pay for a good or service</button> <button class="quiz-option" onclick="markOption(this,false)">The total cost of all your purchases in a year</button> <button class="quiz-option" onclick="markOption(this,true)">The value of the next best alternative you give up when making a choice</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> Opportunity cost is not a dollar price — it is the value of what you sacrifice by choosing one option over another. It exists even when something is "free."</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Opportunity cost is the value of the best alternative you forgo. This is why Milton Friedman said there is no such thing as a free lunch — even a zero-price item has an opportunity cost.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q3-label">
+<p id="q3-label"><strong>3. Which of the following is NOT one of the four factors of production?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">Labor</button> <button class="quiz-option" onclick="markOption(this,true)">Money</button> <button class="quiz-option" onclick="markOption(this,false)">Entrepreneurship</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The four factors of production are land, labor, capital, and entrepreneurship. Money is not a factor of production — it is a medium of exchange used to acquire factors of production.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> Money is not a factor of production. The four factors are land (natural resources), labor (human effort), capital (human-made tools and equipment), and entrepreneurship (the ability to combine the others to create value).</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q4-label">
+<p id="q4-label"><strong>4. A point inside the Production Possibilities Frontier indicates:</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The economy is at full efficiency</button> <button class="quiz-option" onclick="markOption(this,true)">Resources are underemployed or being used inefficiently</button> <button class="quiz-option" onclick="markOption(this,false)">The economy has experienced growth</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> A point on the frontier (not inside it) represents full efficiency. A point inside the PPF means the economy is not using all its available resources — some are idle or being wasted.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> A point inside the PPF means the economy has underemployed or wasted resources. Points on the curve represent efficiency; points outside represent currently unattainable combinations; an outward shift represents economic growth.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q5-label">
+<p id="q5-label"><strong>5. What is the sunk cost fallacy?</strong></p>
+<button class="quiz-option" onclick="markOption(this,true)">Letting past, unrecoverable costs influence decisions about the future</button> <button class="quiz-option" onclick="markOption(this,false)">The cost of sinking money into a savings account</button> <button class="quiz-option" onclick="markOption(this,false)">Spending too much money on one purchase</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The sunk cost fallacy is a decision-making error. It occurs when people let money or effort already spent — which cannot be recovered — affect future choices.</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> The sunk cost fallacy happens when we let irrecoverable past costs drive current decisions. Since sunk costs cannot be changed, rational decision-making should focus only on future marginal costs and benefits.</div>
+</div>
+<div class="quiz-container" role="group" aria-labelledby="q6-label">
+<p id="q6-label"><strong>6. In the circular flow model, which market is where households supply land, labor, and capital?</strong></p>
+<button class="quiz-option" onclick="markOption(this,false)">The product market</button> <button class="quiz-option" onclick="markOption(this,true)">The resource market</button> <button class="quiz-option" onclick="markOption(this,false)">The financial market</button>
+<div class="quiz-feedback wrong-fb" data-type="wrong">❌ <strong>Not quite.</strong> The product market is where finished goods and services are exchanged. Households supply their factors of production in the resource market (also called the factor market).</div>
+<div class="quiz-feedback correct-fb" data-type="correct">✅ <strong>Correct!</strong> In the circular flow model, households supply factors of production (land, labor, capital) in the resource market and receive income (rent, wages, interest) in return. They then use that income to buy goods and services in the product market.</div>
+</div>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" aria-label="Continue to conclusion" onclick="advancePage(7)">CONTINUE →</button></div>
+</div>
+<!-- ══ PAGE 8: CONCLUSION ══ -->
+<div id="p8" class="editable-block" data-page-label="PAGE 9 — CONCLUSION &amp; CREDITS" role="region" aria-label="Conclusion and Credits">
+<h1>Conclusion: Economics Is a Way of Thinking</h1>
+<div class="navy-divider" aria-hidden="true"></div>
+<p style="font-size: 15px; line-height: 1.8; color: #333;">The concepts in this module are the building blocks of all economic thinking. Whether analyzing a personal spending decision or a national policy debate, these ideas provide the framework economists use to understand the world.</p>
+<div class="quote-block">"Economics is not just a subject — it is a way of thinking. Understanding scarcity, trade-offs, opportunity cost, and incentives helps you make better decisions in your personal life, professional career, and as an informed citizen."</div>
+<div class="summary-grid" role="list">
+<div class="summary-card" role="listitem">
+<p>⚡ <strong>Scarcity and Choice</strong></p>
+<p>Because resources are limited and wants are unlimited, all individuals and societies must make choices. There is no such thing as a free lunch.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>⚖️ <strong>Opportunity Cost</strong></p>
+<p>Every choice involves giving up the next best alternative. Recognizing hidden opportunity costs leads to better decisions.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>🏛️ <strong>Economic Systems</strong></p>
+<p>Societies use market, command, or mixed systems to answer the three fundamental questions: what, how, and for whom to produce.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>🌱 <strong>Factors of Production</strong></p>
+<p>Land, labor, capital, and entrepreneurship are the four inputs required to produce any good or service. Their scarcity drives economic trade-offs.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>🧮 <strong>Marginal Thinking</strong></p>
+<p>Sound decisions compare marginal benefit to marginal cost — and ignore sunk costs that can no longer be recovered.</p>
+</div>
+<div class="summary-card" role="listitem">
+<p>📊 <strong>PPF and Circular Flow</strong></p>
+<p>The PPF illustrates efficiency, trade-offs, and growth. The circular flow model shows how money and resources continuously circulate between households and businesses.</p>
+</div>
+</div>
+<div class="info-box">
+<h2>🔗 Resources to Explore Next</h2>
+<p><strong>Federal Reserve Education:</strong> <a href="https://www.federalreserveeducation.org" target="_blank" rel="noopener" style="color: var(--navy);">federalreserveeducation.org</a><br><br><strong>Marginal Revolution University:</strong> <a href="https://mru.org" target="_blank" rel="noopener" style="color: var(--navy);">mru.org</a><br><br><strong>BLS Occupational Outlook — Economists:</strong> <a href="https://www.bls.gov/ooh/life-physical-and-social-science/economists.htm" target="_blank" rel="noopener" style="color: var(--navy);">bls.gov/ooh/…/economists.htm</a><br><br><strong>American Economic Association:</strong> <a href="https://www.aeaweb.org/resources/students" target="_blank" rel="noopener" style="color: var(--navy);">aeaweb.org/resources/students</a></p>
+</div>
+<h2 style="margin: 40px 0 12px 0; color: var(--navy); font-size: 15px; text-transform: uppercase; letter-spacing: 1px;">Credits</h2>
+<ul class="citations-list">
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=mA-UQW7yHO0" target="_blank" rel="noopener">There Is No Such Thing as a Free Lunch — Economic Lowdown, Federal Reserve Bank of St. Louis</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=B43YEW2FvDs" target="_blank" rel="noopener">Economic Systems and Macroeconomics #3 — Crash Course Economics / PBS Digital Studios</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=8Xg9rRmskHg" target="_blank" rel="noopener">Factors of Production — Economics Explained</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=B9MPklfyRHI" target="_blank" rel="noopener">Marginal Thinking and the Sunk Cost Fallacy — Marginal Revolution University</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=nsQi2ipSP2c" target="_blank" rel="noopener">Production Possibilities Frontier Part 1 — Economic Lowdown, Federal Reserve Bank of St. Louis</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=8C9y_5-rshE" target="_blank" rel="noopener">Production Possibilities Frontier Part 2 — Economic Lowdown, Federal Reserve Bank of St. Louis</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=Nw0ugthoc8o" target="_blank" rel="noopener">Production Possibilities Frontier Part 3 — Economic Lowdown, Federal Reserve Bank of St. Louis</a></li>
+<li><span class="cite-label">VIDEO</span> <a href="https://www.youtube.com/watch?v=2wM0jHL6TQs" target="_blank" rel="noopener">Circular Flow Model — Economic Lowdown, Federal Reserve Bank of St. Louis</a></li>
+<li><a href="https://www.stlouisfed.org/education/economic-lowdown-video-series" target="_blank" rel="noopener"><em>Economic Lowdown Video Series</em> — Federal Reserve Bank of St. Louis</a></li>
+<li><a href="https://mru.org/courses/principles-economics-microeconomics" target="_blank" rel="noopener"><em>Principles of Economics: Microeconomics</em> — Marginal Revolution University</a></li>
+<li><a href="https://www.federalreserveeducation.org" target="_blank" rel="noopener"><em>Federal Reserve Education</em> — federalreserveeducation.org</a></li>
+<li><span class="cite-label">IMAGES</span> All photographs — Unsplash.com (free license)</li>
+</ul>
+<div class="bottom-nav"><button class="btn-back" aria-label="Go back" onclick="goBack()">← Back</button> <button class="btn-continue" disabled="disabled" aria-label="This is the last page" style="opacity: 0.3; cursor: default;">END OF MODULE</button></div>
+</div>
+</main></div>
+<!-- end .dashboard -->
+<p><script>
+  const PAGES = [
+    { label: 'Introduction' },
+    { label: 'Scarcity, Choice & Opportunity Cost' },
+    { label: 'Economic Systems' },
+    { label: 'Factors of Production' },
+    { label: 'Marginal Thinking & Sunk Cost' },
+    { label: 'Production Possibilities Frontier' },
+    { label: 'The Circular Flow Model' },
+    { label: 'Knowledge Check' },
+    { label: 'Conclusion & Credits' },
+  ];
+
+  let highestUnlocked = 0, currentPage = 0, sidebarOpen = false;
+
+  function isEmbedded() { try { return window.self !== window.top; } catch(e) { return true; } }
+
+  function toggleSidebar() {
+    sidebarOpen = !sidebarOpen;
+    const sidebar = document.getElementById('course-sidebar');
+    const btn = document.getElementById('sidebar-toggle');
+    if (sidebarOpen) {
+      sidebar.classList.remove('collapsed');
+      btn.setAttribute('aria-expanded','true');
+      btn.title = 'Hide lesson navigation';
+    } else {
+      sidebar.classList.add('collapsed');
+      btn.setAttribute('aria-expanded','false');
+      btn.title = 'Show lesson navigation';
+    }
+  }
+
+  function updateTopNavButtons() {
+    document.getElementById('top-back-btn').disabled = currentPage === 0;
+    document.getElementById('top-forward-btn').disabled = currentPage >= highestUnlocked;
+  }
+
+  function goBack()    { if (currentPage > 0)              showPage(currentPage - 1); }
+  function goForward() { if (currentPage < highestUnlocked) showPage(currentPage + 1); }
+
+  function buildTOC() {
+    const toc = document.getElementById('toc-list');
+    toc.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'toc-item' + (i <= highestUnlocked ? ' unlocked' : '');
+      li.setAttribute('role','listitem');
+      const left = document.createElement('div'); left.className = 'toc-item-left';
+      const ico = document.createElement('span'); ico.className = 'toc-icon'; ico.setAttribute('aria-hidden','true'); ico.textContent = '≡';
+      const name = document.createElement('span'); name.textContent = p.label;
+      left.appendChild(ico); left.appendChild(name);
+      const right = document.createElement('div'); right.className = 'locked-tooltip';
+      const radio = document.createElement('div'); radio.className = 'toc-radio';
+      if (i < highestUnlocked) radio.classList.add('done');
+      else if (i === highestUnlocked) radio.classList.add('current');
+      right.appendChild(radio);
+      if (i > highestUnlocked) {
+        const badge = document.createElement('div');
+        badge.className = 'locked-badge';
+        badge.textContent = 'Lessons must be completed in order';
+        right.appendChild(badge);
+      }
+      li.appendChild(left); li.appendChild(right);
+      if (i <= highestUnlocked) {
+        li.onclick = () => { document.getElementById('landing-page').classList.add('hidden'); showPage(i); };
+        li.setAttribute('tabindex','0');
+        li.setAttribute('aria-label','Go to lesson: ' + p.label);
+        li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') li.click(); };
+      } else {
+        li.setAttribute('aria-disabled','true');
+        li.setAttribute('aria-label', p.label + ' — locked');
+      }
+      toc.appendChild(li);
+    });
+  }
+
+  function buildSidebar(activeIdx) {
+    const nav = document.getElementById('sidebar-nav');
+    nav.innerHTML = '';
+    PAGES.forEach((p, i) => {
+      const li = document.createElement('li');
+      li.className = 'nav-item' + (i === activeIdx ? ' active' : '') + (i > highestUnlocked ? ' locked-nav' : '');
+      li.setAttribute('role','listitem');
+      const span = document.createElement('span'); span.textContent = '≡ ' + p.label;
+      const circle = document.createElement('div');
+      circle.className = 'circle' + (i < activeIdx ? ' done' : i === activeIdx ? ' current' : '');
+      li.appendChild(span); li.appendChild(circle);
+      if (i <= highestUnlocked) {
+        li.style.cursor = 'pointer';
+        li.onclick = () => showPage(i);
+        li.setAttribute('tabindex','0');
+        li.setAttribute('aria-label','Go to: ' + p.label);
+        li.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') showPage(i); };
+      } else {
+        li.style.cursor = 'not-allowed';
+        li.setAttribute('aria-disabled','true');
+        li.setAttribute('aria-label', p.label + ' (locked)');
+      }
+      nav.appendChild(li);
+    });
+  }
+
+  function showPage(idx) {
+    currentPage = idx;
+    document.querySelectorAll('.editable-block').forEach(b => b.classList.remove('active'));
+    const target = document.getElementById('p' + idx);
+    if (target) target.classList.add('active');
+    const progress = Math.round(((idx + 1) / PAGES.length) * 100);
+    document.getElementById('master-progress').style.width = progress + '%';
+    document.getElementById('progress-label').textContent = progress + '% COMPLETE';
+    document.getElementById('progress-bar').setAttribute('aria-valuenow', progress);
+    const titleEl = document.getElementById('top-nav-title');
+    if (titleEl) titleEl.textContent = PAGES[idx].label;
+    buildSidebar(idx);
+    updateTopNavButtons();
+    document.getElementById('main-content').scrollTop = 0;
+    document.getElementById('main-content').focus();
+  }
+
+  function advancePage(currentIdx) {
+    const nextIdx = currentIdx + 1;
+    if (nextIdx >= PAGES.length) return;
+    if (nextIdx > highestUnlocked) highestUnlocked = nextIdx;
+    buildTOC();
+    showPage(nextIdx);
+  }
+
+  function startCourse() {
+    document.getElementById('landing-page').classList.add('hidden');
+    showPage(0);
+  }
+
+  function markOption(el, isCorrect) {
+    const c = el.closest('.quiz-container');
+    if (c.querySelector('.correct')) return;
+    c.querySelectorAll('.quiz-option').forEach(o => o.classList.remove('wrong'));
+    c.querySelectorAll('.quiz-feedback').forEach(f => f.classList.remove('show'));
+    el.classList.add(isCorrect ? 'correct' : 'wrong');
+    const fb = c.querySelector('.quiz-feedback[data-type="' + (isCorrect ? 'correct' : 'wrong') + '"]');
+    if (fb) fb.classList.add('show');
+  }
+
+  // ── DRAG AND DROP ──
+  let dragging = null;
+
+  function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function buildTermPool(poolId, terms) {
+    const pool = document.getElementById(poolId);
+    const header = pool.querySelector('h4');
+    pool.innerHTML = '';
+    pool.appendChild(header);
+    shuffle(terms).forEach(t => {
+      const div = document.createElement('div');
+      div.className = 'dd-term';
+      div.draggable = true;
+      div.dataset.term = t.value;
+      div.textContent = t.label;
+      div.addEventListener('dragstart', e => {
+        if (div.classList.contains('used')) { e.preventDefault(); return; }
+        dragging = div;
+        setTimeout(() => div.classList.add('dragging'), 0);
+      });
+      div.addEventListener('dragend', () => div.classList.remove('dragging'));
+      pool.appendChild(div);
+    });
+  }
+
+  function ddOver(e) {
+    e.preventDefault();
+    e.currentTarget.classList.add('over');
+  }
+
+  function ddDrop(e, dropEl) {
+    e.preventDefault();
+    dropEl.classList.remove('over');
+    if (!dragging) return;
+    const prev = dropEl.dataset.placed;
+    if (prev) {
+      const prevEl = document.querySelector('.dd-term[data-term="' + prev + '"]');
+      if (prevEl) prevEl.classList.remove('used');
+    }
+    dropEl.textContent = dragging.dataset.term;
+    dropEl.dataset.placed = dragging.dataset.term;
+    dropEl.classList.remove('correct', 'wrong');
+    dragging.classList.add('used');
+    dragging = null;
+  }
+
+  document.addEventListener('dragleave', e => {
+    if (e.target.classList && e.target.classList.contains('dd-drop')) {
+      e.target.classList.remove('over');
+    }
+  });
+
+  function ddCheck(id) {
+    const activity = document.getElementById(id);
+    const drops = activity.querySelectorAll('.dd-drop');
+    let correct = 0, total = drops.length;
+    drops.forEach(d => {
+      d.classList.remove('correct', 'wrong');
+      if (d.dataset.placed) {
+        if (d.dataset.placed === d.dataset.answer) { d.classList.add('correct'); correct++; }
+        else d.classList.add('wrong');
+      }
+    });
+    const fb = document.getElementById(id + '-feedback');
+    if (correct === total) { fb.style.color = '#2e7d32'; fb.textContent = '✓ Perfect! All ' + total + ' correct.'; }
+    else { fb.style.color = '#c62828'; fb.textContent = correct + ' of ' + total + ' correct. Red boxes need fixing.'; }
+  }
+
+  function ddReset(id) {
+    const activity = document.getElementById(id);
+    activity.querySelectorAll('.dd-drop').forEach(d => {
+      d.classList.remove('correct', 'wrong');
+      d.textContent = 'Drop here';
+      delete d.dataset.placed;
+    });
+    activity.querySelectorAll('.dd-term').forEach(t => t.classList.remove('used'));
+    document.getElementById(id + '-feedback').textContent = '';
+  }
+
+  // ── INIT ──
+  document.body.classList.add('student-mode');
+
+  buildTermPool('dd1-pool', [
+    { value: 'Market Economy',  label: 'Market Economy' },
+    { value: 'Command Economy', label: 'Command Economy' },
+    { value: 'Mixed Economy',   label: 'Mixed Economy' },
+    { value: 'Scarcity',        label: 'Scarcity' },
+  ]);
+
+  buildTermPool('dd2-pool', [
+    { value: 'On the PPF',      label: 'On the PPF' },
+    { value: 'Inside the PPF',  label: 'Inside the PPF' },
+    { value: 'Outside the PPF', label: 'Outside the PPF' },
+    { value: 'PPF Shifts Out',  label: 'PPF Shifts Out' },
+  ]);
+
+  buildTOC();
+  buildSidebar(0);
+  updateTopNavButtons();
+
+  if (!isEmbedded()) {
+    sidebarOpen = true;
+    document.getElementById('course-sidebar').classList.remove('collapsed');
+    document.getElementById('sidebar-toggle').setAttribute('aria-expanded','true');
+  } else {
+    document.getElementById('course-sidebar').classList.add('collapsed');
+  }
+</script></p><link rel="stylesheet" href="../../../../assets/lesson.css"><script src="../../../../assets/lesson.js"></script><script src="../../../../assets/frame.js"></script></body></html>
